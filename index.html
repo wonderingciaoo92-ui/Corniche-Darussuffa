@@ -1,1 +1,272 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Corniche Darussuffa</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 0; background: #f4f6f8; color: #1b2430; }
+    header { background: #14532d; color: #fff; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; }
+    .container { max-width: 820px; margin: 20px auto; padding: 0 14px; }
+    .card { background: #fff; border-radius: 10px; padding: 16px; margin-bottom: 14px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+    input, button { width: 100%; padding: 10px; margin: 6px 0; border-radius: 8px; border: 1px solid #cbd5e1; box-sizing: border-box; font-size: 15px; }
+    button { background: #15803d; color: #fff; border: none; font-weight: 600; cursor: pointer; }
+    button.secondary { background: #334155; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 10px; }
+    .tabs button { flex: 1; }
+    .hidden { display: none; }
+    .row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #f1f5f9; }
+    .msg { color: #15803d; font-weight: 600; margin-top: 6px; }
+    .err { color: #b91c1c; font-weight: 600; margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>Corniche Darussuffa</strong>
+    <button id="logoutBtn" class="secondary hidden" style="width:auto;padding:6px 12px;margin:0;" onclick="logout()">Logout</button>
+  </header>
 
+  <div class="container">
+    <!-- LOGIN -->
+    <div id="loginSection" class="card">
+      <h2>Login</h2>
+      <div class="tabs">
+        <button onclick="setRoleTab('parent')">Parent</button>
+        <button onclick="setRoleTab('student')">Student</button>
+        <button onclick="setRoleTab('admin')">Ustad / Admin</button>
+      </div>
+
+      <div id="studentParentLogin">
+        <input id="rollInput" placeholder="Roll Number (e.g. CDS-101)" />
+        <input id="dobInput" placeholder="Date of Birth (DD-MM-YYYY)" />
+        <button onclick="loginStudentOrParent()">Login</button>
+      </div>
+
+      <div id="adminLogin" class="hidden">
+        <input id="phoneInput" placeholder="Phone Number" />
+        <input id="passInput" type="password" placeholder="Password" />
+        <button onclick="loginAdmin()">Ustad / Admin Login</button>
+      </div>
+
+      <hr />
+      <button class="secondary" onclick="enterGuest()">Continue as Guest</button>
+      <p id="loginMsg" class="err"></p>
+    </div>
+
+    <!-- PARENT -->
+    <div id="parentSection" class="hidden">
+      <div class="card" id="parentInfo"></div>
+      <div class="card">
+        <h3>Fee / Donation</h3>
+        <input id="pPurpose" value="Monthly Fee" placeholder="Purpose" />
+        <input id="pAmount" placeholder="Amount (₹)" />
+        <input id="pUtr" placeholder="UTR / Reference No." />
+        <button onclick="submitPayment('Parent')">Submit Payment</button>
+        <p id="pMsg" class="msg"></p>
+      </div>
+    </div>
+
+    <!-- STUDENT -->
+    <div id="studentSection" class="hidden">
+      <div class="card" id="studentInfo"></div>
+      <div class="card" id="studentNotifications"></div>
+      <div class="card" id="studentGallery"></div>
+    </div>
+
+    <!-- ADMIN -->
+    <div id="adminSection" class="hidden">
+      <div class="card">
+        <h3>Upload Mark & Reply</h3>
+        <input id="aRoll" placeholder="Roll Number" value="CDS-101" />
+        <input id="aSubject" placeholder="Subject" value="Quran" />
+        <input id="aMark" placeholder="Mark" value="95" />
+        <input id="aReply" placeholder="Reply to Parent/Student" />
+        <button onclick="saveMarkReply()">Save Mark & Reply</button>
+        <p id="aMsg" class="msg"></p>
+      </div>
+      <div class="card">
+        <h3>Payments</h3>
+        <div id="adminPayments"></div>
+      </div>
+    </div>
+
+    <!-- GUEST -->
+    <div id="guestSection" class="hidden">
+      <div class="card">
+        <h3>Public Fee / Donation</h3>
+        <input id="gName" placeholder="Your Name" />
+        <input id="gPurpose" value="Donation" placeholder="Purpose" />
+        <input id="gAmount" placeholder="Amount (₹)" />
+        <input id="gUtr" placeholder="UTR / Reference No." />
+        <button onclick="submitPayment('Guest')">Submit Payment</button>
+        <p id="gMsg" class="msg"></p>
+      </div>
+      <div class="card">
+        <h3>Enquiries</h3>
+        <input id="gInquiry" placeholder="Write your enquiry" />
+        <button onclick="sendInquiry()">Send Enquiry</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SUPABASE_URL = "https://yvnmfbmadykxfcnubhyn.supabase.co";
+    const ANON_KEY = "sb_publishable_bCdLYPNE0fp9CSq_XxOA2A_tRWf9xyr";
+
+    let selectedRole = "parent";
+    let activeStudent = null;
+
+    function headers() {
+      return {
+        "apikey": ANON_KEY,
+        "Authorization": "Bearer " + ANON_KEY,
+        "Content-Type": "application/json",
+        "Prefer": "return=representation"
+      };
+    }
+
+    function showSection(id) {
+      ["loginSection", "parentSection", "studentSection", "adminSection", "guestSection"].forEach(s => {
+        document.getElementById(s).classList.toggle("hidden", s !== id);
+      });
+      document.getElementById("logoutBtn").classList.toggle("hidden", id === "loginSection");
+    }
+
+    function setRoleTab(role) {
+      selectedRole = role;
+      document.getElementById("loginMsg").innerText = "";
+      document.getElementById("studentParentLogin").classList.toggle("hidden", role === "admin");
+      document.getElementById("adminLogin").classList.toggle("hidden", role !== "admin");
+    }
+
+    function logout() {
+      activeStudent = null;
+      showSection("loginSection");
+    }
+
+    function enterGuest() {
+      showSection("guestSection");
+    }
+
+    async function loginStudentOrParent() {
+      const roll = document.getElementById("rollInput").value.trim();
+      const dob = document.getElementById("dobInput").value.trim();
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/students?roll_number=eq.${encodeURIComponent(roll)}&dob=eq.${encodeURIComponent(dob)}&select=*`, { headers: headers() });
+      const data = await res.json();
+      if (Array.isArray(data) && data.length > 0) {
+        activeStudent = data[0];
+        document.getElementById("loginMsg").innerText = "";
+        if (selectedRole === "parent") {
+          renderParent();
+          showSection("parentSection");
+        } else {
+          await renderStudent();
+          showSection("studentSection");
+        }
+      } else {
+        document.getElementById("loginMsg").innerText = "Roll Number അല്ലെങ്കിൽ DOB ശരിയല്ല.";
+      }
+    }
+
+    async function loginAdmin() {
+      const phone = document.getElementById("phoneInput").value.trim();
+      const pass = document.getElementById("passInput").value;
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/ustad_admins?phone_number=eq.${encodeURIComponent(phone)}&password=eq.${encodeURIComponent(pass)}&select=*`, { headers: headers() });
+      const data = await res.json();
+      if (Array.isArray(data) && data.length > 0) {
+        document.getElementById("loginMsg").innerText = "";
+        await renderAdmin();
+        showSection("adminSection");
+      } else {
+        document.getElementById("loginMsg").innerText = "Phone Number അല്ലെങ്കിൽ Password ശരിയല്ല.";
+      }
+    }
+
+    function renderParent() {
+      const s = activeStudent;
+      const marksHtml = Object.entries(s.marks || {}).map(([k, v]) => `<div class="row"><span>${k}</span><strong>${v}/100</strong></div>`).join("");
+      document.getElementById("parentInfo").innerHTML = `
+        <h3>${s.full_name} (${s.roll_number})</h3>
+        <p>Class: ${s.class_name}</p>
+        <p><strong>Ustad Reply:</strong> ${s.ustad_reply || ""}</p>
+        <h4>Marks</h4>${marksHtml}
+      `;
+    }
+
+    async function renderStudent() {
+      const s = activeStudent;
+      const marksHtml = Object.entries(s.marks || {}).map(([k, v]) => `<div class="row"><span>${k}</span><strong>${v}/100</strong></div>`).join("");
+      document.getElementById("studentInfo").innerHTML = `<h3>${s.full_name} (${s.roll_number})</h3><h4>My Marks</h4>${marksHtml}`;
+
+      const nRes = await fetch(`${SUPABASE_URL}/rest/v1/notifications?select=*`, { headers: headers() });
+      const nList = await nRes.json();
+      document.getElementById("studentNotifications").innerHTML = "<h4>Notifications</h4>" + nList.map(n => `<p><strong>${n.title}</strong>: ${n.body}</p>`).join("");
+
+      const gRes = await fetch(`${SUPABASE_URL}/rest/v1/gallery?select=*`, { headers: headers() });
+      const gList = await gRes.json();
+      document.getElementById("studentGallery").innerHTML = "<h4>Gallery</h4>" + gList.map(g => `<p><strong>${g.title}</strong>: ${g.caption}</p>`).join("");
+    }
+
+    async function renderAdmin() {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/payments?select=*&order=created_at.desc`, { headers: headers() });
+      const list = await res.json();
+      document.getElementById("adminPayments").innerHTML = list.map(p => `
+        <div style="border-bottom:1px solid #e2e8f0;padding:8px 0;">
+          <strong>${p.sender_name}</strong> - ₹${p.amount} (${p.status})<br/>
+          ${p.purpose} | UTR: ${p.utr_or_ref}
+        </div>
+      `).join("");
+    }
+
+    async function saveMarkReply() {
+      const roll = document.getElementById("aRoll").value.trim();
+      const sub = document.getElementById("aSubject").value.trim();
+      const mark = Number(document.getElementById("aMark").value);
+      const reply = document.getElementById("aReply").value;
+
+      const getRes = await fetch(`${SUPABASE_URL}/rest/v1/students?roll_number=eq.${encodeURIComponent(roll)}&select=*`, { headers: headers() });
+      const rows = await getRes.json();
+      if (!rows.length) return;
+
+      const marks = Object.assign({}, rows[0].marks || {}, { [sub]: mark });
+      const ustad_reply = reply ? reply : (rows[0].ustad_reply || "");
+
+      await fetch(`${SUPABASE_URL}/rest/v1/students?roll_number=eq.${encodeURIComponent(roll)}`, {
+        method: "PATCH",
+        headers: headers(),
+        body: JSON.stringify({ marks, ustad_reply })
+      });
+      document.getElementById("aReply").value = "";
+      document.getElementById("aMsg").innerText = "Saved!";
+    }
+
+    async function submitPayment(role) {
+      const isGuest = role === "Guest";
+      const sender_name = isGuest ? `${document.getElementById("gName").value.trim()} (Guest)` : `${activeStudent.full_name} (${activeStudent.roll_number})`;
+      const purpose = document.getElementById(isGuest ? "gPurpose" : "pPurpose").value.trim();
+      const amount = Number(document.getElementById(isGuest ? "gAmount" : "pAmount").value);
+      const utr_or_ref = document.getElementById(isGuest ? "gUtr" : "pUtr").value.trim();
+      if (!sender_name || !amount || !utr_or_ref) return;
+
+      await fetch(`${SUPABASE_URL}/rest/v1/payments`, {
+        method: "POST",
+        headers: headers(),
+        body: JSON.stringify({ sender_name, role_label: role, amount, purpose, utr_or_ref, status: "Pending", admin_reply: "" })
+      });
+      document.getElementById(isGuest ? "gMsg" : "pMsg").innerText = "Submitted!";
+    }
+
+    async function sendInquiry() {
+      const message = document.getElementById("gInquiry").value.trim();
+      if (!message) return;
+      await fetch(`${SUPABASE_URL}/rest/v1/inquiries`, {
+        method: "POST",
+        headers: headers(),
+        body: JSON.stringify({ message })
+      });
+      document.getElementById("gInquiry").value = "";
+      document.getElementById("gMsg").innerText = "Enquiry sent!";
+    }
+  </script>
+</body>
+</html>

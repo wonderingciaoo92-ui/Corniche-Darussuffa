@@ -1,111 +1,371 @@
 <!DOCTYPE html>
-<html lang="ml">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Corniche Darussuffa</title>
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; margin: 0; background: #f4f6f8; color: #1b2430; }
-    header { background: #14532d; color: #fff; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; }
-    .container { max-width: 820px; margin: 20px auto; padding: 0 14px; }
-    .card { background: #fff; border-radius: 10px; padding: 16px; margin-bottom: 14px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
-    input, button { width: 100%; padding: 10px; margin: 6px 0; border-radius: 8px; border: 1px solid #cbd5e1; box-sizing: border-box; font-size: 15px; }
-    button { background: #15803d; color: #fff; border: none; font-weight: 600; cursor: pointer; }
-    button.secondary { background: #334155; }
-    .tabs { display: flex; gap: 8px; margin-bottom: 10px; }
-    .tabs button { flex: 1; }
-    .hidden { display: none; }
-    .row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #f1f5f9; }
-    .msg { color: #15803d; font-weight: 600; margin-top: 6px; }
-    .err { color: #b91c1c; font-weight: 600; margin-top: 6px; }
+    :root {
+      --bg-grad-1: #16130c;
+      --bg-grad-2: #241d11;
+      --glass-bg: rgba(255, 250, 235, 0.08);
+      --glass-border: rgba(212, 175, 55, 0.28);
+      --glass-hover: rgba(212, 175, 55, 0.16);
+      --gold: #e5be53;
+      --gold-soft: #f5df9c;
+      --gold-deep: #b88b1e;
+      --text-main: #f8f5ec;
+      --text-muted: #c9bfa6;
+      --danger: #ff7b7b;
+      --ok: #8ce99a;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", sans-serif;
+      font-weight: 400;
+      letter-spacing: 0.01em;
+      color: var(--text-main);
+      background:
+        radial-gradient(circle at 15% 15%, rgba(229, 190, 83, 0.18), transparent 42%),
+        radial-gradient(circle at 85% 20%, rgba(184, 139, 30, 0.14), transparent 45%),
+        linear-gradient(155deg, var(--bg-grad-1), var(--bg-grad-2));
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(22, 19, 12, 0.72);
+      border-bottom: 1px solid var(--glass-border);
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--gold-soft);
+      letter-spacing: 0.03em;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 28px auto;
+      padding: 0 16px 40px;
+    }
+
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+    }
+
+    h2, h3, h4 {
+      margin: 0 0 12px;
+      font-weight: 500;
+      color: var(--gold-soft);
+      letter-spacing: 0.015em;
+    }
+
+    p {
+      margin: 6px 0;
+      color: var(--text-muted);
+      line-height: 1.5;
+      font-size: 0.95rem;
+    }
+
+    .role-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .role-tile {
+      background: rgba(255, 250, 235, 0.06);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 22px 16px;
+      text-align: center;
+      color: var(--text-main);
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .role-tile:hover {
+      transform: translateY(-2px);
+      background: var(--glass-hover);
+      border-color: var(--gold);
+      color: var(--gold-soft);
+    }
+
+    .role-sub {
+      display: block;
+      margin-top: 6px;
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    .sub-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .sub-tabs button {
+      flex: 1;
+      background: rgba(255, 250, 235, 0.05);
+      border: 1px solid var(--glass-border);
+      color: var(--text-muted);
+    }
+
+    .sub-tabs button.active {
+      background: rgba(229, 190, 83, 0.2);
+      border-color: var(--gold);
+      color: var(--gold-soft);
+      font-weight: 500;
+    }
+
+    input {
+      width: 100%;
+      padding: 11px 13px;
+      margin: 6px 0;
+      border-radius: 12px;
+      border: 1px solid rgba(229, 190, 83, 0.25);
+      background: rgba(15, 13, 8, 0.55);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: var(--gold);
+    }
+
+    input::placeholder {
+      color: rgba(201, 191, 166, 0.65);
+    }
+
+    button {
+      width: 100%;
+      padding: 11px 14px;
+      margin: 7px 0;
+      border-radius: 12px;
+      border: 1px solid rgba(229, 190, 83, 0.45);
+      background: linear-gradient(135deg, rgba(229, 190, 83, 0.28), rgba(184, 139, 30, 0.2));
+      color: var(--gold-soft);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+
+    button:hover {
+      background: linear-gradient(135deg, rgba(229, 190, 83, 0.38), rgba(184, 139, 30, 0.28));
+      border-color: var(--gold);
+    }
+
+    button.ghost {
+      background: transparent;
+      border: 1px solid rgba(255, 250, 235, 0.18);
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    button.ghost:hover {
+      border-color: var(--glass-border);
+      color: var(--text-main);
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .top-actions button {
+      width: auto;
+      padding: 6px 12px;
+      margin: 0;
+      font-size: 0.85rem;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(229, 190, 83, 0.14);
+      font-size: 0.93rem;
+    }
+
+    .err {
+      color: var(--danger);
+      font-size: 0.88rem;
+      margin-top: 8px;
+      min-height: 18px;
+    }
+
+    .ok {
+      color: var(--ok);
+      font-size: 0.88rem;
+      margin-top: 8px;
+      min-height: 18px;
+    }
   </style>
 </head>
 <body>
   <header>
-    <strong>Corniche Darussuffa</strong>
-    <button id="logoutBtn" class="secondary hidden" style="width:auto;padding:6px 12px;margin:0;" onclick="logout()">Logout</button>
+    <span class="brand">Corniche Darussuffa</span>
+    <div class="top-actions">
+      <button id="homeBtn" class="ghost hidden" onclick="goHome()">Main Menu</button>
+      <button id="logoutBtn" class="ghost hidden" onclick="logout()">Logout</button>
+    </div>
   </header>
 
   <div class="container">
-    <!-- LOGIN -->
-    <div id="loginSection" class="card">
-      <h2>Login</h2>
-      <div class="tabs">
-        <button onclick="setRoleTab('parent')">Parent</button>
-        <button onclick="setRoleTab('student')">Student</button>
-        <button onclick="setRoleTab('admin')">Ustad / Admin</button>
-      </div>
-
-      <div id="studentParentLogin">
-        <input id="rollInput" placeholder="Roll Number (e.g. CDS-101)" />
-        <input id="dobInput" placeholder="Date of Birth (DD-MM-YYYY)" />
-        <button onclick="loginStudentOrParent()">Login</button>
-      </div>
-
-      <div id="adminLogin" class="hidden">
-        <input id="phoneInput" placeholder="Phone Number" />
-        <input id="passInput" type="password" placeholder="Password" />
-        <button onclick="loginAdmin()">Ustad / Admin Login</button>
-      </div>
-
-      <hr />
-      <button class="secondary" onclick="enterGuest()">Continue as Guest</button>
-      <p id="loginMsg" class="err"></p>
-    </div>
-
-    <!-- PARENT -->
-    <div id="parentSection" class="hidden">
-      <div class="card" id="parentInfo"></div>
-      <div class="card">
-        <h3>Fee / Donation</h3>
-        <input id="pPurpose" value="Monthly Fee" placeholder="Purpose" />
-        <input id="pAmount" placeholder="Amount (₹)" />
-        <input id="pUtr" placeholder="UTR / Reference No." />
-        <button onclick="submitPayment('Parent')">Submit Payment</button>
-        <p id="pMsg" class="msg"></p>
+    <!-- MAIN MENU: STRICTLY 4 OPTIONS -->
+    <div id="mainMenu" class="glass-card">
+      <h2>Welcome</h2>
+      <p>Select a role to continue.</p>
+      <div class="role-grid">
+        <button class="role-tile" onclick="openRole('parent')">
+          Parent
+          <span class="role-sub">Login or Create Account</span>
+        </button>
+        <button class="role-tile" onclick="openRole('student')">
+          Student
+          <span class="role-sub">Login or Create Account</span>
+        </button>
+        <button class="role-tile" onclick="openRole('ustad')">
+          Ustad
+          <span class="role-sub">Login or Create Account</span>
+        </button>
+        <button class="role-tile" onclick="openRole('guest')">
+          Guest
+          <span class="role-sub">Donation & Enquiry</span>
+        </button>
       </div>
     </div>
 
-    <!-- STUDENT -->
-    <div id="studentSection" class="hidden">
-      <div class="card" id="studentInfo"></div>
-      <div class="card" id="studentNotifications"></div>
-      <div class="card" id="studentGallery"></div>
+    <!-- PARENT / STUDENT AUTH (LOGIN + CREATE ACCOUNT) -->
+    <div id="rollAuthSection" class="glass-card hidden">
+      <h2 id="rollAuthTitle">Parent</h2>
+      <div class="sub-tabs">
+        <button id="tabRollLogin" class="active" onclick="switchAuthMode('roll', 'login')">Login</button>
+        <button id="tabRollSignup" onclick="switchAuthMode('roll', 'signup')">Create Account</button>
+      </div>
+
+      <div id="rollLoginForm">
+        <input id="loginRoll" placeholder="Roll Number (MDS01 - MDS52)" maxlength="5" />
+        <input id="loginDob" placeholder="Date of Birth (DD-MM-YYYY)" />
+        <button onclick="loginRollUser()">Login</button>
+      </div>
+
+      <div id="rollSignupForm" class="hidden">
+        <input id="regName" placeholder="Full Name" />
+        <input id="regRoll" placeholder="Roll Number (MDS01 - MDS52)" maxlength="5" />
+        <input id="regDob" placeholder="Date of Birth (DD-MM-YYYY)" />
+        <input id="regClass" placeholder="Class Name (e.g. Hifz / Class 1)" />
+        <button onclick="createRollAccount()">Create Account</button>
+      </div>
+      <p id="rollAuthMsg" class="err"></p>
     </div>
 
-    <!-- ADMIN -->
-    <div id="adminSection" class="hidden">
-      <div class="card">
-        <h3>Upload Mark & Reply</h3>
-        <input id="aRoll" placeholder="Roll Number" value="CDS-101" />
-        <input id="aSubject" placeholder="Subject" value="Quran" />
-        <input id="aMark" placeholder="Mark" value="95" />
-        <input id="aReply" placeholder="Reply to Parent/Student" />
-        <button onclick="saveMarkReply()">Save Mark & Reply</button>
-        <p id="aMsg" class="msg"></p>
+    <!-- USTAD AUTH (LOGIN + CREATE ACCOUNT) -->
+    <div id="ustadAuthSection" class="glass-card hidden">
+      <h2>Ustad</h2>
+      <div class="sub-tabs">
+        <button id="tabUstadLogin" class="active" onclick="switchAuthMode('ustad', 'login')">Login</button>
+        <button id="tabUstadSignup" onclick="switchAuthMode('ustad', 'signup')">Create Account</button>
       </div>
-      <div class="card">
-        <h3>Payments</h3>
-        <div id="adminPayments"></div>
+
+      <div id="ustadLoginForm">
+        <input id="ustadLoginPhone" placeholder="Phone Number" />
+        <input id="ustadLoginPass" type="password" placeholder="Password" />
+        <button onclick="loginUstad()">Login</button>
       </div>
+
+      <div id="ustadSignupForm" class="hidden">
+        <input id="ustadRegName" placeholder="Ustad Name" />
+        <input id="ustadRegPhone" placeholder="Phone Number" />
+        <input id="ustadRegPass" type="password" placeholder="Create Password" />
+        <button onclick="createUstadAccount()">Create Account</button>
+      </div>
+      <p id="ustadAuthMsg" class="err"></p>
     </div>
 
-    <!-- GUEST -->
-    <div id="guestSection" class="hidden">
-      <div class="card">
-        <h3>Public Fee / Donation</h3>
-        <input id="gName" placeholder="Your Name" />
-        <input id="gPurpose" value="Donation" placeholder="Purpose" />
-        <input id="gAmount" placeholder="Amount (₹)" />
-        <input id="gUtr" placeholder="UTR / Reference No." />
-        <button onclick="submitPayment('Guest')">Submit Payment</button>
-        <p id="gMsg" class="msg"></p>
-      </div>
-      <div class="card">
-        <h3>Enquiries</h3>
-        <input id="gInquiry" placeholder="Write your enquiry" />
-        <button onclick="sendInquiry()">Send Enquiry</button>
-      </div>
+    <!-- PARENT DASHBOARD -->
+    <div id="parentDashboard" class="glass-card hidden">
+      <div id="parentDetails"></div>
+      <hr style="border:0;border-top:1px solid rgba(229,190,83,0.16);margin:18px 0;" />
+      <h3>Fee / Donation</h3>
+      <input id="pPurpose" value="Monthly Fee" placeholder="Purpose" />
+      <input id="pAmount" placeholder="Amount (INR)" />
+      <input id="pUtr" placeholder="UTR / Reference Number" />
+      <button onclick="submitPayment('Parent')">Submit Payment</button>
+      <p id="pPayMsg" class="ok"></p>
+    </div>
+
+    <!-- STUDENT DASHBOARD -->
+    <div id="studentDashboard" class="glass-card hidden">
+      <div id="studentDetails"></div>
+      <div id="studentNotifs" style="margin-top:16px;"></div>
+      <div id="studentGal" style="margin-top:16px;"></div>
+    </div>
+
+    <!-- USTAD DASHBOARD -->
+    <div id="ustadDashboard" class="glass-card hidden">
+      <h3>Upload Mark & Reply</h3>
+      <input id="uRoll" placeholder="Roll Number (MDS01 - MDS52)" maxlength="5" />
+      <input id="uSubject" placeholder="Subject" />
+      <input id="uMark" placeholder="Mark (0 - 100)" />
+      <input id="uReply" placeholder="Reply to Parent / Student" />
+      <button onclick="saveMarkReply()">Save Mark & Reply</button>
+      <p id="uMsg" class="ok"></p>
+
+      <hr style="border:0;border-top:1px solid rgba(229,190,83,0.16);margin:18px 0;" />
+      <h3>Payments</h3>
+      <div id="ustadPayments"></div>
+    </div>
+
+    <!-- GUEST SECTION -->
+    <div id="guestDashboard" class="glass-card hidden">
+      <h3>Guest Donation</h3>
+      <input id="gName" placeholder="Your Name" />
+      <input id="gPurpose" value="Donation" placeholder="Purpose" />
+      <input id="gAmount" placeholder="Amount (INR)" />
+      <input id="gUtr" placeholder="UTR / Reference Number" />
+      <button onclick="submitPayment('Guest')">Submit Payment</button>
+
+      <hr style="border:0;border-top:1px solid rgba(229,190,83,0.16);margin:18px 0;" />
+      <h3>Enquiry</h3>
+      <input id="gInquiry" placeholder="Write your enquiry" />
+      <button onclick="sendInquiry()">Send Enquiry</button>
+      <p id="gMsg" class="ok"></p>
     </div>
   </div>
 
@@ -113,10 +373,10 @@
     const SUPABASE_URL = "https://yvnmfbmadykxfcnubhyn.supabase.co";
     const ANON_KEY = "sb_publishable_bCdLYPNE0fp9CSq_XxOA2A_tRWf9xyr";
 
-    let selectedRole = "parent";
-    let activeStudent = null;
+    let currentRole = null;
+    let activeUser = null;
 
-    function headers() {
+    function apiHeaders() {
       return {
         "apikey": ANON_KEY,
         "Authorization": "Bearer " + ANON_KEY,
@@ -125,147 +385,423 @@
       };
     }
 
-    function showSection(id) {
-      ["loginSection", "parentSection", "studentSection", "adminSection", "guestSection"].forEach(s => {
-        document.getElementById(s).classList.toggle("hidden", s !== id);
-      });
-      document.getElementById("logoutBtn").classList.toggle("hidden", id === "loginSection");
+    function normalizeRoll(raw) {
+      return (raw || "").trim().toUpperCase();
     }
 
-    function setRoleTab(role) {
-      selectedRole = role;
-      document.getElementById("loginMsg").innerText = "";
-      document.getElementById("studentParentLogin").classList.toggle("hidden", role === "admin");
-      document.getElementById("adminLogin").classList.toggle("hidden", role !== "admin");
+    function isValidRoll(roll) {
+      const match = /^MDS(\d{2})$/.exec(roll);
+      if (!match) return false;
+      const num = parseInt(match[1], 10);
+      return num >= 1 && num <= 52;
+    }
+
+    function showOnly(sectionId) {
+      const ids = [
+        "mainMenu",
+        "rollAuthSection",
+        "ustadAuthSection",
+        "parentDashboard",
+        "studentDashboard",
+        "ustadDashboard",
+        "guestDashboard"
+      ];
+      ids.forEach(id => {
+        document.getElementById(id).classList.toggle("hidden", id !== sectionId);
+      });
+      document.getElementById("homeBtn").classList.toggle("hidden", sectionId === "mainMenu");
+      document.getElementById("logoutBtn").classList.toggle("hidden", !activeUser);
+    }
+
+    function goHome() {
+      clearMessages();
+      showOnly("mainMenu");
     }
 
     function logout() {
-      activeStudent = null;
-      showSection("loginSection");
+      activeUser = null;
+      currentRole = null;
+      clearMessages();
+      showOnly("mainMenu");
     }
 
-    function enterGuest() {
-      showSection("guestSection");
-    }
-
-    async function loginStudentOrParent() {
-      const roll = document.getElementById("rollInput").value.trim();
-      const dob = document.getElementById("dobInput").value.trim();
-      const res = await fetch(`${SUPABASE_URL}/rest/v1/students?roll_number=eq.${encodeURIComponent(roll)}&dob=eq.${encodeURIComponent(dob)}&select=*`, { headers: headers() });
-      const data = await res.json();
-      if (Array.isArray(data) && data.length > 0) {
-        activeStudent = data[0];
-        document.getElementById("loginMsg").innerText = "";
-        if (selectedRole === "parent") {
-          renderParent();
-          showSection("parentSection");
-        } else {
-          await renderStudent();
-          showSection("studentSection");
+    function clearMessages() {
+      ["rollAuthMsg", "ustadAuthMsg", "pPayMsg", "uMsg", "gMsg"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.textContent = "";
+          el.className = id.includes("Msg") && !id.includes("Auth") ? "ok" : "err";
         }
-      } else {
-        document.getElementById("loginMsg").innerText = "Roll Number അല്ലെങ്കിൽ DOB ശരിയല്ല.";
+      });
+    }
+
+    function openRole(role) {
+      currentRole = role;
+      clearMessages();
+      if (role === "parent" || role === "student") {
+        document.getElementById("rollAuthTitle").textContent = role === "parent" ? "Parent" : "Student";
+        switchAuthMode("roll", "login");
+        showOnly("rollAuthSection");
+      } else if (role === "ustad") {
+        switchAuthMode("ustad", "login");
+        showOnly("ustadAuthSection");
+      } else if (role === "guest") {
+        showOnly("guestDashboard");
       }
     }
 
-    async function loginAdmin() {
-      const phone = document.getElementById("phoneInput").value.trim();
-      const pass = document.getElementById("passInput").value;
-      const res = await fetch(`${SUPABASE_URL}/rest/v1/ustad_admins?phone_number=eq.${encodeURIComponent(phone)}&password=eq.${encodeURIComponent(pass)}&select=*`, { headers: headers() });
-      const data = await res.json();
-      if (Array.isArray(data) && data.length > 0) {
-        document.getElementById("loginMsg").innerText = "";
-        await renderAdmin();
-        showSection("adminSection");
+    function switchAuthMode(group, mode) {
+      clearMessages();
+      if (group === "roll") {
+        const isLogin = mode === "login";
+        document.getElementById("tabRollLogin").classList.toggle("active", isLogin);
+        document.getElementById("tabRollSignup").classList.toggle("active", !isLogin);
+        document.getElementById("rollLoginForm").classList.toggle("hidden", !isLogin);
+        document.getElementById("rollSignupForm").classList.toggle("hidden", isLogin);
       } else {
-        document.getElementById("loginMsg").innerText = "Phone Number അല്ലെങ്കിൽ Password ശരിയല്ല.";
+        const isLogin = mode === "login";
+        document.getElementById("tabUstadLogin").classList.toggle("active", isLogin);
+        document.getElementById("tabUstadSignup").classList.toggle("active", !isLogin);
+        document.getElementById("ustadLoginForm").classList.toggle("hidden", !isLogin);
+        document.getElementById("ustadSignupForm").classList.toggle("hidden", isLogin);
+      }
+    }
+
+    function setErr(elId, text) {
+      const el = document.getElementById(elId);
+      el.className = "err";
+      el.textContent = text;
+    }
+
+    function setOk(elId, text) {
+      const el = document.getElementById(elId);
+      el.className = "ok";
+      el.textContent = text;
+    }
+
+    async function loginRollUser() {
+      const roll = normalizeRoll(document.getElementById("loginRoll").value);
+      const dob = document.getElementById("loginDob").value.trim();
+
+      if (!isValidRoll(roll)) {
+        setErr("rollAuthMsg", "Invalid roll number. Please enter a roll number from MDS01 to MDS52.");
+        return;
+      }
+      if (!dob) {
+        setErr("rollAuthMsg", "Please enter Date of Birth (DD-MM-YYYY).");
+        return;
+      }
+
+      try {
+        const url = `${SUPABASE_URL}/rest/v1/students?roll_number=eq.${encodeURIComponent(roll)}&dob=eq.${encodeURIComponent(dob)}&select=*`;
+        const res = await fetch(url, { headers: apiHeaders() });
+        const rows = await res.json();
+        if (!Array.isArray(rows) || rows.length === 0) {
+          setErr("rollAuthMsg", "Incorrect roll number or date of birth.");
+          return;
+        }
+        activeUser = rows[0];
+        if (currentRole === "parent") {
+          renderParent();
+          showOnly("parentDashboard");
+        } else {
+          await renderStudent();
+          showOnly("studentDashboard");
+        }
+      } catch (e) {
+        setErr("rollAuthMsg", "Unable to connect right now. Please try again.");
+      }
+    }
+
+    async function createRollAccount() {
+      const full_name = document.getElementById("regName").value.trim();
+      const roll_number = normalizeRoll(document.getElementById("regRoll").value);
+      const dob = document.getElementById("regDob").value.trim();
+      const class_name = document.getElementById("regClass").value.trim() || "General";
+
+      if (!full_name) {
+        setErr("rollAuthMsg", "Please enter a valid full name.");
+        return;
+      }
+      if (!isValidRoll(roll_number)) {
+        setErr("rollAuthMsg", "Roll number must be between MDS01 and MDS52.");
+        return;
+      }
+      if (!/^\d{2}-\d{2}-\d{4}$/.test(dob)) {
+        setErr("rollAuthMsg", "Invalid date format. Use DD-MM-YYYY.");
+        return;
+      }
+
+      try {
+        const checkRes = await fetch(
+          `${SUPABASE_URL}/rest/v1/students?roll_number=eq.${encodeURIComponent(roll_number)}&select=roll_number`,
+          { headers: apiHeaders() }
+        );
+        const existing = await checkRes.json();
+        if (Array.isArray(existing) && existing.length > 0) {
+          setErr("rollAuthMsg", "An account with this roll number already exists. Please log in.");
+          return;
+        }
+
+        const createRes = await fetch(`${SUPABASE_URL}/rest/v1/students`, {
+          method: "POST",
+          headers: apiHeaders(),
+          body: JSON.stringify({
+            full_name,
+            roll_number,
+            dob,
+            class_name,
+            marks: {},
+            ustad_reply: ""
+          })
+        });
+        const created = await createRes.json();
+        if (!createRes.ok || !Array.isArray(created) || created.length === 0) {
+          setErr("rollAuthMsg", "Could not create account. Please check your details and try again.");
+          return;
+        }
+
+        activeUser = created[0];
+        if (currentRole === "parent") {
+          renderParent();
+          showOnly("parentDashboard");
+        } else {
+          await renderStudent();
+          showOnly("studentDashboard");
+        }
+      } catch (e) {
+        setErr("rollAuthMsg", "Network error while creating account.");
+      }
+    }
+
+    async function loginUstad() {
+      const phone = document.getElementById("ustadLoginPhone").value.trim();
+      const pass = document.getElementById("ustadLoginPass").value;
+
+      if (!phone || !pass) {
+        setErr("ustadAuthMsg", "Please enter both phone number and password.");
+        return;
+      }
+
+      try {
+        const url = `${SUPABASE_URL}/rest/v1/ustad_admins?phone_number=eq.${encodeURIComponent(phone)}&password=eq.${encodeURIComponent(pass)}&select=*`;
+        const res = await fetch(url, { headers: apiHeaders() });
+        const rows = await res.json();
+        if (!Array.isArray(rows) || rows.length === 0) {
+          setErr("ustadAuthMsg", "Incorrect phone number or password.");
+          return;
+        }
+        activeUser = rows[0];
+        await renderUstad();
+        showOnly("ustadDashboard");
+      } catch (e) {
+        setErr("ustadAuthMsg", "Unable to sign in right now. Please try again.");
+      }
+    }
+
+    async function createUstadAccount() {
+      const name = document.getElementById("ustadRegName").value.trim();
+      const phone_number = document.getElementById("ustadRegPhone").value.trim();
+      const password = document.getElementById("ustadRegPass").value;
+
+      if (!name) {
+        setErr("ustadAuthMsg", "Please enter Ustad name.");
+        return;
+      }
+      if (!/^\d{7,15}$/.test(phone_number.replace(/\D/g, "")) || phone_number.replace(/\D/g, "").length < 7) {
+        setErr("ustadAuthMsg", "Please enter a valid phone number.");
+        return;
+      }
+      if (!password || password.length < 4) {
+        setErr("ustadAuthMsg", "Password must be at least 4 characters long.");
+        return;
+      }
+
+      try {
+        const checkRes = await fetch(
+          `${SUPABASE_URL}/rest/v1/ustad_admins?phone_number=eq.${encodeURIComponent(phone_number)}&select=phone_number`,
+          { headers: apiHeaders() }
+        );
+        const existing = await checkRes.json();
+        if (Array.isArray(existing) && existing.length > 0) {
+          setErr("ustadAuthMsg", "An Ustad account with this phone number already exists.");
+          return;
+        }
+
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/ustad_admins`, {
+          method: "POST",
+          headers: apiHeaders(),
+          body: JSON.stringify({ name, phone_number, password })
+        });
+        const created = await res.json();
+        if (!res.ok || !Array.isArray(created) || created.length === 0) {
+          setErr("ustadAuthMsg", "Could not create Ustad account. Please try again.");
+          return;
+        }
+
+        activeUser = created[0];
+        await renderUstad();
+        showOnly("ustadDashboard");
+      } catch (e) {
+        setErr("ustadAuthMsg", "Network error while creating account.");
       }
     }
 
     function renderParent() {
-      const s = activeStudent;
-      const marksHtml = Object.entries(s.marks || {}).map(([k, v]) => `<div class="row"><span>${k}</span><strong>${v}/100</strong></div>`).join("");
-      document.getElementById("parentInfo").innerHTML = `
-        <h3>${s.full_name} (${s.roll_number})</h3>
-        <p>Class: ${s.class_name}</p>
-        <p><strong>Ustad Reply:</strong> ${s.ustad_reply || ""}</p>
-        <h4>Marks</h4>${marksHtml}
+      const s = activeUser;
+      const entries = Object.entries(s.marks || {});
+      const marksHtml = entries.length
+        ? entries.map(([k, v]) => `<div class="row"><span>${k}</span><span>${v}/100</span></div>`).join("")
+        : `<p>No marks recorded yet.</p>`;
+
+      document.getElementById("parentDetails").innerHTML = `
+        <h2>${s.full_name} (${s.roll_number})</h2>
+        <p>Class: ${s.class_name || "-"}</p>
+        <p>Ustad Reply: ${s.ustad_reply || "No reply yet."}</p>
+        <h4 style="margin-top:14px;">Marks</h4>
+        ${marksHtml}
       `;
     }
 
     async function renderStudent() {
-      const s = activeStudent;
-      const marksHtml = Object.entries(s.marks || {}).map(([k, v]) => `<div class="row"><span>${k}</span><strong>${v}/100</strong></div>`).join("");
-      document.getElementById("studentInfo").innerHTML = `<h3>${s.full_name} (${s.roll_number})</h3><h4>My Marks</h4>${marksHtml}`;
+      const s = activeUser;
+      const entries = Object.entries(s.marks || {});
+      const marksHtml = entries.length
+        ? entries.map(([k, v]) => `<div class="row"><span>${k}</span><span>${v}/100</span></div>`).join("")
+        : `<p>No marks recorded yet.</p>`;
 
-      const nRes = await fetch(`${SUPABASE_URL}/rest/v1/notifications?select=*`, { headers: headers() });
+      document.getElementById("studentDetails").innerHTML = `
+        <h2>${s.full_name} (${s.roll_number})</h2>
+        <p>Class: ${s.class_name || "-"}</p>
+        <h4 style="margin-top:14px;">Marks</h4>
+        ${marksHtml}
+      `;
+
+      const nRes = await fetch(`${SUPABASE_URL}/rest/v1/notifications?select=*`, { headers: apiHeaders() });
       const nList = await nRes.json();
-      document.getElementById("studentNotifications").innerHTML = "<h4>Notifications</h4>" + nList.map(n => `<p><strong>${n.title}</strong>: ${n.body}</p>`).join("");
+      document.getElementById("studentNotifs").innerHTML =
+        `<h4>Notifications</h4>` +
+        (Array.isArray(nList) && nList.length
+          ? nList.map(n => `<p><strong>${n.title}</strong>: ${n.body}</p>`).join("")
+          : `<p>No notifications available.</p>`);
 
-      const gRes = await fetch(`${SUPABASE_URL}/rest/v1/gallery?select=*`, { headers: headers() });
+      const gRes = await fetch(`${SUPABASE_URL}/rest/v1/gallery?select=*`, { headers: apiHeaders() });
       const gList = await gRes.json();
-      document.getElementById("studentGallery").innerHTML = "<h4>Gallery</h4>" + gList.map(g => `<p><strong>${g.title}</strong>: ${g.caption}</p>`).join("");
+      document.getElementById("studentGal").innerHTML =
+        `<h4>Gallery</h4>` +
+        (Array.isArray(gList) && gList.length
+          ? gList.map(g => `<p><strong>${g.title}</strong>: ${g.caption}</p>`).join("")
+          : `<p>No gallery items available.</p>`);
     }
 
-    async function renderAdmin() {
-      const res = await fetch(`${SUPABASE_URL}/rest/v1/payments?select=*&order=created_at.desc`, { headers: headers() });
+    async function renderUstad() {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/payments?select=*&order=created_at.desc`, {
+        headers: apiHeaders()
+      });
       const list = await res.json();
-      document.getElementById("adminPayments").innerHTML = list.map(p => `
-        <div style="border-bottom:1px solid #e2e8f0;padding:8px 0;">
-          <strong>${p.sender_name}</strong> - ₹${p.amount} (${p.status})<br/>
-          ${p.purpose} | UTR: ${p.utr_or_ref}
+      const box = document.getElementById("ustadPayments");
+      if (!Array.isArray(list) || list.length === 0) {
+        box.innerHTML = `<p>No payment records found.</p>`;
+        return;
+      }
+      box.innerHTML = list.map(p => `
+        <div class="row">
+          <div>
+            <div><strong>${p.sender_name}</strong> — INR ${p.amount}</div>
+            <p style="font-size:0.84rem;">${p.purpose} | UTR: ${p.utr_or_ref}</p>
+          </div>
+          <span>${p.status}</span>
         </div>
       `).join("");
     }
 
     async function saveMarkReply() {
-      const roll = document.getElementById("aRoll").value.trim();
-      const sub = document.getElementById("aSubject").value.trim();
-      const mark = Number(document.getElementById("aMark").value);
-      const reply = document.getElementById("aReply").value;
+      const roll = normalizeRoll(document.getElementById("uRoll").value);
+      const sub = document.getElementById("uSubject").value.trim();
+      const mark = Number(document.getElementById("uMark").value);
+      const reply = document.getElementById("uReply").value.trim();
 
-      const getRes = await fetch(`${SUPABASE_URL}/rest/v1/students?roll_number=eq.${encodeURIComponent(roll)}&select=*`, { headers: headers() });
+      if (!isValidRoll(roll)) {
+        setErr("uMsg", "Roll number must be between MDS01 and MDS52.");
+        return;
+      }
+      if (!sub || Number.isNaN(mark) || mark < 0 || mark > 100) {
+        setErr("uMsg", "Please enter a valid subject and mark between 0 and 100.");
+        return;
+      }
+
+      const getRes = await fetch(
+        `${SUPABASE_URL}/rest/v1/students?roll_number=eq.${encodeURIComponent(roll)}&select=*`,
+        { headers: apiHeaders() }
+      );
       const rows = await getRes.json();
-      if (!rows.length) return;
+      if (!Array.isArray(rows) || rows.length === 0) {
+        setErr("uMsg", "No student record found for this roll number.");
+        return;
+      }
 
       const marks = Object.assign({}, rows[0].marks || {}, { [sub]: mark });
       const ustad_reply = reply ? reply : (rows[0].ustad_reply || "");
 
       await fetch(`${SUPABASE_URL}/rest/v1/students?roll_number=eq.${encodeURIComponent(roll)}`, {
         method: "PATCH",
-        headers: headers(),
+        headers: apiHeaders(),
         body: JSON.stringify({ marks, ustad_reply })
       });
-      document.getElementById("aReply").value = "";
-      document.getElementById("aMsg").innerText = "Saved!";
+
+      document.getElementById("uReply").value = "";
+      setOk("uMsg", "Mark and reply saved successfully.");
     }
 
     async function submitPayment(role) {
       const isGuest = role === "Guest";
-      const sender_name = isGuest ? `${document.getElementById("gName").value.trim()} (Guest)` : `${activeStudent.full_name} (${activeStudent.roll_number})`;
+      const targetMsg = isGuest ? "gMsg" : "pPayMsg";
+      const sender_name = isGuest
+        ? `${document.getElementById("gName").value.trim()} (Guest)`
+        : `${activeUser.full_name} (${activeUser.roll_number})`;
       const purpose = document.getElementById(isGuest ? "gPurpose" : "pPurpose").value.trim();
       const amount = Number(document.getElementById(isGuest ? "gAmount" : "pAmount").value);
       const utr_or_ref = document.getElementById(isGuest ? "gUtr" : "pUtr").value.trim();
-      if (!sender_name || !amount || !utr_or_ref) return;
+
+      if (isGuest && !document.getElementById("gName").value.trim()) {
+        setErr(targetMsg, "Please enter your name.");
+        return;
+      }
+      if (!purpose || Number.isNaN(amount) || amount <= 0 || !utr_or_ref) {
+        setErr(targetMsg, "Please enter a valid purpose, positive amount, and UTR/reference number.");
+        return;
+      }
 
       await fetch(`${SUPABASE_URL}/rest/v1/payments`, {
         method: "POST",
-        headers: headers(),
-        body: JSON.stringify({ sender_name, role_label: role, amount, purpose, utr_or_ref, status: "Pending", admin_reply: "" })
+        headers: apiHeaders(),
+        body: JSON.stringify({
+          sender_name,
+          role_label: role,
+          amount,
+          purpose,
+          utr_or_ref,
+          status: "Pending",
+          admin_reply: ""
+        })
       });
-      document.getElementById(isGuest ? "gMsg" : "pMsg").innerText = "Submitted!";
+
+      setOk(targetMsg, "Payment details submitted for verification.");
     }
 
     async function sendInquiry() {
       const message = document.getElementById("gInquiry").value.trim();
-      if (!message) return;
+      if (!message) {
+        setErr("gMsg", "Please write an enquiry message before sending.");
+        return;
+      }
       await fetch(`${SUPABASE_URL}/rest/v1/inquiries`, {
         method: "POST",
-        headers: headers(),
+        headers: apiHeaders(),
         body: JSON.stringify({ message })
       });
       document.getElementById("gInquiry").value = "";
-      document.getElementById("gMsg").innerText = "Enquiry sent!";
+      setOk("gMsg", "Enquiry sent successfully.");
     }
   </script>
 </body>

@@ -6,18 +6,20 @@
   <title>Corniche Darussuffa</title>
   <style>
     :root {
-      --bg-white: #fcfbf7;
-      --bg-warm: #f7f2e4;
-      --glass-white: rgba(255, 255, 255, 0.78);
-      --glass-soft: rgba(255, 252, 244, 0.65);
-      --gold-border: rgba(198, 152, 34, 0.35);
-      --gold-strong: #c5961e;
-      --gold-dark: #8f6708;
-      --gold-tint: rgba(212, 168, 46, 0.14);
-      --text-dark: #231f16;
-      --text-muted: #6e644d;
-      --danger: #b91c1c;
-      --ok: #15803d;
+      --pure-white: #ffffff;
+      --ivory-soft: #fffdf8;
+      --gold-mist: #fbf5e4;
+      --glass-card: rgba(255, 255, 255, 0.76);
+      --glass-tile: rgba(255, 253, 247, 0.68);
+      --gold-line: rgba(196, 150, 32, 0.34);
+      --gold-border: #cfa028;
+      --gold-ink: #8a6206;
+      --gold-accent: #b88714;
+      --gold-hover: rgba(212, 168, 46, 0.16);
+      --text-primary: #2a2417;
+      --text-secondary: #6f654e;
+      --error-text: #b91c1c;
+      --success-text: #15803d;
     }
 
     * {
@@ -30,21 +32,21 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", sans-serif;
       font-weight: 400;
       letter-spacing: 0.01em;
-      color: var(--text-dark);
+      color: var(--text-primary);
       background:
-        radial-gradient(circle at 12% 12%, rgba(212, 168, 46, 0.16), transparent 42%),
-        radial-gradient(circle at 88% 18%, rgba(197, 150, 30, 0.12), transparent 45%),
-        linear-gradient(160deg, var(--bg-white), var(--bg-warm));
+        radial-gradient(circle at 12% 10%, rgba(218, 174, 52, 0.15), transparent 44%),
+        radial-gradient(circle at 88% 16%, rgba(207, 160, 40, 0.12), transparent 46%),
+        linear-gradient(180deg, var(--pure-white) 0%, var(--ivory-soft) 55%, var(--gold-mist) 100%);
     }
 
     header {
       position: sticky;
       top: 0;
       z-index: 10;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      background: rgba(255, 255, 255, 0.82);
-      border-bottom: 1px solid var(--gold-border);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(255, 255, 255, 0.84);
+      border-bottom: 1px solid var(--gold-line);
       padding: 14px 20px;
       display: flex;
       justify-content: space-between;
@@ -54,7 +56,7 @@
     .brand {
       font-size: 1.05rem;
       font-weight: 500;
-      color: var(--gold-dark);
+      color: var(--gold-ink);
       letter-spacing: 0.02em;
     }
 
@@ -65,26 +67,26 @@
     }
 
     .glass-card {
-      background: var(--glass-white);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--gold-border);
-      border-radius: 18px;
+      background: var(--glass-card);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--gold-line);
+      border-radius: 20px;
       padding: 22px;
       margin-bottom: 16px;
-      box-shadow: 0 10px 28px rgba(143, 103, 8, 0.08);
+      box-shadow: 0 10px 30px rgba(184, 135, 20, 0.08);
     }
 
     h2, h3, h4 {
       margin: 0 0 12px;
       font-weight: 500;
-      color: var(--gold-dark);
+      color: var(--gold-ink);
       letter-spacing: 0.01em;
     }
 
     p {
       margin: 6px 0;
-      color: var(--text-muted);
+      color: var(--text-secondary);
       line-height: 1.5;
       font-size: 0.94rem;
     }
@@ -97,12 +99,14 @@
     }
 
     .role-tile {
-      background: var(--glass-soft);
-      border: 1px solid var(--gold-border);
+      background: var(--glass-tile);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--gold-line);
       border-radius: 16px;
       padding: 22px 16px;
       text-align: center;
-      color: var(--text-dark);
+      color: var(--gold-ink);
       font-size: 1rem;
       font-weight: 500;
       cursor: pointer;
@@ -111,9 +115,8 @@
 
     .role-tile:hover {
       transform: translateY(-2px);
-      background: var(--gold-tint);
-      border-color: var(--gold-strong);
-      color: var(--gold-dark);
+      background: var(--gold-hover);
+      border-color: var(--gold-border);
     }
 
     .role-sub {
@@ -121,7 +124,7 @@
       margin-top: 6px;
       font-size: 0.8rem;
       font-weight: 400;
-      color: var(--text-muted);
+      color: var(--text-secondary);
     }
 
     .sub-tabs {
@@ -132,15 +135,15 @@
 
     .sub-tabs button {
       flex: 1;
-      background: rgba(255, 255, 255, 0.7);
-      border: 1px solid var(--gold-border);
-      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid var(--gold-line);
+      color: var(--text-secondary);
     }
 
     .sub-tabs button.active {
-      background: var(--gold-tint);
-      border-color: var(--gold-strong);
-      color: var(--gold-dark);
+      background: var(--gold-hover);
+      border-color: var(--gold-border);
+      color: var(--gold-ink);
       font-weight: 500;
     }
 
@@ -149,21 +152,22 @@
       padding: 11px 13px;
       margin: 6px 0;
       border-radius: 12px;
-      border: 1px solid var(--gold-border);
-      background: rgba(255, 255, 255, 0.9);
-      color: var(--text-dark);
+      border: 1px solid var(--gold-line);
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--text-primary);
       font-family: inherit;
       font-size: 0.95rem;
       outline: none;
     }
 
     input:focus {
-      border-color: var(--gold-strong);
-      box-shadow: 0 0 0 3px rgba(212, 168, 46, 0.14);
+      border-color: var(--gold-border);
+      background: var(--pure-white);
+      box-shadow: 0 0 0 3px rgba(207, 160, 40, 0.14);
     }
 
     input::placeholder {
-      color: #8f846c;
+      color: #8f846b;
     }
 
     button {
@@ -171,9 +175,9 @@
       padding: 11px 14px;
       margin: 7px 0;
       border-radius: 12px;
-      border: 1px solid var(--gold-strong);
-      background: linear-gradient(135deg, rgba(218, 174, 52, 0.26), rgba(197, 150, 30, 0.16));
-      color: var(--gold-dark);
+      border: 1px solid var(--gold-border);
+      background: linear-gradient(135deg, rgba(226, 184, 66, 0.24), rgba(207, 160, 40, 0.12));
+      color: var(--gold-ink);
       font-family: inherit;
       font-size: 0.95rem;
       font-weight: 500;
@@ -182,20 +186,20 @@
     }
 
     button:hover {
-      background: linear-gradient(135deg, rgba(218, 174, 52, 0.36), rgba(197, 150, 30, 0.24));
-      border-color: var(--gold-dark);
+      background: linear-gradient(135deg, rgba(226, 184, 66, 0.34), rgba(207, 160, 40, 0.2));
+      border-color: var(--gold-accent);
     }
 
     button.ghost {
-      background: rgba(255, 255, 255, 0.65);
-      border: 1px solid var(--gold-border);
-      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid var(--gold-line);
+      color: var(--text-secondary);
       font-weight: 400;
     }
 
     button.ghost:hover {
-      color: var(--text-dark);
-      border-color: var(--gold-strong);
+      color: var(--gold-ink);
+      border-color: var(--gold-border);
     }
 
     .top-actions {
@@ -219,19 +223,19 @@
       display: flex;
       justify-content: space-between;
       padding: 8px 0;
-      border-bottom: 1px solid rgba(198, 152, 34, 0.18);
+      border-bottom: 1px solid var(--gold-line);
       font-size: 0.93rem;
     }
 
     .err {
-      color: var(--danger);
+      color: var(--error-text);
       font-size: 0.88rem;
       margin-top: 8px;
       min-height: 18px;
     }
 
     .ok {
-      color: var(--ok);
+      color: var(--success-text);
       font-size: 0.88rem;
       margin-top: 8px;
       min-height: 18px;
@@ -321,7 +325,7 @@
     <!-- PARENT DASHBOARD -->
     <div id="parentDashboard" class="glass-card hidden">
       <div id="parentDetails"></div>
-      <hr style="border:0;border-top:1px solid rgba(198,152,34,0.22);margin:18px 0;" />
+      <hr style="border:0;border-top:1px solid var(--gold-line);margin:18px 0;" />
       <h3>Fee / Donation</h3>
       <input id="pPurpose" value="Monthly Fee" placeholder="Purpose" />
       <input id="pAmount" placeholder="Amount (INR)" />
@@ -347,7 +351,7 @@
       <button onclick="saveMarkReply()">Save Mark & Reply</button>
       <p id="uMsg" class="ok"></p>
 
-      <hr style="border:0;border-top:1px solid rgba(198,152,34,0.22);margin:18px 0;" />
+      <hr style="border:0;border-top:1px solid var(--gold-line);margin:18px 0;" />
       <h3>Payments</h3>
       <div id="ustadPayments"></div>
     </div>
@@ -361,7 +365,7 @@
       <input id="gUtr" placeholder="UTR / Reference Number" />
       <button onclick="submitPayment('Guest')">Submit Payment</button>
 
-      <hr style="border:0;border-top:1px solid rgba(198,152,34,0.22);margin:18px 0;" />
+      <hr style="border:0;border-top:1px solid var(--gold-line);margin:18px 0;" />
       <h3>Enquiry</h3>
       <input id="gInquiry" placeholder="Write your enquiry" />
       <button onclick="sendInquiry()">Send Enquiry</button>

@@ -8,15 +8,16 @@
     :root {
       --bg-ivory: #f8f5ec;
       --bg-white: #fcfbf7;
-      --glass-card: rgba(255, 255, 255, 0.86);
+      --glass-box: rgba(252, 251, 247, 0.84);
+      --glass-card: rgba(255, 255, 255, 0.88);
       --glass-tile: rgba(255, 255, 255, 0.82);
       --gold-line: rgba(196, 150, 32, 0.34);
       --gold-border: #cfa028;
       --gold-ink: #8a6206;
       --gold-accent: #c5961e;
-      --gold-hover: rgba(212, 168, 46, 0.14);
+      --gold-hover: rgba(212, 168, 46, 0.16);
       --text-primary: #1f1b13;
-      --text-secondary: #68604e;
+      --text-secondary: #5c5444;
       --error-text: #b91c1c;
       --success-text: #15803d;
     }
@@ -38,101 +39,78 @@
       overflow-x: hidden;
     }
 
-    /* SPLIT HERO FRONT PAGE MATCHING REFERENCE */
-    .hero-split {
-      display: flex;
-      align-items: stretch;
-      width: 100%;
-      min-height: 100vh;
-      position: relative;
-      background: linear-gradient(180deg, var(--bg-white), var(--bg-ivory));
-      opacity: 1;
-      transition: opacity 0.35s ease;
+    /* SHARED FULL-SCREEN 3.JPG BACKGROUND */
+    .shared-bg {
+      position: fixed;
+      inset: -12px;
+      background-image: url("3.jpg");
+      background-size: cover;
+      background-position: center;
+      filter: blur(2px) brightness(0.95);
+      -webkit-filter: blur(2px) brightness(0.95);
+      z-index: 0;
+      pointer-events: none;
+      transition: filter 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .hero-split.fading-out {
-      opacity: 0;
+    .shared-bg.inner-mode {
+      filter: blur(5px) brightness(0.93);
+      -webkit-filter: blur(5px) brightness(0.93);
+      transform: scale(1.02);
+    }
+
+    .shared-tint {
+      position: fixed;
+      inset: 0;
+      background: rgba(248, 245, 236, 0.26);
+      z-index: 1;
       pointer-events: none;
     }
 
-    .left-visual {
+    /* FIRST INTERFACE: CENTERED BOX OVER 3.JPG */
+    .front-stage {
       position: relative;
-      flex: 0 0 44.5%;
-      width: 44.5%;
+      z-index: 2;
       min-height: 100vh;
-      overflow: hidden;
-      background: var(--bg-ivory);
-      transition: flex-basis 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-                  width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: flex-basis, width;
-    }
-
-    .hero-split.expanding .left-visual {
-      flex: 0 0 100%;
       width: 100%;
-    }
-
-    .left-visual img {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 118%;
-      height: 100%;
-      max-width: none;
-      object-fit: cover;
-      object-position: 10% center;
-      display: block;
-      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-                  object-position 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: width, object-position;
-    }
-
-    .hero-split.expanding .left-visual img {
-      width: 100%;
-      object-position: center center;
-    }
-
-    .right-portal {
-      position: relative;
-      flex: 1 1 55.5%;
-      min-width: 0;
       display: flex;
-      flex-direction: column;
-      justify-content: space-between;
       align-items: center;
-      padding: 2.2rem 2.5rem 1.4rem;
-      background:
-        radial-gradient(circle at 85% 12%, rgba(212, 168, 46, 0.1), transparent 44%),
-        linear-gradient(180deg, var(--bg-white), var(--bg-ivory));
+      justify-content: center;
+      padding: 28px 18px;
       opacity: 1;
-      transform: translateX(0);
-      transition: opacity 0.28s ease, transform 0.35s ease;
-      will-change: opacity, transform;
+      transform: scale(1);
+      transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .hero-split.expanding .right-portal {
+    .front-stage.leaving {
       opacity: 0;
-      transform: translateX(28px);
+      transform: scale(0.97);
       pointer-events: none;
     }
 
-    .portal-center {
+    .portal-box {
       width: 100%;
-      max-width: 36rem;
+      max-width: 620px;
+      background: var(--glass-box);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(207, 160, 40, 0.42);
+      border-radius: 26px;
+      padding: 32px 30px 24px;
       text-align: center;
-      margin: auto 0;
+      box-shadow: 0 20px 50px rgba(31, 27, 19, 0.18);
     }
 
     .logo-wrap {
       display: flex;
       justify-content: center;
       align-items: center;
-      margin-bottom: 0.85rem;
+      margin-bottom: 12px;
     }
 
     .logo-img {
-      max-width: 11.5rem;
-      max-height: 7.4rem;
+      max-width: 185px;
+      max-height: 115px;
       width: auto;
       height: auto;
       object-fit: contain;
@@ -140,57 +118,58 @@
     }
 
     .welcome-line {
-      font-size: 1.38rem;
+      font-size: 1.25rem;
       font-weight: 400;
       color: var(--text-primary);
-      margin: 0.45rem 0 0.2rem;
+      margin: 6px 0 2px;
     }
 
     .main-institute-name {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(2rem, 3.1vw, 2.95rem);
+      font-size: clamp(1.85rem, 3.4vw, 2.65rem);
       font-weight: 700;
       color: var(--text-primary);
-      margin: 0 0 0.55rem;
+      margin: 0 0 6px;
       letter-spacing: -0.01em;
       line-height: 1.15;
     }
 
     .campus-tagline {
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       color: var(--text-secondary);
-      margin: 0 0 1.75rem;
+      margin: 0 0 20px;
     }
 
     .select-label {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: var(--text-secondary);
-      margin-bottom: 1.05rem;
+      color: var(--gold-ink);
+      font-weight: 600;
+      margin-bottom: 14px;
     }
 
     .portal-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.05rem;
-      max-width: 33.5rem;
+      gap: 14px;
+      max-width: 520px;
       margin: 0 auto;
     }
 
     .portal-card {
       background: var(--glass-tile);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(196, 150, 32, 0.24);
-      border-radius: 1rem;
-      padding: 1.7rem 1.15rem;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(196, 150, 32, 0.32);
+      border-radius: 16px;
+      padding: 20px 16px;
       font-family: inherit;
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 600;
       color: var(--text-primary);
       cursor: pointer;
-      box-shadow: 0 6px 20px rgba(138, 98, 6, 0.05);
+      box-shadow: 0 6px 18px rgba(138, 98, 6, 0.08);
       transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
     }
 
@@ -207,41 +186,25 @@
       text-transform: uppercase;
       color: var(--text-secondary);
       text-align: center;
-      margin-top: 1.35rem;
+      margin-top: 22px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(196, 150, 32, 0.18);
     }
 
-    /* INNER WORKSPACE / DASHBOARDS WITH BLURRED 3.JPG BACKGROUND */
+    /* INNER WORKSPACE / DASHBOARDS */
     #innerWorkspace {
       position: relative;
+      z-index: 2;
       min-height: 100vh;
       width: 100%;
-      overflow: hidden;
       opacity: 1;
-      transition: opacity 0.35s ease;
+      transform: translateY(0);
+      transition: opacity 0.3s ease, transform 0.35s ease;
     }
 
     #innerWorkspace.entering {
       opacity: 0;
-    }
-
-    .workspace-bg {
-      position: fixed;
-      inset: -14px;
-      background-image: url("3.jpg");
-      background-size: cover;
-      background-position: center;
-      filter: blur(5px) brightness(0.94);
-      -webkit-filter: blur(5px) brightness(0.94);
-      z-index: 0;
-      pointer-events: none;
-    }
-
-    .workspace-tint {
-      position: fixed;
-      inset: 0;
-      background: rgba(248, 245, 236, 0.36);
-      z-index: 1;
-      pointer-events: none;
+      transform: translateY(10px);
     }
 
     header.inner-header {
@@ -266,8 +229,6 @@
     }
 
     .container {
-      position: relative;
-      z-index: 2;
       max-width: 740px;
       margin: 28px auto;
       padding: 0 16px 40px;
@@ -401,30 +362,10 @@
       min-height: 18px;
     }
 
-    @media (max-width: 860px) {
-      .hero-split {
-        flex-direction: column;
-      }
-      .left-visual {
-        flex: none;
-        width: 100%;
-        min-height: 16rem;
-        height: 16rem;
-      }
-      .hero-split.expanding .left-visual {
-        flex: none;
-        width: 100%;
-        height: 100vh;
-      }
-      .left-visual img {
-        width: 100%;
-        height: 100%;
-        object-position: left center;
-      }
-      .right-portal {
-        flex: none;
-        width: 100%;
-        padding: 1.75rem 1.25rem 1.25rem;
+    @media (max-width: 640px) {
+      .portal-box {
+        padding: 24px 18px 18px;
+        border-radius: 20px;
       }
       .portal-grid {
         grid-template-columns: 1fr;
@@ -433,30 +374,27 @@
   </style>
 </head>
 <body>
-  <!-- FRONT SPLIT PAGE (4 PORTAL OPTIONS ONLY) -->
-  <section id="frontPage" class="hero-split">
-    <div id="leftVisual" class="left-visual">
-      <img id="campusBgImg" src="Mosque_Square_Transparent.jpg" alt="Ma'din Daru Suffa Campus" />
-    </div>
+  <div id="sharedBg" class="shared-bg"></div>
+  <div class="shared-tint"></div>
 
-    <div class="right-portal">
-      <div class="portal-center">
-        <div class="logo-wrap">
-          <img class="logo-img" src="Madin_Daru_Suffa_Transparent_Logo.png" alt="Ma'din Daru Suffa Logo" />
-        </div>
+  <!-- FIRST INTERFACE: BOX OVER 3.JPG -->
+  <section id="frontPage" class="front-stage">
+    <div class="portal-box">
+      <div class="logo-wrap">
+        <img class="logo-img" src="Madin_Daru_Suffa_Transparent_Logo.png" alt="Ma'din Daru Suffa Logo" />
+      </div>
 
-        <div class="welcome-line">Welcome to</div>
-        <h1 class="main-institute-name">Ma’din Daru Suffa</h1>
-        <p class="campus-tagline">An Islamic Daawa Campus for Huffaz</p>
+      <div class="welcome-line">Welcome to</div>
+      <h1 class="main-institute-name">Ma’din Daru Suffa</h1>
+      <p class="campus-tagline">An Islamic Daawa Campus for Huffaz</p>
 
-        <div class="select-label">SELECT YOUR PORTAL</div>
+      <div class="select-label">SELECT YOUR PORTAL</div>
 
-        <div class="portal-grid">
-          <button class="portal-card" onclick="openRole('student')">Student Login</button>
-          <button class="portal-card" onclick="openRole('parent')">Parent Login</button>
-          <button class="portal-card" onclick="openRole('ustad')">Ustad Login</button>
-          <button class="portal-card" onclick="openRole('guest')">Guest Login</button>
-        </div>
+      <div class="portal-grid">
+        <button class="portal-card" onclick="openRole('student')">Student Login</button>
+        <button class="portal-card" onclick="openRole('parent')">Parent Login</button>
+        <button class="portal-card" onclick="openRole('ustad')">Ustad Login</button>
+        <button class="portal-card" onclick="openRole('guest')">Guest Login</button>
       </div>
 
       <div class="portal-footer">CORNICHE CAMPUS KADALUNDI</div>
@@ -464,10 +402,7 @@
   </section>
 
   <!-- INNER PORTAL WORKSPACE -->
-  <div id="innerWorkspace" class="hidden">
-    <div class="workspace-bg"></div>
-    <div class="workspace-tint"></div>
-
+  <div id="innerWorkspace" class="hidden entering">
     <header class="inner-header">
       <span class="brand">Ma’din Daru Suffa</span>
       <div class="top-actions">
@@ -579,14 +514,9 @@
     const SUPABASE_URL = "https://yvnmfbmadykxfcnubhyn.supabase.co";
     const ANON_KEY = "sb_publishable_bCdLYPNE0fp9CSq_XxOA2A_tRWf9xyr";
 
-    // Preload 3.jpg so expansion animation never flashes or waits on network
-    const preloadedExpandedImg = new Image();
-    preloadedExpandedImg.src = "3.jpg";
-
     let currentRole = null;
     let activeUser = null;
-    let expandTimer = null;
-    let fadeTimer = null;
+    let navTimer = null;
 
     function apiHeaders() {
       return {
@@ -608,25 +538,25 @@
     }
 
     function showFrontPage() {
-      clearTimeout(expandTimer);
-      clearTimeout(fadeTimer);
+      clearTimeout(navTimer);
       const frontEl = document.getElementById("frontPage");
-      const imgEl = document.getElementById("campusBgImg");
       const innerEl = document.getElementById("innerWorkspace");
+      const bgEl = document.getElementById("sharedBg");
 
-      imgEl.src = "Mosque_Square_Transparent.jpg";
-      frontEl.classList.remove("hidden", "expanding", "fading-out");
-      innerEl.classList.add("hidden");
-      innerEl.classList.remove("entering");
+      bgEl.classList.remove("inner-mode");
+      innerEl.classList.add("hidden", "entering");
+      frontEl.classList.remove("hidden", "leaving");
       document.getElementById("logoutBtn").classList.toggle("hidden", !activeUser);
     }
 
     function showInnerSection(sectionId) {
       const frontEl = document.getElementById("frontPage");
       const innerEl = document.getElementById("innerWorkspace");
+      const bgEl = document.getElementById("sharedBg");
 
       frontEl.classList.add("hidden");
-      frontEl.classList.remove("expanding", "fading-out");
+      frontEl.classList.remove("leaving");
+      bgEl.classList.add("inner-mode");
       innerEl.classList.remove("hidden");
 
       const ids = [
@@ -647,31 +577,17 @@
       document.getElementById("logoutBtn").classList.toggle("hidden", !activeUser);
     }
 
-    function navigateWithExpand(targetSectionId) {
-      clearTimeout(expandTimer);
-      clearTimeout(fadeTimer);
-
+    function navigateSmoothly(targetSectionId) {
+      clearTimeout(navTimer);
       const frontEl = document.getElementById("frontPage");
-      const imgEl = document.getElementById("campusBgImg");
-      const innerEl = document.getElementById("innerWorkspace");
+      const bgEl = document.getElementById("sharedBg");
 
-      if (preloadedExpandedImg.complete) {
-        imgEl.src = preloadedExpandedImg.src;
-      } else {
-        imgEl.src = "3.jpg";
-      }
+      frontEl.classList.add("leaving");
+      bgEl.classList.add("inner-mode");
 
-      requestAnimationFrame(() => {
-        frontEl.classList.add("expanding");
-      });
-
-      expandTimer = setTimeout(() => {
-        frontEl.classList.add("fading-out");
-        innerEl.classList.add("entering");
-        fadeTimer = setTimeout(() => {
-          showInnerSection(targetSectionId);
-        }, 260);
-      }, 480);
+      navTimer = setTimeout(() => {
+        showInnerSection(targetSectionId);
+      }, 280);
     }
 
     function goHome() {
@@ -702,12 +618,12 @@
       if (role === "parent" || role === "student") {
         document.getElementById("rollAuthTitle").textContent = role === "parent" ? "Parent Portal" : "Student Portal";
         switchAuthMode("roll", "login");
-        navigateWithExpand("rollAuthSection");
+        navigateSmoothly("rollAuthSection");
       } else if (role === "ustad") {
         switchAuthMode("ustad", "login");
-        navigateWithExpand("ustadAuthSection");
+        navigateSmoothly("ustadAuthSection");
       } else if (role === "guest") {
-        navigateWithExpand("guestDashboard");
+        navigateSmoothly("guestDashboard");
       }
     }
 

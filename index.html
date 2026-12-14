@@ -425,6 +425,47 @@
       box-shadow: 0 0 0 3px rgba(207, 160, 40, 0.14);
     }
 
+    /* PASSWORD WITH EYE ICON */
+    .password-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      margin: 6px 0;
+    }
+
+    .password-wrap input {
+      margin: 0;
+      padding-right: 44px;
+    }
+
+    .eye-toggle-btn {
+      position: absolute;
+      right: 10px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--gold-ink);
+      font-size: 1.05rem;
+      padding: 4px 6px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* DOB WITH CALENDAR PICKER */
+    .dob-picker-row {
+      display: grid;
+      grid-template-columns: 1fr 165px;
+      gap: 8px;
+      align-items: center;
+      margin: 6px 0;
+    }
+
+    .dob-picker-row input {
+      margin: 0;
+    }
+
     button.action-btn {
       width: 100%;
       padding: 11px 14px;
@@ -526,15 +567,23 @@
       font-weight: 600;
     }
 
+    .gallery-editor-box {
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.84);
+      border: 1px solid var(--gold-line);
+      margin-bottom: 16px;
+    }
+
     .gallery-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
       gap: 14px;
       margin-top: 12px;
     }
 
     .gallery-item {
-      background: rgba(255, 255, 255, 0.86);
+      background: rgba(255, 255, 255, 0.88);
       border: 1px solid var(--gold-line);
       border-radius: 14px;
       padding: 12px;
@@ -548,6 +597,13 @@
       display: block;
       margin-bottom: 8px;
       background: #14120e;
+    }
+
+    .gallery-item-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+      flex-wrap: wrap;
     }
 
     .top-actions {
@@ -591,7 +647,7 @@
         padding: 24px 18px 18px;
         border-radius: 20px;
       }
-      .portal-grid, .home-quick-actions, .admin-nav-grid, .inline-two-col {
+      .portal-grid, .home-quick-actions, .admin-nav-grid, .inline-two-col, .dob-picker-row {
         grid-template-columns: 1fr;
       }
     }
@@ -676,7 +732,7 @@
         <p id="gMsg" class="ok"></p>
       </div>
 
-      <!-- PUBLIC GALLERY (MORE PHOTOS AND VIDEOS) -->
+      <!-- PUBLIC GALLERY (MORE PHOTOS AND VIDEOS + EDITABLE FOR ADMINS & STUDENTS) -->
       <div id="publicGallerySection" class="glass-card hidden">
         <h2>Gallery — More Photos & Videos</h2>
         <p>Photos and videos from Ma’din Daru Suffa — Corniche Campus Kadalundi.</p>
@@ -687,6 +743,7 @@
           <button id="tabGalVideos" type="button" class="ghost" onclick="filterGalleryMedia('video')">More Videos</button>
         </div>
 
+        <div id="publicGalleryEditorContainer"></div>
         <div id="publicGalleryContent"></div>
       </div>
 
@@ -699,15 +756,23 @@
         </div>
 
         <div id="studentLoginForm">
-          <input id="studentLoginRoll" placeholder="Roll Number" />
-          <input id="studentLoginDob" placeholder="Date of Birth (DD-MM-YYYY)" />
+          <input id="studentLoginRoll" placeholder="Roll Number (Capital or Small letter)" />
+          <span class="field-label">Date of Birth (DD-MM-YYYY or Choose from Calendar)</span>
+          <div class="dob-picker-row">
+            <input id="studentLoginDob" placeholder="DD-MM-YYYY" />
+            <input type="date" onchange="applyCalendarToDob('studentLoginDob', this.value)" />
+          </div>
           <button type="button" class="action-btn" onclick="loginStudent()">Login</button>
         </div>
 
         <div id="studentSignupForm" class="hidden">
           <input id="stuRegName" placeholder="Student Full Name" />
-          <input id="stuRegRoll" placeholder="Roll Number" />
-          <input id="stuRegDob" placeholder="Date of Birth (DD-MM-YYYY)" />
+          <input id="stuRegRoll" placeholder="Roll Number (e.g. MDS19 or mds19)" />
+          <span class="field-label">Date of Birth (DD-MM-YYYY or Choose from Calendar)</span>
+          <div class="dob-picker-row">
+            <input id="stuRegDob" placeholder="DD-MM-YYYY" />
+            <input type="date" onchange="applyCalendarToDob('stuRegDob', this.value)" />
+          </div>
           <input id="stuRegPhone" placeholder="Student Phone Number" />
 
           <span class="field-label">Guardian Details</span>
@@ -733,15 +798,23 @@
         </div>
 
         <div id="parentLoginForm">
-          <input id="parentLoginRoll" placeholder="Child's Roll Number" />
-          <input id="parentLoginDob" placeholder="Child's Date of Birth (DD-MM-YYYY)" />
+          <input id="parentLoginRoll" placeholder="Child's Roll Number (Capital or Small)" />
+          <span class="field-label">Child's Date of Birth (DD-MM-YYYY or Choose from Calendar)</span>
+          <div class="dob-picker-row">
+            <input id="parentLoginDob" placeholder="DD-MM-YYYY" />
+            <input type="date" onchange="applyCalendarToDob('parentLoginDob', this.value)" />
+          </div>
           <button type="button" class="action-btn" onclick="loginParent()">Login</button>
         </div>
 
         <div id="parentSignupForm" class="hidden">
           <input id="parentChildName" placeholder="Child's Full Name" />
-          <input id="parentChildRoll" placeholder="Child's Roll Number" />
-          <input id="parentChildDob" placeholder="Child's Date of Birth (DD-MM-YYYY)" />
+          <input id="parentChildRoll" placeholder="Child's Roll Number (Capital or Small)" />
+          <span class="field-label">Child's Date of Birth (DD-MM-YYYY or Choose from Calendar)</span>
+          <div class="dob-picker-row">
+            <input id="parentChildDob" placeholder="DD-MM-YYYY" />
+            <input type="date" onchange="applyCalendarToDob('parentChildDob', this.value)" />
+          </div>
           <input id="parentRegName" placeholder="Parent Name (Optional)" />
           <input id="parentRegPhone" placeholder="Parent Phone Number (Optional)" />
           <button type="button" class="action-btn" onclick="createParentAccount()">Create Parent Account</button>
@@ -759,7 +832,10 @@
 
         <div id="ustadLoginForm">
           <input id="ustadLoginPhone" placeholder="Phone Number" />
-          <input id="ustadLoginPass" type="password" placeholder="Password" />
+          <div class="password-wrap">
+            <input id="ustadLoginPass" type="password" placeholder="Password" />
+            <button type="button" class="eye-toggle-btn" title="Show / Hide Password" onclick="togglePasswordVisibility('ustadLoginPass', this)">👁</button>
+          </div>
           <button type="button" class="action-btn" onclick="loginUstad()">Login</button>
         </div>
 
@@ -774,7 +850,10 @@
           <input id="ustadRegPhotoFile" type="file" accept="image/*" onchange="handlePhotoUpload(event, 'ustad')" />
           <input id="ustadRegPhotoUrl" placeholder="Or paste Ustad Photo URL (optional)" />
 
-          <input id="ustadRegPass" type="password" placeholder="Create Password (min 4 chars)" />
+          <div class="password-wrap">
+            <input id="ustadRegPass" type="password" placeholder="Create Password (min 4 chars)" />
+            <button type="button" class="eye-toggle-btn" title="Show / Hide Password" onclick="togglePasswordVisibility('ustadRegPass', this)">👁</button>
+          </div>
           <button type="button" class="action-btn" onclick="createUstadAccount()">Create Ustad Account</button>
         </div>
         <p id="ustadAuthMsg" class="err"></p>
@@ -810,7 +889,7 @@
         <div class="sub-tabs" style="margin-top:14px;">
           <button id="tabExamMarks" type="button" class="ghost active" onclick="switchStudentTab('marks')">Exam Marks</button>
           <button id="tabStudentNotifs" type="button" class="ghost" onclick="switchStudentTab('notifs')">Notifications</button>
-          <button id="tabStudentGal" type="button" class="ghost" onclick="switchStudentTab('gallery')">Gallery</button>
+          <button id="tabStudentGal" type="button" class="ghost" onclick="switchStudentTab('gallery')">Gallery (Add & Edit)</button>
         </div>
 
         <div id="studentMarksPanel">
@@ -825,7 +904,8 @@
         </div>
 
         <div id="studentGalPanel" class="hidden">
-          <h4>Gallery</h4>
+          <h4>Gallery — Photos & Videos (Editable)</h4>
+          <div id="studentGalleryEditorContainer"></div>
           <div id="studentGal"></div>
         </div>
       </div>
@@ -839,7 +919,7 @@
           <button id="btnAdminStudents" type="button" class="admin-nav-btn active" onclick="openAdminSection('students')">Total Students</button>
           <button id="btnAdminExams" type="button" class="admin-nav-btn" onclick="openAdminSection('exams')">Exams & Marks</button>
           <button id="btnAdminPayments" type="button" class="admin-nav-btn" onclick="openAdminSection('payments')">Payments & UPI</button>
-          <button id="btnAdminNotifications" type="button" class="admin-nav-btn" onclick="openAdminSection('notifications')">Notifications</button>
+          <button id="btnAdminNotifications" type="button" class="admin-nav-btn" onclick="openAdminSection('notifications')">Notifications & Gallery</button>
         </div>
 
         <!-- SECTION 1: TOTAL STUDENTS -->
@@ -850,8 +930,12 @@
           <hr style="border:0;border-top:1px solid var(--gold-line);margin:16px 0;" />
           <h4>Add Student (RLS Protected)</h4>
           <input id="admStuName" placeholder="Student Full Name" />
-          <input id="admStuRoll" placeholder="Roll Number" />
-          <input id="admStuDob" placeholder="Date of Birth (DD-MM-YYYY)" />
+          <input id="admStuRoll" placeholder="Roll Number (Capital or Small)" />
+          <span class="field-label">Date of Birth (DD-MM-YYYY or Choose from Calendar)</span>
+          <div class="dob-picker-row">
+            <input id="admStuDob" placeholder="DD-MM-YYYY" />
+            <input type="date" onchange="applyCalendarToDob('admStuDob', this.value)" />
+          </div>
           <input id="admStuPhone" placeholder="Student Phone Number" />
           <input id="admStuGuardian" placeholder="Guardian Name & Phone" />
           <input id="admStuAddress" placeholder="Home Address" />
@@ -865,7 +949,7 @@
         <!-- SECTION 2: EXAMS & EXAM MARKS -->
         <div id="adminSectionExams" class="admin-box hidden">
           <h3>Exams & Exam Marks (RLS Protected)</h3>
-          <input id="uRoll" placeholder="Student Roll Number" oninput="loadStudentSubjectsForUstad()" />
+          <input id="uRoll" placeholder="Student Roll Number (Capital or Small)" oninput="loadStudentSubjectsForUstad()" />
           <select id="uSemester">
             <option value="">Select Semester</option>
             <option value="Semester 1">Semester 1</option>
@@ -905,7 +989,7 @@
           <p id="qrUpiMsg" class="ok"></p>
         </div>
 
-        <!-- SECTION 4: NOTIFICATIONS (SHOWN ON HOME PAGE WITHOUT LOGIN) -->
+        <!-- SECTION 4: NOTIFICATIONS & EDITABLE GALLERY -->
         <div id="adminSectionNotifications" class="admin-box hidden">
           <h3>Notifications (Visible on Home Page)</h3>
           <input id="notifTitle" placeholder="Notification Title" />
@@ -913,6 +997,11 @@
           <button type="button" class="action-btn" onclick="addNotification()">Add Notification</button>
           <p id="notifMsg" class="ok"></p>
           <div id="ustadNotifsList" style="margin-top:12px;"></div>
+
+          <hr style="border:0;border-top:1px solid var(--gold-line);margin:18px 0;" />
+          <h4>Gallery Photos & Videos Manager (Add & Edit)</h4>
+          <div id="adminGalleryEditorContainer"></div>
+          <div id="adminGalleryList"></div>
         </div>
       </div>
     </div>
@@ -933,6 +1022,8 @@
     let uploadedStudentPhoto = null;
     let uploadedAdminStudentPhoto = null;
     let uploadedUstadPhoto = null;
+    let uploadedGalleryMedia = null;
+    let editingGalleryId = null;
     let cachedGalleryItems = [];
     let currentGalleryFilter = "all";
     let cachedStudentsList = [];
@@ -979,22 +1070,49 @@
       localStorage.setItem(key, JSON.stringify(mapObj));
     }
 
+    /* Case-insensitive roll normalization (supports both capital & small letters) */
     function normalizeRoll(raw) {
-      return (raw || "").trim();
+      return (raw || "").trim().toUpperCase();
+    }
+
+    /* Calendar picker -> DD-MM-YYYY */
+    function applyCalendarToDob(targetInputId, isoDateStr) {
+      if (!isoDateStr) return;
+      const parts = isoDateStr.split("-");
+      if (parts.length === 3) {
+        const formatted = `${parts[2]}-${parts[1]}-${parts[0]}`;
+        const el = document.getElementById(targetInputId);
+        if (el) el.value = formatted;
+      }
+    }
+
+    /* Eye icon toggle for password fields */
+    function togglePasswordVisibility(inputId, btnEl) {
+      const input = document.getElementById(inputId);
+      if (!input) return;
+      if (input.type === "password") {
+        input.type = "text";
+        if (btnEl) btnEl.textContent = "🙈";
+      } else {
+        input.type = "password";
+        if (btnEl) btnEl.textContent = "👁";
+      }
     }
 
     function getSubjectTotalMark(roll, subjectKey) {
+      const normRoll = normalizeRoll(roll);
       const subMap = getLocalMap(SUBJECT_TOTALS_KEY);
-      if (roll && subMap[roll] && subMap[roll][subjectKey] !== undefined) {
-        return Number(subMap[roll][subjectKey]);
+      if (normRoll && subMap[normRoll] && subMap[normRoll][subjectKey] !== undefined) {
+        return Number(subMap[normRoll][subjectKey]);
       }
       return 100;
     }
 
     function setSubjectTotalMark(roll, subjectKey, totalMark) {
+      const normRoll = normalizeRoll(roll);
       const subMap = getLocalMap(SUBJECT_TOTALS_KEY);
-      if (!subMap[roll]) subMap[roll] = {};
-      subMap[roll][subjectKey] = Number(totalMark);
+      if (!subMap[normRoll]) subMap[normRoll] = {};
+      subMap[normRoll][subjectKey] = Number(totalMark);
       setLocalMap(SUBJECT_TOTALS_KEY, subMap);
     }
 
@@ -1260,6 +1378,178 @@
       reader.readAsDataURL(file);
     }
 
+    function handleGalleryFileUpload(event, prefix) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const isVid = file.type && file.type.startsWith("video/");
+      const typeSelect = document.getElementById(`${prefix}GalType`);
+      if (typeSelect) typeSelect.value = isVid ? "video" : "photo";
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        uploadedGalleryMedia = e.target.result;
+        const urlInput = document.getElementById(`${prefix}GalUrl`);
+        if (urlInput) urlInput.value = "(Uploaded File Selected)";
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function canEditGallery() {
+      return currentRole === "ustad" || currentRole === "student";
+    }
+
+    function renderGalleryEditorForm(prefix) {
+      if (!canEditGallery()) {
+        return `<p style="font-size:0.84rem;"><em>Log in as Admin (Ustad) or Student to add or edit gallery photos and videos.</em></p>`;
+      }
+      const isEditing = editingGalleryId !== null;
+      return `
+        <div class="gallery-editor-box">
+          <h4 style="margin-bottom:6px;">${isEditing ? "Edit Photo / Video" : "Add New Photo or Video"}</h4>
+          <select id="${prefix}GalType">
+            <option value="photo">Photo</option>
+            <option value="video">Video</option>
+          </select>
+          <input id="${prefix}GalTitle" placeholder="Title (e.g. Campus Event, Hifz Ceremony)" />
+          <input id="${prefix}GalCaption" placeholder="Caption / Description" />
+          <span class="field-label">Upload Photo / Video File or Paste URL</span>
+          <input type="file" accept="image/*,video/*" onchange="handleGalleryFileUpload(event, '${prefix}')" />
+          <input id="${prefix}GalUrl" placeholder="Photo or Video URL (e.g. https://... or .mp4)" />
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="action-btn" onclick="saveGalleryItem('${prefix}')">${isEditing ? "Update Gallery Item" : "Add to Gallery"}</button>
+            ${isEditing ? `<button type="button" class="ghost" onclick="cancelGalleryEdit('${prefix}')">Cancel Edit</button>` : ""}
+          </div>
+          <p id="${prefix}GalMsg" class="ok"></p>
+        </div>
+      `;
+    }
+
+    function startEditGalleryItem(itemId, prefix) {
+      const item = cachedGalleryItems.find(g => String(g.id) === String(itemId));
+      if (!item) return;
+      editingGalleryId = item.id;
+      uploadedGalleryMedia = null;
+      refreshGalleryEditors();
+      const typeEl = document.getElementById(`${prefix}GalType`);
+      const titleEl = document.getElementById(`${prefix}GalTitle`);
+      const capEl = document.getElementById(`${prefix}GalCaption`);
+      const urlEl = document.getElementById(`${prefix}GalUrl`);
+      if (typeEl) typeEl.value = isVideoMedia(item) ? "video" : "photo";
+      if (titleEl) titleEl.value = item.title || "";
+      if (capEl) capEl.value = item.caption || "";
+      if (urlEl) urlEl.value = item.media_url || "";
+    }
+
+    function cancelGalleryEdit(prefix) {
+      editingGalleryId = null;
+      uploadedGalleryMedia = null;
+      refreshGalleryEditors();
+      const titleEl = document.getElementById(`${prefix}GalTitle`);
+      const capEl = document.getElementById(`${prefix}GalCaption`);
+      const urlEl = document.getElementById(`${prefix}GalUrl`);
+      if (titleEl) titleEl.value = "";
+      if (capEl) capEl.value = "";
+      if (urlEl) urlEl.value = "";
+    }
+
+    async function saveGalleryItem(prefix) {
+      if (!canEditGallery()) return;
+      const mediaType = document.getElementById(`${prefix}GalType`).value;
+      const title = document.getElementById(`${prefix}GalTitle`).value.trim();
+      const caption = document.getElementById(`${prefix}GalCaption`).value.trim();
+      const rawUrl = document.getElementById(`${prefix}GalUrl`).value.trim();
+      const existingItem = editingGalleryId !== null
+        ? cachedGalleryItems.find(g => String(g.id) === String(editingGalleryId))
+        : null;
+
+      let finalUrl = uploadedGalleryMedia || rawUrl;
+      if (rawUrl === "(Uploaded File Selected)" && existingItem && !uploadedGalleryMedia) {
+        finalUrl = existingItem.media_url;
+      }
+
+      if (!title || !finalUrl) {
+        setErr(`${prefix}GalMsg`, "Please provide both Title and Photo/Video URL or file.");
+        return;
+      }
+
+      try {
+        if (editingGalleryId !== null) {
+          await fetch(`${SUPABASE_URL}/rest/v1/mds_gallery?id=eq.${encodeURIComponent(editingGalleryId)}`, {
+            method: "PATCH",
+            headers: apiHeaders(),
+            body: JSON.stringify({
+              media_type: mediaType,
+              title,
+              caption,
+              media_url: finalUrl
+            })
+          });
+          setOk(`${prefix}GalMsg`, "Gallery item updated.");
+        } else {
+          await fetch(`${SUPABASE_URL}/rest/v1/mds_gallery`, {
+            method: "POST",
+            headers: apiHeaders(),
+            body: JSON.stringify({
+              media_type: mediaType,
+              title,
+              caption,
+              media_url: finalUrl
+            })
+          });
+          setOk(`${prefix}GalMsg`, "Added to gallery.");
+        }
+
+        editingGalleryId = null;
+        uploadedGalleryMedia = null;
+        await fetchAndRenderAllGalleries();
+      } catch (e) {
+        setErr(`${prefix}GalMsg`, `Could not save gallery item: ${e.message}`);
+      }
+    }
+
+    async function deleteGalleryItem(itemId, prefix) {
+      if (!canEditGallery()) return;
+      try {
+        await fetch(`${SUPABASE_URL}/rest/v1/mds_gallery?id=eq.${encodeURIComponent(itemId)}`, {
+          method: "DELETE",
+          headers: apiHeaders()
+        });
+        setOk(`${prefix}GalMsg`, "Gallery item removed.");
+        await fetchAndRenderAllGalleries();
+      } catch (e) {}
+    }
+
+    function refreshGalleryEditors() {
+      const pubEd = document.getElementById("publicGalleryEditorContainer");
+      const stuEd = document.getElementById("studentGalleryEditorContainer");
+      const admEd = document.getElementById("adminGalleryEditorContainer");
+      if (pubEd) pubEd.innerHTML = renderGalleryEditorForm("pub");
+      if (stuEd) stuEd.innerHTML = renderGalleryEditorForm("stu");
+      if (admEd) admEd.innerHTML = renderGalleryEditorForm("adm");
+    }
+
+    async function fetchAndRenderAllGalleries() {
+      try {
+        const gRes = await fetch(`${SUPABASE_URL}/rest/v1/mds_gallery?select=*&order=id.desc&_t=${Date.now()}`, {
+          cache: "no-store",
+          headers: apiHeaders()
+        });
+        const gList = await gRes.json();
+        cachedGalleryItems = Array.isArray(gList) ? gList : [];
+      } catch (e) {
+        cachedGalleryItems = [];
+      }
+
+      refreshGalleryEditors();
+      const pubBox = document.getElementById("publicGalleryContent");
+      if (pubBox) pubBox.innerHTML = buildGalleryCardsHtml(cachedGalleryItems, currentGalleryFilter || "all", "pub");
+
+      const stuBox = document.getElementById("studentGal");
+      if (stuBox) stuBox.innerHTML = buildGalleryCardsHtml(cachedGalleryItems, "all", "stu");
+
+      const admBox = document.getElementById("adminGalleryList");
+      if (admBox) admBox.innerHTML = buildGalleryCardsHtml(cachedGalleryItems, "all", "adm");
+    }
+
     function updateTopSessionButtons() {
       const isLoggedIn = !!(activeUser && currentRole);
       document.getElementById("logoutBtn").classList.toggle("hidden", !isLoggedIn);
@@ -1282,6 +1572,7 @@
         await renderUstadPayments();
       } else if (sectionName === "notifications") {
         await renderUstadNotifications();
+        await fetchAndRenderAllGalleries();
       } else if (sectionName === "students") {
         await renderTotalStudentsList();
       } else if (sectionName === "exams") {
@@ -1380,15 +1671,17 @@
       activeUser = null;
       currentRole = null;
       activeAdminCreds = null;
+      editingGalleryId = null;
       uploadedStudentPhoto = null;
       uploadedAdminStudentPhoto = null;
       uploadedUstadPhoto = null;
+      uploadedGalleryMedia = null;
       clearMessages();
       showFrontPage();
     }
 
     function clearMessages() {
-      ["studentAuthMsg", "parentAuthMsg", "ustadAuthMsg", "pPayMsg", "uMsg", "gMsg", "admStuMsg", "notifMsg", "qrUpiMsg"].forEach(id => {
+      ["studentAuthMsg", "parentAuthMsg", "ustadAuthMsg", "pPayMsg", "uMsg", "gMsg", "admStuMsg", "notifMsg", "qrUpiMsg", "pubGalMsg", "stuGalMsg", "admGalMsg"].forEach(id => {
         const el = document.getElementById(id);
         if (el) {
           el.textContent = "";
@@ -1400,13 +1693,13 @@
     function isVideoMedia(item) {
       const url = String(item.media_url || item.video_url || item.image_url || item.url || "").toLowerCase();
       const mediaType = String(item.media_type || item.type || "").toLowerCase();
-      return mediaType.includes("video") || url.endsWith(".mp4") || url.endsWith(".webm") || url.endsWith(".mov");
+      return mediaType.includes("video") || url.startsWith("data:video/") || url.endsWith(".mp4") || url.endsWith(".webm") || url.endsWith(".mov");
     }
 
-    function buildGalleryCardsHtml(gList, filterMode = "all") {
+    function buildGalleryCardsHtml(gList, filterMode = "all", editorPrefix = "pub") {
       const defaultItems = [
-        { media_type: "photo", title: "Corniche Campus View", caption: "Ma’din Daru Suffa — Kadalundi", media_url: "3.jpg" },
-        { media_type: "photo", title: "Campus Dome & Courtyard", caption: "An Islamic Daawa Campus for Huffaz", media_url: "Mosque_Square_Transparent.jpg" }
+        { id: null, media_type: "photo", title: "Corniche Campus View", caption: "Ma’din Daru Suffa — Kadalundi", media_url: "3.jpg" },
+        { id: null, media_type: "photo", title: "Campus Dome & Courtyard", caption: "An Islamic Daawa Campus for Huffaz", media_url: "Mosque_Square_Transparent.jpg" }
       ];
       const sourceList = Array.isArray(gList) && gList.length ? gList : defaultItems;
       const filtered = sourceList.filter(item => {
@@ -1426,11 +1719,22 @@
         const mediaEl = vid
           ? `<video controls preload="metadata" src="${mediaSrc}"></video>`
           : `<img src="${mediaSrc}" alt="${g.title || "Gallery"}" onerror="this.src='3.jpg'" />`;
+
+        const editBtns = (canEditGallery() && g.id)
+          ? `
+            <div class="gallery-item-actions">
+              <button type="button" class="ghost" onclick="startEditGalleryItem(${g.id}, '${editorPrefix}')">Edit</button>
+              <button type="button" class="ghost" onclick="deleteGalleryItem(${g.id}, '${editorPrefix}')">Delete</button>
+            </div>
+          `
+          : "";
+
         return `
           <div class="gallery-item">
             ${mediaEl}
             <div><strong>${g.title || (vid ? "Campus Video" : "Campus Photo")}</strong></div>
             <p style="font-size:0.84rem;">${g.caption || ""}</p>
+            ${editBtns}
           </div>
         `;
       }).join("") + `</div>`;
@@ -1441,7 +1745,7 @@
       document.getElementById("tabGalAll").classList.toggle("active", mode === "all");
       document.getElementById("tabGalPhotos").classList.toggle("active", mode === "photo");
       document.getElementById("tabGalVideos").classList.toggle("active", mode === "video");
-      document.getElementById("publicGalleryContent").innerHTML = buildGalleryCardsHtml(cachedGalleryItems, mode);
+      document.getElementById("publicGalleryContent").innerHTML = buildGalleryCardsHtml(cachedGalleryItems, mode, "pub");
     }
 
     async function openDonationPage() {
@@ -1455,16 +1759,7 @@
       navigateSmoothly("publicGallerySection");
       const box = document.getElementById("publicGalleryContent");
       box.innerHTML = `<p>Loading photos and videos...</p>`;
-      try {
-        const gRes = await fetch(`${SUPABASE_URL}/rest/v1/mds_gallery?select=*&order=id.desc&_t=${Date.now()}`, {
-          cache: "no-store",
-          headers: apiHeaders()
-        });
-        const gList = await gRes.json();
-        cachedGalleryItems = Array.isArray(gList) ? gList : [];
-      } catch (e) {
-        cachedGalleryItems = [];
-      }
+      await fetchAndRenderAllGalleries();
       filterGalleryMedia(currentGalleryFilter || "all");
     }
 
@@ -1540,7 +1835,11 @@
       }
 
       try {
-        const studentObj = await callRpc("student_login", { p_roll: roll, p_dob: dob });
+        let studentObj = await callRpc("student_login", { p_roll: roll, p_dob: dob });
+        if (!studentObj) {
+          const lowerRoll = document.getElementById("studentLoginRoll").value.trim();
+          studentObj = await callRpc("student_login", { p_roll: lowerRoll, p_dob: dob });
+        }
         if (!studentObj) {
           setErr("studentAuthMsg", "Incorrect roll number or date of birth.");
           return;
@@ -1569,7 +1868,7 @@
         return;
       }
       if (!/^\d{2}-\d{2}-\d{4}$/.test(dob)) {
-        setErr("studentAuthMsg", "Invalid date of birth format. Use DD-MM-YYYY.");
+        setErr("studentAuthMsg", "Invalid date of birth format. Use DD-MM-YYYY or choose from calendar.");
         return;
       }
 
@@ -1640,7 +1939,11 @@
       }
 
       try {
-        const studentObj = await callRpc("student_login", { p_roll: roll, p_dob: dob });
+        let studentObj = await callRpc("student_login", { p_roll: roll, p_dob: dob });
+        if (!studentObj) {
+          const rawRoll = document.getElementById("parentLoginRoll").value.trim();
+          studentObj = await callRpc("student_login", { p_roll: rawRoll, p_dob: dob });
+        }
         if (!studentObj) {
           setErr("parentAuthMsg", "Incorrect Roll Number or Date of Birth.");
           return;
@@ -1778,11 +2081,7 @@
             : `<p>No notifications available.</p>`;
       } catch (e) {}
 
-      try {
-        const gRes = await fetch(`${SUPABASE_URL}/rest/v1/mds_gallery?select=*&order=id.desc&_t=${Date.now()}`, { cache: "no-store", headers: apiHeaders() });
-        const gList = await gRes.json();
-        document.getElementById("studentGal").innerHTML = buildGalleryCardsHtml(gList, "all");
-      } catch (e) {}
+      await fetchAndRenderAllGalleries();
     }
 
     async function renderTotalStudentsList() {
@@ -1980,7 +2279,7 @@
         } catch (e) {}
       }
 
-      const student = cachedStudentsList.find(s => String(s.roll_number).trim() === roll);
+      const student = cachedStudentsList.find(s => normalizeRoll(s.roll_number) === roll);
       if (!student) {
         chipsBox.innerHTML = `<span style="font-size:0.82rem;color:var(--text-secondary);">Student not found in list yet.</span>`;
         return;
@@ -2035,7 +2334,8 @@
       labelParts.push(sub);
       const fullKey = labelParts.join(" — ");
 
-      const student = cachedStudentsList.find(s => String(s.roll_number).trim() === roll);
+      const student = cachedStudentsList.find(s => normalizeRoll(s.roll_number) === roll);
+      const targetRoll = student ? student.roll_number : roll;
       const existingMarks = student ? (student.marks || {}) : {};
       const updatedMarks = Object.assign({}, existingMarks, { [fullKey]: mark });
       const finalReply = reply ? reply : (student ? (student.ustad_reply || "") : "");
@@ -2044,7 +2344,7 @@
         const ok = await callRpc("admin_upsert_student_marks", {
           p_phone: activeAdminCreds.phone,
           p_password: activeAdminCreds.password,
-          p_roll: roll,
+          p_roll: targetRoll,
           p_marks: updatedMarks,
           p_reply: finalReply
         });
@@ -2052,9 +2352,9 @@
           setErr("uMsg", "No student record found for this Roll Number.");
           return;
         }
-        setSubjectTotalMark(roll, fullKey, subjectTotal);
+        setSubjectTotalMark(targetRoll, fullKey, subjectTotal);
         document.getElementById("uReply").value = "";
-        setOk("uMsg", `Saved "${fullKey}" (${mark}/${subjectTotal}) for Roll No ${roll}.`);
+        setOk("uMsg", `Saved "${fullKey}" (${mark}/${subjectTotal}) for Roll No ${targetRoll}.`);
         await renderTotalStudentsList();
         await loadStudentSubjectsForUstad();
       } catch (e) {

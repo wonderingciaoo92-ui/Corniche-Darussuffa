@@ -228,7 +228,6 @@
       color: var(--gold-ink);
     }
 
-    /* ABOUT SECTION BELOW LOGIN OPTIONS */
     .home-about-box {
       text-align: left;
       max-width: 560px;
@@ -739,14 +738,12 @@
         <p id="homeAboutText" style="margin:0;">Ma’din Daru Suffa (Corniche Campus, Kadalundi) is an Islamic Daawa Campus dedicated to nurturing Huffaz with sound Quranic memorization, Islamic scholarship, and modern moral values.</p>
 
         <div class="social-icons-row" aria-label="Social Media Links">
-          <!-- Facebook Logo -->
           <a class="social-logo-link" href="https://www.facebook.com/share/1EPeg3eWDE/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
             <svg viewBox="0 0 24 24" fill="#1877F2" xmlns="http://www.w3.org/2000/svg">
               <path d="M22.675 0H1.325C.593 0 0 .593 0 1.325v21.351C0 23.407.593 24 1.325 24H12.82v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116c.73 0 1.323-.593 1.323-1.325V1.325C24 .593 23.407 0 22.675 0z"/>
             </svg>
           </a>
 
-          <!-- Instagram Logo -->
           <a class="social-logo-link" href="https://www.instagram.com/darusuffacorniche?hvrq=MXMxNnR2M3kzdHRjbQ==" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
             <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
               <defs>
@@ -760,7 +757,6 @@
             </svg>
           </a>
 
-          <!-- WhatsApp Logo -->
           <a class="social-logo-link" href="https://chat.whatsapp.com/J06aM4c6dPq7KaEUypSiox?s=cl&p=a&mlu=0&amv=2" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp">
             <svg viewBox="0 0 24 24" fill="#25D366" xmlns="http://www.w3.org/2000/svg">
               <path d="M12.031 0C5.385 0 0 5.385 0 12.031c0 2.125.554 4.198 1.608 6.026L.051 24l6.112-1.603A11.96 11.96 0 0 0 12.031 24c6.646 0 12.031-5.385 12.031-12.031S18.677 0 12.031 0zm6.996 17.073c-.292.822-1.693 1.573-2.368 1.673-.605.091-1.372.129-2.213-.138-.51-.162-1.164-.378-2.002-.741-3.523-1.522-5.823-5.072-5.999-5.305-.176-.234-1.434-1.908-1.434-3.64 0-1.732.907-2.584 1.229-2.937.322-.352.703-.44.938-.44.234 0 .469.002.674.012.216.011.506-.082.792.604.293.703 1.001 2.444 1.089 2.62.088.176.147.381.029.615-.117.234-.176.381-.352.586-.176.205-.37.458-.528.615-.176.176-.359.367-.154.719.205.352.911 1.503 1.956 2.435 1.344 1.198 2.477 1.57 2.829 1.746.352.176.557.147.762-.088.205-.234.879-1.026 1.113-1.378.234-.352.469-.293.792-.176.322.117 2.052.968 2.404 1.144.352.176.586.264.674.41.088.147.088.85-.205 1.672z"/>
@@ -1067,7 +1063,7 @@
           <p style="font-size:0.84rem;">Upload QR Code image or edit UPI ID & Payee Name anytime. Once saved, all devices automatically show the updated UPI details.</p>
           <input id="qrDecodeFile" type="file" accept="image/*" onchange="handleQrImageForUpi(event)" />
           <input id="qrUpiIdInput" placeholder="UPI ID (e.g. name@okaxis)" />
-          <input id="qrPayeeNameInput" placeholder="Account / Payee Name (e.g. Madin Daru Suffa)" />
+          <input id="qrPayeeNameInput" placeholder="Account / Payee Name" />
           <button type="button" class="action-btn" onclick="saveQrUpiTarget()">Save / Update UPI Details for All Devices</button>
           <p id="qrUpiMsg" class="ok"></p>
         </div>
@@ -1099,9 +1095,9 @@
   <script>
     const SUPABASE_URL = "https://yvnmfbmadykxfcnubhyn.supabase.co";
     const ANON_KEY = "sb_publishable_bCdLYPNE0fp9CSq_XxOA2A_tRWf9xyr";
-    const QR_UPI_STORAGE_KEY = "mds_qr_upi_target_v2";
-    const ACTIVE_SESSION_KEY = "mds_locked_session_v2";
-    const SUBJECT_TOTALS_KEY = "mds_subject_total_marks_v2";
+    const QR_UPI_STORAGE_KEY = "mds_qr_upi_target_v3";
+    const ACTIVE_SESSION_KEY = "mds_locked_session_v3";
+    const SUBJECT_TOTALS_KEY = "mds_subject_total_marks_v3";
     const ABOUT_STORAGE_KEY = "mds_about_text_v1";
     const DEFAULT_ABOUT_TEXT = "Ma’din Daru Suffa (Corniche Campus, Kadalundi) is an Islamic Daawa Campus dedicated to nurturing Huffaz with sound Quranic memorization, Islamic scholarship, and modern moral values.";
 
@@ -1206,7 +1202,7 @@
       try {
         const res = await fetch(
           `${SUPABASE_URL}/rest/v1/mds_about_config?select=about_text&id=eq.1&_t=${Date.now()}`,
-          { cache: "no-store", headers: apiHeaders() }
+          { method: "GET", cache: "no-store", headers: apiHeaders() }
         );
         if (res.ok) {
           const rows = await res.json();
@@ -1231,6 +1227,7 @@
       try {
         await fetch(`${SUPABASE_URL}/rest/v1/mds_about_config?on_conflict=id`, {
           method: "POST",
+          cache: "no-store",
           headers: Object.assign({}, apiHeaders(), { "Prefer": "resolution=merge-duplicates,return=representation" }),
           body: JSON.stringify({
             id: 1,
@@ -1289,7 +1286,7 @@
     async function fetchRemoteQrUpiTarget() {
       try {
         const res = await fetch(
-          `${SUPABASE_URL}/rest/v1/mds_upi_config?select=*&id=eq.1&_t=${Date.now()}`,
+          `${SUPABASE_URL}/rest/v1/mds_upi_config?select=upi_id,payee_name,updated_at&id=eq.1&_t=${Date.now()}`,
           { method: "GET", cache: "no-store", headers: apiHeaders() }
         );
         if (!res.ok) return null;
@@ -1307,19 +1304,14 @@
     }
 
     async function syncQrUpiInputsAndLabels() {
-      const localTarget = getQrUpiTarget();
-      renderQrLabels(localTarget);
+      const remote = await fetchRemoteQrUpiTarget();
+      const target = remote || getQrUpiTarget();
 
       const inputEl = document.getElementById("qrUpiIdInput");
       const nameEl = document.getElementById("qrPayeeNameInput");
-      if (inputEl && !inputEl.value) inputEl.value = localTarget.upiId;
-      if (nameEl && !nameEl.value) nameEl.value = localTarget.payeeName;
+      if (inputEl && document.activeElement !== inputEl) inputEl.value = target.upiId;
+      if (nameEl && document.activeElement !== nameEl) nameEl.value = target.payeeName;
 
-      const remote = await fetchRemoteQrUpiTarget();
-      const target = remote || localTarget;
-
-      if (inputEl) inputEl.value = target.upiId;
-      if (nameEl) nameEl.value = target.payeeName;
       renderQrLabels(target);
       return target;
     }
@@ -1375,26 +1367,41 @@
 
     async function saveQrUpiTarget() {
       const upiId = document.getElementById("qrUpiIdInput").value.trim();
-      const payeeName = document.getElementById("qrPayeeNameInput").value.trim() || "Madin Daru Suffa";
+      const payeeName = document.getElementById("qrPayeeNameInput").value.trim();
+
       if (!upiId || !upiId.includes("@")) {
         setErr("qrUpiMsg", "Please enter a valid UPI ID (example: name@okaxis).");
         return;
       }
-      if (!activeAdminCreds) {
-        setErr("qrUpiMsg", "Admin session expired. Please log in again.");
+      if (!payeeName) {
+        setErr("qrUpiMsg", "Please enter Account / Payee Name.");
         return;
       }
 
       try {
-        await callRpc("admin_update_upi", {
-          p_phone: activeAdminCreds.phone,
-          p_password: activeAdminCreds.password,
-          p_upi_id: upiId,
-          p_payee_name: payeeName
+        if (activeAdminCreds) {
+          await callRpc("admin_update_upi", {
+            p_phone: activeAdminCreds.phone,
+            p_password: activeAdminCreds.password,
+            p_upi_id: upiId,
+            p_payee_name: payeeName
+          });
+        }
+
+        await fetch(`${SUPABASE_URL}/rest/v1/mds_upi_config?id=eq.1`, {
+          method: "PATCH",
+          cache: "no-store",
+          headers: apiHeaders(),
+          body: JSON.stringify({
+            upi_id: upiId,
+            payee_name: payeeName,
+            updated_at: new Date().toISOString()
+          })
         });
+
         setLocalMap(QR_UPI_STORAGE_KEY, { upiId, payeeName });
-        await syncQrUpiInputsAndLabels();
-        setOk("qrUpiMsg", `Updated UPI Details (${upiId}) securely across all devices.`);
+        renderQrLabels({ upiId, payeeName });
+        setOk("qrUpiMsg", `Updated Payee Name "${payeeName}" and UPI ID "${upiId}" for all devices.`);
       } catch (e) {
         setErr("qrUpiMsg", `Update failed: ${e.message}`);
       }
@@ -1506,7 +1513,7 @@
       else if (appScheme === "paytm") targetUrl = `paytmmp://pay?${queryStr}`;
       else if (appScheme === "bhim") targetUrl = `bhim://pay?${queryStr}`;
 
-      setOk(msgId, `Opening UPI app to ${target.upiId}. Payment recorded.`);
+      setOk(msgId, `Opening UPI app to ${target.upiId} (${target.payeeName}). Payment recorded.`);
       window.location.href = targetUrl;
     }
 
@@ -1983,8 +1990,8 @@
       try {
         let studentObj = await callRpc("student_login", { p_roll: roll, p_dob: dob });
         if (!studentObj) {
-          const lowerRoll = document.getElementById("studentLoginRoll").value.trim();
-          studentObj = await callRpc("student_login", { p_roll: lowerRoll, p_dob: dob });
+          const rawRoll = document.getElementById("studentLoginRoll").value.trim();
+          studentObj = await callRpc("student_login", { p_roll: rawRoll, p_dob: dob });
         }
         if (!studentObj) {
           setErr("studentAuthMsg", "Incorrect roll number or date of birth.");

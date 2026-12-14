@@ -851,7 +851,7 @@
           <button id="btnAdminNotifications" type="button" class="admin-nav-btn" onclick="openAdminSection('notifications')">Notifications</button>
         </div>
 
-        <!-- SECTION 1: TOTAL STUDENTS & ADD STUDENT (ANY ROLL NO + EDIT ROLL NO ANYTIME) -->
+        <!-- SECTION 1: TOTAL STUDENTS & ADD STUDENT -->
         <div id="adminSectionStudents" class="admin-box">
           <h3>Total Students List</h3>
           <div id="totalStudentsList"></div>
@@ -871,7 +871,7 @@
           <p id="admStuMsg" class="ok"></p>
         </div>
 
-        <!-- SECTION 2: EXAMS & EXAM MARKS WITH EDITABLE SUBJECT TOTAL MARK + OVERALL TOTAL MARKS -->
+        <!-- SECTION 2: EXAMS & EXAM MARKS -->
         <div id="adminSectionExams" class="admin-box hidden">
           <h3>Exams & Exam Marks (With Semester)</h3>
           <input id="uRoll" placeholder="Student Roll Number" oninput="loadStudentSubjectsForUstad()" />
@@ -1000,6 +1000,15 @@
     document.getElementById("linkFacebook").href = APP_LINKS.facebook;
     document.getElementById("linkWhatsapp").href = APP_LINKS.whatsapp;
 
+    function apiHeaders() {
+      return {
+        "apikey": ANON_KEY,
+        "Authorization": `Bearer ${ANON_KEY}`,
+        "Content-Type": "application/json",
+        "Prefer": "return=representation"
+      };
+    }
+
     function getLocalMap(key) {
       try {
         return JSON.parse(localStorage.getItem(key) || "{}");
@@ -1054,11 +1063,25 @@
       };
     }
 
+    function renderQrLabels(target) {
+      const labelText = `<p style="font-size:0.84rem;margin:0;"><strong>QR Account UPI ID:</strong> ${target.upiId}</p>`;
+      const pInfo = document.getElementById("parentQrAccountInfo");
+      const gInfo = document.getElementById("guestQrAccountInfo");
+      if (pInfo) pInfo.innerHTML = labelText;
+      if (gInfo) gInfo.innerHTML = labelText;
+    }
+
     async function fetchRemoteQrUpiTarget() {
       try {
-        const res = await fetch(`${SUPABASE_URL}/rest/v1/${QR_UPI_TABLE}?select=*&order=id.desc&limit=1`, {
-          headers: apiHeaders()
-        });
+        const bust = Date.now();
+        const res = await fetch(
+          `${SUPABASE_URL}/rest/v1/${QR_UPI_TABLE}?select=*&order=id.desc&limit=1&_t=${bust}`,
+          {
+            method: "GET",
+            cache: "no-store",
+            headers: apiHeaders()
+          }
+        );
         if (!res.ok) return null;
         const rows = await res.json();
         if (Array.isArray(rows) && rows.length > 0 && rows[0].upi_id) {
@@ -1075,6 +1098,8 @@
 
     async function syncQrUpiInputsAndLabels() {
       const localTarget = getQrUpiTarget();
+      renderQrLabels(localTarget);
+
       const inputEl = document.getElementById("qrUpiIdInput");
       const nameEl = document.getElementById("qrPayeeNameInput");
       if (inputEl && !inputEl.value) inputEl.value = localTarget.upiId;
@@ -1085,12 +1110,8 @@
 
       if (inputEl) inputEl.value = target.upiId;
       if (nameEl) nameEl.value = target.payeeName;
-
-      const labelText = `<p style="font-size:0.84rem;margin:0;"><strong>QR Account UPI ID:</strong> ${target.upiId}</p>`;
-      const pInfo = document.getElementById("parentQrAccountInfo");
-      const gInfo = document.getElementById("guestQrAccountInfo");
-      if (pInfo) pInfo.innerHTML = labelText;
-      if (gInfo) gInfo.innerHTML = labelText;
+      renderQrLabels(target);
+      return target;
     }
 
     function extractUpiFromDecodedText(rawText) {
@@ -1154,11 +1175,12 @@
 
       try {
         const existingRes = await fetch(`${SUPABASE_URL}/rest/v1/${QR_UPI_TABLE}?select=id&order=id.desc&limit=1`, {
+          cache: "no-store",
           headers: apiHeaders()
         });
         if (!existingRes.ok) {
           const errText = await existingRes.text();
-          setErr("qrUpiMsg", `Saved locally, but Supabase sync failed (${existingRes.status}): ${errText}`);
+          setErr("qrUpiMsg", `Saved locally, but Supabase read failed (${existingRes.status}): ${errText}`);
           await syncQrUpiInputsAndLabels();
           return;
         }
@@ -1225,14 +1247,6 @@
 
     syncQrUpiInputsAndLabels();
 
-    function apiHeaders() {
-      return {
-        "apikey": ANON_KEY,
-        "Content-Type": "application/json",
-        "Prefer": "return=representation"
-      };
-    }
-
     async function recordPaymentMessageAutomatic(senderName, roleLabel, purpose, amountVal) {
       const refCode = `UPI-${Date.now().toString().slice(-6)}`;
       const cleanAmount = !Number.isNaN(amountVal) && amountVal > 0 ? amountVal : 0;
@@ -1274,8 +1288,7 @@
         ? `${(document.getElementById("gName").value.trim() || "Guest")} (Guest)`
         : `${(document.getElementById("pName").value.trim() || activeUser.full_name)} (${activeUser.roll_number})`;
       const msgId = isGuest ? "gMsg" : "pPayMsg";
-      const remote = await fetchRemoteQrUpiTarget();
-      const target = remote || getQrUpiTarget();
+      const target = await syncQrUpiInputsAndLabels();
 
       await recordPaymentMessageAutomatic(
         senderName,
@@ -1362,7 +1375,7 @@
         await renderStudent();
         showInnerSection("studentDashboard");
       } else if (currentRole === "parent") {
-        renderParent();
+        await renderParent();
         showInnerSection("parentDashboard");
       } else if (currentRole === "ustad") {
         await renderUstad();
@@ -1384,6 +1397,7 @@
       innerEl.classList.add("hidden", "entering");
       frontEl.classList.remove("hidden", "leaving");
       updateTopSessionButtons();
+      syncQrUpiInputsAndLabels();
     }
 
     function showInnerSection(sectionId) {
@@ -1528,7 +1542,7 @@
       const box = document.getElementById("publicGalleryContent");
       box.innerHTML = `<p>Loading gallery...</p>`;
       try {
-        const gRes = await fetch(`${SUPABASE_URL}/rest/v1/gallery?select=*`, { headers: apiHeaders() });
+        const gRes = await fetch(`${SUPABASE_URL}/rest/v1/gallery?select=*`, { cache: "no-store", headers: apiHeaders() });
         const gList = await gRes.json();
         box.innerHTML = buildGalleryCardsHtml(gList);
       } catch (e) {
@@ -1631,7 +1645,7 @@
       try {
         const checkRes = await fetch(
           `${SUPABASE_URL}/rest/v1/students?roll_number=eq.${encodeURIComponent(roll)}&select=*`,
-          { headers: apiHeaders() }
+          { cache: "no-store", headers: apiHeaders() }
         );
         const rows = await checkRes.json();
         if (!Array.isArray(rows) || rows.length === 0) {
@@ -1698,7 +1712,7 @@
       try {
         const checkRes = await fetch(
           `${SUPABASE_URL}/rest/v1/ustad_admins?phone_number=eq.${encodeURIComponent(identifier)}&select=*`,
-          { headers: apiHeaders() }
+          { cache: "no-store", headers: apiHeaders() }
         );
         const rows = await checkRes.json();
         if (Array.isArray(rows) && rows.length > 0) {
@@ -1737,7 +1751,7 @@
 
       try {
         const url = `${SUPABASE_URL}/rest/v1/students?roll_number=eq.${encodeURIComponent(roll)}&select=*`;
-        const res = await fetch(url, { headers: apiHeaders() });
+        const res = await fetch(url, { cache: "no-store", headers: apiHeaders() });
         const rows = await res.json();
         const matched = Array.isArray(rows)
           ? rows.find(r => String(r.roll_number).trim() === roll && String(r.dob || "").trim() === dob)
@@ -1789,7 +1803,7 @@
       try {
         const checkRes = await fetch(
           `${SUPABASE_URL}/rest/v1/students?roll_number=eq.${encodeURIComponent(roll_number)}&select=roll_number`,
-          { headers: apiHeaders() }
+          { cache: "no-store", headers: apiHeaders() }
         );
         const existing = await checkRes.json();
         if (Array.isArray(existing) && existing.length > 0) {
@@ -1908,7 +1922,7 @@
       try {
         const res = await fetch(
           `${SUPABASE_URL}/rest/v1/students?roll_number=eq.${encodeURIComponent(roll)}&select=*`,
-          { headers: apiHeaders() }
+          { cache: "no-store", headers: apiHeaders() }
         );
         const rows = await res.json();
         const studentRow = Array.isArray(rows) && rows.length > 0 ? rows[0] : {};
@@ -1922,7 +1936,7 @@
         });
 
         saveLockedSession("parent", userObj);
-        renderParent();
+        await renderParent();
         showInnerSection("parentDashboard");
       } catch (e) {
         const userObj = {
@@ -1934,7 +1948,7 @@
           ustad_reply: ""
         };
         saveLockedSession("parent", userObj);
-        renderParent();
+        await renderParent();
         showInnerSection("parentDashboard");
       }
     }
@@ -1954,7 +1968,7 @@
 
       try {
         const url = `${SUPABASE_URL}/rest/v1/ustad_admins?phone_number=eq.${encodeURIComponent(identifier)}&password=eq.${encodeURIComponent(pass)}&select=*`;
-        const res = await fetch(url, { headers: apiHeaders() });
+        const res = await fetch(url, { cache: "no-store", headers: apiHeaders() });
         const rows = await res.json();
         if (Array.isArray(rows) && rows.length > 0) {
           const merged = mergeExtraProfile("ustad", identifier, rows[0]);
@@ -2010,7 +2024,7 @@
       try {
         const checkRes = await fetch(
           `${SUPABASE_URL}/rest/v1/ustad_admins?phone_number=eq.${encodeURIComponent(phone_number)}&select=phone_number`,
-          { headers: apiHeaders() }
+          { cache: "no-store", headers: apiHeaders() }
         );
         const existing = await checkRes.json();
         if (Array.isArray(existing) && existing.length > 0) {
@@ -2043,7 +2057,7 @@
       }
     }
 
-    function renderParent() {
+    async function renderParent() {
       const s = activeUser;
       const entries = Object.entries(s.marks || {});
       const totalMarks = getStudentTotalMarks(s.roll_number, s.marks);
@@ -2063,7 +2077,7 @@
         ${marksHtml}
         <div class="total-marks-box"><strong>Total Marks: ${totalMarks}</strong></div>
       `;
-      syncQrUpiInputsAndLabels();
+      await syncQrUpiInputsAndLabels();
     }
 
     async function renderStudent() {
@@ -2099,14 +2113,14 @@
         `<strong>Total Marks: ${totalMarks}</strong>`;
       switchStudentTab("marks");
 
-      const nRes = await fetch(`${SUPABASE_URL}/rest/v1/notifications?select=*`, { headers: apiHeaders() });
+      const nRes = await fetch(`${SUPABASE_URL}/rest/v1/notifications?select=*`, { cache: "no-store", headers: apiHeaders() });
       const nList = await nRes.json();
       document.getElementById("studentNotifs").innerHTML =
         Array.isArray(nList) && nList.length
           ? nList.map(n => `<p><strong>${n.title}</strong>: ${n.body}</p>`).join("")
           : `<p>No notifications available.</p>`;
 
-      const gRes = await fetch(`${SUPABASE_URL}/rest/v1/gallery?select=*`, { headers: apiHeaders() });
+      const gRes = await fetch(`${SUPABASE_URL}/rest/v1/gallery?select=*`, { cache: "no-store", headers: apiHeaders() });
       const gList = await gRes.json();
       document.getElementById("studentGal").innerHTML = buildGalleryCardsHtml(gList);
     }
@@ -2167,6 +2181,7 @@
       const box = document.getElementById("totalStudentsList");
       try {
         const res = await fetch(`${SUPABASE_URL}/rest/v1/students?select=*`, {
+          cache: "no-store",
           headers: apiHeaders()
         });
         const list = await res.json();
@@ -2216,7 +2231,7 @@
       try {
         const checkRes = await fetch(
           `${SUPABASE_URL}/rest/v1/students?roll_number=eq.${encodeURIComponent(roll_number)}&select=*`,
-          { headers: apiHeaders() }
+          { cache: "no-store", headers: apiHeaders() }
         );
         const existing = await checkRes.json();
 
@@ -2271,6 +2286,7 @@
       const banner = document.getElementById("ustadLatestPaymentBanner");
       try {
         const res = await fetch(`${SUPABASE_URL}/rest/v1/payments?select=*`, {
+          cache: "no-store",
           headers: apiHeaders()
         });
         const rawList = await res.json();
@@ -2330,7 +2346,7 @@
     async function renderUstadNotifications() {
       const box = document.getElementById("ustadNotifsList");
       try {
-        const res = await fetch(`${SUPABASE_URL}/rest/v1/notifications?select=*`, { headers: apiHeaders() });
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/notifications?select=*`, { cache: "no-store", headers: apiHeaders() });
         const list = await res.json();
         box.innerHTML = Array.isArray(list) && list.length
           ? list.slice().reverse().map(n => `<div class="row"><span><strong>${n.title}</strong>: ${n.body}</span></div>`).join("")
@@ -2376,7 +2392,7 @@
       try {
         const res = await fetch(
           `${SUPABASE_URL}/rest/v1/students?roll_number=eq.${encodeURIComponent(roll)}&select=*`,
-          { headers: apiHeaders() }
+          { cache: "no-store", headers: apiHeaders() }
         );
         const rows = await res.json();
         if (!Array.isArray(rows) || rows.length === 0) {
@@ -2459,7 +2475,7 @@
 
       const getRes = await fetch(
         `${SUPABASE_URL}/rest/v1/students?roll_number=eq.${encodeURIComponent(roll)}&select=*`,
-        { headers: apiHeaders() }
+        { cache: "no-store", headers: apiHeaders() }
       );
       const rows = await getRes.json();
       if (!Array.isArray(rows) || rows.length === 0) {

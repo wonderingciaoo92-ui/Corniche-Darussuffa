@@ -34,7 +34,7 @@
       font-weight: 400;
       letter-spacing: 0.01em;
       color: var(--text-primary);
-      background: linear-gradient(180deg, var(--bg-white), var(--bg-ivory));
+      background: var(--bg-ivory);
       overflow-x: hidden;
     }
 
@@ -46,11 +46,13 @@
       min-height: 100vh;
       position: relative;
       background: linear-gradient(180deg, var(--bg-white), var(--bg-ivory));
-      transition: opacity 0.35s ease, transform 0.35s ease;
+      opacity: 1;
+      transition: opacity 0.35s ease;
     }
 
-    .hero-split.expanding {
-      opacity: 0.92;
+    .hero-split.fading-out {
+      opacity: 0;
+      pointer-events: none;
     }
 
     .left-visual {
@@ -60,9 +62,9 @@
       min-height: 100vh;
       overflow: hidden;
       background: var(--bg-ivory);
-      transition: flex-basis 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-                  width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-                  opacity 0.35s ease;
+      transition: flex-basis 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                  width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: flex-basis, width;
     }
 
     .hero-split.expanding .left-visual {
@@ -80,15 +82,14 @@
       object-fit: cover;
       object-position: 10% center;
       display: block;
-      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-                  object-position 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                  object-position 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: width, object-position;
     }
 
     .hero-split.expanding .left-visual img {
       width: 100%;
       object-position: center center;
-      transform: scale(1.04);
     }
 
     .right-portal {
@@ -103,12 +104,15 @@
       background:
         radial-gradient(circle at 85% 12%, rgba(212, 168, 46, 0.1), transparent 44%),
         linear-gradient(180deg, var(--bg-white), var(--bg-ivory));
-      transition: opacity 0.25s ease, transform 0.3s ease;
+      opacity: 1;
+      transform: translateX(0);
+      transition: opacity 0.28s ease, transform 0.35s ease;
+      will-change: opacity, transform;
     }
 
     .hero-split.expanding .right-portal {
       opacity: 0;
-      transform: translateX(18px);
+      transform: translateX(28px);
       pointer-events: none;
     }
 
@@ -212,18 +216,12 @@
       min-height: 100vh;
       width: 100%;
       overflow: hidden;
-      animation: fadeInWorkspace 0.35s ease;
+      opacity: 1;
+      transition: opacity 0.35s ease;
     }
 
-    @keyframes fadeInWorkspace {
-      from {
-        opacity: 0;
-        transform: scale(1.015);
-      }
-      to {
-        opacity: 1;
-        transform: scale(1);
-      }
+    #innerWorkspace.entering {
+      opacity: 0;
     }
 
     .workspace-bg {
@@ -581,9 +579,14 @@
     const SUPABASE_URL = "https://yvnmfbmadykxfcnubhyn.supabase.co";
     const ANON_KEY = "sb_publishable_bCdLYPNE0fp9CSq_XxOA2A_tRWf9xyr";
 
+    // Preload 3.jpg so expansion animation never flashes or waits on network
+    const preloadedExpandedImg = new Image();
+    preloadedExpandedImg.src = "3.jpg";
+
     let currentRole = null;
     let activeUser = null;
-    let transitionTimer = null;
+    let expandTimer = null;
+    let fadeTimer = null;
 
     function apiHeaders() {
       return {
@@ -605,19 +608,27 @@
     }
 
     function showFrontPage() {
-      clearTimeout(transitionTimer);
+      clearTimeout(expandTimer);
+      clearTimeout(fadeTimer);
       const frontEl = document.getElementById("frontPage");
       const imgEl = document.getElementById("campusBgImg");
-      frontEl.classList.remove("hidden", "expanding");
+      const innerEl = document.getElementById("innerWorkspace");
+
       imgEl.src = "Mosque_Square_Transparent.jpg";
-      document.getElementById("innerWorkspace").classList.add("hidden");
+      frontEl.classList.remove("hidden", "expanding", "fading-out");
+      innerEl.classList.add("hidden");
+      innerEl.classList.remove("entering");
       document.getElementById("logoutBtn").classList.toggle("hidden", !activeUser);
     }
 
     function showInnerSection(sectionId) {
-      document.getElementById("frontPage").classList.add("hidden");
-      document.getElementById("frontPage").classList.remove("expanding");
-      document.getElementById("innerWorkspace").classList.remove("hidden");
+      const frontEl = document.getElementById("frontPage");
+      const innerEl = document.getElementById("innerWorkspace");
+
+      frontEl.classList.add("hidden");
+      frontEl.classList.remove("expanding", "fading-out");
+      innerEl.classList.remove("hidden");
+
       const ids = [
         "rollAuthSection",
         "ustadAuthSection",
@@ -629,20 +640,38 @@
       ids.forEach(id => {
         document.getElementById(id).classList.toggle("hidden", id !== sectionId);
       });
+
+      requestAnimationFrame(() => {
+        innerEl.classList.remove("entering");
+      });
       document.getElementById("logoutBtn").classList.toggle("hidden", !activeUser);
     }
 
     function navigateWithExpand(targetSectionId) {
-      clearTimeout(transitionTimer);
+      clearTimeout(expandTimer);
+      clearTimeout(fadeTimer);
+
       const frontEl = document.getElementById("frontPage");
       const imgEl = document.getElementById("campusBgImg");
+      const innerEl = document.getElementById("innerWorkspace");
 
-      imgEl.src = "3.jpg";
-      frontEl.classList.add("expanding");
+      if (preloadedExpandedImg.complete) {
+        imgEl.src = preloadedExpandedImg.src;
+      } else {
+        imgEl.src = "3.jpg";
+      }
 
-      transitionTimer = setTimeout(() => {
-        showInnerSection(targetSectionId);
-      }, 360);
+      requestAnimationFrame(() => {
+        frontEl.classList.add("expanding");
+      });
+
+      expandTimer = setTimeout(() => {
+        frontEl.classList.add("fading-out");
+        innerEl.classList.add("entering");
+        fadeTimer = setTimeout(() => {
+          showInnerSection(targetSectionId);
+        }, 260);
+      }, 480);
     }
 
     function goHome() {

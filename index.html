@@ -8,7 +8,7 @@
     :root {
       --bg-ivory: #f8f5ec;
       --bg-white: #fcfbf7;
-      --glass-card: rgba(255, 255, 255, 0.84);
+      --glass-card: rgba(255, 255, 255, 0.86);
       --glass-tile: rgba(255, 255, 255, 0.82);
       --gold-line: rgba(196, 150, 32, 0.34);
       --gold-border: #cfa028;
@@ -46,6 +46,11 @@
       min-height: 100vh;
       position: relative;
       background: linear-gradient(180deg, var(--bg-white), var(--bg-ivory));
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .hero-split.expanding {
+      opacity: 0.92;
     }
 
     .left-visual {
@@ -55,6 +60,14 @@
       min-height: 100vh;
       overflow: hidden;
       background: var(--bg-ivory);
+      transition: flex-basis 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.35s ease;
+    }
+
+    .hero-split.expanding .left-visual {
+      flex: 0 0 100%;
+      width: 100%;
     }
 
     .left-visual img {
@@ -67,6 +80,15 @@
       object-fit: cover;
       object-position: 10% center;
       display: block;
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  object-position 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hero-split.expanding .left-visual img {
+      width: 100%;
+      object-position: center center;
+      transform: scale(1.04);
     }
 
     .right-portal {
@@ -81,6 +103,13 @@
       background:
         radial-gradient(circle at 85% 12%, rgba(212, 168, 46, 0.1), transparent 44%),
         linear-gradient(180deg, var(--bg-white), var(--bg-ivory));
+      transition: opacity 0.25s ease, transform 0.3s ease;
+    }
+
+    .hero-split.expanding .right-portal {
+      opacity: 0;
+      transform: translateX(18px);
+      pointer-events: none;
     }
 
     .portal-center {
@@ -177,14 +206,53 @@
       margin-top: 1.35rem;
     }
 
-    /* INNER WORKSPACE / DASHBOARDS */
+    /* INNER WORKSPACE / DASHBOARDS WITH BLURRED 3.JPG BACKGROUND */
+    #innerWorkspace {
+      position: relative;
+      min-height: 100vh;
+      width: 100%;
+      overflow: hidden;
+      animation: fadeInWorkspace 0.35s ease;
+    }
+
+    @keyframes fadeInWorkspace {
+      from {
+        opacity: 0;
+        transform: scale(1.015);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .workspace-bg {
+      position: fixed;
+      inset: -14px;
+      background-image: url("3.jpg");
+      background-size: cover;
+      background-position: center;
+      filter: blur(5px) brightness(0.94);
+      -webkit-filter: blur(5px) brightness(0.94);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .workspace-tint {
+      position: fixed;
+      inset: 0;
+      background: rgba(248, 245, 236, 0.36);
+      z-index: 1;
+      pointer-events: none;
+    }
+
     header.inner-header {
       position: sticky;
       top: 0;
       z-index: 10;
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.86);
       border-bottom: 1px solid var(--gold-line);
       padding: 14px 22px;
       display: flex;
@@ -200,6 +268,8 @@
     }
 
     .container {
+      position: relative;
+      z-index: 2;
       max-width: 740px;
       margin: 28px auto;
       padding: 0 16px 40px;
@@ -207,13 +277,13 @@
 
     .glass-card {
       background: var(--glass-card);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--gold-line);
       border-radius: 20px;
       padding: 24px;
       margin-bottom: 16px;
-      box-shadow: 0 10px 30px rgba(184, 135, 20, 0.08);
+      box-shadow: 0 12px 32px rgba(31, 27, 19, 0.14);
     }
 
     h2, h3, h4 {
@@ -237,7 +307,7 @@
 
     .sub-tabs button {
       flex: 1;
-      background: rgba(255, 255, 255, 0.78);
+      background: rgba(255, 255, 255, 0.82);
       border: 1px solid var(--gold-line);
       color: var(--text-secondary);
     }
@@ -255,7 +325,7 @@
       margin: 6px 0;
       border-radius: 12px;
       border: 1px solid var(--gold-line);
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.95);
       color: var(--text-primary);
       font-family: inherit;
       font-size: 0.95rem;
@@ -273,7 +343,7 @@
       margin: 7px 0;
       border-radius: 12px;
       border: 1px solid var(--gold-border);
-      background: linear-gradient(135deg, rgba(226, 184, 66, 0.25), rgba(207, 160, 40, 0.13));
+      background: linear-gradient(135deg, rgba(226, 184, 66, 0.28), rgba(207, 160, 40, 0.16));
       color: var(--gold-ink);
       font-family: inherit;
       font-size: 0.95rem;
@@ -282,14 +352,14 @@
     }
 
     button.action-btn:hover {
-      background: linear-gradient(135deg, rgba(226, 184, 66, 0.35), rgba(207, 160, 40, 0.22));
+      background: linear-gradient(135deg, rgba(226, 184, 66, 0.38), rgba(207, 160, 40, 0.25));
     }
 
     button.ghost {
       padding: 7px 13px;
       border-radius: 10px;
       border: 1px solid var(--gold-line);
-      background: rgba(255, 255, 255, 0.84);
+      background: rgba(255, 255, 255, 0.88);
       color: var(--text-secondary);
       font-family: inherit;
       font-size: 0.85rem;
@@ -343,6 +413,11 @@
         min-height: 16rem;
         height: 16rem;
       }
+      .hero-split.expanding .left-visual {
+        flex: none;
+        width: 100%;
+        height: 100vh;
+      }
       .left-visual img {
         width: 100%;
         height: 100%;
@@ -392,6 +467,9 @@
 
   <!-- INNER PORTAL WORKSPACE -->
   <div id="innerWorkspace" class="hidden">
+    <div class="workspace-bg"></div>
+    <div class="workspace-tint"></div>
+
     <header class="inner-header">
       <span class="brand">Ma’din Daru Suffa</span>
       <div class="top-actions">
@@ -505,6 +583,7 @@
 
     let currentRole = null;
     let activeUser = null;
+    let transitionTimer = null;
 
     function apiHeaders() {
       return {
@@ -526,13 +605,18 @@
     }
 
     function showFrontPage() {
-      document.getElementById("frontPage").classList.remove("hidden");
+      clearTimeout(transitionTimer);
+      const frontEl = document.getElementById("frontPage");
+      const imgEl = document.getElementById("campusBgImg");
+      frontEl.classList.remove("hidden", "expanding");
+      imgEl.src = "Mosque_Square_Transparent.jpg";
       document.getElementById("innerWorkspace").classList.add("hidden");
       document.getElementById("logoutBtn").classList.toggle("hidden", !activeUser);
     }
 
     function showInnerSection(sectionId) {
       document.getElementById("frontPage").classList.add("hidden");
+      document.getElementById("frontPage").classList.remove("expanding");
       document.getElementById("innerWorkspace").classList.remove("hidden");
       const ids = [
         "rollAuthSection",
@@ -546,6 +630,19 @@
         document.getElementById(id).classList.toggle("hidden", id !== sectionId);
       });
       document.getElementById("logoutBtn").classList.toggle("hidden", !activeUser);
+    }
+
+    function navigateWithExpand(targetSectionId) {
+      clearTimeout(transitionTimer);
+      const frontEl = document.getElementById("frontPage");
+      const imgEl = document.getElementById("campusBgImg");
+
+      imgEl.src = "3.jpg";
+      frontEl.classList.add("expanding");
+
+      transitionTimer = setTimeout(() => {
+        showInnerSection(targetSectionId);
+      }, 360);
     }
 
     function goHome() {
@@ -576,12 +673,12 @@
       if (role === "parent" || role === "student") {
         document.getElementById("rollAuthTitle").textContent = role === "parent" ? "Parent Portal" : "Student Portal";
         switchAuthMode("roll", "login");
-        showInnerSection("rollAuthSection");
+        navigateWithExpand("rollAuthSection");
       } else if (role === "ustad") {
         switchAuthMode("ustad", "login");
-        showInnerSection("ustadAuthSection");
+        navigateWithExpand("ustadAuthSection");
       } else if (role === "guest") {
-        showInnerSection("guestDashboard");
+        navigateWithExpand("guestDashboard");
       }
     }
 

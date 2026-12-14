@@ -67,7 +67,7 @@
       pointer-events: none;
     }
 
-    /* FIRST INTERFACE: CENTERED BOX OVER 3.JPG */
+    /* MAIN INTERFACE: CENTERED BOX OVER 3.JPG */
     .front-stage {
       position: relative;
       z-index: 2;
@@ -109,8 +109,8 @@
     }
 
     .logo-img {
-      max-width: 180px;
-      max-height: 110px;
+      max-width: 185px;
+      max-height: 115px;
       width: auto;
       height: auto;
       object-fit: contain;
@@ -349,7 +349,7 @@
       background: linear-gradient(135deg, rgba(226, 184, 66, 0.38), rgba(207, 160, 40, 0.25));
     }
 
-    button.ghost, a.social-btn {
+    button.ghost, a.app-link-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -367,10 +367,19 @@
       transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
     }
 
-    button.ghost:hover, a.social-btn:hover {
+    button.ghost:hover, a.app-link-btn:hover {
       color: var(--gold-ink);
       border-color: var(--gold-border);
       background: var(--gold-hover);
+    }
+
+    .about-links-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(196, 150, 32, 0.2);
     }
 
     .subject-chip-list {
@@ -420,11 +429,30 @@
       margin-bottom: 8px;
     }
 
-    .social-row {
+    .qr-box {
       display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 10px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--gold-line);
+      border-radius: 16px;
+      padding: 16px;
+      margin: 12px 0 14px;
+      text-align: center;
+    }
+
+    .qr-box img {
+      max-width: 210px;
+      max-height: 210px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 12px;
+      border: 1px solid rgba(196, 150, 32, 0.28);
+      background: #ffffff;
+      padding: 6px;
+      display: block;
     }
 
     .top-actions {
@@ -477,7 +505,7 @@
   <div id="sharedBg" class="shared-bg"></div>
   <div class="shared-tint"></div>
 
-  <!-- FIRST INTERFACE: BOX OVER 3.JPG -->
+  <!-- MAIN INTERFACE: LOGO + DETAILS + 4 PORTALS + GALLERY IN BOX OVER 3.JPG -->
   <section id="frontPage" class="front-stage">
     <div class="portal-box">
       <div class="logo-wrap">
@@ -524,7 +552,7 @@
         <div id="publicGalleryContent"></div>
       </div>
 
-      <!-- PARENT / STUDENT AUTH (LOGIN + CREATE ACCOUNT) -->
+      <!-- PARENT / STUDENT AUTH (LOGIN + CREATE ACCOUNT WITH ROLL DROPDOWN MDS01 - MDS52) -->
       <div id="rollAuthSection" class="glass-card hidden">
         <h2 id="rollAuthTitle">Student</h2>
         <div class="sub-tabs">
@@ -533,30 +561,30 @@
         </div>
 
         <div id="rollLoginForm">
-          <input id="loginRoll" placeholder="Roll Number (MDS01 - MDS52)" maxlength="5" />
+          <select id="loginRoll" class="roll-select"></select>
           <input id="loginDob" placeholder="Date of Birth (DD-MM-YYYY)" />
           <button class="action-btn" onclick="loginRollUser()">Login</button>
         </div>
 
         <div id="rollSignupForm" class="hidden">
           <input id="regName" placeholder="Full Name" />
-          <input id="regRoll" placeholder="Roll Number (MDS01 - MDS52)" maxlength="5" />
+          <select id="regRoll" class="roll-select"></select>
           <input id="regDob" placeholder="Date of Birth (DD-MM-YYYY)" />
           <button class="action-btn" onclick="createRollAccount()">Create Account</button>
         </div>
         <p id="rollAuthMsg" class="err"></p>
       </div>
 
-      <!-- USTAD AUTH (LOGIN + CREATE ACCOUNT) -->
+      <!-- USTAD & SUPER ADMIN AUTH -->
       <div id="ustadAuthSection" class="glass-card hidden">
-        <h2>Ustad</h2>
+        <h2>Ustad / Super Admin Portal</h2>
         <div class="sub-tabs">
           <button id="tabUstadLogin" class="ghost active" onclick="switchAuthMode('ustad', 'login')">Login</button>
           <button id="tabUstadSignup" class="ghost" onclick="switchAuthMode('ustad', 'signup')">Create Account</button>
         </div>
 
         <div id="ustadLoginForm">
-          <input id="ustadLoginPhone" placeholder="Phone Number" />
+          <input id="ustadLoginPhone" placeholder="Phone Number or Super Admin Email (cornichesuffacampus@gmail.com)" />
           <input id="ustadLoginPass" type="password" placeholder="Password" />
           <button class="action-btn" onclick="loginUstad()">Login</button>
         </div>
@@ -575,6 +603,10 @@
         <div id="parentDetails"></div>
         <hr style="border:0;border-top:1px solid var(--gold-line);margin:18px 0;" />
         <h3>Fee / Donation</h3>
+        <div class="qr-box">
+          <img class="donation-qr-preview" src="Madin_Daru_Suffa_Transparent_Logo.png" alt="Donation QR Code" />
+          <p style="font-size:0.84rem;margin-top:8px;">Scan QR Code to donate / pay fee and enter UTR below.</p>
+        </div>
         <input id="pPurpose" value="Monthly Fee" placeholder="Purpose" />
         <input id="pAmount" placeholder="Amount (INR)" />
         <input id="pUtr" placeholder="UTR / Reference Number" />
@@ -608,12 +640,25 @@
         </div>
       </div>
 
-      <!-- USTAD DASHBOARD (ADD & EDIT ANY SUBJECT + REPLY + PAYMENTS) -->
+      <!-- USTAD & SUPER ADMIN DASHBOARD -->
       <div id="ustadDashboard" class="glass-card hidden">
-        <h3>Add or Edit Subject Mark & Reply</h3>
-        <p style="font-size:0.86rem;">Enter a Roll Number to load existing subjects. Click any subject chip below to edit its mark, or type a new subject name to add it.</p>
+        <div id="superAdminPanel" class="hidden" style="margin-bottom:22px;padding:18px;border-radius:16px;background:rgba(255,255,255,0.78);border:1px solid var(--gold-border);">
+          <h3>Super Admin — Donation QR Code Manager</h3>
+          <p style="font-size:0.86rem;">Signed in as <strong>cornichesuffacampus@gmail.com</strong>. Update the Donation QR code image URL or upload a QR image file below.</p>
+          <div class="qr-box">
+            <img class="donation-qr-preview" src="Madin_Daru_Suffa_Transparent_Logo.png" alt="Current Donation QR Code" />
+          </div>
+          <input id="qrUrlInput" placeholder="QR Code Image URL (e.g. https://.../qr.png or qr.png)" />
+          <input id="qrFileInput" type="file" accept="image/*" onchange="handleQrFileSelect(event)" />
+          <button class="action-btn" onclick="saveDonationQr()">Save Donation QR Code</button>
+          <p id="qrAdminMsg" class="ok"></p>
+          <hr style="border:0;border-top:1px solid var(--gold-line);margin:18px 0;" />
+        </div>
 
-        <input id="uRoll" placeholder="Roll Number (MDS01 - MDS52)" maxlength="5" oninput="loadStudentSubjectsForUstad()" />
+        <h3>Add or Edit Subject Mark & Reply</h3>
+        <p style="font-size:0.86rem;">Select a Roll Number (MDS01–MDS52) to load existing subjects. Click any subject chip to edit its mark, or type a new subject name to add it.</p>
+
+        <select id="uRoll" class="roll-select" onchange="loadStudentSubjectsForUstad()"></select>
         <div id="ustadExistingSubjects" class="subject-chip-list"></div>
 
         <input id="uSubject" placeholder="Subject Name (Add new or edit existing)" />
@@ -627,19 +672,23 @@
         <div id="ustadPayments"></div>
       </div>
 
-      <!-- GUEST SECTION (DONATION + ABOUT + SOCIAL LINKS + ENQUIRY) -->
+      <!-- GUEST SECTION (ABOUT + APP/SOCIAL LINKS IN ABOUT + DONATION QR + ENQUIRY) -->
       <div id="guestDashboard" class="glass-card hidden">
         <div class="glass-card" style="padding:18px;margin-bottom:18px;background:rgba(255,255,255,0.78);">
           <h3>About Ma’din Daru Suffa</h3>
           <p><strong>Ma’din Daru Suffa</strong> (Corniche Campus, Kadalundi) is an Islamic Daawa Campus dedicated to nurturing Huffaz with strong Quranic memorization, Islamic scholarship, and modern academic values.</p>
-          <div class="social-row">
-            <a id="linkInstagram" class="social-btn" href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
-            <a id="linkFacebook" class="social-btn" href="https://facebook.com" target="_blank" rel="noopener noreferrer">Facebook</a>
-            <a id="linkWhatsapp" class="social-btn" href="https://whatsapp.com" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <div class="about-links-row">
+            <a id="linkInstagram" class="app-link-btn" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a id="linkFacebook" class="app-link-btn" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Facebook</a>
+            <a id="linkWhatsapp" class="app-link-btn" href="https://whatsapp.com/" target="_blank" rel="noopener noreferrer">WhatsApp</a>
           </div>
         </div>
 
         <h3>Guest Donation</h3>
+        <div class="qr-box">
+          <img class="donation-qr-preview" src="Madin_Daru_Suffa_Transparent_Logo.png" alt="Institution Donation QR Code" />
+          <p style="font-size:0.84rem;margin-top:8px;">Scan the QR code to donate to Ma’din Daru Suffa and enter your payment details below.</p>
+        </div>
         <input id="gName" placeholder="Your Name" />
         <input id="gPurpose" value="Donation" placeholder="Purpose" />
         <input id="gAmount" placeholder="Amount (INR)" />
@@ -658,22 +707,59 @@
   <script>
     const SUPABASE_URL = "https://yvnmfbmadykxfcnubhyn.supabase.co";
     const ANON_KEY = "sb_publishable_bCdLYPNE0fp9CSq_XxOA2A_tRWf9xyr";
+    const SUPER_ADMIN_EMAIL = "cornichesuffacampus@gmail.com";
+    const QR_STORAGE_KEY = "mds_donation_qr_image";
 
-    // Replace these URLs with your official Instagram, Facebook, and WhatsApp page links
-    const SOCIAL_LINKS = {
-      instagram: "https://www.instagram.com/darusuffacorniche?hvrq=MXMxNnR2M3kzdHRjbQ==",
-      facebook: "https://www.facebook.com/share/1EPeg3eWDE/",
+    // Update these links with your official Instagram, Facebook, and WhatsApp URLs
+    const APP_LINKS = {
+      instagram: "https://www.instagram.com/",
+      facebook: "https://www.facebook.com/",
       whatsapp: "https://whatsapp.com/"
     };
 
     let currentRole = null;
     let activeUser = null;
+    let isSuperAdmin = false;
     let navTimer = null;
-    let loadedStudentRecord = null;
+    let pendingQrDataUrl = null;
 
-    document.getElementById("linkInstagram").href = SOCIAL_LINKS.instagram;
-    document.getElementById("linkFacebook").href = SOCIAL_LINKS.facebook;
-    document.getElementById("linkWhatsapp").href = SOCIAL_LINKS.whatsapp;
+    document.getElementById("linkInstagram").href = APP_LINKS.instagram;
+    document.getElementById("linkFacebook").href = APP_LINKS.facebook;
+    document.getElementById("linkWhatsapp").href = APP_LINKS.whatsapp;
+
+    function populateRollDropdowns() {
+      const rolls = [];
+      for (let i = 1; i <= 52; i++) {
+        rolls.push(`MDS${String(i).padStart(2, "0")}`);
+      }
+      document.querySelectorAll("select.roll-select").forEach(sel => {
+        sel.innerHTML =
+          `<option value="">Select Roll Number (MDS01 - MDS52)</option>` +
+          rolls.map(r => `<option value="${r}">${r}</option>`).join("");
+      });
+    }
+
+    function getDonationQrSrc() {
+      const saved = localStorage.getItem(QR_STORAGE_KEY);
+      return saved && saved.trim() ? saved.trim() : "Madin_Daru_Suffa_Transparent_Logo.png";
+    }
+
+    function applyDonationQrToPage() {
+      const src = getDonationQrSrc();
+      document.querySelectorAll("img.donation-qr-preview").forEach(img => {
+        img.src = src;
+        img.onerror = function () {
+          this.src = "Madin_Daru_Suffa_Transparent_Logo.png";
+        };
+      });
+      const urlInput = document.getElementById("qrUrlInput");
+      if (urlInput && !src.startsWith("data:")) {
+        urlInput.value = src;
+      }
+    }
+
+    populateRollDropdowns();
+    applyDonationQrToPage();
 
     function apiHeaders() {
       return {
@@ -729,6 +815,14 @@
         document.getElementById(id).classList.toggle("hidden", id !== sectionId);
       });
 
+      if (sectionId === "parentDashboard" || sectionId === "guestDashboard") {
+        applyDonationQrToPage();
+      }
+      if (sectionId === "ustadDashboard") {
+        document.getElementById("superAdminPanel").classList.toggle("hidden", !isSuperAdmin);
+        applyDonationQrToPage();
+      }
+
       requestAnimationFrame(() => {
         innerEl.classList.remove("entering");
       });
@@ -756,17 +850,18 @@
     function logout() {
       activeUser = null;
       currentRole = null;
-      loadedStudentRecord = null;
+      isSuperAdmin = false;
+      pendingQrDataUrl = null;
       clearMessages();
       showFrontPage();
     }
 
     function clearMessages() {
-      ["rollAuthMsg", "ustadAuthMsg", "pPayMsg", "uMsg", "gMsg"].forEach(id => {
+      ["rollAuthMsg", "ustadAuthMsg", "pPayMsg", "uMsg", "gMsg", "qrAdminMsg"].forEach(id => {
         const el = document.getElementById(id);
         if (el) {
           el.textContent = "";
-          el.className = id.includes("Msg") && !id.includes("Auth") ? "ok" : "err";
+          el.className = (id === "rollAuthMsg" || id === "ustadAuthMsg") ? "err" : "ok";
         }
       });
     }
@@ -807,6 +902,7 @@
 
     function openRole(role) {
       currentRole = role;
+      isSuperAdmin = false;
       clearMessages();
       if (role === "parent" || role === "student") {
         document.getElementById("rollAuthTitle").textContent = role === "parent" ? "Parent Portal" : "Student Portal";
@@ -864,7 +960,7 @@
       const dob = document.getElementById("loginDob").value.trim();
 
       if (!isValidRoll(roll)) {
-        setErr("rollAuthMsg", "Invalid roll number. Roll number must be from MDS01 to MDS52.");
+        setErr("rollAuthMsg", "Please select a valid Roll Number (MDS01 to MDS52).");
         return;
       }
       if (!dob) {
@@ -903,7 +999,7 @@
         return;
       }
       if (!isValidRoll(roll_number)) {
-        setErr("rollAuthMsg", "Invalid roll number. Roll number must be from MDS01 to MDS52.");
+        setErr("rollAuthMsg", "Please select a valid Roll Number (MDS01 to MDS52).");
         return;
       }
       if (!/^\d{2}-\d{2}-\d{4}$/.test(dob)) {
@@ -957,22 +1053,45 @@
     }
 
     async function loginUstad() {
-      const phone = document.getElementById("ustadLoginPhone").value.trim();
+      const identifier = document.getElementById("ustadLoginPhone").value.trim();
       const pass = document.getElementById("ustadLoginPass").value;
 
-      if (!phone || !pass) {
-        setErr("ustadAuthMsg", "Please enter both phone number and password.");
+      if (!identifier || !pass) {
+        setErr("ustadAuthMsg", "Please enter phone number / email and password.");
+        return;
+      }
+
+      if (identifier.toLowerCase() === SUPER_ADMIN_EMAIL) {
+        const passKey = `mds_super_admin_pass_${SUPER_ADMIN_EMAIL}`;
+        const savedPass = localStorage.getItem(passKey);
+        if (!savedPass) {
+          localStorage.setItem(passKey, pass);
+          isSuperAdmin = true;
+          activeUser = { name: "Super Admin", email: SUPER_ADMIN_EMAIL };
+          await renderUstad();
+          showInnerSection("ustadDashboard");
+          return;
+        }
+        if (savedPass !== pass) {
+          setErr("ustadAuthMsg", "Incorrect Super Admin password.");
+          return;
+        }
+        isSuperAdmin = true;
+        activeUser = { name: "Super Admin", email: SUPER_ADMIN_EMAIL };
+        await renderUstad();
+        showInnerSection("ustadDashboard");
         return;
       }
 
       try {
-        const url = `${SUPABASE_URL}/rest/v1/ustad_admins?phone_number=eq.${encodeURIComponent(phone)}&password=eq.${encodeURIComponent(pass)}&select=*`;
+        const url = `${SUPABASE_URL}/rest/v1/ustad_admins?phone_number=eq.${encodeURIComponent(identifier)}&password=eq.${encodeURIComponent(pass)}&select=*`;
         const res = await fetch(url, { headers: apiHeaders() });
         const rows = await res.json();
         if (!Array.isArray(rows) || rows.length === 0) {
           setErr("ustadAuthMsg", "Incorrect phone number or password.");
           return;
         }
+        isSuperAdmin = false;
         activeUser = rows[0];
         await renderUstad();
         showInnerSection("ustadDashboard");
@@ -1022,12 +1141,42 @@
           return;
         }
 
+        isSuperAdmin = false;
         activeUser = Array.isArray(data) && data.length > 0 ? data[0] : { name, phone_number };
         await renderUstad();
         showInnerSection("ustadDashboard");
       } catch (e) {
         setErr("ustadAuthMsg", "Network error while creating account. Please try again.");
       }
+    }
+
+    function handleQrFileSelect(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        pendingQrDataUrl = e.target.result;
+        document.querySelectorAll("#superAdminPanel img.donation-qr-preview").forEach(img => {
+          img.src = pendingQrDataUrl;
+        });
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveDonationQr() {
+      if (!isSuperAdmin) return;
+      const urlVal = document.getElementById("qrUrlInput").value.trim();
+      const finalSrc = pendingQrDataUrl || urlVal;
+
+      if (!finalSrc) {
+        setErr("qrAdminMsg", "Please enter a QR image URL or choose a QR image file.");
+        return;
+      }
+
+      localStorage.setItem(QR_STORAGE_KEY, finalSrc);
+      pendingQrDataUrl = null;
+      applyDonationQrToPage();
+      setOk("qrAdminMsg", "Donation QR Code updated successfully.");
     }
 
     function renderParent() {
@@ -1096,7 +1245,6 @@
     async function loadStudentSubjectsForUstad() {
       const roll = normalizeRoll(document.getElementById("uRoll").value);
       const chipsBox = document.getElementById("ustadExistingSubjects");
-      loadedStudentRecord = null;
 
       if (!isValidRoll(roll)) {
         chipsBox.innerHTML = "";
@@ -1114,8 +1262,7 @@
           return;
         }
 
-        loadedStudentRecord = rows[0];
-        const marks = loadedStudentRecord.marks || {};
+        const marks = rows[0].marks || {};
         const keys = Object.keys(marks);
 
         if (!keys.length) {
@@ -1147,7 +1294,7 @@
       const reply = document.getElementById("uReply").value.trim();
 
       if (!isValidRoll(roll)) {
-        setErr("uMsg", "Invalid roll number. Roll number must be from MDS01 to MDS52.");
+        setErr("uMsg", "Please select a valid Roll Number (MDS01 to MDS52).");
         return;
       }
       if (!sub || Number.isNaN(mark) || mark < 0 || mark > 100) {

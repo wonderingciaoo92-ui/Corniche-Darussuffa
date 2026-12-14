@@ -257,7 +257,7 @@
     }
 
     .container {
-      max-width: 760px;
+      max-width: 820px;
       margin: 24px auto;
       padding: 0 16px 40px;
     }
@@ -271,6 +271,14 @@
       padding: 24px;
       margin-bottom: 16px;
       box-shadow: 0 12px 32px rgba(31, 27, 19, 0.14);
+    }
+
+    .admin-box {
+      padding: 18px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid var(--gold-line);
+      margin-bottom: 18px;
     }
 
     h2, h3, h4 {
@@ -357,39 +365,22 @@
       background: linear-gradient(135deg, rgba(226, 184, 66, 0.38), rgba(207, 160, 40, 0.25));
     }
 
-    button.logout-wide-btn {
-      width: 100%;
-      padding: 10px 14px;
-      margin: 8px 0 0;
-      border-radius: 12px;
-      border: 1px solid var(--gold-border);
-      background: rgba(255, 255, 255, 0.92);
-      color: var(--gold-ink);
-      font-family: inherit;
-      font-size: 0.92rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    button.logout-wide-btn:hover {
-      background: var(--gold-hover);
-    }
-
-    button.danger-btn {
-      width: 100%;
-      padding: 10px 14px;
-      margin: 8px 0 0;
-      border-radius: 12px;
+    button.danger-top {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 14px;
+      border-radius: 10px;
       border: 1px solid rgba(185, 28, 28, 0.45);
       background: rgba(185, 28, 28, 0.08);
       color: var(--error-text);
       font-family: inherit;
-      font-size: 0.92rem;
+      font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
     }
 
-    button.danger-btn:hover {
+    button.danger-top:hover {
       background: rgba(185, 28, 28, 0.15);
     }
 
@@ -552,6 +543,7 @@
       border-bottom: 1px solid var(--gold-line);
       font-size: 0.93rem;
       gap: 10px;
+      flex-wrap: wrap;
     }
 
     .err {
@@ -619,6 +611,7 @@
         <button class="ghost" onclick="openPublicGallery()">Gallery</button>
         <button id="homeBtn" class="ghost" onclick="goHome()">Portal Home</button>
         <button id="logoutBtn" class="ghost hidden" onclick="logout()">Logout</button>
+        <button id="deleteAccountTopBtn" class="danger-top hidden" onclick="deleteCurrentAccount()">Delete Account</button>
       </div>
     </header>
 
@@ -630,7 +623,7 @@
         <div id="publicGalleryContent"></div>
       </div>
 
-      <!-- STUDENT AUTH (LOGIN + CREATE ACCOUNT + FORGOT DOB) -->
+      <!-- STUDENT AUTH -->
       <div id="studentAuthSection" class="glass-card hidden">
         <h2>Student Portal</h2>
         <div class="sub-tabs">
@@ -646,7 +639,7 @@
         </div>
 
         <div id="studentForgotForm" class="hidden">
-          <p style="font-size:0.86rem;">Reset your Student Date of Birth (DD-MM-YYYY) using your Roll Number.</p>
+          <p style="font-size:0.86rem;">Reset Student Date of Birth (DD-MM-YYYY) using Roll Number.</p>
           <select id="stuForgotRoll" class="roll-select"></select>
           <input id="stuForgotNewDob" placeholder="New Date of Birth (DD-MM-YYYY)" />
           <button class="action-btn" onclick="resetStudentDob()">Update Date of Birth</button>
@@ -673,7 +666,7 @@
         <p id="studentAuthMsg" class="err"></p>
       </div>
 
-      <!-- PARENT AUTH (LOGIN + CREATE ACCOUNT + FORGOT PASSWORD) -->
+      <!-- PARENT AUTH -->
       <div id="parentAuthSection" class="glass-card hidden">
         <h2>Parent Portal</h2>
         <div class="sub-tabs">
@@ -689,7 +682,7 @@
         </div>
 
         <div id="parentForgotForm" class="hidden">
-          <p style="font-size:0.86rem;">Select your child's Roll Number to set a new Parent Portal password.</p>
+          <p style="font-size:0.86rem;">Select child's Roll Number to set a new Parent Portal password.</p>
           <select id="parentForgotRoll" class="roll-select"></select>
           <input id="parentForgotNewPass" type="password" placeholder="New Password (min 4 characters)" />
           <button class="action-btn" onclick="resetParentPassword()">Reset Password</button>
@@ -707,7 +700,7 @@
         <p id="parentAuthMsg" class="err"></p>
       </div>
 
-      <!-- USTAD & SUPER ADMIN AUTH (LOGIN + CREATE ACCOUNT + FORGOT PASSWORD) -->
+      <!-- USTAD & SUPER ADMIN AUTH -->
       <div id="ustadAuthSection" class="glass-card hidden">
         <h2>Ustad / Super Admin Portal</h2>
         <div class="sub-tabs">
@@ -716,15 +709,15 @@
         </div>
 
         <div id="ustadLoginForm">
-          <input id="ustadLoginPhone" placeholder="Phone Number or Super Admin Email (cornichesuffacampus@gmail.com)" />
+          <input id="ustadLoginPhone" placeholder="Phone Number or Email" />
           <input id="ustadLoginPass" type="password" placeholder="Password" />
           <button class="action-btn" onclick="loginUstad()">Login</button>
           <button type="button" class="link-text-btn" onclick="switchAuthMode('ustad', 'forgot')">Forgot Password?</button>
         </div>
 
         <div id="ustadForgotForm" class="hidden">
-          <p style="font-size:0.86rem;">Enter your registered Phone Number or Super Admin Email to set a new password.</p>
-          <input id="ustadForgotIdentifier" placeholder="Registered Phone Number or Super Admin Email" />
+          <p style="font-size:0.86rem;">Enter registered Phone Number or Email to set a new password.</p>
+          <input id="ustadForgotIdentifier" placeholder="Registered Phone Number or Email" />
           <input id="ustadForgotNewPass" type="password" placeholder="New Password (min 4 characters)" />
           <button class="action-btn" onclick="resetUstadPassword()">Reset Password</button>
           <button type="button" class="link-text-btn" onclick="switchAuthMode('ustad', 'login')">Back to Login</button>
@@ -752,20 +745,12 @@
         <div id="parentDetails"></div>
         <hr style="border:0;border-top:1px solid var(--gold-line);margin:18px 0;" />
         <h3>Fee / Donation</h3>
-        <div class="qr-box">
-          <img class="donation-qr-preview" src="Madin_Daru_Suffa_Transparent_Logo.png" alt="Donation QR Code" />
-          <p style="font-size:0.84rem;margin-top:8px;">Scan QR Code to donate / pay fee and enter UTR below.</p>
-        </div>
+        <div id="parentQrContainer" class="qr-box"></div>
         <input id="pPurpose" value="Monthly Fee" placeholder="Purpose" />
         <input id="pAmount" placeholder="Amount (INR)" />
         <input id="pUtr" placeholder="UTR / Reference Number" />
         <button class="action-btn" onclick="submitPayment('Parent')">Submit Payment</button>
         <p id="pPayMsg" class="ok"></p>
-
-        <hr style="border:0;border-top:1px solid var(--gold-line);margin:18px 0;" />
-        <h4>Account Settings</h4>
-        <button type="button" class="logout-wide-btn" onclick="logout()">Logout</button>
-        <button type="button" class="danger-btn" onclick="deleteCurrentAccount()">Delete Parent Account</button>
       </div>
 
       <!-- STUDENT DASHBOARD -->
@@ -792,53 +777,86 @@
           <h4>Gallery</h4>
           <div id="studentGal"></div>
         </div>
-
-        <hr style="border:0;border-top:1px solid var(--gold-line);margin:18px 0;" />
-        <h4>Account Settings</h4>
-        <button type="button" class="logout-wide-btn" onclick="logout()">Logout</button>
-        <button type="button" class="danger-btn" onclick="deleteCurrentAccount()">Delete Student Account</button>
       </div>
 
-      <!-- USTAD & SUPER ADMIN DASHBOARD -->
+      <!-- USTAD SUPER ADMIN DASHBOARD -->
       <div id="ustadDashboard" class="glass-card hidden">
         <div id="ustadProfileHeader"></div>
 
-        <div id="superAdminPanel" class="hidden" style="margin-bottom:22px;padding:18px;border-radius:16px;background:rgba(255,255,255,0.78);border:1px solid var(--gold-border);">
-          <h3>Super Admin — Donation QR Code Manager</h3>
-          <p style="font-size:0.86rem;">Signed in as <strong>cornichesuffacampus@gmail.com</strong>. Update the Donation QR code image URL or upload a QR image file below.</p>
-          <div class="qr-box">
-            <img class="donation-qr-preview" src="Madin_Daru_Suffa_Transparent_Logo.png" alt="Current Donation QR Code" />
-          </div>
-          <input id="qrUrlInput" placeholder="QR Code Image URL (e.g. https://.../qr.png or qr.png)" />
-          <input id="qrFileInput" type="file" accept="image/*" onchange="handleQrFileSelect(event)" />
-          <button class="action-btn" onclick="saveDonationQr()">Save Donation QR Code</button>
-          <p id="qrAdminMsg" class="ok"></p>
-          <hr style="border:0;border-top:1px solid var(--gold-line);margin:18px 0;" />
+        <!-- BOX 1: TOTAL STUDENTS LIST + ADD NEW STUDENT (ROLL NO MDS01 - MDS52) -->
+        <div class="admin-box">
+          <h3>1. Total Students List & Add Student (MDS01 - MDS52)</h3>
+          <div id="totalStudentsList"></div>
+
+          <hr style="border:0;border-top:1px solid var(--gold-line);margin:14px 0;" />
+          <h4>Add / Assign Student with Roll Number (MDS01 - MDS52)</h4>
+          <input id="admStuName" placeholder="Student Full Name" />
+          <select id="admStuRoll" class="roll-select"></select>
+          <input id="admStuDob" placeholder="Date of Birth (DD-MM-YYYY)" />
+          <input id="admStuPhone" placeholder="Student Phone Number" />
+          <input id="admStuGuardian" placeholder="Guardian Name & Phone" />
+          <input id="admStuAddress" placeholder="Home Address" />
+          <span class="field-label">Student Photo (Upload or URL)</span>
+          <input id="admStuPhotoFile" type="file" accept="image/*" onchange="handlePhotoUpload(event, 'adminStudent')" />
+          <input id="admStuPhotoUrl" placeholder="Or paste Student Photo URL (optional)" />
+          <button class="action-btn" onclick="adminAddOrUpdateStudent()">Add / Save Student (MDS01 - MDS52)</button>
+          <p id="admStuMsg" class="ok"></p>
         </div>
 
-        <h3>Add or Edit Subject Mark & Reply</h3>
-        <p style="font-size:0.86rem;">Select a Roll Number (MDS01–MDS52) to load existing subjects. Click any subject chip to edit its mark, or type a new subject name to add it.</p>
+        <!-- BOX 2: EXAMS & EXAM MARKS WITH SEMESTER -->
+        <div class="admin-box">
+          <h3>2. Exams & Exam Marks (With Semester)</h3>
+          <p style="font-size:0.86rem;">Select Roll Number (MDS01–MDS52), Semester, Exam & Subject, then enter Mark (0–100).</p>
 
-        <select id="uRoll" class="roll-select" onchange="loadStudentSubjectsForUstad()"></select>
-        <div id="ustadExistingSubjects" class="subject-chip-list"></div>
+          <select id="uRoll" class="roll-select" onchange="loadStudentSubjectsForUstad()"></select>
+          <select id="uSemester">
+            <option value="">Select Semester</option>
+            <option value="Semester 1">Semester 1</option>
+            <option value="Semester 2">Semester 2</option>
+            <option value="Semester 3">Semester 3</option>
+            <option value="Semester 4">Semester 4</option>
+            <option value="Semester 5">Semester 5</option>
+            <option value="Semester 6">Semester 6</option>
+            <option value="Semester 7">Semester 7</option>
+            <option value="Semester 8">Semester 8</option>
+          </select>
+          <input id="uExamName" placeholder="Exam Name (e.g. Midterm, Final Exam)" />
+          <div id="ustadExistingSubjects" class="subject-chip-list"></div>
 
-        <input id="uSubject" placeholder="Subject Name (Add new or edit existing)" />
-        <input id="uMark" placeholder="Mark (0 - 100)" />
-        <input id="uReply" placeholder="Reply to Parent / Student" />
-        <button class="action-btn" onclick="saveMarkReply()">Save / Update Subject Mark & Reply</button>
-        <p id="uMsg" class="ok"></p>
+          <input id="uSubject" placeholder="Subject Name (Add new or edit existing)" />
+          <input id="uMark" placeholder="Mark (0 - 100)" />
+          <input id="uReply" placeholder="Reply to Parent / Student" />
+          <button class="action-btn" onclick="saveMarkReply()">Save / Update Exam Mark & Reply</button>
+          <p id="uMsg" class="ok"></p>
+        </div>
 
-        <hr style="border:0;border-top:1px solid var(--gold-line);margin:18px 0;" />
-        <h3>Payments</h3>
-        <div id="ustadPayments"></div>
+        <!-- BOX 3: PAYMENT QR CODE (ADD ONLY) & PAYMENTS CONTROL -->
+        <div class="admin-box">
+          <h3>3. Add Payment QR Code & Control Payments</h3>
+          <p style="font-size:0.86rem;">Add a QR Code image file or QR Code image URL below.</p>
+          <div id="adminQrPreviewContainer"></div>
+          <input id="qrUrlInput" placeholder="Paste QR Code Image URL" />
+          <input id="qrFileInput" type="file" accept="image/*" onchange="handleQrFileSelect(event)" />
+          <button class="action-btn" onclick="saveDonationQr()">Add QR Code</button>
+          <p id="qrAdminMsg" class="ok"></p>
 
-        <hr style="border:0;border-top:1px solid var(--gold-line);margin:18px 0;" />
-        <h4>Account Settings</h4>
-        <button type="button" class="logout-wide-btn" onclick="logout()">Logout</button>
-        <button type="button" class="danger-btn" onclick="deleteCurrentAccount()">Delete Account</button>
+          <hr style="border:0;border-top:1px solid var(--gold-line);margin:16px 0;" />
+          <h4>Payments Control</h4>
+          <div id="ustadPayments"></div>
+        </div>
+
+        <!-- BOX 4: ADD NOTIFICATIONS -->
+        <div class="admin-box">
+          <h3>4. Add Notifications</h3>
+          <input id="notifTitle" placeholder="Notification Title" />
+          <input id="notifBody" placeholder="Notification Message / Details" />
+          <button class="action-btn" onclick="addNotification()">Add Notification</button>
+          <p id="notifMsg" class="ok"></p>
+          <div id="ustadNotifsList" style="margin-top:10px;"></div>
+        </div>
       </div>
 
-      <!-- GUEST SECTION (ABOUT + APP LINKS IN ABOUT + DONATION QR + ENQUIRY) -->
+      <!-- GUEST SECTION -->
       <div id="guestDashboard" class="glass-card hidden">
         <div class="glass-card" style="padding:18px;margin-bottom:18px;background:rgba(255,255,255,0.78);">
           <h3>About Ma’din Daru Suffa</h3>
@@ -851,10 +869,7 @@
         </div>
 
         <h3>Guest Donation</h3>
-        <div class="qr-box">
-          <img class="donation-qr-preview" src="Madin_Daru_Suffa_Transparent_Logo.png" alt="Institution Donation QR Code" />
-          <p style="font-size:0.84rem;margin-top:8px;">Scan the QR code to donate to Ma’din Daru Suffa and enter your payment details below.</p>
-        </div>
+        <div id="guestQrContainer" class="qr-box"></div>
         <input id="gName" placeholder="Your Name" />
         <input id="gPurpose" value="Donation" placeholder="Purpose" />
         <input id="gAmount" placeholder="Amount (INR)" />
@@ -873,13 +888,11 @@
   <script>
     const SUPABASE_URL = "https://yvnmfbmadykxfcnubhyn.supabase.co";
     const ANON_KEY = "sb_publishable_bCdLYPNE0fp9CSq_XxOA2A_tRWf9xyr";
-    const SUPER_ADMIN_EMAIL = "cornichesuffacampus@gmail.com";
     const QR_STORAGE_KEY = "mds_donation_qr_image";
     const PARENT_ACCOUNTS_KEY = "mds_parent_accounts_v1";
     const PROFILE_EXTRA_KEY = "mds_profile_extra_v1";
     const ACTIVE_SESSION_KEY = "mds_locked_session_v1";
 
-    // Update these links with your official Instagram, Facebook, and WhatsApp URLs
     const APP_LINKS = {
       instagram: "https://www.instagram.com/",
       facebook: "https://www.facebook.com/",
@@ -888,10 +901,10 @@
 
     let currentRole = null;
     let activeUser = null;
-    let isSuperAdmin = false;
     let navTimer = null;
     let pendingQrDataUrl = null;
     let uploadedStudentPhoto = null;
+    let uploadedAdminStudentPhoto = null;
     let uploadedUstadPhoto = null;
 
     document.getElementById("linkInstagram").href = APP_LINKS.instagram;
@@ -922,15 +935,13 @@
       localStorage.setItem(key, JSON.stringify(mapObj));
     }
 
-    function saveLockedSession(role, userObj, superFlag) {
+    function saveLockedSession(role, userObj) {
       currentRole = role;
       activeUser = userObj;
-      isSuperAdmin = !!superFlag;
       try {
         localStorage.setItem(ACTIVE_SESSION_KEY, JSON.stringify({
           role: currentRole,
-          user: activeUser,
-          isSuperAdmin: isSuperAdmin
+          user: activeUser
         }));
       } catch (e) {}
     }
@@ -943,7 +954,6 @@
         if (!parsed || !parsed.role || !parsed.user) return false;
         currentRole = parsed.role;
         activeUser = parsed.user;
-        isSuperAdmin = !!parsed.isSuperAdmin;
         return true;
       } catch (e) {
         return false;
@@ -952,25 +962,35 @@
 
     function getDonationQrSrc() {
       const saved = localStorage.getItem(QR_STORAGE_KEY);
-      return saved && saved.trim() ? saved.trim() : "Madin_Daru_Suffa_Transparent_Logo.png";
+      return saved && saved.trim() ? saved.trim() : "";
     }
 
-    function applyDonationQrToPage() {
+    function renderQrContainers() {
       const src = getDonationQrSrc();
-      document.querySelectorAll("img.donation-qr-preview").forEach(img => {
-        img.src = src;
-        img.onerror = function () {
-          this.src = "Madin_Daru_Suffa_Transparent_Logo.png";
-        };
-      });
+      const parentBox = document.getElementById("parentQrContainer");
+      const guestBox = document.getElementById("guestQrContainer");
+      const adminBox = document.getElementById("adminQrPreviewContainer");
+
+      const htmlWithQr = src
+        ? `<img src="${src}" alt="Payment QR Code" /><p style="font-size:0.84rem;margin-top:8px;">Scan QR Code to pay / donate and enter UTR below.</p>`
+        : `<p style="font-size:0.84rem;">No QR Code added yet.</p>`;
+
+      if (parentBox) parentBox.innerHTML = htmlWithQr;
+      if (guestBox) guestBox.innerHTML = htmlWithQr;
+      if (adminBox) {
+        adminBox.innerHTML = src
+          ? `<img src="${src}" alt="Added Payment QR Code" />`
+          : `<p style="font-size:0.84rem;">No QR Code added yet.</p>`;
+      }
+
       const urlInput = document.getElementById("qrUrlInput");
-      if (urlInput && !src.startsWith("data:")) {
+      if (urlInput && src && !src.startsWith("data:")) {
         urlInput.value = src;
       }
     }
 
     populateRollDropdowns();
-    applyDonationQrToPage();
+    renderQrContainers();
 
     function apiHeaders() {
       return {
@@ -998,11 +1018,19 @@
       reader.onload = function (e) {
         if (target === "student") {
           uploadedStudentPhoto = e.target.result;
+        } else if (target === "adminStudent") {
+          uploadedAdminStudentPhoto = e.target.result;
         } else if (target === "ustad") {
           uploadedUstadPhoto = e.target.result;
         }
       };
       reader.readAsDataURL(file);
+    }
+
+    function updateTopSessionButtons() {
+      const isLoggedIn = !!(activeUser && currentRole);
+      document.getElementById("logoutBtn").classList.toggle("hidden", !isLoggedIn);
+      document.getElementById("deleteAccountTopBtn").classList.toggle("hidden", !isLoggedIn);
     }
 
     async function openLockedDashboardDirectly() {
@@ -1032,7 +1060,7 @@
       bgEl.classList.remove("inner-mode");
       innerEl.classList.add("hidden", "entering");
       frontEl.classList.remove("hidden", "leaving");
-      document.getElementById("logoutBtn").classList.add("hidden");
+      updateTopSessionButtons();
     }
 
     function showInnerSection(sectionId) {
@@ -1059,18 +1087,12 @@
         document.getElementById(id).classList.toggle("hidden", id !== sectionId);
       });
 
-      if (sectionId === "parentDashboard" || sectionId === "guestDashboard") {
-        applyDonationQrToPage();
-      }
-      if (sectionId === "ustadDashboard") {
-        document.getElementById("superAdminPanel").classList.toggle("hidden", !isSuperAdmin);
-        applyDonationQrToPage();
-      }
+      renderQrContainers();
+      updateTopSessionButtons();
 
       requestAnimationFrame(() => {
         innerEl.classList.remove("entering");
       });
-      document.getElementById("logoutBtn").classList.toggle("hidden", !activeUser);
     }
 
     function navigateSmoothly(targetSectionId) {
@@ -1099,9 +1121,9 @@
       localStorage.removeItem(ACTIVE_SESSION_KEY);
       activeUser = null;
       currentRole = null;
-      isSuperAdmin = false;
       pendingQrDataUrl = null;
       uploadedStudentPhoto = null;
+      uploadedAdminStudentPhoto = null;
       uploadedUstadPhoto = null;
       clearMessages();
       showFrontPage();
@@ -1110,7 +1132,7 @@
     async function deleteCurrentAccount() {
       if (!activeUser || !currentRole) return;
       const confirmed = window.confirm(
-        "Are you sure you want to permanently delete this account? Once deleted, you will be returned to the home screen."
+        "Are you sure you want to permanently delete this account?"
       );
       if (!confirmed) return;
 
@@ -1130,9 +1152,7 @@
           delete parentMap[roll];
           setLocalMap(PARENT_ACCOUNTS_KEY, parentMap);
         } else if (currentRole === "ustad") {
-          if (isSuperAdmin) {
-            localStorage.removeItem(`mds_super_admin_pass_${SUPER_ADMIN_EMAIL}`);
-          } else if (activeUser.phone_number) {
+          if (activeUser.phone_number) {
             const phone = activeUser.phone_number;
             await fetch(`${SUPABASE_URL}/rest/v1/ustad_admins?phone_number=eq.${encodeURIComponent(phone)}`, {
               method: "DELETE",
@@ -1141,6 +1161,8 @@
             const extraMap = getLocalMap(PROFILE_EXTRA_KEY);
             delete extraMap[`ustad:${phone}`];
             setLocalMap(PROFILE_EXTRA_KEY, extraMap);
+          } else if (activeUser.email) {
+            localStorage.removeItem(`mds_super_admin_pass_${activeUser.email.toLowerCase()}`);
           }
         }
       } catch (e) {}
@@ -1149,7 +1171,7 @@
     }
 
     function clearMessages() {
-      ["studentAuthMsg", "parentAuthMsg", "ustadAuthMsg", "pPayMsg", "uMsg", "gMsg", "qrAdminMsg"].forEach(id => {
+      ["studentAuthMsg", "parentAuthMsg", "ustadAuthMsg", "pPayMsg", "uMsg", "gMsg", "qrAdminMsg", "admStuMsg", "notifMsg"].forEach(id => {
         const el = document.getElementById(id);
         if (el) {
           el.textContent = "";
@@ -1199,7 +1221,6 @@
         return;
       }
       currentRole = role;
-      isSuperAdmin = false;
       if (role === "student") {
         switchAuthMode("student", "login");
         navigateSmoothly("studentAuthSection");
@@ -1315,7 +1336,7 @@
       const newPass = document.getElementById("parentForgotNewPass").value;
 
       if (!isValidRoll(roll)) {
-        setErr("parentAuthMsg", "Please select your child's Roll Number (MDS01 to MDS52).");
+        setErr("parentAuthMsg", "Please select child's Roll Number (MDS01 to MDS52).");
         return;
       }
       if (!newPass || newPass.length < 4) {
@@ -1343,20 +1364,11 @@
       const newPass = document.getElementById("ustadForgotNewPass").value;
 
       if (!identifier) {
-        setErr("ustadAuthMsg", "Please enter your registered Phone Number or Super Admin Email.");
+        setErr("ustadAuthMsg", "Please enter registered Phone Number or Email.");
         return;
       }
       if (!newPass || newPass.length < 4) {
         setErr("ustadAuthMsg", "New password must be at least 4 characters long.");
-        return;
-      }
-
-      if (identifier.toLowerCase() === SUPER_ADMIN_EMAIL) {
-        localStorage.setItem(`mds_super_admin_pass_${SUPER_ADMIN_EMAIL}`, newPass);
-        switchAuthMode("ustad", "login");
-        document.getElementById("ustadLoginPhone").value = SUPER_ADMIN_EMAIL;
-        document.getElementById("ustadLoginPass").value = newPass;
-        setOk("ustadAuthMsg", "Super Admin password reset successfully.");
         return;
       }
 
@@ -1366,17 +1378,14 @@
           { headers: apiHeaders() }
         );
         const rows = await checkRes.json();
-        if (!Array.isArray(rows) || rows.length === 0) {
-          setErr("ustadAuthMsg", "No Ustad account found with this phone number.");
-          return;
+        if (Array.isArray(rows) && rows.length > 0) {
+          await fetch(`${SUPABASE_URL}/rest/v1/ustad_admins?phone_number=eq.${encodeURIComponent(identifier)}`, {
+            method: "PATCH",
+            headers: apiHeaders(),
+            body: JSON.stringify({ password: newPass })
+          });
         }
-
-        await fetch(`${SUPABASE_URL}/rest/v1/ustad_admins?phone_number=eq.${encodeURIComponent(identifier)}`, {
-          method: "PATCH",
-          headers: apiHeaders(),
-          body: JSON.stringify({ password: newPass })
-        });
-
+        localStorage.setItem(`mds_super_admin_pass_${identifier.toLowerCase()}`, newPass);
         switchAuthMode("ustad", "login");
         document.getElementById("ustadLoginPhone").value = identifier;
         document.getElementById("ustadLoginPass").value = newPass;
@@ -1412,7 +1421,7 @@
           return;
         }
         const merged = mergeExtraProfile("student", roll, rows[0]);
-        saveLockedSession("student", merged, false);
+        saveLockedSession("student", merged);
         await renderStudent();
         showInnerSection("studentDashboard");
       } catch (e) {
@@ -1433,7 +1442,7 @@
       const guardian_phone = document.getElementById("stuRegGuardianPhone").value.trim();
       const address = document.getElementById("stuRegAddress").value.trim();
       const photoUrl = document.getElementById("stuRegPhotoUrl").value.trim();
-      const photo = uploadedStudentPhoto || photoUrl || "Madin_Daru_Suffa_Transparent_Logo.png";
+      const photo = uploadedStudentPhoto || photoUrl || "";
 
       if (!full_name) {
         setErr("studentAuthMsg", "Please enter student full name.");
@@ -1486,7 +1495,7 @@
         const userObj = Object.assign({}, base, extraDetails);
         uploadedStudentPhoto = null;
 
-        saveLockedSession("student", userObj, false);
+        saveLockedSession("student", userObj);
         await renderStudent();
         showInnerSection("studentDashboard");
       } catch (e) {
@@ -1533,7 +1542,7 @@
       };
       setLocalMap(PARENT_ACCOUNTS_KEY, parentMap);
 
-      await loginParentWithCredentials(child_roll, password, child_name, parent_name, parent_phone);
+      await loginParentWithCredentials(child_roll, child_name, parent_name, parent_phone);
     }
 
     async function loginParent() {
@@ -1562,14 +1571,13 @@
 
       await loginParentWithCredentials(
         roll,
-        pass,
         savedAccount.child_name,
         savedAccount.parent_name,
         savedAccount.parent_phone
       );
     }
 
-    async function loginParentWithCredentials(roll, pass, childName, parentName, parentPhone) {
+    async function loginParentWithCredentials(roll, childName, parentName, parentPhone) {
       try {
         const res = await fetch(
           `${SUPABASE_URL}/rest/v1/students?roll_number=eq.${encodeURIComponent(roll)}&select=*`,
@@ -1586,7 +1594,7 @@
           parent_phone: parentPhone || studentExtra.guardian_phone || ""
         });
 
-        saveLockedSession("parent", userObj, false);
+        saveLockedSession("parent", userObj);
         renderParent();
         showInnerSection("parentDashboard");
       } catch (e) {
@@ -1598,7 +1606,7 @@
           marks: {},
           ustad_reply: ""
         };
-        saveLockedSession("parent", userObj, false);
+        saveLockedSession("parent", userObj);
         renderParent();
         showInnerSection("parentDashboard");
       }
@@ -1617,43 +1625,30 @@
         return;
       }
 
-      if (identifier.toLowerCase() === SUPER_ADMIN_EMAIL) {
-        const passKey = `mds_super_admin_pass_${SUPER_ADMIN_EMAIL}`;
-        const savedPass = localStorage.getItem(passKey);
-        if (!savedPass) {
-          localStorage.setItem(passKey, pass);
-          const userObj = { name: "Super Admin", email: SUPER_ADMIN_EMAIL, photo: "Madin_Daru_Suffa_Transparent_Logo.png" };
-          saveLockedSession("ustad", userObj, true);
+      try {
+        const url = `${SUPABASE_URL}/rest/v1/ustad_admins?phone_number=eq.${encodeURIComponent(identifier)}&password=eq.${encodeURIComponent(pass)}&select=*`;
+        const res = await fetch(url, { headers: apiHeaders() });
+        const rows = await res.json();
+        if (Array.isArray(rows) && rows.length > 0) {
+          const merged = mergeExtraProfile("ustad", identifier, rows[0]);
+          saveLockedSession("ustad", merged);
           await renderUstad();
           showInnerSection("ustadDashboard");
           return;
         }
-        if (savedPass !== pass) {
-          setErr("ustadAuthMsg", "Incorrect Super Admin password.");
-          return;
-        }
-        const userObj = { name: "Super Admin", email: SUPER_ADMIN_EMAIL, photo: "Madin_Daru_Suffa_Transparent_Logo.png" };
-        saveLockedSession("ustad", userObj, true);
+      } catch (e) {}
+
+      const localPassKey = `mds_super_admin_pass_${identifier.toLowerCase()}`;
+      const savedLocalPass = localStorage.getItem(localPassKey);
+      if (savedLocalPass && savedLocalPass === pass) {
+        const userObj = { name: identifier, phone_number: identifier };
+        saveLockedSession("ustad", userObj);
         await renderUstad();
         showInnerSection("ustadDashboard");
         return;
       }
 
-      try {
-        const url = `${SUPABASE_URL}/rest/v1/ustad_admins?phone_number=eq.${encodeURIComponent(identifier)}&password=eq.${encodeURIComponent(pass)}&select=*`;
-        const res = await fetch(url, { headers: apiHeaders() });
-        const rows = await res.json();
-        if (!Array.isArray(rows) || rows.length === 0) {
-          setErr("ustadAuthMsg", "Incorrect phone number or password.");
-          return;
-        }
-        const merged = mergeExtraProfile("ustad", identifier, rows[0]);
-        saveLockedSession("ustad", merged, false);
-        await renderUstad();
-        showInnerSection("ustadDashboard");
-      } catch (e) {
-        setErr("ustadAuthMsg", "Unable to sign in right now. Please try again.");
-      }
+      setErr("ustadAuthMsg", "Incorrect credentials.");
     }
 
     async function createUstadAccount() {
@@ -1667,7 +1662,7 @@
       const guardian_contact = document.getElementById("ustadRegGuardian").value.trim();
       const address = document.getElementById("ustadRegAddress").value.trim();
       const photoUrl = document.getElementById("ustadRegPhotoUrl").value.trim();
-      const photo = uploadedUstadPhoto || photoUrl || "Madin_Daru_Suffa_Transparent_Logo.png";
+      const photo = uploadedUstadPhoto || photoUrl || "";
       const password = document.getElementById("ustadRegPass").value;
 
       if (!name) {
@@ -1713,7 +1708,7 @@
         const userObj = Object.assign({}, base, extraDetails);
         uploadedUstadPhoto = null;
 
-        saveLockedSession("ustad", userObj, false);
+        saveLockedSession("ustad", userObj);
         await renderUstad();
         showInnerSection("ustadDashboard");
       } catch (e) {
@@ -1727,27 +1722,25 @@
       const reader = new FileReader();
       reader.onload = function (e) {
         pendingQrDataUrl = e.target.result;
-        document.querySelectorAll("#superAdminPanel img.donation-qr-preview").forEach(img => {
-          img.src = pendingQrDataUrl;
-        });
+        document.getElementById("adminQrPreviewContainer").innerHTML =
+          `<img src="${pendingQrDataUrl}" alt="Selected Payment QR Code" />`;
       };
       reader.readAsDataURL(file);
     }
 
     function saveDonationQr() {
-      if (!isSuperAdmin) return;
       const urlVal = document.getElementById("qrUrlInput").value.trim();
       const finalSrc = pendingQrDataUrl || urlVal;
 
       if (!finalSrc) {
-        setErr("qrAdminMsg", "Please enter a QR image URL or choose a QR image file.");
+        setErr("qrAdminMsg", "Please upload a QR image file or enter a QR image URL.");
         return;
       }
 
       localStorage.setItem(QR_STORAGE_KEY, finalSrc);
       pendingQrDataUrl = null;
-      applyDonationQrToPage();
-      setOk("qrAdminMsg", "Donation QR Code updated successfully.");
+      renderQrContainers();
+      setOk("qrAdminMsg", "Payment QR Code added.");
     }
 
     function renderParent() {
@@ -1774,11 +1767,13 @@
         ? entries.map(([k, v]) => `<div class="row"><span><strong>${k}</strong></span><span>${v}/100</span></div>`).join("")
         : `<p>No exam marks recorded yet.</p>`;
 
-      const avatarSrc = s.photo || "Madin_Daru_Suffa_Transparent_Logo.png";
+      const avatarHtml = s.photo
+        ? `<img class="profile-avatar" src="${s.photo}" alt="${s.full_name}" />`
+        : "";
 
       document.getElementById("studentDetails").innerHTML = `
         <div class="profile-header-card">
-          <img class="profile-avatar" src="${avatarSrc}" alt="${s.full_name}" onerror="this.src='Madin_Daru_Suffa_Transparent_Logo.png'" />
+          ${avatarHtml}
           <div>
             <h2 style="margin-bottom:4px;">${s.full_name} (${s.roll_number})</h2>
             ${s.phone ? `<p style="font-size:0.86rem;">Phone: ${s.phone}</p>` : ""}
@@ -1804,23 +1799,108 @@
       document.getElementById("studentGal").innerHTML = buildGalleryCardsHtml(gList);
     }
 
-    async function renderUstad() {
-      const u = activeUser || {};
-      const avatarSrc = u.photo || "Madin_Daru_Suffa_Transparent_Logo.png";
-      document.getElementById("ustadProfileHeader").innerHTML = `
-        <div class="profile-header-card">
-          <img class="profile-avatar" src="${avatarSrc}" alt="${u.name || "Ustad"}" onerror="this.src='Madin_Daru_Suffa_Transparent_Logo.png'" />
-          <div>
-            <h2 style="margin-bottom:4px;">${u.name || "Ustad"}</h2>
-            ${u.phone_number ? `<p style="font-size:0.86rem;">Phone: ${u.phone_number}</p>` : ""}
-            ${u.email ? `<p style="font-size:0.86rem;">Email: ${u.email}</p>` : ""}
-            ${u.subject ? `<p style="font-size:0.86rem;">Subject / Qualification: ${u.subject}</p>` : ""}
-            ${u.guardian_contact ? `<p style="font-size:0.86rem;">Guardian / Emergency Contact: ${u.guardian_contact}</p>` : ""}
-            ${u.address ? `<p style="font-size:0.86rem;">Address: ${u.address}</p>` : ""}
-          </div>
-        </div>
-      `;
+    async function renderTotalStudentsList() {
+      const box = document.getElementById("totalStudentsList");
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/students?select=*&order=roll_number.asc`, {
+          headers: apiHeaders()
+        });
+        const list = await res.json();
+        if (!Array.isArray(list) || list.length === 0) {
+          box.innerHTML = `<p>No students added yet.</p>`;
+          return;
+        }
+        box.innerHTML =
+          `<p><strong>Total Students: ${list.length}</strong></p>` +
+          list.map(st => {
+            const extra = mergeExtraProfile("student", st.roll_number, {});
+            return `
+              <div class="row">
+                <div>
+                  <strong>${st.roll_number}</strong> — ${st.full_name}
+                  <p style="font-size:0.82rem;">DOB: ${st.dob || "-"}${extra.phone ? ` | Phone: ${extra.phone}` : ""}${extra.guardian_name ? ` | Guardian: ${extra.guardian_name}` : ""}</p>
+                </div>
+              </div>
+            `;
+          }).join("");
+      } catch (e) {
+        box.innerHTML = `<p>Unable to load students list.</p>`;
+      }
+    }
 
+    async function adminAddOrUpdateStudent() {
+      const full_name = document.getElementById("admStuName").value.trim();
+      const roll_number = normalizeRoll(document.getElementById("admStuRoll").value);
+      const dob = document.getElementById("admStuDob").value.trim() || "01-01-2012";
+      const phone = document.getElementById("admStuPhone").value.trim();
+      const guardian_name = document.getElementById("admStuGuardian").value.trim();
+      const address = document.getElementById("admStuAddress").value.trim();
+      const photoUrl = document.getElementById("admStuPhotoUrl").value.trim();
+      const photo = uploadedAdminStudentPhoto || photoUrl || "";
+
+      if (!full_name) {
+        setErr("admStuMsg", "Please enter student full name.");
+        return;
+      }
+      if (!isValidRoll(roll_number)) {
+        setErr("admStuMsg", "Please select a Roll Number between MDS01 and MDS52.");
+        return;
+      }
+
+      try {
+        const checkRes = await fetch(
+          `${SUPABASE_URL}/rest/v1/students?roll_number=eq.${encodeURIComponent(roll_number)}&select=*`,
+          { headers: apiHeaders() }
+        );
+        const existing = await checkRes.json();
+
+        if (Array.isArray(existing) && existing.length > 0) {
+          await fetch(`${SUPABASE_URL}/rest/v1/students?roll_number=eq.${encodeURIComponent(roll_number)}`, {
+            method: "PATCH",
+            headers: apiHeaders(),
+            body: JSON.stringify({ full_name, dob })
+          });
+        } else {
+          await fetch(`${SUPABASE_URL}/rest/v1/students`, {
+            method: "POST",
+            headers: apiHeaders(),
+            body: JSON.stringify({
+              full_name,
+              roll_number,
+              dob,
+              marks: {},
+              ustad_reply: ""
+            })
+          });
+        }
+
+        saveExtraProfile("student", roll_number, { phone, guardian_name, address, photo });
+        uploadedAdminStudentPhoto = null;
+        document.getElementById("admStuName").value = "";
+        document.getElementById("admStuPhone").value = "";
+        document.getElementById("admStuGuardian").value = "";
+        document.getElementById("admStuAddress").value = "";
+        document.getElementById("admStuPhotoUrl").value = "";
+
+        setOk("admStuMsg", `Saved student ${full_name} under ${roll_number}.`);
+        await renderTotalStudentsList();
+      } catch (e) {
+        setErr("admStuMsg", "Unable to save student right now.");
+      }
+    }
+
+    async function updatePaymentStatus(paymentId, status) {
+      try {
+        await fetch(`${SUPABASE_URL}/rest/v1/payments?id=eq.${encodeURIComponent(paymentId)}`, {
+          method: "PATCH",
+          headers: apiHeaders(),
+          body: JSON.stringify({ status })
+        });
+        await renderUstadPayments();
+      } catch (e) {}
+    }
+
+    async function renderUstadPayments() {
       const res = await fetch(`${SUPABASE_URL}/rest/v1/payments?select=*&order=created_at.desc`, {
         headers: apiHeaders()
       });
@@ -1834,11 +1914,73 @@
         <div class="row">
           <div>
             <div><strong>${p.sender_name}</strong> — INR ${p.amount}</div>
-            <p style="font-size:0.84rem;">${p.purpose} | UTR: ${p.utr_or_ref}</p>
+            <p style="font-size:0.84rem;">${p.purpose} | UTR: ${p.utr_or_ref} | Status: <strong>${p.status}</strong></p>
           </div>
-          <span>${p.status}</span>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="ghost" onclick="updatePaymentStatus('${p.id}', 'Verified')">Verify</button>
+            <button type="button" class="ghost" onclick="updatePaymentStatus('${p.id}', 'Rejected')">Reject</button>
+          </div>
         </div>
       `).join("");
+    }
+
+    async function addNotification() {
+      const title = document.getElementById("notifTitle").value.trim();
+      const body = document.getElementById("notifBody").value.trim();
+      if (!title || !body) {
+        setErr("notifMsg", "Please enter both notification title and message.");
+        return;
+      }
+      try {
+        await fetch(`${SUPABASE_URL}/rest/v1/notifications`, {
+          method: "POST",
+          headers: apiHeaders(),
+          body: JSON.stringify({ title, body })
+        });
+        document.getElementById("notifTitle").value = "";
+        document.getElementById("notifBody").value = "";
+        setOk("notifMsg", "Notification added.");
+        await renderUstadNotifications();
+      } catch (e) {
+        setErr("notifMsg", "Unable to add notification right now.");
+      }
+    }
+
+    async function renderUstadNotifications() {
+      const box = document.getElementById("ustadNotifsList");
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/notifications?select=*`, { headers: apiHeaders() });
+        const list = await res.json();
+        box.innerHTML = Array.isArray(list) && list.length
+          ? list.map(n => `<div class="row"><span><strong>${n.title}</strong>: ${n.body}</span></div>`).join("")
+          : `<p>No notifications yet.</p>`;
+      } catch (e) {
+        box.innerHTML = "";
+      }
+    }
+
+    async function renderUstad() {
+      const u = activeUser || {};
+      const avatarHtml = u.photo
+        ? `<img class="profile-avatar" src="${u.photo}" alt="${u.name || "Ustad"}" />`
+        : "";
+      document.getElementById("ustadProfileHeader").innerHTML = `
+        <div class="profile-header-card">
+          ${avatarHtml}
+          <div>
+            <h2 style="margin-bottom:4px;">${u.name || "Ustad (Super Admin)"}</h2>
+            ${u.phone_number ? `<p style="font-size:0.86rem;">Phone / ID: ${u.phone_number}</p>` : ""}
+            ${u.subject ? `<p style="font-size:0.86rem;">Subject / Qualification: ${u.subject}</p>` : ""}
+            ${u.guardian_contact ? `<p style="font-size:0.86rem;">Guardian / Emergency Contact: ${u.guardian_contact}</p>` : ""}
+            ${u.address ? `<p style="font-size:0.86rem;">Address: ${u.address}</p>` : ""}
+          </div>
+        </div>
+      `;
+
+      renderQrContainers();
+      await renderTotalStudentsList();
+      await renderUstadPayments();
+      await renderUstadNotifications();
     }
 
     async function loadStudentSubjectsForUstad() {
@@ -1865,7 +2007,7 @@
         const keys = Object.keys(marks);
 
         if (!keys.length) {
-          chipsBox.innerHTML = `<span style="font-size:0.82rem;color:var(--text-secondary);">No subjects added yet for ${roll}. Type any subject name to add.</span>`;
+          chipsBox.innerHTML = `<span style="font-size:0.82rem;color:var(--text-secondary);">No marks added yet for ${roll}.</span>`;
           return;
         }
 
@@ -1888,6 +2030,8 @@
 
     async function saveMarkReply() {
       const roll = normalizeRoll(document.getElementById("uRoll").value);
+      const semester = document.getElementById("uSemester").value.trim();
+      const examName = document.getElementById("uExamName").value.trim();
       const sub = document.getElementById("uSubject").value.trim();
       const mark = Number(document.getElementById("uMark").value);
       const reply = document.getElementById("uReply").value.trim();
@@ -1901,6 +2045,12 @@
         return;
       }
 
+      const labelParts = [];
+      if (semester) labelParts.push(semester);
+      if (examName) labelParts.push(examName);
+      labelParts.push(sub);
+      const fullKey = labelParts.join(" — ");
+
       const getRes = await fetch(
         `${SUPABASE_URL}/rest/v1/students?roll_number=eq.${encodeURIComponent(roll)}&select=*`,
         { headers: apiHeaders() }
@@ -1911,7 +2061,7 @@
         return;
       }
 
-      const marks = Object.assign({}, rows[0].marks || {}, { [sub]: mark });
+      const marks = Object.assign({}, rows[0].marks || {}, { [fullKey]: mark });
       const ustad_reply = reply ? reply : (rows[0].ustad_reply || "");
 
       await fetch(`${SUPABASE_URL}/rest/v1/students?roll_number=eq.${encodeURIComponent(roll)}`, {
@@ -1921,7 +2071,7 @@
       });
 
       document.getElementById("uReply").value = "";
-      setOk("uMsg", `Saved "${sub}" (${mark}/100) for ${roll}.`);
+      setOk("uMsg", `Saved "${fullKey}" (${mark}/100) for ${roll}.`);
       await loadStudentSubjectsForUstad();
     }
 
@@ -1976,7 +2126,6 @@
       setOk("gMsg", "Enquiry sent successfully.");
     }
 
-    // Automatically open locked session on page load if already logged in
     if (restoreLockedSession()) {
       openLockedDashboardDirectly();
     }

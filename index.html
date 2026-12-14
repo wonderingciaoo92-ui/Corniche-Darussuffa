@@ -357,6 +357,24 @@
       background: linear-gradient(135deg, rgba(226, 184, 66, 0.38), rgba(207, 160, 40, 0.25));
     }
 
+    button.logout-wide-btn {
+      width: 100%;
+      padding: 10px 14px;
+      margin: 8px 0 0;
+      border-radius: 12px;
+      border: 1px solid var(--gold-border);
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--gold-ink);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button.logout-wide-btn:hover {
+      background: var(--gold-hover);
+    }
+
     button.danger-btn {
       width: 100%;
       padding: 10px 14px;
@@ -600,6 +618,7 @@
       <div class="top-actions">
         <button class="ghost" onclick="openPublicGallery()">Gallery</button>
         <button id="homeBtn" class="ghost" onclick="goHome()">Portal Home</button>
+        <button id="logoutBtn" class="ghost hidden" onclick="logout()">Logout</button>
       </div>
     </header>
 
@@ -745,6 +764,7 @@
 
         <hr style="border:0;border-top:1px solid var(--gold-line);margin:18px 0;" />
         <h4>Account Settings</h4>
+        <button type="button" class="logout-wide-btn" onclick="logout()">Logout</button>
         <button type="button" class="danger-btn" onclick="deleteCurrentAccount()">Delete Parent Account</button>
       </div>
 
@@ -775,6 +795,7 @@
 
         <hr style="border:0;border-top:1px solid var(--gold-line);margin:18px 0;" />
         <h4>Account Settings</h4>
+        <button type="button" class="logout-wide-btn" onclick="logout()">Logout</button>
         <button type="button" class="danger-btn" onclick="deleteCurrentAccount()">Delete Student Account</button>
       </div>
 
@@ -813,6 +834,7 @@
 
         <hr style="border:0;border-top:1px solid var(--gold-line);margin:18px 0;" />
         <h4>Account Settings</h4>
+        <button type="button" class="logout-wide-btn" onclick="logout()">Logout</button>
         <button type="button" class="danger-btn" onclick="deleteCurrentAccount()">Delete Account</button>
       </div>
 
@@ -1010,6 +1032,7 @@
       bgEl.classList.remove("inner-mode");
       innerEl.classList.add("hidden", "entering");
       frontEl.classList.remove("hidden", "leaving");
+      document.getElementById("logoutBtn").classList.add("hidden");
     }
 
     function showInnerSection(sectionId) {
@@ -1047,6 +1070,7 @@
       requestAnimationFrame(() => {
         innerEl.classList.remove("entering");
       });
+      document.getElementById("logoutBtn").classList.toggle("hidden", !activeUser);
     }
 
     function navigateSmoothly(targetSectionId) {
@@ -1068,6 +1092,18 @@
         openLockedDashboardDirectly();
         return;
       }
+      showFrontPage();
+    }
+
+    function logout() {
+      localStorage.removeItem(ACTIVE_SESSION_KEY);
+      activeUser = null;
+      currentRole = null;
+      isSuperAdmin = false;
+      pendingQrDataUrl = null;
+      uploadedStudentPhoto = null;
+      uploadedUstadPhoto = null;
+      clearMessages();
       showFrontPage();
     }
 
@@ -1109,15 +1145,7 @@
         }
       } catch (e) {}
 
-      localStorage.removeItem(ACTIVE_SESSION_KEY);
-      activeUser = null;
-      currentRole = null;
-      isSuperAdmin = false;
-      pendingQrDataUrl = null;
-      uploadedStudentPhoto = null;
-      uploadedUstadPhoto = null;
-      clearMessages();
-      showFrontPage();
+      logout();
     }
 
     function clearMessages() {

@@ -8,8 +8,8 @@
     :root {
       --bg-ivory: #f8f5ec;
       --bg-white: #fcfbf7;
-      --glass-card: rgba(255, 255, 255, 0.82);
-      --glass-tile: rgba(255, 255, 255, 0.78);
+      --glass-card: rgba(255, 255, 255, 0.84);
+      --glass-tile: rgba(255, 255, 255, 0.82);
       --gold-line: rgba(196, 150, 32, 0.34);
       --gold-border: #cfa028;
       --gold-ink: #8a6206;
@@ -25,12 +25,10 @@
       box-sizing: border-box;
     }
 
-    html {
-      font-size: 16px;
-    }
-
-    body {
+    html, body {
       margin: 0;
+      padding: 0;
+      width: 100%;
       min-height: 100vh;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", sans-serif;
       font-weight: 400;
@@ -40,53 +38,54 @@
       overflow-x: hidden;
     }
 
-    /* SPLIT HERO FRONT PAGE */
+    /* SPLIT HERO FRONT PAGE MATCHING REFERENCE */
     .hero-split {
       display: flex;
       align-items: stretch;
-      min-height: 100vh;
       width: 100%;
+      min-height: 100vh;
       position: relative;
       background: linear-gradient(180deg, var(--bg-white), var(--bg-ivory));
     }
 
     .left-visual {
-      flex: 0 0 44%;
-      width: 44%;
-      min-height: 100vh;
       position: relative;
+      flex: 0 0 44.5%;
+      width: 44.5%;
+      min-height: 100vh;
       overflow: hidden;
       background: var(--bg-ivory);
-      display: flex;
     }
 
     .left-visual img {
-      width: 100%;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 118%;
       height: 100%;
+      max-width: none;
       object-fit: cover;
-      object-position: 12% center;
-      transform: scale(1.18);
-      transform-origin: 12% center;
+      object-position: 10% center;
       display: block;
-      transition: transform 0.12s ease-out;
     }
 
     .right-portal {
-      flex: 1 1 auto;
+      position: relative;
+      flex: 1 1 55.5%;
       min-width: 0;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       align-items: center;
-      padding: 2.25rem 2rem 1.5rem;
+      padding: 2.2rem 2.5rem 1.4rem;
       background:
-        radial-gradient(circle at 85% 12%, rgba(212, 168, 46, 0.11), transparent 42%),
+        radial-gradient(circle at 85% 12%, rgba(212, 168, 46, 0.1), transparent 44%),
         linear-gradient(180deg, var(--bg-white), var(--bg-ivory));
     }
 
     .portal-center {
       width: 100%;
-      max-width: 35rem;
+      max-width: 36rem;
       text-align: center;
       margin: auto 0;
     }
@@ -95,12 +94,12 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      margin-bottom: 0.9rem;
+      margin-bottom: 0.85rem;
     }
 
     .logo-img {
-      max-width: 12.5rem;
-      max-height: 7.8rem;
+      max-width: 11.5rem;
+      max-height: 7.4rem;
       width: auto;
       height: auto;
       object-fit: contain;
@@ -108,40 +107,41 @@
     }
 
     .welcome-line {
-      font-size: 1.35rem;
+      font-size: 1.38rem;
       font-weight: 400;
       color: var(--text-primary);
-      margin: 0.5rem 0 0.25rem;
+      margin: 0.45rem 0 0.2rem;
     }
 
     .main-institute-name {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(1.9rem, 3vw, 2.8rem);
+      font-size: clamp(2rem, 3.1vw, 2.95rem);
       font-weight: 700;
       color: var(--text-primary);
-      margin: 0 0 0.6rem;
+      margin: 0 0 0.55rem;
       letter-spacing: -0.01em;
+      line-height: 1.15;
     }
 
     .campus-tagline {
-      font-size: 0.96rem;
+      font-size: 0.98rem;
       color: var(--text-secondary);
-      margin: 0 0 1.65rem;
+      margin: 0 0 1.75rem;
     }
 
     .select-label {
       font-size: 0.75rem;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--text-secondary);
-      margin-bottom: 1rem;
+      margin-bottom: 1.05rem;
     }
 
     .portal-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1rem;
-      max-width: 32.5rem;
+      gap: 1.05rem;
+      max-width: 33.5rem;
       margin: 0 auto;
     }
 
@@ -149,15 +149,15 @@
       background: var(--glass-tile);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(196, 150, 32, 0.28);
+      border: 1px solid rgba(196, 150, 32, 0.24);
       border-radius: 1rem;
-      padding: 1.6rem 1.1rem;
+      padding: 1.7rem 1.15rem;
       font-family: inherit;
       font-size: 1.05rem;
       font-weight: 600;
       color: var(--text-primary);
       cursor: pointer;
-      box-shadow: 0 6px 20px rgba(138, 98, 6, 0.06);
+      box-shadow: 0 6px 20px rgba(138, 98, 6, 0.05);
       transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
     }
 
@@ -170,11 +170,11 @@
 
     .portal-footer {
       font-size: 0.72rem;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--text-secondary);
       text-align: center;
-      margin-top: 1.25rem;
+      margin-top: 1.35rem;
     }
 
     /* INNER WORKSPACE / DASHBOARDS */
@@ -184,7 +184,7 @@
       z-index: 10;
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      background: rgba(255, 255, 255, 0.86);
+      background: rgba(255, 255, 255, 0.88);
       border-bottom: 1px solid var(--gold-line);
       padding: 14px 22px;
       display: flex;
@@ -343,9 +343,15 @@
         min-height: 16rem;
         height: 16rem;
       }
+      .left-visual img {
+        width: 100%;
+        height: 100%;
+        object-position: left center;
+      }
       .right-portal {
         flex: none;
         width: 100%;
+        padding: 1.75rem 1.25rem 1.25rem;
       }
       .portal-grid {
         grid-template-columns: 1fr;
@@ -500,35 +506,6 @@
     let currentRole = null;
     let activeUser = null;
 
-    function syncHeroZoom() {
-      const leftEl = document.getElementById("leftVisual");
-      const imgEl = document.getElementById("campusBgImg");
-      if (!leftEl || !imgEl) return;
-
-      if (window.innerWidth <= 860) {
-        leftEl.style.flex = "none";
-        leftEl.style.width = "100%";
-        imgEl.style.transform = "scale(1.14)";
-        return;
-      }
-
-      const ratio = window.devicePixelRatio || 1;
-      const zoomFactor = Math.max(0.5, Math.min(1.8, ratio));
-      const panePercent = Math.max(36, Math.min(50, 44 / Math.pow(zoomFactor, 0.25)));
-      const imgScale = (1.18 * Math.pow(zoomFactor, 0.22)).toFixed(3);
-
-      leftEl.style.flex = `0 0 ${panePercent.toFixed(2)}%`;
-      leftEl.style.width = `${panePercent.toFixed(2)}%`;
-      imgEl.style.transform = `scale(${imgScale})`;
-    }
-
-    window.addEventListener("resize", syncHeroZoom);
-    if (window.visualViewport) {
-      window.visualViewport.addEventListener("resize", syncHeroZoom);
-    }
-    document.addEventListener("DOMContentLoaded", syncHeroZoom);
-    syncHeroZoom();
-
     function apiHeaders() {
       return {
         "apikey": ANON_KEY,
@@ -552,7 +529,6 @@
       document.getElementById("frontPage").classList.remove("hidden");
       document.getElementById("innerWorkspace").classList.add("hidden");
       document.getElementById("logoutBtn").classList.toggle("hidden", !activeUser);
-      syncHeroZoom();
     }
 
     function showInnerSection(sectionId) {

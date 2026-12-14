@@ -402,6 +402,19 @@
       gap: 10px;
     }
 
+    .phone-cc-row {
+      display: grid;
+      grid-template-columns: 128px 1fr;
+      gap: 8px;
+      align-items: center;
+      margin: 6px 0;
+    }
+
+    .phone-cc-row select,
+    .phone-cc-row input {
+      margin: 0;
+    }
+
     h2, h3, h4 {
       margin: 0 0 12px;
       font-weight: 600;
@@ -693,7 +706,7 @@
         padding: 24px 18px 18px;
         border-radius: 20px;
       }
-      .portal-grid, .home-quick-actions, .admin-nav-grid, .inline-two-col, .dob-picker-row {
+      .portal-grid, .home-quick-actions, .admin-nav-grid, .inline-two-col, .dob-picker-row, .phone-cc-row {
         grid-template-columns: 1fr;
       }
     }
@@ -852,11 +865,19 @@
             <input id="stuRegDob" placeholder="DD-MM-YYYY" />
             <input type="date" onchange="applyCalendarToDob('stuRegDob', this.value)" />
           </div>
-          <input id="stuRegPhone" placeholder="Student Phone Number" />
+
+          <span class="field-label">Student Phone Number (with Country Code)</span>
+          <div class="phone-cc-row">
+            <select id="stuRegCc" aria-label="Student Country Code"></select>
+            <input id="stuRegPhone" placeholder="Phone Number" />
+          </div>
 
           <span class="field-label">Guardian Details</span>
           <input id="stuRegGuardianName" placeholder="Guardian Name & Relation (e.g. Father / Mother)" />
-          <input id="stuRegGuardianPhone" placeholder="Guardian Phone Number" />
+          <div class="phone-cc-row">
+            <select id="stuRegGuardianCc" aria-label="Guardian Country Code"></select>
+            <input id="stuRegGuardianPhone" placeholder="Guardian Phone Number" />
+          </div>
           <input id="stuRegAddress" placeholder="Home Address" />
 
           <span class="field-label">Student Picture (Upload File or Image URL)</span>
@@ -895,7 +916,11 @@
             <input type="date" onchange="applyCalendarToDob('parentChildDob', this.value)" />
           </div>
           <input id="parentRegName" placeholder="Parent Name (Optional)" />
-          <input id="parentRegPhone" placeholder="Parent Phone Number (Optional)" />
+          <span class="field-label">Parent Phone Number (Optional — with Country Code)</span>
+          <div class="phone-cc-row">
+            <select id="parentRegCc" aria-label="Parent Country Code"></select>
+            <input id="parentRegPhone" placeholder="Parent Phone Number (Optional)" />
+          </div>
           <button type="button" class="action-btn" onclick="createParentAccount()">Create Parent Account</button>
         </div>
         <p id="parentAuthMsg" class="err"></p>
@@ -910,7 +935,11 @@
         </div>
 
         <div id="ustadLoginForm">
-          <input id="ustadLoginPhone" placeholder="Phone Number" />
+          <span class="field-label">Phone Number (Country Code + Number)</span>
+          <div class="phone-cc-row">
+            <select id="ustadLoginCc" aria-label="Ustad Login Country Code"></select>
+            <input id="ustadLoginPhone" placeholder="Phone Number" />
+          </div>
           <div class="password-wrap">
             <input id="ustadLoginPass" type="password" placeholder="Password" />
             <button type="button" class="eye-toggle-btn" title="Show / Hide Password" onclick="togglePasswordVisibility('ustadLoginPass', this)">👁</button>
@@ -920,7 +949,11 @@
 
         <div id="ustadSignupForm" class="hidden">
           <input id="ustadRegName" placeholder="Ustad Full Name" />
-          <input id="ustadRegPhone" placeholder="Phone Number" />
+          <span class="field-label">Phone Number (Country Code + Number)</span>
+          <div class="phone-cc-row">
+            <select id="ustadRegCc" aria-label="Ustad Signup Country Code"></select>
+            <input id="ustadRegPhone" placeholder="Phone Number" />
+          </div>
           <input id="ustadRegSubject" placeholder="Qualification / Teaching Subject" />
           <input id="ustadRegGuardian" placeholder="Emergency / Guardian Contact Details" />
           <input id="ustadRegAddress" placeholder="Address" />
@@ -1015,7 +1048,11 @@
             <input id="admStuDob" placeholder="DD-MM-YYYY" />
             <input type="date" onchange="applyCalendarToDob('admStuDob', this.value)" />
           </div>
-          <input id="admStuPhone" placeholder="Student Phone Number" />
+          <span class="field-label">Student Phone Number (with Country Code)</span>
+          <div class="phone-cc-row">
+            <select id="admStuCc" aria-label="Admin Add Student Country Code"></select>
+            <input id="admStuPhone" placeholder="Student Phone Number" />
+          </div>
           <input id="admStuGuardian" placeholder="Guardian Name & Phone" />
           <input id="admStuAddress" placeholder="Home Address" />
           <span class="field-label">Student Photo (Upload or URL)</span>
@@ -1095,11 +1132,24 @@
   <script>
     const SUPABASE_URL = "https://yvnmfbmadykxfcnubhyn.supabase.co";
     const ANON_KEY = "sb_publishable_bCdLYPNE0fp9CSq_XxOA2A_tRWf9xyr";
-    const QR_UPI_STORAGE_KEY = "mds_qr_upi_target_v3";
-    const ACTIVE_SESSION_KEY = "mds_locked_session_v3";
-    const SUBJECT_TOTALS_KEY = "mds_subject_total_marks_v3";
+    const QR_UPI_STORAGE_KEY = "mds_qr_upi_target_v4";
+    const ACTIVE_SESSION_KEY = "mds_locked_session_v4";
+    const SUBJECT_TOTALS_KEY = "mds_subject_total_marks_v4";
     const ABOUT_STORAGE_KEY = "mds_about_text_v1";
     const DEFAULT_ABOUT_TEXT = "Ma’din Daru Suffa (Corniche Campus, Kadalundi) is an Islamic Daawa Campus dedicated to nurturing Huffaz with sound Quranic memorization, Islamic scholarship, and modern moral values.";
+
+    const COUNTRY_CODES = [
+      { code: "+91", label: "🇮🇳 +91 (India)" },
+      { code: "+971", label: "🇦🇪 +971 (UAE)" },
+      { code: "+966", label: "🇸🇦 +966 (Saudi Arabia)" },
+      { code: "+974", label: "🇶🇦 +974 (Qatar)" },
+      { code: "+968", label: "🇴🇲 +968 (Oman)" },
+      { code: "+973", label: "🇧🇭 +973 (Bahrain)" },
+      { code: "+965", label: "🇰🇼 +965 (Kuwait)" },
+      { code: "+1", label: "🇺🇸 +1 (USA / Canada)" },
+      { code: "+44", label: "🇬🇧 +44 (UK)" },
+      { code: "+60", label: "🇲🇾 +60 (Malaysia)" }
+    ];
 
     let currentRole = null;
     let activeUser = null;
@@ -1114,6 +1164,36 @@
     let cachedGalleryItems = [];
     let currentGalleryFilter = "all";
     let cachedStudentsList = [];
+
+    function populateCountryCodeSelects() {
+      const selectIds = [
+        "ustadLoginCc",
+        "ustadRegCc",
+        "stuRegCc",
+        "stuRegGuardianCc",
+        "parentRegCc",
+        "admStuCc"
+      ];
+      const optionsHtml = COUNTRY_CODES.map(c => `<option value="${c.code}">${c.label}</option>`).join("");
+      selectIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.innerHTML = optionsHtml;
+          el.value = "+91";
+        }
+      });
+    }
+
+    function combinePhoneWithCode(ccSelectId, phoneInputId) {
+      const ccEl = document.getElementById(ccSelectId);
+      const phoneEl = document.getElementById(phoneInputId);
+      const rawPhone = (phoneEl ? phoneEl.value : "").trim();
+      if (!rawPhone) return "";
+      if (rawPhone.startsWith("+")) return rawPhone;
+      const cc = (ccEl ? ccEl.value : "+91").trim();
+      const digitsOnly = rawPhone.replace(/^0+/, "");
+      return `${cc}${digitsOnly}`;
+    }
 
     function apiHeaders() {
       return {
@@ -1264,9 +1344,11 @@
 
     function getQrUpiTarget() {
       const saved = getLocalMap(QR_UPI_STORAGE_KEY);
+      const upiId = (saved.upiId || "wasilmuhammed0@okhdfcbank").trim();
+      const defaultName = upiId.includes("@") ? upiId.split("@")[0] : "Recipient";
       return {
-        upiId: (saved.upiId || "wasilmuhammed0@okhdfcbank").trim(),
-        payeeName: (saved.payeeName || "Madin Daru Suffa").trim()
+        upiId,
+        payeeName: (saved.payeeName && saved.payeeName.trim()) ? saved.payeeName.trim() : defaultName
       };
     }
 
@@ -1292,9 +1374,12 @@
         if (!res.ok) return null;
         const rows = await res.json();
         if (Array.isArray(rows) && rows.length > 0 && rows[0].upi_id) {
+          const cleanUpi = String(rows[0].upi_id).trim();
+          const rawPayee = rows[0].payee_name ? String(rows[0].payee_name).trim() : "";
+          const fallbackName = cleanUpi.includes("@") ? cleanUpi.split("@")[0] : "Recipient";
           const remoteTarget = {
-            upiId: String(rows[0].upi_id).trim(),
-            payeeName: String(rows[0].payee_name || "Madin Daru Suffa").trim()
+            upiId: cleanUpi,
+            payeeName: rawPayee || fallbackName
           };
           setLocalMap(QR_UPI_STORAGE_KEY, remoteTarget);
           return remoteTarget;
@@ -1388,20 +1473,31 @@
           });
         }
 
-        await fetch(`${SUPABASE_URL}/rest/v1/mds_upi_config?id=eq.1`, {
-          method: "PATCH",
+        const upsertRes = await fetch(`${SUPABASE_URL}/rest/v1/mds_upi_config?on_conflict=id`, {
+          method: "POST",
           cache: "no-store",
-          headers: apiHeaders(),
+          headers: Object.assign({}, apiHeaders(), {
+            "Prefer": "resolution=merge-duplicates,return=representation"
+          }),
           body: JSON.stringify({
+            id: 1,
             upi_id: upiId,
             payee_name: payeeName,
             updated_at: new Date().toISOString()
           })
         });
 
-        setLocalMap(QR_UPI_STORAGE_KEY, { upiId, payeeName });
-        renderQrLabels({ upiId, payeeName });
-        setOk("qrUpiMsg", `Updated Payee Name "${payeeName}" and UPI ID "${upiId}" for all devices.`);
+        const savedRows = upsertRes.ok ? await upsertRes.json() : [];
+        const confirmedPayee = (Array.isArray(savedRows) && savedRows[0] && savedRows[0].payee_name)
+          ? String(savedRows[0].payee_name).trim()
+          : payeeName;
+        const confirmedUpi = (Array.isArray(savedRows) && savedRows[0] && savedRows[0].upi_id)
+          ? String(savedRows[0].upi_id).trim()
+          : upiId;
+
+        setLocalMap(QR_UPI_STORAGE_KEY, { upiId: confirmedUpi, payeeName: confirmedPayee });
+        renderQrLabels({ upiId: confirmedUpi, payeeName: confirmedPayee });
+        setOk("qrUpiMsg", `Updated Payee Name "${confirmedPayee}" and UPI ID "${confirmedUpi}" for all devices.`);
       } catch (e) {
         setErr("qrUpiMsg", `Update failed: ${e.message}`);
       }
@@ -2009,9 +2105,9 @@
       const full_name = document.getElementById("stuRegName").value.trim();
       const roll_number = normalizeRoll(document.getElementById("stuRegRoll").value);
       const dob = document.getElementById("stuRegDob").value.trim();
-      const phone = document.getElementById("stuRegPhone").value.trim();
+      const phone = combinePhoneWithCode("stuRegCc", "stuRegPhone");
       const guardian_name = document.getElementById("stuRegGuardianName").value.trim();
-      const guardian_phone = document.getElementById("stuRegGuardianPhone").value.trim();
+      const guardian_phone = combinePhoneWithCode("stuRegGuardianCc", "stuRegGuardianPhone");
       const address = document.getElementById("stuRegAddress").value.trim();
       const photoUrl = document.getElementById("stuRegPhotoUrl").value.trim();
       const photo = uploadedStudentPhoto || photoUrl || "";
@@ -2050,7 +2146,7 @@
       const child_roll = normalizeRoll(document.getElementById("parentChildRoll").value);
       const child_dob = document.getElementById("parentChildDob").value.trim();
       const parent_name = document.getElementById("parentRegName").value.trim();
-      const parent_phone = document.getElementById("parentRegPhone").value.trim();
+      const parent_phone = combinePhoneWithCode("parentRegCc", "parentRegPhone");
 
       if (!child_roll || !child_dob) {
         setErr("parentAuthMsg", "Please enter child's Roll Number and Date of Birth (DD-MM-YYYY).");
@@ -2113,21 +2209,27 @@
     }
 
     async function loginUstad() {
-      const phone = document.getElementById("ustadLoginPhone").value.trim();
+      const rawPhone = document.getElementById("ustadLoginPhone").value.trim();
+      const phoneWithCc = combinePhoneWithCode("ustadLoginCc", "ustadLoginPhone");
       const pass = document.getElementById("ustadLoginPass").value;
 
-      if (!phone || !pass) {
+      if (!rawPhone || !pass) {
         setErr("ustadAuthMsg", "Please enter phone number and password.");
         return;
       }
 
       try {
-        const ustadObj = await callRpc("login_ustad", { p_phone: phone, p_password: pass });
+        let ustadObj = await callRpc("login_ustad", { p_phone: phoneWithCc, p_password: pass });
+        let usedPhone = phoneWithCc;
+        if (!ustadObj && rawPhone !== phoneWithCc) {
+          ustadObj = await callRpc("login_ustad", { p_phone: rawPhone, p_password: pass });
+          usedPhone = rawPhone;
+        }
         if (!ustadObj) {
           setErr("ustadAuthMsg", "Incorrect phone number or password.");
           return;
         }
-        saveLockedSession("ustad", ustadObj, { phone, password: pass });
+        saveLockedSession("ustad", ustadObj, { phone: usedPhone, password: pass });
         await renderUstad();
         showInnerSection("ustadDashboard");
       } catch (e) {
@@ -2137,7 +2239,8 @@
 
     async function createUstadAccount() {
       const name = document.getElementById("ustadRegName").value.trim();
-      const phone_number = document.getElementById("ustadRegPhone").value.trim();
+      const rawPhone = document.getElementById("ustadRegPhone").value.trim();
+      const phone_number = combinePhoneWithCode("ustadRegCc", "ustadRegPhone");
       const subject = document.getElementById("ustadRegSubject").value.trim();
       const guardian_contact = document.getElementById("ustadRegGuardian").value.trim();
       const address = document.getElementById("ustadRegAddress").value.trim();
@@ -2145,7 +2248,7 @@
       const photo = uploadedUstadPhoto || photoUrl || "";
       const password = document.getElementById("ustadRegPass").value;
 
-      if (!name || phone_number.length < 7 || password.length < 4) {
+      if (!name || rawPhone.length < 6 || password.length < 4) {
         setErr("ustadAuthMsg", "Enter valid name, phone number, and password (min 4 chars).");
         return;
       }
@@ -2275,7 +2378,7 @@
       const full_name = document.getElementById("admStuName").value.trim();
       const roll_number = normalizeRoll(document.getElementById("admStuRoll").value);
       const dob = document.getElementById("admStuDob").value.trim() || "01-01-2012";
-      const phone = document.getElementById("admStuPhone").value.trim();
+      const phone = combinePhoneWithCode("admStuCc", "admStuPhone");
       const guardian_name = document.getElementById("admStuGuardian").value.trim();
       const address = document.getElementById("admStuAddress").value.trim();
       const photoUrl = document.getElementById("admStuPhotoUrl").value.trim();
@@ -2534,6 +2637,7 @@
       }
     }
 
+    populateCountryCodeSelects();
     loadHomeNotifications();
     loadAboutConfig();
     syncQrUpiInputsAndLabels();

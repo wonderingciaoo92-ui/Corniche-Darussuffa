@@ -42,8 +42,8 @@
 
     /* SPLIT HERO FRONT PAGE */
     .hero-split {
-      display: grid;
-      grid-template-columns: minmax(320px, 44%) minmax(360px, 56%);
+      display: flex;
+      align-items: stretch;
       min-height: 100vh;
       width: 100%;
       position: relative;
@@ -51,46 +51,26 @@
     }
 
     .left-visual {
-      position: relative;
-      width: 100%;
-      height: 100%;
+      flex: 0 0 44%;
+      max-width: 44%;
       min-height: 100vh;
+      position: relative;
       overflow: hidden;
       background: var(--bg-ivory);
+      display: flex;
     }
 
-    /* Zooms slightly to crop out the right black edge of Mosque_Square_Transparent.jpg */
     .left-visual img {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 116%;
+      width: 100%;
       height: 100%;
-      max-width: none;
       object-fit: cover;
-      object-position: 18% center;
+      object-position: left center;
       display: block;
     }
 
-    /* Smooth gold curve edge blending into the right ivory panel */
-    .left-visual::after {
-      content: "";
-      position: absolute;
-      top: -6%;
-      right: -28px;
-      width: 56px;
-      height: 112%;
-      border-top-left-radius: 100% 50%;
-      border-bottom-left-radius: 100% 50%;
-      background: var(--bg-ivory);
-      border-left: 3px solid var(--gold-border);
-      z-index: 2;
-      pointer-events: none;
-    }
-
     .right-portal {
-      position: relative;
-      z-index: 3;
+      flex: 1 1 56%;
+      min-width: 0;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -352,20 +332,18 @@
 
     @media (max-width: 860px) {
       .hero-split {
-        grid-template-columns: 1fr;
+        flex-direction: column;
       }
       .left-visual {
+        flex: none;
+        max-width: 100%;
+        width: 100%;
         min-height: 16rem;
         height: 16rem;
-        border-bottom: 3px solid var(--gold-border);
       }
-      .left-visual img {
+      .right-portal {
+        flex: none;
         width: 100%;
-        height: 100%;
-        object-position: left center;
-      }
-      .left-visual::after {
-        display: none;
       }
       .portal-grid {
         grid-template-columns: 1fr;

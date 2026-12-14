@@ -273,12 +273,45 @@
       box-shadow: 0 12px 32px rgba(31, 27, 19, 0.14);
     }
 
+    .admin-nav-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .admin-nav-btn {
+      padding: 14px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--gold-line);
+      background: rgba(255, 255, 255, 0.86);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .admin-nav-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--gold-border);
+      background: var(--gold-hover);
+      color: var(--gold-ink);
+    }
+
+    .admin-nav-btn.active {
+      border-color: var(--gold-border);
+      background: linear-gradient(135deg, rgba(226, 184, 66, 0.3), rgba(207, 160, 40, 0.18));
+      color: var(--gold-ink);
+    }
+
     .admin-box {
       padding: 18px;
       border-radius: 16px;
       background: rgba(255, 255, 255, 0.78);
       border: 1px solid var(--gold-line);
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
 
     h2, h3, h4 {
@@ -365,6 +398,21 @@
       background: linear-gradient(135deg, rgba(226, 184, 66, 0.38), rgba(207, 160, 40, 0.25));
     }
 
+    .upi-launch-panel {
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--gold-line);
+      margin: 10px 0 14px;
+    }
+
+    .upi-apps-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
     button.danger-top {
       display: inline-flex;
       align-items: center;
@@ -425,7 +473,7 @@
       display: flex;
       align-items: center;
       gap: 14px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
       padding: 12px;
       border-radius: 14px;
       background: rgba(255, 255, 255, 0.72);
@@ -498,32 +546,6 @@
       margin-bottom: 8px;
     }
 
-    .qr-box {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      background: rgba(255, 255, 255, 0.92);
-      border: 1px solid var(--gold-line);
-      border-radius: 16px;
-      padding: 16px;
-      margin: 12px 0 14px;
-      text-align: center;
-    }
-
-    .qr-box img {
-      max-width: 210px;
-      max-height: 210px;
-      width: auto;
-      height: auto;
-      object-fit: contain;
-      border-radius: 12px;
-      border: 1px solid rgba(196, 150, 32, 0.28);
-      background: #ffffff;
-      padding: 6px;
-      display: block;
-    }
-
     .top-actions {
       display: flex;
       gap: 8px;
@@ -565,7 +587,7 @@
         padding: 24px 18px 18px;
         border-radius: 20px;
       }
-      .portal-grid {
+      .portal-grid, .admin-nav-grid {
         grid-template-columns: 1fr;
       }
     }
@@ -575,7 +597,7 @@
   <div id="sharedBg" class="shared-bg"></div>
   <div class="shared-tint"></div>
 
-  <!-- MAIN INTERFACE: LOGO + DETAILS + 4 PORTALS + GALLERY IN BOX OVER 3.JPG -->
+  <!-- MAIN INTERFACE -->
   <section id="frontPage" class="front-stage">
     <div class="portal-box">
       <div class="logo-wrap">
@@ -616,7 +638,7 @@
     </header>
 
     <div class="container">
-      <!-- PUBLIC GALLERY (OPEN FOR EVERYONE) -->
+      <!-- PUBLIC GALLERY -->
       <div id="publicGallerySection" class="glass-card hidden">
         <h2>Campus Gallery</h2>
         <p>Photos and highlights from Ma’din Daru Suffa — Corniche Campus Kadalundi.</p>
@@ -700,9 +722,9 @@
         <p id="parentAuthMsg" class="err"></p>
       </div>
 
-      <!-- USTAD & SUPER ADMIN AUTH -->
+      <!-- USTAD / ADMIN AUTH -->
       <div id="ustadAuthSection" class="glass-card hidden">
-        <h2>Ustad / Super Admin Portal</h2>
+        <h2>Ustad / Admin Portal</h2>
         <div class="sub-tabs">
           <button id="tabUstadLogin" class="ghost active" onclick="switchAuthMode('ustad', 'login')">Login</button>
           <button id="tabUstadSignup" class="ghost" onclick="switchAuthMode('ustad', 'signup')">Create Account</button>
@@ -744,11 +766,22 @@
       <div id="parentDashboard" class="glass-card hidden">
         <div id="parentDetails"></div>
         <hr style="border:0;border-top:1px solid var(--gold-line);margin:18px 0;" />
-        <h3>Fee / Donation</h3>
-        <div id="parentQrContainer" class="qr-box"></div>
+        <h3>Fee / Donation (Direct UPI)</h3>
         <input id="pPurpose" value="Monthly Fee" placeholder="Purpose" />
         <input id="pAmount" placeholder="Amount (INR)" />
-        <input id="pUtr" placeholder="UTR / Reference Number" />
+
+        <div class="upi-launch-panel">
+          <p style="font-size:0.86rem;"><strong>Pay Directly via UPI Apps:</strong> Enter amount above and open your UPI app.</p>
+          <button type="button" class="action-btn" onclick="launchUpiApp('parent', '')">Pay via UPI App</button>
+          <div class="upi-apps-row">
+            <button type="button" class="ghost" onclick="launchUpiApp('parent', 'gpay')">GPay</button>
+            <button type="button" class="ghost" onclick="launchUpiApp('parent', 'phonepe')">PhonePe</button>
+            <button type="button" class="ghost" onclick="launchUpiApp('parent', 'paytm')">Paytm</button>
+            <button type="button" class="ghost" onclick="launchUpiApp('parent', 'bhim')">BHIM</button>
+          </div>
+        </div>
+
+        <input id="pUtr" placeholder="UTR / Reference Number (after completing UPI payment)" />
         <button class="action-btn" onclick="submitPayment('Parent')">Submit Payment</button>
         <p id="pPayMsg" class="ok"></p>
       </div>
@@ -779,17 +812,24 @@
         </div>
       </div>
 
-      <!-- USTAD SUPER ADMIN DASHBOARD -->
+      <!-- USTAD / ADMIN DASHBOARD (4 BUTTONS ONLY) -->
       <div id="ustadDashboard" class="glass-card hidden">
         <div id="ustadProfileHeader"></div>
 
-        <!-- BOX 1: TOTAL STUDENTS LIST + ADD NEW STUDENT (ROLL NO MDS01 - MDS52) -->
-        <div class="admin-box">
-          <h3>1. Total Students List & Add Student (MDS01 - MDS52)</h3>
+        <div class="admin-nav-grid">
+          <button id="btnAdminStudents" type="button" class="admin-nav-btn active" onclick="openAdminSection('students')">Total Students</button>
+          <button id="btnAdminExams" type="button" class="admin-nav-btn" onclick="openAdminSection('exams')">Exams & Marks</button>
+          <button id="btnAdminPayments" type="button" class="admin-nav-btn" onclick="openAdminSection('payments')">Payments Control</button>
+          <button id="btnAdminNotifications" type="button" class="admin-nav-btn" onclick="openAdminSection('notifications')">Notifications</button>
+        </div>
+
+        <!-- SECTION 1: TOTAL STUDENTS & ADD STUDENT (MDS01 - MDS52) -->
+        <div id="adminSectionStudents" class="admin-box">
+          <h3>Total Students List</h3>
           <div id="totalStudentsList"></div>
 
-          <hr style="border:0;border-top:1px solid var(--gold-line);margin:14px 0;" />
-          <h4>Add / Assign Student with Roll Number (MDS01 - MDS52)</h4>
+          <hr style="border:0;border-top:1px solid var(--gold-line);margin:16px 0;" />
+          <h4>Add Student (Roll Number MDS01 - MDS52)</h4>
           <input id="admStuName" placeholder="Student Full Name" />
           <select id="admStuRoll" class="roll-select"></select>
           <input id="admStuDob" placeholder="Date of Birth (DD-MM-YYYY)" />
@@ -799,15 +839,13 @@
           <span class="field-label">Student Photo (Upload or URL)</span>
           <input id="admStuPhotoFile" type="file" accept="image/*" onchange="handlePhotoUpload(event, 'adminStudent')" />
           <input id="admStuPhotoUrl" placeholder="Or paste Student Photo URL (optional)" />
-          <button class="action-btn" onclick="adminAddOrUpdateStudent()">Add / Save Student (MDS01 - MDS52)</button>
+          <button class="action-btn" onclick="adminAddOrUpdateStudent()">Add Student (MDS01 - MDS52)</button>
           <p id="admStuMsg" class="ok"></p>
         </div>
 
-        <!-- BOX 2: EXAMS & EXAM MARKS WITH SEMESTER -->
-        <div class="admin-box">
-          <h3>2. Exams & Exam Marks (With Semester)</h3>
-          <p style="font-size:0.86rem;">Select Roll Number (MDS01–MDS52), Semester, Exam & Subject, then enter Mark (0–100).</p>
-
+        <!-- SECTION 2: EXAMS & EXAM MARKS WITH SEMESTER -->
+        <div id="adminSectionExams" class="admin-box hidden">
+          <h3>Exams & Exam Marks (With Semester)</h3>
           <select id="uRoll" class="roll-select" onchange="loadStudentSubjectsForUstad()"></select>
           <select id="uSemester">
             <option value="">Select Semester</option>
@@ -830,29 +868,20 @@
           <p id="uMsg" class="ok"></p>
         </div>
 
-        <!-- BOX 3: PAYMENT QR CODE (ADD ONLY) & PAYMENTS CONTROL -->
-        <div class="admin-box">
-          <h3>3. Add Payment QR Code & Control Payments</h3>
-          <p style="font-size:0.86rem;">Add a QR Code image file or QR Code image URL below.</p>
-          <div id="adminQrPreviewContainer"></div>
-          <input id="qrUrlInput" placeholder="Paste QR Code Image URL" />
-          <input id="qrFileInput" type="file" accept="image/*" onchange="handleQrFileSelect(event)" />
-          <button class="action-btn" onclick="saveDonationQr()">Add QR Code</button>
-          <p id="qrAdminMsg" class="ok"></p>
-
-          <hr style="border:0;border-top:1px solid var(--gold-line);margin:16px 0;" />
-          <h4>Payments Control</h4>
+        <!-- SECTION 3: PAYMENTS CONTROL -->
+        <div id="adminSectionPayments" class="admin-box hidden">
+          <h3>Payments Control</h3>
           <div id="ustadPayments"></div>
         </div>
 
-        <!-- BOX 4: ADD NOTIFICATIONS -->
-        <div class="admin-box">
-          <h3>4. Add Notifications</h3>
+        <!-- SECTION 4: NOTIFICATIONS -->
+        <div id="adminSectionNotifications" class="admin-box hidden">
+          <h3>Notifications</h3>
           <input id="notifTitle" placeholder="Notification Title" />
           <input id="notifBody" placeholder="Notification Message / Details" />
           <button class="action-btn" onclick="addNotification()">Add Notification</button>
           <p id="notifMsg" class="ok"></p>
-          <div id="ustadNotifsList" style="margin-top:10px;"></div>
+          <div id="ustadNotifsList" style="margin-top:12px;"></div>
         </div>
       </div>
 
@@ -868,12 +897,23 @@
           </div>
         </div>
 
-        <h3>Guest Donation</h3>
-        <div id="guestQrContainer" class="qr-box"></div>
+        <h3>Guest Donation (Direct UPI)</h3>
         <input id="gName" placeholder="Your Name" />
         <input id="gPurpose" value="Donation" placeholder="Purpose" />
         <input id="gAmount" placeholder="Amount (INR)" />
-        <input id="gUtr" placeholder="UTR / Reference Number" />
+
+        <div class="upi-launch-panel">
+          <p style="font-size:0.86rem;"><strong>Pay Directly via UPI Apps:</strong> Enter amount above and open your UPI app.</p>
+          <button type="button" class="action-btn" onclick="launchUpiApp('guest', '')">Pay via UPI App</button>
+          <div class="upi-apps-row">
+            <button type="button" class="ghost" onclick="launchUpiApp('guest', 'gpay')">GPay</button>
+            <button type="button" class="ghost" onclick="launchUpiApp('guest', 'phonepe')">PhonePe</button>
+            <button type="button" class="ghost" onclick="launchUpiApp('guest', 'paytm')">Paytm</button>
+            <button type="button" class="ghost" onclick="launchUpiApp('guest', 'bhim')">BHIM</button>
+          </div>
+        </div>
+
+        <input id="gUtr" placeholder="UTR / Reference Number (after completing UPI payment)" />
         <button class="action-btn" onclick="submitPayment('Guest')">Submit Payment</button>
 
         <hr style="border:0;border-top:1px solid var(--gold-line);margin:18px 0;" />
@@ -888,7 +928,8 @@
   <script>
     const SUPABASE_URL = "https://yvnmfbmadykxfcnubhyn.supabase.co";
     const ANON_KEY = "sb_publishable_bCdLYPNE0fp9CSq_XxOA2A_tRWf9xyr";
-    const QR_STORAGE_KEY = "mds_donation_qr_image";
+    const UPI_PAYEE_ID = "cornichesuffacampus@gmail.com";
+    const UPI_PAYEE_NAME = "Madin Daru Suffa";
     const PARENT_ACCOUNTS_KEY = "mds_parent_accounts_v1";
     const PROFILE_EXTRA_KEY = "mds_profile_extra_v1";
     const ACTIVE_SESSION_KEY = "mds_locked_session_v1";
@@ -901,8 +942,8 @@
 
     let currentRole = null;
     let activeUser = null;
+    let activeAdminSection = "students";
     let navTimer = null;
-    let pendingQrDataUrl = null;
     let uploadedStudentPhoto = null;
     let uploadedAdminStudentPhoto = null;
     let uploadedUstadPhoto = null;
@@ -960,37 +1001,7 @@
       }
     }
 
-    function getDonationQrSrc() {
-      const saved = localStorage.getItem(QR_STORAGE_KEY);
-      return saved && saved.trim() ? saved.trim() : "";
-    }
-
-    function renderQrContainers() {
-      const src = getDonationQrSrc();
-      const parentBox = document.getElementById("parentQrContainer");
-      const guestBox = document.getElementById("guestQrContainer");
-      const adminBox = document.getElementById("adminQrPreviewContainer");
-
-      const htmlWithQr = src
-        ? `<img src="${src}" alt="Payment QR Code" /><p style="font-size:0.84rem;margin-top:8px;">Scan QR Code to pay / donate and enter UTR below.</p>`
-        : `<p style="font-size:0.84rem;">No QR Code added yet.</p>`;
-
-      if (parentBox) parentBox.innerHTML = htmlWithQr;
-      if (guestBox) guestBox.innerHTML = htmlWithQr;
-      if (adminBox) {
-        adminBox.innerHTML = src
-          ? `<img src="${src}" alt="Added Payment QR Code" />`
-          : `<p style="font-size:0.84rem;">No QR Code added yet.</p>`;
-      }
-
-      const urlInput = document.getElementById("qrUrlInput");
-      if (urlInput && src && !src.startsWith("data:")) {
-        urlInput.value = src;
-      }
-    }
-
     populateRollDropdowns();
-    renderQrContainers();
 
     function apiHeaders() {
       return {
@@ -1009,6 +1020,38 @@
       if (!match) return false;
       const num = parseInt(match[1], 10);
       return num >= 1 && num <= 52;
+    }
+
+    function launchUpiApp(source, appScheme) {
+      const isGuest = source === "guest";
+      const amountVal = Number(document.getElementById(isGuest ? "gAmount" : "pAmount").value);
+      const purposeVal = document.getElementById(isGuest ? "gPurpose" : "pPurpose").value.trim() || "Payment";
+      const msgId = isGuest ? "gMsg" : "pPayMsg";
+
+      const params = new URLSearchParams({
+        pa: UPI_PAYEE_ID,
+        pn: UPI_PAYEE_NAME,
+        tn: purposeVal,
+        cu: "INR"
+      });
+      if (!Number.isNaN(amountVal) && amountVal > 0) {
+        params.set("am", amountVal.toFixed(2));
+      }
+
+      const queryStr = params.toString();
+      let targetUrl = `upi://pay?${queryStr}`;
+      if (appScheme === "gpay") {
+        targetUrl = `tez://upi/pay?${queryStr}`;
+      } else if (appScheme === "phonepe") {
+        targetUrl = `phonepe://pay?${queryStr}`;
+      } else if (appScheme === "paytm") {
+        targetUrl = `paytmmp://pay?${queryStr}`;
+      } else if (appScheme === "bhim") {
+        targetUrl = `bhim://pay?${queryStr}`;
+      }
+
+      setOk(msgId, "Opening UPI app...");
+      window.location.href = targetUrl;
     }
 
     function handlePhotoUpload(event, target) {
@@ -1031,6 +1074,19 @@
       const isLoggedIn = !!(activeUser && currentRole);
       document.getElementById("logoutBtn").classList.toggle("hidden", !isLoggedIn);
       document.getElementById("deleteAccountTopBtn").classList.toggle("hidden", !isLoggedIn);
+    }
+
+    function openAdminSection(sectionName) {
+      activeAdminSection = sectionName;
+      document.getElementById("btnAdminStudents").classList.toggle("active", sectionName === "students");
+      document.getElementById("btnAdminExams").classList.toggle("active", sectionName === "exams");
+      document.getElementById("btnAdminPayments").classList.toggle("active", sectionName === "payments");
+      document.getElementById("btnAdminNotifications").classList.toggle("active", sectionName === "notifications");
+
+      document.getElementById("adminSectionStudents").classList.toggle("hidden", sectionName !== "students");
+      document.getElementById("adminSectionExams").classList.toggle("hidden", sectionName !== "exams");
+      document.getElementById("adminSectionPayments").classList.toggle("hidden", sectionName !== "payments");
+      document.getElementById("adminSectionNotifications").classList.toggle("hidden", sectionName !== "notifications");
     }
 
     async function openLockedDashboardDirectly() {
@@ -1087,7 +1143,6 @@
         document.getElementById(id).classList.toggle("hidden", id !== sectionId);
       });
 
-      renderQrContainers();
       updateTopSessionButtons();
 
       requestAnimationFrame(() => {
@@ -1121,7 +1176,6 @@
       localStorage.removeItem(ACTIVE_SESSION_KEY);
       activeUser = null;
       currentRole = null;
-      pendingQrDataUrl = null;
       uploadedStudentPhoto = null;
       uploadedAdminStudentPhoto = null;
       uploadedUstadPhoto = null;
@@ -1171,7 +1225,7 @@
     }
 
     function clearMessages() {
-      ["studentAuthMsg", "parentAuthMsg", "ustadAuthMsg", "pPayMsg", "uMsg", "gMsg", "qrAdminMsg", "admStuMsg", "notifMsg"].forEach(id => {
+      ["studentAuthMsg", "parentAuthMsg", "ustadAuthMsg", "pPayMsg", "uMsg", "gMsg", "admStuMsg", "notifMsg"].forEach(id => {
         const el = document.getElementById(id);
         if (el) {
           el.textContent = "";
@@ -1716,33 +1770,6 @@
       }
     }
 
-    function handleQrFileSelect(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function (e) {
-        pendingQrDataUrl = e.target.result;
-        document.getElementById("adminQrPreviewContainer").innerHTML =
-          `<img src="${pendingQrDataUrl}" alt="Selected Payment QR Code" />`;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function saveDonationQr() {
-      const urlVal = document.getElementById("qrUrlInput").value.trim();
-      const finalSrc = pendingQrDataUrl || urlVal;
-
-      if (!finalSrc) {
-        setErr("qrAdminMsg", "Please upload a QR image file or enter a QR image URL.");
-        return;
-      }
-
-      localStorage.setItem(QR_STORAGE_KEY, finalSrc);
-      pendingQrDataUrl = null;
-      renderQrContainers();
-      setOk("qrAdminMsg", "Payment QR Code added.");
-    }
-
     function renderParent() {
       const s = activeUser;
       const entries = Object.entries(s.marks || {});
@@ -1968,7 +1995,7 @@
         <div class="profile-header-card">
           ${avatarHtml}
           <div>
-            <h2 style="margin-bottom:4px;">${u.name || "Ustad (Super Admin)"}</h2>
+            <h2 style="margin-bottom:4px;">${u.name || "Ustad / Admin"}</h2>
             ${u.phone_number ? `<p style="font-size:0.86rem;">Phone / ID: ${u.phone_number}</p>` : ""}
             ${u.subject ? `<p style="font-size:0.86rem;">Subject / Qualification: ${u.subject}</p>` : ""}
             ${u.guardian_contact ? `<p style="font-size:0.86rem;">Guardian / Emergency Contact: ${u.guardian_contact}</p>` : ""}
@@ -1977,7 +2004,7 @@
         </div>
       `;
 
-      renderQrContainers();
+      openAdminSection(activeAdminSection || "students");
       await renderTotalStudentsList();
       await renderUstadPayments();
       await renderUstadNotifications();

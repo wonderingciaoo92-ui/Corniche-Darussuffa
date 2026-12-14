@@ -286,6 +286,14 @@
       font-size: 0.94rem;
     }
 
+    .field-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin: 8px 0 2px;
+    }
+
     .sub-tabs {
       display: flex;
       gap: 8px;
@@ -371,6 +379,27 @@
       color: var(--gold-ink);
       border-color: var(--gold-border);
       background: var(--gold-hover);
+    }
+
+    .profile-header-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--gold-line);
+    }
+
+    .profile-avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gold-border);
+      background: #ffffff;
+      flex-shrink: 0;
     }
 
     .about-links-row {
@@ -552,30 +581,66 @@
         <div id="publicGalleryContent"></div>
       </div>
 
-      <!-- PARENT / STUDENT AUTH (LOGIN + CREATE ACCOUNT WITH ROLL DROPDOWN MDS01 - MDS52) -->
-      <div id="rollAuthSection" class="glass-card hidden">
-        <h2 id="rollAuthTitle">Student</h2>
+      <!-- STUDENT AUTH (LOGIN + CREATE ACCOUNT WITH PERSONAL DETAILS, PHOTO, PHONE, GUARDIAN) -->
+      <div id="studentAuthSection" class="glass-card hidden">
+        <h2>Student Portal</h2>
         <div class="sub-tabs">
-          <button id="tabRollLogin" class="ghost active" onclick="switchAuthMode('roll', 'login')">Login</button>
-          <button id="tabRollSignup" class="ghost" onclick="switchAuthMode('roll', 'signup')">Create Account</button>
+          <button id="tabStudentLogin" class="ghost active" onclick="switchAuthMode('student', 'login')">Login</button>
+          <button id="tabStudentSignup" class="ghost" onclick="switchAuthMode('student', 'signup')">Create Account</button>
         </div>
 
-        <div id="rollLoginForm">
-          <select id="loginRoll" class="roll-select"></select>
-          <input id="loginDob" placeholder="Date of Birth (DD-MM-YYYY)" />
-          <button class="action-btn" onclick="loginRollUser()">Login</button>
+        <div id="studentLoginForm">
+          <select id="studentLoginRoll" class="roll-select"></select>
+          <input id="studentLoginDob" placeholder="Date of Birth (DD-MM-YYYY)" />
+          <button class="action-btn" onclick="loginStudent()">Login</button>
         </div>
 
-        <div id="rollSignupForm" class="hidden">
-          <input id="regName" placeholder="Full Name" />
-          <select id="regRoll" class="roll-select"></select>
-          <input id="regDob" placeholder="Date of Birth (DD-MM-YYYY)" />
-          <button class="action-btn" onclick="createRollAccount()">Create Account</button>
+        <div id="studentSignupForm" class="hidden">
+          <input id="stuRegName" placeholder="Student Full Name" />
+          <select id="stuRegRoll" class="roll-select"></select>
+          <input id="stuRegDob" placeholder="Date of Birth (DD-MM-YYYY)" />
+          <input id="stuRegPhone" placeholder="Student Phone Number" />
+
+          <span class="field-label">Guardian Details</span>
+          <input id="stuRegGuardianName" placeholder="Guardian Name & Relation (e.g. Father / Mother)" />
+          <input id="stuRegGuardianPhone" placeholder="Guardian Phone Number" />
+          <input id="stuRegAddress" placeholder="Home Address" />
+
+          <span class="field-label">Student Picture (Upload File or Image URL)</span>
+          <input id="stuRegPhotoFile" type="file" accept="image/*" onchange="handlePhotoUpload(event, 'student')" />
+          <input id="stuRegPhotoUrl" placeholder="Or paste Student Photo URL (optional)" />
+
+          <button class="action-btn" onclick="createStudentAccount()">Create Student Account</button>
         </div>
-        <p id="rollAuthMsg" class="err"></p>
+        <p id="studentAuthMsg" class="err"></p>
       </div>
 
-      <!-- USTAD & SUPER ADMIN AUTH -->
+      <!-- PARENT AUTH (LOGIN WITH CHILD ROLL NO + PASSWORD | CREATE ACCOUNT WITH CHILD NAME + ROLL NO + PASSWORD) -->
+      <div id="parentAuthSection" class="glass-card hidden">
+        <h2>Parent Portal</h2>
+        <div class="sub-tabs">
+          <button id="tabParentLogin" class="ghost active" onclick="switchAuthMode('parent', 'login')">Login</button>
+          <button id="tabParentSignup" class="ghost" onclick="switchAuthMode('parent', 'signup')">Create Account</button>
+        </div>
+
+        <div id="parentLoginForm">
+          <select id="parentLoginRoll" class="roll-select"></select>
+          <input id="parentLoginPass" type="password" placeholder="Password" />
+          <button class="action-btn" onclick="loginParent()">Login</button>
+        </div>
+
+        <div id="parentSignupForm" class="hidden">
+          <input id="parentChildName" placeholder="Child's Full Name" />
+          <select id="parentChildRoll" class="roll-select"></select>
+          <input id="parentRegName" placeholder="Parent Name (Optional)" />
+          <input id="parentRegPhone" placeholder="Parent Phone Number (Optional)" />
+          <input id="parentRegPass" type="password" placeholder="Create Password" />
+          <button class="action-btn" onclick="createParentAccount()">Create Parent Account</button>
+        </div>
+        <p id="parentAuthMsg" class="err"></p>
+      </div>
+
+      <!-- USTAD & SUPER ADMIN AUTH (WITH MORE PERSONAL DETAILS & PICTURE) -->
       <div id="ustadAuthSection" class="glass-card hidden">
         <h2>Ustad / Super Admin Portal</h2>
         <div class="sub-tabs">
@@ -590,10 +655,18 @@
         </div>
 
         <div id="ustadSignupForm" class="hidden">
-          <input id="ustadRegName" placeholder="Ustad Name" />
+          <input id="ustadRegName" placeholder="Ustad Full Name" />
           <input id="ustadRegPhone" placeholder="Phone Number" />
+          <input id="ustadRegSubject" placeholder="Qualification / Teaching Subject" />
+          <input id="ustadRegGuardian" placeholder="Emergency / Guardian Contact Details" />
+          <input id="ustadRegAddress" placeholder="Address" />
+
+          <span class="field-label">Ustad Picture (Upload File or Image URL)</span>
+          <input id="ustadRegPhotoFile" type="file" accept="image/*" onchange="handlePhotoUpload(event, 'ustad')" />
+          <input id="ustadRegPhotoUrl" placeholder="Or paste Ustad Photo URL (optional)" />
+
           <input id="ustadRegPass" type="password" placeholder="Create Password" />
-          <button class="action-btn" onclick="createUstadAccount()">Create Account</button>
+          <button class="action-btn" onclick="createUstadAccount()">Create Ustad Account</button>
         </div>
         <p id="ustadAuthMsg" class="err"></p>
       </div>
@@ -642,6 +715,8 @@
 
       <!-- USTAD & SUPER ADMIN DASHBOARD -->
       <div id="ustadDashboard" class="glass-card hidden">
+        <div id="ustadProfileHeader"></div>
+
         <div id="superAdminPanel" class="hidden" style="margin-bottom:22px;padding:18px;border-radius:16px;background:rgba(255,255,255,0.78);border:1px solid var(--gold-border);">
           <h3>Super Admin — Donation QR Code Manager</h3>
           <p style="font-size:0.86rem;">Signed in as <strong>cornichesuffacampus@gmail.com</strong>. Update the Donation QR code image URL or upload a QR image file below.</p>
@@ -672,7 +747,7 @@
         <div id="ustadPayments"></div>
       </div>
 
-      <!-- GUEST SECTION (ABOUT + APP/SOCIAL LINKS IN ABOUT + DONATION QR + ENQUIRY) -->
+      <!-- GUEST SECTION (ABOUT + APP LINKS IN ABOUT + DONATION QR + ENQUIRY) -->
       <div id="guestDashboard" class="glass-card hidden">
         <div class="glass-card" style="padding:18px;margin-bottom:18px;background:rgba(255,255,255,0.78);">
           <h3>About Ma’din Daru Suffa</h3>
@@ -709,6 +784,9 @@
     const ANON_KEY = "sb_publishable_bCdLYPNE0fp9CSq_XxOA2A_tRWf9xyr";
     const SUPER_ADMIN_EMAIL = "cornichesuffacampus@gmail.com";
     const QR_STORAGE_KEY = "mds_donation_qr_image";
+    const PARENT_ACCOUNTS_KEY = "mds_parent_accounts_v1";
+    const PROFILE_EXTRA_KEY = "mds_profile_extra_v1";
+    const ACTIVE_SESSION_KEY = "mds_locked_session_v1";
 
     // Update these links with your official Instagram, Facebook, and WhatsApp URLs
     const APP_LINKS = {
@@ -722,6 +800,8 @@
     let isSuperAdmin = false;
     let navTimer = null;
     let pendingQrDataUrl = null;
+    let uploadedStudentPhoto = null;
+    let uploadedUstadPhoto = null;
 
     document.getElementById("linkInstagram").href = APP_LINKS.instagram;
     document.getElementById("linkFacebook").href = APP_LINKS.facebook;
@@ -737,6 +817,46 @@
           `<option value="">Select Roll Number (MDS01 - MDS52)</option>` +
           rolls.map(r => `<option value="${r}">${r}</option>`).join("");
       });
+    }
+
+    function getLocalMap(key) {
+      try {
+        return JSON.parse(localStorage.getItem(key) || "{}");
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function setLocalMap(key, mapObj) {
+      localStorage.setItem(key, JSON.stringify(mapObj));
+    }
+
+    function saveLockedSession(role, userObj, superFlag) {
+      currentRole = role;
+      activeUser = userObj;
+      isSuperAdmin = !!superFlag;
+      try {
+        localStorage.setItem(ACTIVE_SESSION_KEY, JSON.stringify({
+          role: currentRole,
+          user: activeUser,
+          isSuperAdmin: isSuperAdmin
+        }));
+      } catch (e) {}
+    }
+
+    function restoreLockedSession() {
+      try {
+        const raw = localStorage.getItem(ACTIVE_SESSION_KEY);
+        if (!raw) return false;
+        const parsed = JSON.parse(raw);
+        if (!parsed || !parsed.role || !parsed.user) return false;
+        currentRole = parsed.role;
+        activeUser = parsed.user;
+        isSuperAdmin = !!parsed.isSuperAdmin;
+        return true;
+      } catch (e) {
+        return false;
+      }
     }
 
     function getDonationQrSrc() {
@@ -780,8 +900,40 @@
       return num >= 1 && num <= 52;
     }
 
+    function handlePhotoUpload(event, target) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        if (target === "student") {
+          uploadedStudentPhoto = e.target.result;
+        } else if (target === "ustad") {
+          uploadedUstadPhoto = e.target.result;
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function openLockedDashboardDirectly() {
+      if (!activeUser || !currentRole) return;
+      if (currentRole === "student") {
+        await renderStudent();
+        showInnerSection("studentDashboard");
+      } else if (currentRole === "parent") {
+        renderParent();
+        showInnerSection("parentDashboard");
+      } else if (currentRole === "ustad") {
+        await renderUstad();
+        showInnerSection("ustadDashboard");
+      }
+    }
+
     function showFrontPage() {
       clearTimeout(navTimer);
+      if (activeUser && currentRole) {
+        openLockedDashboardDirectly();
+        return;
+      }
       const frontEl = document.getElementById("frontPage");
       const innerEl = document.getElementById("innerWorkspace");
       const bgEl = document.getElementById("sharedBg");
@@ -789,7 +941,7 @@
       bgEl.classList.remove("inner-mode");
       innerEl.classList.add("hidden", "entering");
       frontEl.classList.remove("hidden", "leaving");
-      document.getElementById("logoutBtn").classList.toggle("hidden", !activeUser);
+      document.getElementById("logoutBtn").classList.add("hidden");
     }
 
     function showInnerSection(sectionId) {
@@ -804,7 +956,8 @@
 
       const ids = [
         "publicGallerySection",
-        "rollAuthSection",
+        "studentAuthSection",
+        "parentAuthSection",
         "ustadAuthSection",
         "parentDashboard",
         "studentDashboard",
@@ -844,24 +997,31 @@
 
     function goHome() {
       clearMessages();
+      if (activeUser && currentRole) {
+        openLockedDashboardDirectly();
+        return;
+      }
       showFrontPage();
     }
 
     function logout() {
+      localStorage.removeItem(ACTIVE_SESSION_KEY);
       activeUser = null;
       currentRole = null;
       isSuperAdmin = false;
       pendingQrDataUrl = null;
+      uploadedStudentPhoto = null;
+      uploadedUstadPhoto = null;
       clearMessages();
       showFrontPage();
     }
 
     function clearMessages() {
-      ["rollAuthMsg", "ustadAuthMsg", "pPayMsg", "uMsg", "gMsg", "qrAdminMsg"].forEach(id => {
+      ["studentAuthMsg", "parentAuthMsg", "ustadAuthMsg", "pPayMsg", "uMsg", "gMsg", "qrAdminMsg"].forEach(id => {
         const el = document.getElementById(id);
         if (el) {
           el.textContent = "";
-          el.className = (id === "rollAuthMsg" || id === "ustadAuthMsg") ? "err" : "ok";
+          el.className = id.endsWith("AuthMsg") ? "err" : "ok";
         }
       });
     }
@@ -901,13 +1061,19 @@
     }
 
     function openRole(role) {
+      clearMessages();
+      if (activeUser && currentRole) {
+        openLockedDashboardDirectly();
+        return;
+      }
       currentRole = role;
       isSuperAdmin = false;
-      clearMessages();
-      if (role === "parent" || role === "student") {
-        document.getElementById("rollAuthTitle").textContent = role === "parent" ? "Parent Portal" : "Student Portal";
-        switchAuthMode("roll", "login");
-        navigateSmoothly("rollAuthSection");
+      if (role === "student") {
+        switchAuthMode("student", "login");
+        navigateSmoothly("studentAuthSection");
+      } else if (role === "parent") {
+        switchAuthMode("parent", "login");
+        navigateSmoothly("parentAuthSection");
       } else if (role === "ustad") {
         switchAuthMode("ustad", "login");
         navigateSmoothly("ustadAuthSection");
@@ -918,12 +1084,18 @@
 
     function switchAuthMode(group, mode) {
       clearMessages();
-      if (group === "roll") {
+      if (group === "student") {
         const isLogin = mode === "login";
-        document.getElementById("tabRollLogin").classList.toggle("active", isLogin);
-        document.getElementById("tabRollSignup").classList.toggle("active", !isLogin);
-        document.getElementById("rollLoginForm").classList.toggle("hidden", !isLogin);
-        document.getElementById("rollSignupForm").classList.toggle("hidden", isLogin);
+        document.getElementById("tabStudentLogin").classList.toggle("active", isLogin);
+        document.getElementById("tabStudentSignup").classList.toggle("active", !isLogin);
+        document.getElementById("studentLoginForm").classList.toggle("hidden", !isLogin);
+        document.getElementById("studentSignupForm").classList.toggle("hidden", isLogin);
+      } else if (group === "parent") {
+        const isLogin = mode === "login";
+        document.getElementById("tabParentLogin").classList.toggle("active", isLogin);
+        document.getElementById("tabParentSignup").classList.toggle("active", !isLogin);
+        document.getElementById("parentLoginForm").classList.toggle("hidden", !isLogin);
+        document.getElementById("parentSignupForm").classList.toggle("hidden", isLogin);
       } else {
         const isLogin = mode === "login";
         document.getElementById("tabUstadLogin").classList.toggle("active", isLogin);
@@ -955,16 +1127,32 @@
       el.textContent = text;
     }
 
-    async function loginRollUser() {
-      const roll = normalizeRoll(document.getElementById("loginRoll").value);
-      const dob = document.getElementById("loginDob").value.trim();
+    function mergeExtraProfile(rolePrefix, keyId, record) {
+      const extraMap = getLocalMap(PROFILE_EXTRA_KEY);
+      const saved = extraMap[`${rolePrefix}:${keyId}`] || {};
+      return Object.assign({}, saved, record);
+    }
+
+    function saveExtraProfile(rolePrefix, keyId, details) {
+      const extraMap = getLocalMap(PROFILE_EXTRA_KEY);
+      extraMap[`${rolePrefix}:${keyId}`] = Object.assign({}, extraMap[`${rolePrefix}:${keyId}`] || {}, details);
+      setLocalMap(PROFILE_EXTRA_KEY, extraMap);
+    }
+
+    async function loginStudent() {
+      if (activeUser && currentRole) {
+        openLockedDashboardDirectly();
+        return;
+      }
+      const roll = normalizeRoll(document.getElementById("studentLoginRoll").value);
+      const dob = document.getElementById("studentLoginDob").value.trim();
 
       if (!isValidRoll(roll)) {
-        setErr("rollAuthMsg", "Please select a valid Roll Number (MDS01 to MDS52).");
+        setErr("studentAuthMsg", "Please select a valid Roll Number (MDS01 to MDS52).");
         return;
       }
       if (!dob) {
-        setErr("rollAuthMsg", "Please enter Date of Birth (DD-MM-YYYY).");
+        setErr("studentAuthMsg", "Please enter Date of Birth (DD-MM-YYYY).");
         return;
       }
 
@@ -973,39 +1161,47 @@
         const res = await fetch(url, { headers: apiHeaders() });
         const rows = await res.json();
         if (!Array.isArray(rows) || rows.length === 0) {
-          setErr("rollAuthMsg", "Incorrect roll number or date of birth.");
+          setErr("studentAuthMsg", "Incorrect roll number or date of birth.");
           return;
         }
-        activeUser = rows[0];
-        if (currentRole === "parent") {
-          renderParent();
-          showInnerSection("parentDashboard");
-        } else {
-          await renderStudent();
-          showInnerSection("studentDashboard");
-        }
+        const merged = mergeExtraProfile("student", roll, rows[0]);
+        saveLockedSession("student", merged, false);
+        await renderStudent();
+        showInnerSection("studentDashboard");
       } catch (e) {
-        setErr("rollAuthMsg", "Unable to connect right now. Please try again.");
+        setErr("studentAuthMsg", "Unable to connect right now. Please try again.");
       }
     }
 
-    async function createRollAccount() {
-      const full_name = document.getElementById("regName").value.trim();
-      const roll_number = normalizeRoll(document.getElementById("regRoll").value);
-      const dob = document.getElementById("regDob").value.trim();
+    async function createStudentAccount() {
+      if (activeUser && currentRole) {
+        openLockedDashboardDirectly();
+        return;
+      }
+      const full_name = document.getElementById("stuRegName").value.trim();
+      const roll_number = normalizeRoll(document.getElementById("stuRegRoll").value);
+      const dob = document.getElementById("stuRegDob").value.trim();
+      const phone = document.getElementById("stuRegPhone").value.trim();
+      const guardian_name = document.getElementById("stuRegGuardianName").value.trim();
+      const guardian_phone = document.getElementById("stuRegGuardianPhone").value.trim();
+      const address = document.getElementById("stuRegAddress").value.trim();
+      const photoUrl = document.getElementById("stuRegPhotoUrl").value.trim();
+      const photo = uploadedStudentPhoto || photoUrl || "Madin_Daru_Suffa_Transparent_Logo.png";
 
       if (!full_name) {
-        setErr("rollAuthMsg", "Please enter a valid full name.");
+        setErr("studentAuthMsg", "Please enter student full name.");
         return;
       }
       if (!isValidRoll(roll_number)) {
-        setErr("rollAuthMsg", "Please select a valid Roll Number (MDS01 to MDS52).");
+        setErr("studentAuthMsg", "Please select a valid Roll Number (MDS01 to MDS52).");
         return;
       }
       if (!/^\d{2}-\d{2}-\d{4}$/.test(dob)) {
-        setErr("rollAuthMsg", "Invalid date of birth format. Please use DD-MM-YYYY.");
+        setErr("studentAuthMsg", "Invalid date of birth format. Please use DD-MM-YYYY.");
         return;
       }
+
+      const extraDetails = { phone, guardian_name, guardian_phone, address, photo };
 
       try {
         const checkRes = await fetch(
@@ -1014,7 +1210,7 @@
         );
         const existing = await checkRes.json();
         if (Array.isArray(existing) && existing.length > 0) {
-          setErr("rollAuthMsg", "An account with this roll number already exists. Please log in.");
+          setErr("studentAuthMsg", "An account with this roll number already exists. Please log in.");
           return;
         }
 
@@ -1032,27 +1228,140 @@
         const data = await createRes.json();
         if (!createRes.ok) {
           const detail = (data && data.message) ? ` (${data.message})` : "";
-          setErr("rollAuthMsg", `Could not create account.${detail}`);
+          setErr("studentAuthMsg", `Could not create account.${detail}`);
           return;
         }
 
-        activeUser = Array.isArray(data) && data.length > 0
+        saveExtraProfile("student", roll_number, extraDetails);
+        const base = Array.isArray(data) && data.length > 0
           ? data[0]
           : { full_name, roll_number, dob, marks: {}, ustad_reply: "" };
+        const userObj = Object.assign({}, base, extraDetails);
+        uploadedStudentPhoto = null;
 
-        if (currentRole === "parent") {
-          renderParent();
-          showInnerSection("parentDashboard");
-        } else {
-          await renderStudent();
-          showInnerSection("studentDashboard");
-        }
+        saveLockedSession("student", userObj, false);
+        await renderStudent();
+        showInnerSection("studentDashboard");
       } catch (e) {
-        setErr("rollAuthMsg", "Network error while creating account. Please try again.");
+        setErr("studentAuthMsg", "Network error while creating account. Please try again.");
+      }
+    }
+
+    async function createParentAccount() {
+      if (activeUser && currentRole) {
+        openLockedDashboardDirectly();
+        return;
+      }
+      const child_name = document.getElementById("parentChildName").value.trim();
+      const child_roll = normalizeRoll(document.getElementById("parentChildRoll").value);
+      const parent_name = document.getElementById("parentRegName").value.trim();
+      const parent_phone = document.getElementById("parentRegPhone").value.trim();
+      const password = document.getElementById("parentRegPass").value;
+
+      if (!child_name) {
+        setErr("parentAuthMsg", "Please enter child's full name.");
+        return;
+      }
+      if (!isValidRoll(child_roll)) {
+        setErr("parentAuthMsg", "Please select child's Roll Number (MDS01 to MDS52).");
+        return;
+      }
+      if (!password || password.length < 4) {
+        setErr("parentAuthMsg", "Password must be at least 4 characters long.");
+        return;
+      }
+
+      const parentMap = getLocalMap(PARENT_ACCOUNTS_KEY);
+      if (parentMap[child_roll]) {
+        setErr("parentAuthMsg", `A parent account for ${child_roll} already exists. Please log in.`);
+        return;
+      }
+
+      parentMap[child_roll] = {
+        child_name,
+        roll_number: child_roll,
+        parent_name,
+        parent_phone,
+        password
+      };
+      setLocalMap(PARENT_ACCOUNTS_KEY, parentMap);
+
+      await loginParentWithCredentials(child_roll, password, child_name, parent_name, parent_phone);
+    }
+
+    async function loginParent() {
+      if (activeUser && currentRole) {
+        openLockedDashboardDirectly();
+        return;
+      }
+      const roll = normalizeRoll(document.getElementById("parentLoginRoll").value);
+      const pass = document.getElementById("parentLoginPass").value;
+
+      if (!isValidRoll(roll)) {
+        setErr("parentAuthMsg", "Please select child's Roll Number (MDS01 to MDS52).");
+        return;
+      }
+      if (!pass) {
+        setErr("parentAuthMsg", "Please enter password.");
+        return;
+      }
+
+      const parentMap = getLocalMap(PARENT_ACCOUNTS_KEY);
+      const savedAccount = parentMap[roll];
+      if (!savedAccount || savedAccount.password !== pass) {
+        setErr("parentAuthMsg", "Incorrect roll number or password.");
+        return;
+      }
+
+      await loginParentWithCredentials(
+        roll,
+        pass,
+        savedAccount.child_name,
+        savedAccount.parent_name,
+        savedAccount.parent_phone
+      );
+    }
+
+    async function loginParentWithCredentials(roll, pass, childName, parentName, parentPhone) {
+      try {
+        const res = await fetch(
+          `${SUPABASE_URL}/rest/v1/students?roll_number=eq.${encodeURIComponent(roll)}&select=*`,
+          { headers: apiHeaders() }
+        );
+        const rows = await res.json();
+        const studentRow = Array.isArray(rows) && rows.length > 0 ? rows[0] : {};
+        const studentExtra = mergeExtraProfile("student", roll, {});
+
+        const userObj = Object.assign({}, studentExtra, studentRow, {
+          full_name: studentRow.full_name || childName || `Student (${roll})`,
+          roll_number: roll,
+          parent_name: parentName || studentExtra.guardian_name || "",
+          parent_phone: parentPhone || studentExtra.guardian_phone || ""
+        });
+
+        saveLockedSession("parent", userObj, false);
+        renderParent();
+        showInnerSection("parentDashboard");
+      } catch (e) {
+        const userObj = {
+          full_name: childName || `Student (${roll})`,
+          roll_number: roll,
+          parent_name: parentName || "",
+          parent_phone: parentPhone || "",
+          marks: {},
+          ustad_reply: ""
+        };
+        saveLockedSession("parent", userObj, false);
+        renderParent();
+        showInnerSection("parentDashboard");
       }
     }
 
     async function loginUstad() {
+      if (activeUser && currentRole) {
+        openLockedDashboardDirectly();
+        return;
+      }
       const identifier = document.getElementById("ustadLoginPhone").value.trim();
       const pass = document.getElementById("ustadLoginPass").value;
 
@@ -1066,8 +1375,8 @@
         const savedPass = localStorage.getItem(passKey);
         if (!savedPass) {
           localStorage.setItem(passKey, pass);
-          isSuperAdmin = true;
-          activeUser = { name: "Super Admin", email: SUPER_ADMIN_EMAIL };
+          const userObj = { name: "Super Admin", email: SUPER_ADMIN_EMAIL, photo: "Madin_Daru_Suffa_Transparent_Logo.png" };
+          saveLockedSession("ustad", userObj, true);
           await renderUstad();
           showInnerSection("ustadDashboard");
           return;
@@ -1076,8 +1385,8 @@
           setErr("ustadAuthMsg", "Incorrect Super Admin password.");
           return;
         }
-        isSuperAdmin = true;
-        activeUser = { name: "Super Admin", email: SUPER_ADMIN_EMAIL };
+        const userObj = { name: "Super Admin", email: SUPER_ADMIN_EMAIL, photo: "Madin_Daru_Suffa_Transparent_Logo.png" };
+        saveLockedSession("ustad", userObj, true);
         await renderUstad();
         showInnerSection("ustadDashboard");
         return;
@@ -1091,8 +1400,8 @@
           setErr("ustadAuthMsg", "Incorrect phone number or password.");
           return;
         }
-        isSuperAdmin = false;
-        activeUser = rows[0];
+        const merged = mergeExtraProfile("ustad", identifier, rows[0]);
+        saveLockedSession("ustad", merged, false);
         await renderUstad();
         showInnerSection("ustadDashboard");
       } catch (e) {
@@ -1101,8 +1410,17 @@
     }
 
     async function createUstadAccount() {
+      if (activeUser && currentRole) {
+        openLockedDashboardDirectly();
+        return;
+      }
       const name = document.getElementById("ustadRegName").value.trim();
       const phone_number = document.getElementById("ustadRegPhone").value.trim();
+      const subject = document.getElementById("ustadRegSubject").value.trim();
+      const guardian_contact = document.getElementById("ustadRegGuardian").value.trim();
+      const address = document.getElementById("ustadRegAddress").value.trim();
+      const photoUrl = document.getElementById("ustadRegPhotoUrl").value.trim();
+      const photo = uploadedUstadPhoto || photoUrl || "Madin_Daru_Suffa_Transparent_Logo.png";
       const password = document.getElementById("ustadRegPass").value;
 
       if (!name) {
@@ -1117,6 +1435,8 @@
         setErr("ustadAuthMsg", "Password must be at least 4 characters long.");
         return;
       }
+
+      const extraDetails = { subject, guardian_contact, address, photo };
 
       try {
         const checkRes = await fetch(
@@ -1141,8 +1461,12 @@
           return;
         }
 
-        isSuperAdmin = false;
-        activeUser = Array.isArray(data) && data.length > 0 ? data[0] : { name, phone_number };
+        saveExtraProfile("ustad", phone_number, extraDetails);
+        const base = Array.isArray(data) && data.length > 0 ? data[0] : { name, phone_number };
+        const userObj = Object.assign({}, base, extraDetails);
+        uploadedUstadPhoto = null;
+
+        saveLockedSession("ustad", userObj, false);
         await renderUstad();
         showInnerSection("ustadDashboard");
       } catch (e) {
@@ -1187,7 +1511,9 @@
         : `<p>No marks recorded yet.</p>`;
 
       document.getElementById("parentDetails").innerHTML = `
-        <h2>${s.full_name} (${s.roll_number})</h2>
+        <h2>Child: ${s.full_name} (${s.roll_number})</h2>
+        ${s.parent_name ? `<p>Parent: ${s.parent_name}</p>` : ""}
+        ${s.parent_phone ? `<p>Parent Phone: ${s.parent_phone}</p>` : ""}
         <p>Ustad Reply: ${s.ustad_reply || "No reply yet."}</p>
         <h4 style="margin-top:14px;">Marks</h4>
         ${marksHtml}
@@ -1201,8 +1527,18 @@
         ? entries.map(([k, v]) => `<div class="row"><span><strong>${k}</strong></span><span>${v}/100</span></div>`).join("")
         : `<p>No exam marks recorded yet.</p>`;
 
+      const avatarSrc = s.photo || "Madin_Daru_Suffa_Transparent_Logo.png";
+
       document.getElementById("studentDetails").innerHTML = `
-        <h2>${s.full_name} (${s.roll_number})</h2>
+        <div class="profile-header-card">
+          <img class="profile-avatar" src="${avatarSrc}" alt="${s.full_name}" onerror="this.src='Madin_Daru_Suffa_Transparent_Logo.png'" />
+          <div>
+            <h2 style="margin-bottom:4px;">${s.full_name} (${s.roll_number})</h2>
+            ${s.phone ? `<p style="font-size:0.86rem;">Phone: ${s.phone}</p>` : ""}
+            ${s.guardian_name ? `<p style="font-size:0.86rem;">Guardian: ${s.guardian_name}${s.guardian_phone ? ` (${s.guardian_phone})` : ""}</p>` : ""}
+            ${s.address ? `<p style="font-size:0.86rem;">Address: ${s.address}</p>` : ""}
+          </div>
+        </div>
         <p>Ustad Reply: ${s.ustad_reply || "No reply yet."}</p>
       `;
 
@@ -1222,6 +1558,22 @@
     }
 
     async function renderUstad() {
+      const u = activeUser || {};
+      const avatarSrc = u.photo || "Madin_Daru_Suffa_Transparent_Logo.png";
+      document.getElementById("ustadProfileHeader").innerHTML = `
+        <div class="profile-header-card">
+          <img class="profile-avatar" src="${avatarSrc}" alt="${u.name || "Ustad"}" onerror="this.src='Madin_Daru_Suffa_Transparent_Logo.png'" />
+          <div>
+            <h2 style="margin-bottom:4px;">${u.name || "Ustad"}</h2>
+            ${u.phone_number ? `<p style="font-size:0.86rem;">Phone: ${u.phone_number}</p>` : ""}
+            ${u.email ? `<p style="font-size:0.86rem;">Email: ${u.email}</p>` : ""}
+            ${u.subject ? `<p style="font-size:0.86rem;">Subject / Qualification: ${u.subject}</p>` : ""}
+            ${u.guardian_contact ? `<p style="font-size:0.86rem;">Guardian / Emergency Contact: ${u.guardian_contact}</p>` : ""}
+            ${u.address ? `<p style="font-size:0.86rem;">Address: ${u.address}</p>` : ""}
+          </div>
+        </div>
+      `;
+
       const res = await fetch(`${SUPABASE_URL}/rest/v1/payments?select=*&order=created_at.desc`, {
         headers: apiHeaders()
       });
@@ -1375,6 +1727,11 @@
       });
       document.getElementById("gInquiry").value = "";
       setOk("gMsg", "Enquiry sent successfully.");
+    }
+
+    // Automatically open locked session on page load if already logged in
+    if (restoreLockedSession()) {
+      openLockedDashboardDirectly();
     }
   </script>
 </body>

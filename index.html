@@ -67,7 +67,7 @@
       pointer-events: none;
     }
 
-    /* MAIN INTERFACE: CENTERED BOX OVER 3.JPG */
+    /* MAIN INTERFACE */
     .front-stage {
       position: relative;
       z-index: 2;
@@ -312,6 +312,16 @@
       background: rgba(255, 255, 255, 0.78);
       border: 1px solid var(--gold-line);
       margin-bottom: 14px;
+    }
+
+    .payment-alert-banner {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(212, 168, 46, 0.15);
+      border: 1px solid var(--gold-border);
+      margin-bottom: 14px;
+      color: var(--text-primary);
+      font-size: 0.9rem;
     }
 
     h2, h3, h4 {
@@ -766,7 +776,8 @@
       <div id="parentDashboard" class="glass-card hidden">
         <div id="parentDetails"></div>
         <hr style="border:0;border-top:1px solid var(--gold-line);margin:18px 0;" />
-        <h3>Fee / Donation (Direct UPI)</h3>
+        <h3>Fee / Donation (Direct UPI to QR Account)</h3>
+        <div id="parentQrAccountInfo" class="upi-launch-panel" style="padding:10px 12px;margin-bottom:8px;"></div>
         <input id="pPurpose" value="Monthly Fee" placeholder="Purpose" />
         <input id="pAmount" placeholder="Amount (INR)" />
 
@@ -815,6 +826,7 @@
       <!-- USTAD / ADMIN DASHBOARD (4 BUTTONS ONLY) -->
       <div id="ustadDashboard" class="glass-card hidden">
         <div id="ustadProfileHeader"></div>
+        <div id="ustadLatestPaymentBanner" class="payment-alert-banner hidden"></div>
 
         <div class="admin-nav-grid">
           <button id="btnAdminStudents" type="button" class="admin-nav-btn active" onclick="openAdminSection('students')">Total Students</button>
@@ -868,10 +880,19 @@
           <p id="uMsg" class="ok"></p>
         </div>
 
-        <!-- SECTION 3: PAYMENTS CONTROL -->
+        <!-- SECTION 3: PAYMENTS CONTROL + QR UPI ACCOUNT LINK -->
         <div id="adminSectionPayments" class="admin-box hidden">
           <h3>Payments Control</h3>
           <div id="ustadPayments"></div>
+
+          <hr style="border:0;border-top:1px solid var(--gold-line);margin:16px 0;" />
+          <h4>QR Code UPI Account for Direct UPI Apps</h4>
+          <p style="font-size:0.84rem;">Upload your QR Code image to extract its UPI ID automatically, or enter/confirm the UPI ID linked to your QR Code.</p>
+          <input id="qrDecodeFile" type="file" accept="image/*" onchange="handleQrImageForUpi(event)" />
+          <input id="qrUpiIdInput" placeholder="UPI ID from QR Code (e.g. name@okaxis)" />
+          <input id="qrPayeeNameInput" placeholder="Account / Payee Name (Optional)" />
+          <button type="button" class="action-btn" onclick="saveQrUpiTarget()">Save QR UPI Account</button>
+          <p id="qrUpiMsg" class="ok"></p>
         </div>
 
         <!-- SECTION 4: NOTIFICATIONS -->
@@ -897,7 +918,8 @@
           </div>
         </div>
 
-        <h3>Guest Donation (Direct UPI)</h3>
+        <h3>Guest Donation (Direct UPI to QR Account)</h3>
+        <div id="guestQrAccountInfo" class="upi-launch-panel" style="padding:10px 12px;margin-bottom:8px;"></div>
         <input id="gName" placeholder="Your Name" />
         <input id="gPurpose" value="Donation" placeholder="Purpose" />
         <input id="gAmount" placeholder="Amount (INR)" />
@@ -928,8 +950,7 @@
   <script>
     const SUPABASE_URL = "https://yvnmfbmadykxfcnubhyn.supabase.co";
     const ANON_KEY = "sb_publishable_bCdLYPNE0fp9CSq_XxOA2A_tRWf9xyr";
-    const UPI_PAYEE_ID = "cornichesuffacampus@gmail.com";
-    const UPI_PAYEE_NAME = "Madin Daru Suffa";
+    const QR_UPI_STORAGE_KEY = "mds_qr_upi_target_v1";
     const PARENT_ACCOUNTS_KEY = "mds_parent_accounts_v1";
     const PROFILE_EXTRA_KEY = "mds_profile_extra_v1";
     const ACTIVE_SESSION_KEY = "mds_locked_session_v1";
@@ -976,6 +997,89 @@
       localStorage.setItem(key, JSON.stringify(mapObj));
     }
 
+    function getQrUpiTarget() {
+      const saved = getLocalMap(QR_UPI_STORAGE_KEY);
+      return {
+        upiId: (saved.upiId || "cornichesuffacampus@gmail.com").trim(),
+        payeeName: (saved.payeeName || "Madin Daru Suffa").trim()
+      };
+    }
+
+    function syncQrUpiInputsAndLabels() {
+      const target = getQrUpiTarget();
+      const inputEl = document.getElementById("qrUpiIdInput");
+      const nameEl = document.getElementById("qrPayeeNameInput");
+      if (inputEl && !inputEl.value) inputEl.value = target.upiId;
+      if (nameEl && !nameEl.value) nameEl.value = target.payeeName;
+
+      const labelText = `<p style="font-size:0.84rem;margin:0;"><strong>QR Account UPI ID:</strong> ${target.upiId}</p>`;
+      const pInfo = document.getElementById("parentQrAccountInfo");
+      const gInfo = document.getElementById("guestQrAccountInfo");
+      if (pInfo) pInfo.innerHTML = labelText;
+      if (gInfo) gInfo.innerHTML = labelText;
+    }
+
+    function extractUpiFromDecodedText(rawText) {
+      if (!rawText) return null;
+      try {
+        const normalized = rawText.trim();
+        if (normalized.toLowerCase().startsWith("upi://")) {
+          const parsed = new URL(normalized);
+          const pa = (parsed.searchParams.get("pa") || "").trim();
+          const pn = (parsed.searchParams.get("pn") || "").trim();
+          return { upiId: pa, payeeName: pn };
+        }
+        if (normalized.includes("@")) {
+          return { upiId: normalized, payeeName: "" };
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    async function handleQrImageForUpi(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = async function (e) {
+        const dataUrl = e.target.result;
+        if ("BarcodeDetector" in window) {
+          try {
+            const img = new Image();
+            img.src = dataUrl;
+            await img.decode();
+            const detector = new BarcodeDetector({ formats: ["qr_code"] });
+            const barcodes = await detector.detect(img);
+            if (barcodes && barcodes.length > 0 && barcodes[0].rawValue) {
+              const extracted = extractUpiFromDecodedText(barcodes[0].rawValue);
+              if (extracted && extracted.upiId) {
+                document.getElementById("qrUpiIdInput").value = extracted.upiId;
+                if (extracted.payeeName) {
+                  document.getElementById("qrPayeeNameInput").value = extracted.payeeName;
+                }
+                setOk("qrUpiMsg", `Detected UPI ID from QR: ${extracted.upiId}. Click Save QR UPI Account.`);
+                return;
+              }
+            }
+          } catch (err) {}
+        }
+        setOk("qrUpiMsg", "QR image selected. Enter or confirm the UPI ID from your QR code and save.");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveQrUpiTarget() {
+      const upiId = document.getElementById("qrUpiIdInput").value.trim();
+      const payeeName = document.getElementById("qrPayeeNameInput").value.trim() || "Madin Daru Suffa";
+      if (!upiId || !upiId.includes("@")) {
+        setErr("qrUpiMsg", "Please enter a valid UPI ID from your QR Code (example: name@okaxis).");
+        return;
+      }
+      setLocalMap(QR_UPI_STORAGE_KEY, { upiId, payeeName });
+      syncQrUpiInputsAndLabels();
+      setOk("qrUpiMsg", `Saved QR UPI Account (${upiId}). Direct UPI apps will open this account.`);
+    }
+
     function saveLockedSession(role, userObj) {
       currentRole = role;
       activeUser = userObj;
@@ -1002,6 +1106,7 @@
     }
 
     populateRollDropdowns();
+    syncQrUpiInputsAndLabels();
 
     function apiHeaders() {
       return {
@@ -1027,10 +1132,11 @@
       const amountVal = Number(document.getElementById(isGuest ? "gAmount" : "pAmount").value);
       const purposeVal = document.getElementById(isGuest ? "gPurpose" : "pPurpose").value.trim() || "Payment";
       const msgId = isGuest ? "gMsg" : "pPayMsg";
+      const target = getQrUpiTarget();
 
       const params = new URLSearchParams({
-        pa: UPI_PAYEE_ID,
-        pn: UPI_PAYEE_NAME,
+        pa: target.upiId,
+        pn: target.payeeName,
         tn: purposeVal,
         cu: "INR"
       });
@@ -1050,7 +1156,7 @@
         targetUrl = `bhim://pay?${queryStr}`;
       }
 
-      setOk(msgId, "Opening UPI app...");
+      setOk(msgId, `Opening UPI app to ${target.upiId}...`);
       window.location.href = targetUrl;
     }
 
@@ -1076,7 +1182,7 @@
       document.getElementById("deleteAccountTopBtn").classList.toggle("hidden", !isLoggedIn);
     }
 
-    function openAdminSection(sectionName) {
+    async function openAdminSection(sectionName) {
       activeAdminSection = sectionName;
       document.getElementById("btnAdminStudents").classList.toggle("active", sectionName === "students");
       document.getElementById("btnAdminExams").classList.toggle("active", sectionName === "exams");
@@ -1087,6 +1193,14 @@
       document.getElementById("adminSectionExams").classList.toggle("hidden", sectionName !== "exams");
       document.getElementById("adminSectionPayments").classList.toggle("hidden", sectionName !== "payments");
       document.getElementById("adminSectionNotifications").classList.toggle("hidden", sectionName !== "notifications");
+
+      if (sectionName === "payments") {
+        await renderUstadPayments();
+      } else if (sectionName === "notifications") {
+        await renderUstadNotifications();
+      } else if (sectionName === "students") {
+        await renderTotalStudentsList();
+      }
     }
 
     async function openLockedDashboardDirectly() {
@@ -1143,6 +1257,7 @@
         document.getElementById(id).classList.toggle("hidden", id !== sectionId);
       });
 
+      syncQrUpiInputsAndLabels();
       updateTopSessionButtons();
 
       requestAnimationFrame(() => {
@@ -1225,7 +1340,7 @@
     }
 
     function clearMessages() {
-      ["studentAuthMsg", "parentAuthMsg", "ustadAuthMsg", "pPayMsg", "uMsg", "gMsg", "admStuMsg", "notifMsg"].forEach(id => {
+      ["studentAuthMsg", "parentAuthMsg", "ustadAuthMsg", "pPayMsg", "uMsg", "gMsg", "admStuMsg", "notifMsg", "qrUpiMsg"].forEach(id => {
         const el = document.getElementById(id);
         if (el) {
           el.textContent = "";
@@ -1785,6 +1900,7 @@
         <h4 style="margin-top:14px;">Marks</h4>
         ${marksHtml}
       `;
+      syncQrUpiInputsAndLabels();
     }
 
     async function renderStudent() {
@@ -1928,27 +2044,42 @@
     }
 
     async function renderUstadPayments() {
-      const res = await fetch(`${SUPABASE_URL}/rest/v1/payments?select=*&order=created_at.desc`, {
-        headers: apiHeaders()
-      });
-      const list = await res.json();
       const box = document.getElementById("ustadPayments");
-      if (!Array.isArray(list) || list.length === 0) {
-        box.innerHTML = `<p>No payment records found.</p>`;
-        return;
+      const banner = document.getElementById("ustadLatestPaymentBanner");
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/payments?select=*`, {
+          headers: apiHeaders()
+        });
+        const rawList = await res.json();
+        const list = Array.isArray(rawList) ? rawList.slice().reverse() : [];
+
+        if (!list.length) {
+          box.innerHTML = `<p>No payment records found.</p>`;
+          if (banner) banner.classList.add("hidden");
+          return;
+        }
+
+        const latest = list[0];
+        if (banner) {
+          banner.classList.remove("hidden");
+          banner.innerHTML = `<strong>Latest Payment Message:</strong> ${latest.sender_name} paid INR ${latest.amount} for ${latest.purpose} (UTR: ${latest.utr_or_ref} — ${latest.status})`;
+        }
+
+        box.innerHTML = list.map(p => `
+          <div class="row">
+            <div>
+              <div><strong>${p.sender_name}</strong> — INR ${p.amount}</div>
+              <p style="font-size:0.84rem;">${p.purpose} | UTR: ${p.utr_or_ref} | Status: <strong>${p.status}</strong></p>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="ghost" onclick="updatePaymentStatus('${p.id}', 'Verified')">Verify</button>
+              <button type="button" class="ghost" onclick="updatePaymentStatus('${p.id}', 'Rejected')">Reject</button>
+            </div>
+          </div>
+        `).join("");
+      } catch (e) {
+        box.innerHTML = `<p>Unable to load payments right now.</p>`;
       }
-      box.innerHTML = list.map(p => `
-        <div class="row">
-          <div>
-            <div><strong>${p.sender_name}</strong> — INR ${p.amount}</div>
-            <p style="font-size:0.84rem;">${p.purpose} | UTR: ${p.utr_or_ref} | Status: <strong>${p.status}</strong></p>
-          </div>
-          <div style="display:flex;gap:6px;">
-            <button type="button" class="ghost" onclick="updatePaymentStatus('${p.id}', 'Verified')">Verify</button>
-            <button type="button" class="ghost" onclick="updatePaymentStatus('${p.id}', 'Rejected')">Reject</button>
-          </div>
-        </div>
-      `).join("");
     }
 
     async function addNotification() {
@@ -1979,7 +2110,7 @@
         const res = await fetch(`${SUPABASE_URL}/rest/v1/notifications?select=*`, { headers: apiHeaders() });
         const list = await res.json();
         box.innerHTML = Array.isArray(list) && list.length
-          ? list.map(n => `<div class="row"><span><strong>${n.title}</strong>: ${n.body}</span></div>`).join("")
+          ? list.slice().reverse().map(n => `<div class="row"><span><strong>${n.title}</strong>: ${n.body}</span></div>`).join("")
           : `<p>No notifications yet.</p>`;
       } catch (e) {
         box.innerHTML = "";
@@ -2004,10 +2135,8 @@
         </div>
       `;
 
-      openAdminSection(activeAdminSection || "students");
-      await renderTotalStudentsList();
-      await renderUstadPayments();
-      await renderUstadNotifications();
+      syncQrUpiInputsAndLabels();
+      await openAdminSection(activeAdminSection || "students");
     }
 
     async function loadStudentSubjectsForUstad() {
@@ -2134,6 +2263,17 @@
           admin_reply: ""
         })
       });
+
+      try {
+        await fetch(`${SUPABASE_URL}/rest/v1/notifications`, {
+          method: "POST",
+          headers: apiHeaders(),
+          body: JSON.stringify({
+            title: `Payment Received — ${sender_name}`,
+            body: `INR ${amount} for ${purpose} (UTR: ${utr_or_ref})`
+          })
+        });
+      } catch (e) {}
 
       setOk(targetMsg, "Payment details submitted for verification.");
     }

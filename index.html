@@ -324,6 +324,14 @@
       font-size: 0.9rem;
     }
 
+    .total-marks-box {
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid var(--gold-line);
+      margin-top: 14px;
+    }
+
     h2, h3, h4 {
       margin: 0 0 12px;
       font-weight: 600;
@@ -664,7 +672,7 @@
         </div>
 
         <div id="studentLoginForm">
-          <select id="studentLoginRoll" class="roll-select"></select>
+          <input id="studentLoginRoll" placeholder="Roll Number (e.g. 01, 102, A1)" />
           <input id="studentLoginDob" placeholder="Date of Birth (DD-MM-YYYY)" />
           <button class="action-btn" onclick="loginStudent()">Login</button>
           <button type="button" class="link-text-btn" onclick="switchAuthMode('student', 'forgot')">Forgot Date of Birth?</button>
@@ -672,7 +680,7 @@
 
         <div id="studentForgotForm" class="hidden">
           <p style="font-size:0.86rem;">Reset Student Date of Birth (DD-MM-YYYY) using Roll Number.</p>
-          <select id="stuForgotRoll" class="roll-select"></select>
+          <input id="stuForgotRoll" placeholder="Roll Number" />
           <input id="stuForgotNewDob" placeholder="New Date of Birth (DD-MM-YYYY)" />
           <button class="action-btn" onclick="resetStudentDob()">Update Date of Birth</button>
           <button type="button" class="link-text-btn" onclick="switchAuthMode('student', 'login')">Back to Login</button>
@@ -680,7 +688,7 @@
 
         <div id="studentSignupForm" class="hidden">
           <input id="stuRegName" placeholder="Student Full Name" />
-          <select id="stuRegRoll" class="roll-select"></select>
+          <input id="stuRegRoll" placeholder="Roll Number (Any format — editable anytime)" />
           <input id="stuRegDob" placeholder="Date of Birth (DD-MM-YYYY)" />
           <input id="stuRegPhone" placeholder="Student Phone Number" />
 
@@ -707,15 +715,15 @@
         </div>
 
         <div id="parentLoginForm">
-          <select id="parentLoginRoll" class="roll-select"></select>
+          <input id="parentLoginRoll" placeholder="Child's Roll Number" />
           <input id="parentLoginPass" type="password" placeholder="Password" />
           <button class="action-btn" onclick="loginParent()">Login</button>
           <button type="button" class="link-text-btn" onclick="switchAuthMode('parent', 'forgot')">Forgot Password?</button>
         </div>
 
         <div id="parentForgotForm" class="hidden">
-          <p style="font-size:0.86rem;">Select child's Roll Number to set a new Parent Portal password.</p>
-          <select id="parentForgotRoll" class="roll-select"></select>
+          <p style="font-size:0.86rem;">Enter child's Roll Number to set a new Parent Portal password.</p>
+          <input id="parentForgotRoll" placeholder="Child's Roll Number" />
           <input id="parentForgotNewPass" type="password" placeholder="New Password (min 4 characters)" />
           <button class="action-btn" onclick="resetParentPassword()">Reset Password</button>
           <button type="button" class="link-text-btn" onclick="switchAuthMode('parent', 'login')">Back to Login</button>
@@ -723,7 +731,7 @@
 
         <div id="parentSignupForm" class="hidden">
           <input id="parentChildName" placeholder="Child's Full Name" />
-          <select id="parentChildRoll" class="roll-select"></select>
+          <input id="parentChildRoll" placeholder="Child's Roll Number (Any format)" />
           <input id="parentRegName" placeholder="Parent Name (Optional)" />
           <input id="parentRegPhone" placeholder="Parent Phone Number (Optional)" />
           <input id="parentRegPass" type="password" placeholder="Create Password" />
@@ -810,6 +818,7 @@
         <div id="studentMarksPanel">
           <h4>Exam Marks</h4>
           <div id="studentMarksList"></div>
+          <div id="studentTotalMarksDisplay" class="total-marks-box"></div>
         </div>
 
         <div id="studentNotifsPanel" class="hidden">
@@ -835,15 +844,15 @@
           <button id="btnAdminNotifications" type="button" class="admin-nav-btn" onclick="openAdminSection('notifications')">Notifications</button>
         </div>
 
-        <!-- SECTION 1: TOTAL STUDENTS & ADD STUDENT (MDS01 - MDS52) -->
+        <!-- SECTION 1: TOTAL STUDENTS & ADD STUDENT (ANY ROLL NO + EDIT ROLL NO ANYTIME) -->
         <div id="adminSectionStudents" class="admin-box">
           <h3>Total Students List</h3>
           <div id="totalStudentsList"></div>
 
           <hr style="border:0;border-top:1px solid var(--gold-line);margin:16px 0;" />
-          <h4>Add Student (Roll Number MDS01 - MDS52)</h4>
+          <h4>Add / Save Student (Any Roll Number)</h4>
           <input id="admStuName" placeholder="Student Full Name" />
-          <select id="admStuRoll" class="roll-select"></select>
+          <input id="admStuRoll" placeholder="Roll Number (Any format — editable anytime)" />
           <input id="admStuDob" placeholder="Date of Birth (DD-MM-YYYY)" />
           <input id="admStuPhone" placeholder="Student Phone Number" />
           <input id="admStuGuardian" placeholder="Guardian Name & Phone" />
@@ -851,14 +860,14 @@
           <span class="field-label">Student Photo (Upload or URL)</span>
           <input id="admStuPhotoFile" type="file" accept="image/*" onchange="handlePhotoUpload(event, 'adminStudent')" />
           <input id="admStuPhotoUrl" placeholder="Or paste Student Photo URL (optional)" />
-          <button class="action-btn" onclick="adminAddOrUpdateStudent()">Add Student (MDS01 - MDS52)</button>
+          <button class="action-btn" onclick="adminAddOrUpdateStudent()">Add / Save Student</button>
           <p id="admStuMsg" class="ok"></p>
         </div>
 
-        <!-- SECTION 2: EXAMS & EXAM MARKS WITH SEMESTER -->
+        <!-- SECTION 2: EXAMS & EXAM MARKS WITH SEMESTER + EDIT TOTAL MARKS -->
         <div id="adminSectionExams" class="admin-box hidden">
           <h3>Exams & Exam Marks (With Semester)</h3>
-          <select id="uRoll" class="roll-select" onchange="loadStudentSubjectsForUstad()"></select>
+          <input id="uRoll" placeholder="Student Roll Number" oninput="loadStudentSubjectsForUstad()" />
           <select id="uSemester">
             <option value="">Select Semester</option>
             <option value="Semester 1">Semester 1</option>
@@ -874,9 +883,17 @@
           <div id="ustadExistingSubjects" class="subject-chip-list"></div>
 
           <input id="uSubject" placeholder="Subject Name (Add new or edit existing)" />
-          <input id="uMark" placeholder="Mark (0 - 100)" />
+          <input id="uMark" placeholder="Subject Mark (0 - 100)" />
           <input id="uReply" placeholder="Reply to Parent / Student" />
           <button class="action-btn" onclick="saveMarkReply()">Save / Update Exam Mark & Reply</button>
+
+          <div class="total-marks-box">
+            <h4 style="margin-bottom:6px;">Edit Total Marks</h4>
+            <p style="font-size:0.84rem;">Set or edit the student's overall Total Marks directly.</p>
+            <input id="uTotalMarksInput" placeholder="Total Marks (e.g. 450)" />
+            <button type="button" class="action-btn" onclick="saveCustomTotalMarks()">Save / Update Total Marks</button>
+          </div>
+
           <p id="uMsg" class="ok"></p>
         </div>
 
@@ -953,6 +970,7 @@
     const QR_UPI_STORAGE_KEY = "mds_qr_upi_target_v1";
     const PARENT_ACCOUNTS_KEY = "mds_parent_accounts_v1";
     const PROFILE_EXTRA_KEY = "mds_profile_extra_v1";
+    const TOTAL_MARKS_KEY = "mds_custom_total_marks_v1";
     const ACTIVE_SESSION_KEY = "mds_locked_session_v1";
 
     const APP_LINKS = {
@@ -973,18 +991,6 @@
     document.getElementById("linkFacebook").href = APP_LINKS.facebook;
     document.getElementById("linkWhatsapp").href = APP_LINKS.whatsapp;
 
-    function populateRollDropdowns() {
-      const rolls = [];
-      for (let i = 1; i <= 52; i++) {
-        rolls.push(`MDS${String(i).padStart(2, "0")}`);
-      }
-      document.querySelectorAll("select.roll-select").forEach(sel => {
-        sel.innerHTML =
-          `<option value="">Select Roll Number (MDS01 - MDS52)</option>` +
-          rolls.map(r => `<option value="${r}">${r}</option>`).join("");
-      });
-    }
-
     function getLocalMap(key) {
       try {
         return JSON.parse(localStorage.getItem(key) || "{}");
@@ -995,6 +1001,25 @@
 
     function setLocalMap(key, mapObj) {
       localStorage.setItem(key, JSON.stringify(mapObj));
+    }
+
+    function normalizeRoll(raw) {
+      return (raw || "").trim();
+    }
+
+    function getStudentTotalMarks(roll, marksObj) {
+      const totalMap = getLocalMap(TOTAL_MARKS_KEY);
+      if (roll && totalMap[roll] !== undefined && totalMap[roll] !== "") {
+        return totalMap[roll];
+      }
+      const vals = Object.values(marksObj || {}).map(v => Number(v)).filter(n => !Number.isNaN(n));
+      return vals.reduce((acc, cur) => acc + cur, 0);
+    }
+
+    function setStudentTotalMarks(roll, val) {
+      const totalMap = getLocalMap(TOTAL_MARKS_KEY);
+      totalMap[roll] = Number(val);
+      setLocalMap(TOTAL_MARKS_KEY, totalMap);
     }
 
     function getQrUpiTarget() {
@@ -1105,7 +1130,6 @@
       }
     }
 
-    populateRollDropdowns();
     syncQrUpiInputsAndLabels();
 
     function apiHeaders() {
@@ -1114,17 +1138,6 @@
         "Content-Type": "application/json",
         "Prefer": "return=representation"
       };
-    }
-
-    function normalizeRoll(raw) {
-      return (raw || "").trim().toUpperCase();
-    }
-
-    function isValidRoll(roll) {
-      const match = /^MDS(\d{2})$/.exec(roll);
-      if (!match) return false;
-      const num = parseInt(match[1], 10);
-      return num >= 1 && num <= 52;
     }
 
     function launchUpiApp(source, appScheme) {
@@ -1200,6 +1213,8 @@
         await renderUstadNotifications();
       } else if (sectionName === "students") {
         await renderTotalStudentsList();
+      } else if (sectionName === "exams") {
+        await loadStudentSubjectsForUstad();
       }
     }
 
@@ -1465,8 +1480,8 @@
       const roll = normalizeRoll(document.getElementById("stuForgotRoll").value);
       const newDob = document.getElementById("stuForgotNewDob").value.trim();
 
-      if (!isValidRoll(roll)) {
-        setErr("studentAuthMsg", "Please select a valid Roll Number (MDS01 to MDS52).");
+      if (!roll) {
+        setErr("studentAuthMsg", "Please enter Roll Number.");
         return;
       }
       if (!/^\d{2}-\d{2}-\d{4}$/.test(newDob)) {
@@ -1504,8 +1519,8 @@
       const roll = normalizeRoll(document.getElementById("parentForgotRoll").value);
       const newPass = document.getElementById("parentForgotNewPass").value;
 
-      if (!isValidRoll(roll)) {
-        setErr("parentAuthMsg", "Please select child's Roll Number (MDS01 to MDS52).");
+      if (!roll) {
+        setErr("parentAuthMsg", "Please enter child's Roll Number.");
         return;
       }
       if (!newPass || newPass.length < 4) {
@@ -1572,8 +1587,8 @@
       const roll = normalizeRoll(document.getElementById("studentLoginRoll").value);
       const dob = document.getElementById("studentLoginDob").value.trim();
 
-      if (!isValidRoll(roll)) {
-        setErr("studentAuthMsg", "Please select a valid Roll Number (MDS01 to MDS52).");
+      if (!roll) {
+        setErr("studentAuthMsg", "Please enter Roll Number.");
         return;
       }
       if (!dob) {
@@ -1617,8 +1632,8 @@
         setErr("studentAuthMsg", "Please enter student full name.");
         return;
       }
-      if (!isValidRoll(roll_number)) {
-        setErr("studentAuthMsg", "Please select a valid Roll Number (MDS01 to MDS52).");
+      if (!roll_number) {
+        setErr("studentAuthMsg", "Please enter a Roll Number.");
         return;
       }
       if (!/^\d{2}-\d{2}-\d{4}$/.test(dob)) {
@@ -1687,8 +1702,8 @@
         setErr("parentAuthMsg", "Please enter child's full name.");
         return;
       }
-      if (!isValidRoll(child_roll)) {
-        setErr("parentAuthMsg", "Please select child's Roll Number (MDS01 to MDS52).");
+      if (!child_roll) {
+        setErr("parentAuthMsg", "Please enter child's Roll Number.");
         return;
       }
       if (!password || password.length < 4) {
@@ -1722,8 +1737,8 @@
       const roll = normalizeRoll(document.getElementById("parentLoginRoll").value);
       const pass = document.getElementById("parentLoginPass").value;
 
-      if (!isValidRoll(roll)) {
-        setErr("parentAuthMsg", "Please select child's Roll Number (MDS01 to MDS52).");
+      if (!roll) {
+        setErr("parentAuthMsg", "Please enter child's Roll Number.");
         return;
       }
       if (!pass) {
@@ -1888,17 +1903,19 @@
     function renderParent() {
       const s = activeUser;
       const entries = Object.entries(s.marks || {});
+      const totalMarks = getStudentTotalMarks(s.roll_number, s.marks);
       const marksHtml = entries.length
         ? entries.map(([k, v]) => `<div class="row"><span>${k}</span><span>${v}/100</span></div>`).join("")
         : `<p>No marks recorded yet.</p>`;
 
       document.getElementById("parentDetails").innerHTML = `
-        <h2>Child: ${s.full_name} (${s.roll_number})</h2>
+        <h2>Child: ${s.full_name} (Roll No: ${s.roll_number})</h2>
         ${s.parent_name ? `<p>Parent: ${s.parent_name}</p>` : ""}
         ${s.parent_phone ? `<p>Parent Phone: ${s.parent_phone}</p>` : ""}
         <p>Ustad Reply: ${s.ustad_reply || "No reply yet."}</p>
         <h4 style="margin-top:14px;">Marks</h4>
         ${marksHtml}
+        <div class="total-marks-box"><strong>Total Marks: ${totalMarks}</strong></div>
       `;
       syncQrUpiInputsAndLabels();
     }
@@ -1906,6 +1923,7 @@
     async function renderStudent() {
       const s = activeUser;
       const entries = Object.entries(s.marks || {});
+      const totalMarks = getStudentTotalMarks(s.roll_number, s.marks);
       const marksHtml = entries.length
         ? entries.map(([k, v]) => `<div class="row"><span><strong>${k}</strong></span><span>${v}/100</span></div>`).join("")
         : `<p>No exam marks recorded yet.</p>`;
@@ -1918,7 +1936,7 @@
         <div class="profile-header-card">
           ${avatarHtml}
           <div>
-            <h2 style="margin-bottom:4px;">${s.full_name} (${s.roll_number})</h2>
+            <h2 style="margin-bottom:4px;">${s.full_name} (Roll No: ${s.roll_number})</h2>
             ${s.phone ? `<p style="font-size:0.86rem;">Phone: ${s.phone}</p>` : ""}
             ${s.guardian_name ? `<p style="font-size:0.86rem;">Guardian: ${s.guardian_name}${s.guardian_phone ? ` (${s.guardian_phone})` : ""}</p>` : ""}
             ${s.address ? `<p style="font-size:0.86rem;">Address: ${s.address}</p>` : ""}
@@ -1928,6 +1946,8 @@
       `;
 
       document.getElementById("studentMarksList").innerHTML = marksHtml;
+      document.getElementById("studentTotalMarksDisplay").innerHTML =
+        `<strong>Total Marks: ${totalMarks}</strong>`;
       switchStudentTab("marks");
 
       const nRes = await fetch(`${SUPABASE_URL}/rest/v1/notifications?select=*`, { headers: apiHeaders() });
@@ -1942,10 +1962,43 @@
       document.getElementById("studentGal").innerHTML = buildGalleryCardsHtml(gList);
     }
 
+    async function editStudentRollNumber(oldRoll, currentName) {
+      const nextRoll = prompt(`Enter new Roll Number for ${currentName} (Current: ${oldRoll}):`, oldRoll);
+      const cleanNextRoll = normalizeRoll(nextRoll);
+      if (!cleanNextRoll || cleanNextRoll === oldRoll) return;
+
+      try {
+        await fetch(`${SUPABASE_URL}/rest/v1/students?roll_number=eq.${encodeURIComponent(oldRoll)}`, {
+          method: "PATCH",
+          headers: apiHeaders(),
+          body: JSON.stringify({ roll_number: cleanNextRoll })
+        });
+
+        const extraMap = getLocalMap(PROFILE_EXTRA_KEY);
+        if (extraMap[`student:${oldRoll}`]) {
+          extraMap[`student:${cleanNextRoll}`] = extraMap[`student:${oldRoll}`];
+          delete extraMap[`student:${oldRoll}`];
+          setLocalMap(PROFILE_EXTRA_KEY, extraMap);
+        }
+
+        const totalMap = getLocalMap(TOTAL_MARKS_KEY);
+        if (totalMap[oldRoll] !== undefined) {
+          totalMap[cleanNextRoll] = totalMap[oldRoll];
+          delete totalMap[oldRoll];
+          setLocalMap(TOTAL_MARKS_KEY, totalMap);
+        }
+
+        setOk("admStuMsg", `Updated Roll Number from ${oldRoll} to ${cleanNextRoll}.`);
+        await renderTotalStudentsList();
+      } catch (e) {
+        setErr("admStuMsg", "Unable to update Roll Number right now.");
+      }
+    }
+
     async function renderTotalStudentsList() {
       const box = document.getElementById("totalStudentsList");
       try {
-        const res = await fetch(`${SUPABASE_URL}/rest/v1/students?select=*&order=roll_number.asc`, {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/students?select=*`, {
           headers: apiHeaders()
         });
         const list = await res.json();
@@ -1957,12 +2010,14 @@
           `<p><strong>Total Students: ${list.length}</strong></p>` +
           list.map(st => {
             const extra = mergeExtraProfile("student", st.roll_number, {});
+            const totalMarks = getStudentTotalMarks(st.roll_number, st.marks);
             return `
               <div class="row">
                 <div>
-                  <strong>${st.roll_number}</strong> — ${st.full_name}
-                  <p style="font-size:0.82rem;">DOB: ${st.dob || "-"}${extra.phone ? ` | Phone: ${extra.phone}` : ""}${extra.guardian_name ? ` | Guardian: ${extra.guardian_name}` : ""}</p>
+                  <strong>Roll No: ${st.roll_number}</strong> — ${st.full_name}
+                  <p style="font-size:0.82rem;">DOB: ${st.dob || "-"} | Total Marks: <strong>${totalMarks}</strong>${extra.phone ? ` | Phone: ${extra.phone}` : ""}${extra.guardian_name ? ` | Guardian: ${extra.guardian_name}` : ""}</p>
                 </div>
+                <button type="button" class="ghost" onclick="editStudentRollNumber('${String(st.roll_number).replace(/'/g, "\\'")}', '${String(st.full_name).replace(/'/g, "\\'")}')">Edit Roll No</button>
               </div>
             `;
           }).join("");
@@ -1985,8 +2040,8 @@
         setErr("admStuMsg", "Please enter student full name.");
         return;
       }
-      if (!isValidRoll(roll_number)) {
-        setErr("admStuMsg", "Please select a Roll Number between MDS01 and MDS52.");
+      if (!roll_number) {
+        setErr("admStuMsg", "Please enter a Roll Number.");
         return;
       }
 
@@ -2025,7 +2080,7 @@
         document.getElementById("admStuAddress").value = "";
         document.getElementById("admStuPhotoUrl").value = "";
 
-        setOk("admStuMsg", `Saved student ${full_name} under ${roll_number}.`);
+        setOk("admStuMsg", `Saved student ${full_name} under Roll No ${roll_number}.`);
         await renderTotalStudentsList();
       } catch (e) {
         setErr("admStuMsg", "Unable to save student right now.");
@@ -2142,9 +2197,11 @@
     async function loadStudentSubjectsForUstad() {
       const roll = normalizeRoll(document.getElementById("uRoll").value);
       const chipsBox = document.getElementById("ustadExistingSubjects");
+      const totalInput = document.getElementById("uTotalMarksInput");
 
-      if (!isValidRoll(roll)) {
+      if (!roll) {
         chipsBox.innerHTML = "";
+        if (totalInput) totalInput.value = "";
         return;
       }
 
@@ -2156,19 +2213,23 @@
         const rows = await res.json();
         if (!Array.isArray(rows) || rows.length === 0) {
           chipsBox.innerHTML = `<span style="font-size:0.82rem;color:var(--text-secondary);">Student not found yet.</span>`;
+          if (totalInput) totalInput.value = "";
           return;
         }
 
         const marks = rows[0].marks || {};
-        const keys = Object.keys(marks);
+        if (totalInput) {
+          totalInput.value = getStudentTotalMarks(roll, marks);
+        }
 
+        const keys = Object.keys(marks);
         if (!keys.length) {
           chipsBox.innerHTML = `<span style="font-size:0.82rem;color:var(--text-secondary);">No marks added yet for ${roll}.</span>`;
           return;
         }
 
         chipsBox.innerHTML = keys.map(sub => `
-          <button type="button" class="subject-chip" onclick="selectSubjectToEdit('${sub.replace(/'/g, "\\'")}', ${marks[sub]}, this)">
+          <button type="button" class="subject-chip" onclick="selectSubjectToEdit('${String(sub).replace(/'/g, "\\'")}', ${marks[sub]}, this)">
             ${sub}: ${marks[sub]}/100 (Edit)
           </button>
         `).join("");
@@ -2184,6 +2245,22 @@
       if (btnEl) btnEl.classList.add("selected");
     }
 
+    async function saveCustomTotalMarks() {
+      const roll = normalizeRoll(document.getElementById("uRoll").value);
+      const totalVal = Number(document.getElementById("uTotalMarksInput").value);
+      if (!roll) {
+        setErr("uMsg", "Please enter a Student Roll Number first.");
+        return;
+      }
+      if (Number.isNaN(totalVal) || totalVal < 0) {
+        setErr("uMsg", "Please enter a valid Total Marks value.");
+        return;
+      }
+      setStudentTotalMarks(roll, totalVal);
+      setOk("uMsg", `Updated Total Marks to ${totalVal} for Roll No ${roll}.`);
+      await renderTotalStudentsList();
+    }
+
     async function saveMarkReply() {
       const roll = normalizeRoll(document.getElementById("uRoll").value);
       const semester = document.getElementById("uSemester").value.trim();
@@ -2192,8 +2269,8 @@
       const mark = Number(document.getElementById("uMark").value);
       const reply = document.getElementById("uReply").value.trim();
 
-      if (!isValidRoll(roll)) {
-        setErr("uMsg", "Please select a valid Roll Number (MDS01 to MDS52).");
+      if (!roll) {
+        setErr("uMsg", "Please enter a Student Roll Number.");
         return;
       }
       if (!sub || Number.isNaN(mark) || mark < 0 || mark > 100) {
@@ -2226,9 +2303,14 @@
         body: JSON.stringify({ marks, ustad_reply })
       });
 
+      const computedTotal = Object.values(marks).map(v => Number(v)).filter(n => !Number.isNaN(n)).reduce((a, b) => a + b, 0);
+      setStudentTotalMarks(roll, computedTotal);
+      document.getElementById("uTotalMarksInput").value = computedTotal;
+
       document.getElementById("uReply").value = "";
-      setOk("uMsg", `Saved "${fullKey}" (${mark}/100) for ${roll}.`);
+      setOk("uMsg", `Saved "${fullKey}" (${mark}/100) for Roll No ${roll}.`);
       await loadStudentSubjectsForUstad();
+      await renderTotalStudentsList();
     }
 
     async function submitPayment(role) {

@@ -228,13 +228,57 @@
       color: var(--gold-ink);
     }
 
+    /* ABOUT SECTION BELOW LOGIN OPTIONS */
+    .home-about-box {
+      text-align: left;
+      max-width: 560px;
+      margin: 18px auto 0;
+      padding: 15px 17px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid var(--gold-line);
+    }
+
+    .social-icons-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .social-logo-link {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid var(--gold-line);
+      box-shadow: 0 6px 16px rgba(31, 27, 19, 0.1);
+      transition: transform 0.16s ease, border-color 0.16s ease;
+      text-decoration: none;
+    }
+
+    .social-logo-link:hover {
+      transform: translateY(-2px) scale(1.04);
+      border-color: var(--gold-border);
+    }
+
+    .social-logo-link svg {
+      width: 22px;
+      height: 22px;
+      display: block;
+    }
+
     .portal-footer {
       font-size: 0.72rem;
       letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--text-secondary);
       text-align: center;
-      margin-top: 18px;
+      margin-top: 16px;
       padding-top: 12px;
       border-top: 1px solid rgba(196, 150, 32, 0.18);
     }
@@ -407,7 +451,7 @@
       font-weight: 600;
     }
 
-    input, select {
+    input, select, textarea {
       width: 100%;
       padding: 11px 13px;
       margin: 6px 0;
@@ -420,12 +464,16 @@
       outline: none;
     }
 
-    input:focus, select:focus {
+    textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    input:focus, select:focus, textarea:focus {
       border-color: var(--gold-border);
       box-shadow: 0 0 0 3px rgba(207, 160, 40, 0.14);
     }
 
-    /* PASSWORD WITH EYE ICON */
     .password-wrap {
       position: relative;
       display: flex;
@@ -453,7 +501,6 @@
       justify-content: center;
     }
 
-    /* DOB WITH CALENDAR PICKER */
     .dob-picker-row {
       display: grid;
       grid-template-columns: 1fr 165px;
@@ -657,7 +704,7 @@
   <div id="sharedBg" class="shared-bg"></div>
   <div class="shared-tint"></div>
 
-  <!-- HOME PAGE (NO LOGIN REQUIRED FOR NOTIFICATIONS, DONATION, GALLERY) -->
+  <!-- HOME PAGE -->
   <section id="frontPage" class="front-stage">
     <div class="portal-box">
       <div class="logo-wrap">
@@ -684,6 +731,42 @@
         <button type="button" class="portal-card" onclick="openRole('student')">Student Login</button>
         <button type="button" class="portal-card" onclick="openRole('ustad')">Ustad Login</button>
         <button type="button" class="portal-card" onclick="openRole('parent')">Parent Login</button>
+      </div>
+
+      <!-- ABOUT SECTION BELOW LOGIN OPTIONS -->
+      <div class="home-about-box">
+        <h4 style="margin-bottom:6px;">About</h4>
+        <p id="homeAboutText" style="margin:0;">Ma’din Daru Suffa (Corniche Campus, Kadalundi) is an Islamic Daawa Campus dedicated to nurturing Huffaz with sound Quranic memorization, Islamic scholarship, and modern moral values.</p>
+
+        <div class="social-icons-row" aria-label="Social Media Links">
+          <!-- Facebook Logo -->
+          <a class="social-logo-link" href="https://www.facebook.com/share/1EPeg3eWDE/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
+            <svg viewBox="0 0 24 24" fill="#1877F2" xmlns="http://www.w3.org/2000/svg">
+              <path d="M22.675 0H1.325C.593 0 0 .593 0 1.325v21.351C0 23.407.593 24 1.325 24H12.82v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116c.73 0 1.323-.593 1.323-1.325V1.325C24 .593 23.407 0 22.675 0z"/>
+            </svg>
+          </a>
+
+          <!-- Instagram Logo -->
+          <a class="social-logo-link" href="https://www.instagram.com/darusuffacorniche?hvrq=MXMxNnR2M3kzdHRjbQ==" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="igGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#f58529"/>
+                  <stop offset="50%" stop-color="#dd2a7b"/>
+                  <stop offset="100%" stop-color="#8134af"/>
+                </linearGradient>
+              </defs>
+              <path fill="url(#igGrad)" d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+          </a>
+
+          <!-- WhatsApp Logo -->
+          <a class="social-logo-link" href="https://chat.whatsapp.com/J06aM4c6dPq7KaEUypSiox?s=cl&p=a&mlu=0&amv=2" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp">
+            <svg viewBox="0 0 24 24" fill="#25D366" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12.031 0C5.385 0 0 5.385 0 12.031c0 2.125.554 4.198 1.608 6.026L.051 24l6.112-1.603A11.96 11.96 0 0 0 12.031 24c6.646 0 12.031-5.385 12.031-12.031S18.677 0 12.031 0zm6.996 17.073c-.292.822-1.693 1.573-2.368 1.673-.605.091-1.372.129-2.213-.138-.51-.162-1.164-.378-2.002-.741-3.523-1.522-5.823-5.072-5.999-5.305-.176-.234-1.434-1.908-1.434-3.64 0-1.732.907-2.584 1.229-2.937.322-.352.703-.44.938-.44.234 0 .469.002.674.012.216.011.506-.082.792.604.293.703 1.001 2.444 1.089 2.62.088.176.147.381.029.615-.117.234-.176.381-.352.586-.176.205-.37.458-.528.615-.176.176-.359.367-.154.719.205.352.911 1.503 1.956 2.435 1.344 1.198 2.477 1.57 2.829 1.746.352.176.557.147.762-.088.205-.234.879-1.026 1.113-1.378.234-.352.469-.293.792-.176.322.117 2.052.968 2.404 1.144.352.176.586.264.674.41.088.147.088.85-.205 1.672z"/>
+            </svg>
+          </a>
+        </div>
       </div>
 
       <div class="portal-footer">CORNICHE CAMPUS KADALUNDI</div>
@@ -732,7 +815,7 @@
         <p id="gMsg" class="ok"></p>
       </div>
 
-      <!-- PUBLIC GALLERY (MORE PHOTOS AND VIDEOS + EDITABLE FOR ADMINS & STUDENTS) -->
+      <!-- PUBLIC GALLERY -->
       <div id="publicGallerySection" class="glass-card hidden">
         <h2>Gallery — More Photos & Videos</h2>
         <p>Photos and videos from Ma’din Daru Suffa — Corniche Campus Kadalundi.</p>
@@ -919,7 +1002,7 @@
           <button id="btnAdminStudents" type="button" class="admin-nav-btn active" onclick="openAdminSection('students')">Total Students</button>
           <button id="btnAdminExams" type="button" class="admin-nav-btn" onclick="openAdminSection('exams')">Exams & Marks</button>
           <button id="btnAdminPayments" type="button" class="admin-nav-btn" onclick="openAdminSection('payments')">Payments & UPI</button>
-          <button id="btnAdminNotifications" type="button" class="admin-nav-btn" onclick="openAdminSection('notifications')">Notifications & Gallery</button>
+          <button id="btnAdminNotifications" type="button" class="admin-nav-btn" onclick="openAdminSection('notifications')">Notifications, About & Gallery</button>
         </div>
 
         <!-- SECTION 1: TOTAL STUDENTS -->
@@ -989,7 +1072,7 @@
           <p id="qrUpiMsg" class="ok"></p>
         </div>
 
-        <!-- SECTION 4: NOTIFICATIONS & EDITABLE GALLERY -->
+        <!-- SECTION 4: NOTIFICATIONS, EDITABLE ABOUT & EDITABLE GALLERY -->
         <div id="adminSectionNotifications" class="admin-box hidden">
           <h3>Notifications (Visible on Home Page)</h3>
           <input id="notifTitle" placeholder="Notification Title" />
@@ -997,6 +1080,12 @@
           <button type="button" class="action-btn" onclick="addNotification()">Add Notification</button>
           <p id="notifMsg" class="ok"></p>
           <div id="ustadNotifsList" style="margin-top:12px;"></div>
+
+          <hr style="border:0;border-top:1px solid var(--gold-line);margin:18px 0;" />
+          <h4>Edit About Section (Shown Below Login Options on Home Page)</h4>
+          <textarea id="adminAboutTextarea" placeholder="Write About description for Ma'din Daru Suffa..."></textarea>
+          <button type="button" class="action-btn" onclick="saveAboutText()">Save About Description</button>
+          <p id="aboutSaveMsg" class="ok"></p>
 
           <hr style="border:0;border-top:1px solid var(--gold-line);margin:18px 0;" />
           <h4>Gallery Photos & Videos Manager (Add & Edit)</h4>
@@ -1013,6 +1102,8 @@
     const QR_UPI_STORAGE_KEY = "mds_qr_upi_target_v2";
     const ACTIVE_SESSION_KEY = "mds_locked_session_v2";
     const SUBJECT_TOTALS_KEY = "mds_subject_total_marks_v2";
+    const ABOUT_STORAGE_KEY = "mds_about_text_v1";
+    const DEFAULT_ABOUT_TEXT = "Ma’din Daru Suffa (Corniche Campus, Kadalundi) is an Islamic Daawa Campus dedicated to nurturing Huffaz with sound Quranic memorization, Islamic scholarship, and modern moral values.";
 
     let currentRole = null;
     let activeUser = null;
@@ -1070,12 +1161,10 @@
       localStorage.setItem(key, JSON.stringify(mapObj));
     }
 
-    /* Case-insensitive roll normalization (supports both capital & small letters) */
     function normalizeRoll(raw) {
       return (raw || "").trim().toUpperCase();
     }
 
-    /* Calendar picker -> DD-MM-YYYY */
     function applyCalendarToDob(targetInputId, isoDateStr) {
       if (!isoDateStr) return;
       const parts = isoDateStr.split("-");
@@ -1086,7 +1175,6 @@
       }
     }
 
-    /* Eye icon toggle for password fields */
     function togglePasswordVisibility(inputId, btnEl) {
       const input = document.getElementById(inputId);
       if (!input) return;
@@ -1097,6 +1185,62 @@
         input.type = "password";
         if (btnEl) btnEl.textContent = "👁";
       }
+    }
+
+    function getLocalAboutText() {
+      return localStorage.getItem(ABOUT_STORAGE_KEY) || DEFAULT_ABOUT_TEXT;
+    }
+
+    function renderAboutText(textVal) {
+      const clean = (textVal || DEFAULT_ABOUT_TEXT).trim();
+      const homeAboutEl = document.getElementById("homeAboutText");
+      const adminAboutEl = document.getElementById("adminAboutTextarea");
+      if (homeAboutEl) homeAboutEl.textContent = clean;
+      if (adminAboutEl && document.activeElement !== adminAboutEl) {
+        adminAboutEl.value = clean;
+      }
+    }
+
+    async function loadAboutConfig() {
+      renderAboutText(getLocalAboutText());
+      try {
+        const res = await fetch(
+          `${SUPABASE_URL}/rest/v1/mds_about_config?select=about_text&id=eq.1&_t=${Date.now()}`,
+          { cache: "no-store", headers: apiHeaders() }
+        );
+        if (res.ok) {
+          const rows = await res.json();
+          if (Array.isArray(rows) && rows.length > 0 && rows[0].about_text) {
+            localStorage.setItem(ABOUT_STORAGE_KEY, rows[0].about_text);
+            renderAboutText(rows[0].about_text);
+          }
+        }
+      } catch (e) {}
+    }
+
+    async function saveAboutText() {
+      const textarea = document.getElementById("adminAboutTextarea");
+      const textVal = (textarea ? textarea.value : "").trim();
+      if (!textVal) {
+        setErr("aboutSaveMsg", "Please enter About text before saving.");
+        return;
+      }
+      localStorage.setItem(ABOUT_STORAGE_KEY, textVal);
+      renderAboutText(textVal);
+
+      try {
+        await fetch(`${SUPABASE_URL}/rest/v1/mds_about_config?on_conflict=id`, {
+          method: "POST",
+          headers: Object.assign({}, apiHeaders(), { "Prefer": "resolution=merge-duplicates,return=representation" }),
+          body: JSON.stringify({
+            id: 1,
+            about_text: textVal,
+            updated_at: new Date().toISOString()
+          })
+        });
+      } catch (e) {}
+
+      setOk("aboutSaveMsg", "About section updated for all visitors.");
     }
 
     function getSubjectTotalMark(roll, subjectKey) {
@@ -1571,6 +1715,7 @@
         await syncQrUpiInputsAndLabels();
         await renderUstadPayments();
       } else if (sectionName === "notifications") {
+        await loadAboutConfig();
         await renderUstadNotifications();
         await fetchAndRenderAllGalleries();
       } else if (sectionName === "students") {
@@ -1609,6 +1754,7 @@
       frontEl.classList.remove("hidden", "leaving");
       updateTopSessionButtons();
       loadHomeNotifications();
+      loadAboutConfig();
       syncQrUpiInputsAndLabels();
     }
 
@@ -1681,7 +1827,7 @@
     }
 
     function clearMessages() {
-      ["studentAuthMsg", "parentAuthMsg", "ustadAuthMsg", "pPayMsg", "uMsg", "gMsg", "admStuMsg", "notifMsg", "qrUpiMsg", "pubGalMsg", "stuGalMsg", "admGalMsg"].forEach(id => {
+      ["studentAuthMsg", "parentAuthMsg", "ustadAuthMsg", "pPayMsg", "uMsg", "gMsg", "admStuMsg", "notifMsg", "qrUpiMsg", "aboutSaveMsg", "pubGalMsg", "stuGalMsg", "admGalMsg"].forEach(id => {
         const el = document.getElementById(id);
         if (el) {
           el.textContent = "";
@@ -2382,6 +2528,7 @@
     }
 
     loadHomeNotifications();
+    loadAboutConfig();
     syncQrUpiInputsAndLabels();
 
     if (restoreLockedSession()) {

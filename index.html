@@ -357,6 +357,37 @@
       background: linear-gradient(135deg, rgba(226, 184, 66, 0.38), rgba(207, 160, 40, 0.25));
     }
 
+    button.danger-btn {
+      width: 100%;
+      padding: 10px 14px;
+      margin: 8px 0 0;
+      border-radius: 12px;
+      border: 1px solid rgba(185, 28, 28, 0.45);
+      background: rgba(185, 28, 28, 0.08);
+      color: var(--error-text);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button.danger-btn:hover {
+      background: rgba(185, 28, 28, 0.15);
+    }
+
+    button.link-text-btn {
+      background: none;
+      border: none;
+      padding: 4px 2px;
+      margin-top: 4px;
+      color: var(--gold-ink);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
     button.ghost, a.app-link-btn {
       display: inline-flex;
       align-items: center;
@@ -569,7 +600,6 @@
       <div class="top-actions">
         <button class="ghost" onclick="openPublicGallery()">Gallery</button>
         <button id="homeBtn" class="ghost" onclick="goHome()">Portal Home</button>
-        <button id="logoutBtn" class="ghost hidden" onclick="logout()">Logout</button>
       </div>
     </header>
 
@@ -581,7 +611,7 @@
         <div id="publicGalleryContent"></div>
       </div>
 
-      <!-- STUDENT AUTH (LOGIN + CREATE ACCOUNT WITH PERSONAL DETAILS, PHOTO, PHONE, GUARDIAN) -->
+      <!-- STUDENT AUTH (LOGIN + CREATE ACCOUNT + FORGOT DOB) -->
       <div id="studentAuthSection" class="glass-card hidden">
         <h2>Student Portal</h2>
         <div class="sub-tabs">
@@ -593,6 +623,15 @@
           <select id="studentLoginRoll" class="roll-select"></select>
           <input id="studentLoginDob" placeholder="Date of Birth (DD-MM-YYYY)" />
           <button class="action-btn" onclick="loginStudent()">Login</button>
+          <button type="button" class="link-text-btn" onclick="switchAuthMode('student', 'forgot')">Forgot Date of Birth?</button>
+        </div>
+
+        <div id="studentForgotForm" class="hidden">
+          <p style="font-size:0.86rem;">Reset your Student Date of Birth (DD-MM-YYYY) using your Roll Number.</p>
+          <select id="stuForgotRoll" class="roll-select"></select>
+          <input id="stuForgotNewDob" placeholder="New Date of Birth (DD-MM-YYYY)" />
+          <button class="action-btn" onclick="resetStudentDob()">Update Date of Birth</button>
+          <button type="button" class="link-text-btn" onclick="switchAuthMode('student', 'login')">Back to Login</button>
         </div>
 
         <div id="studentSignupForm" class="hidden">
@@ -615,7 +654,7 @@
         <p id="studentAuthMsg" class="err"></p>
       </div>
 
-      <!-- PARENT AUTH (LOGIN WITH CHILD ROLL NO + PASSWORD | CREATE ACCOUNT WITH CHILD NAME + ROLL NO + PASSWORD) -->
+      <!-- PARENT AUTH (LOGIN + CREATE ACCOUNT + FORGOT PASSWORD) -->
       <div id="parentAuthSection" class="glass-card hidden">
         <h2>Parent Portal</h2>
         <div class="sub-tabs">
@@ -627,6 +666,15 @@
           <select id="parentLoginRoll" class="roll-select"></select>
           <input id="parentLoginPass" type="password" placeholder="Password" />
           <button class="action-btn" onclick="loginParent()">Login</button>
+          <button type="button" class="link-text-btn" onclick="switchAuthMode('parent', 'forgot')">Forgot Password?</button>
+        </div>
+
+        <div id="parentForgotForm" class="hidden">
+          <p style="font-size:0.86rem;">Select your child's Roll Number to set a new Parent Portal password.</p>
+          <select id="parentForgotRoll" class="roll-select"></select>
+          <input id="parentForgotNewPass" type="password" placeholder="New Password (min 4 characters)" />
+          <button class="action-btn" onclick="resetParentPassword()">Reset Password</button>
+          <button type="button" class="link-text-btn" onclick="switchAuthMode('parent', 'login')">Back to Login</button>
         </div>
 
         <div id="parentSignupForm" class="hidden">
@@ -640,7 +688,7 @@
         <p id="parentAuthMsg" class="err"></p>
       </div>
 
-      <!-- USTAD & SUPER ADMIN AUTH (WITH MORE PERSONAL DETAILS & PICTURE) -->
+      <!-- USTAD & SUPER ADMIN AUTH (LOGIN + CREATE ACCOUNT + FORGOT PASSWORD) -->
       <div id="ustadAuthSection" class="glass-card hidden">
         <h2>Ustad / Super Admin Portal</h2>
         <div class="sub-tabs">
@@ -652,6 +700,15 @@
           <input id="ustadLoginPhone" placeholder="Phone Number or Super Admin Email (cornichesuffacampus@gmail.com)" />
           <input id="ustadLoginPass" type="password" placeholder="Password" />
           <button class="action-btn" onclick="loginUstad()">Login</button>
+          <button type="button" class="link-text-btn" onclick="switchAuthMode('ustad', 'forgot')">Forgot Password?</button>
+        </div>
+
+        <div id="ustadForgotForm" class="hidden">
+          <p style="font-size:0.86rem;">Enter your registered Phone Number or Super Admin Email to set a new password.</p>
+          <input id="ustadForgotIdentifier" placeholder="Registered Phone Number or Super Admin Email" />
+          <input id="ustadForgotNewPass" type="password" placeholder="New Password (min 4 characters)" />
+          <button class="action-btn" onclick="resetUstadPassword()">Reset Password</button>
+          <button type="button" class="link-text-btn" onclick="switchAuthMode('ustad', 'login')">Back to Login</button>
         </div>
 
         <div id="ustadSignupForm" class="hidden">
@@ -685,6 +742,10 @@
         <input id="pUtr" placeholder="UTR / Reference Number" />
         <button class="action-btn" onclick="submitPayment('Parent')">Submit Payment</button>
         <p id="pPayMsg" class="ok"></p>
+
+        <hr style="border:0;border-top:1px solid var(--gold-line);margin:18px 0;" />
+        <h4>Account Settings</h4>
+        <button type="button" class="danger-btn" onclick="deleteCurrentAccount()">Delete Parent Account</button>
       </div>
 
       <!-- STUDENT DASHBOARD -->
@@ -711,6 +772,10 @@
           <h4>Gallery</h4>
           <div id="studentGal"></div>
         </div>
+
+        <hr style="border:0;border-top:1px solid var(--gold-line);margin:18px 0;" />
+        <h4>Account Settings</h4>
+        <button type="button" class="danger-btn" onclick="deleteCurrentAccount()">Delete Student Account</button>
       </div>
 
       <!-- USTAD & SUPER ADMIN DASHBOARD -->
@@ -745,6 +810,10 @@
         <hr style="border:0;border-top:1px solid var(--gold-line);margin:18px 0;" />
         <h3>Payments</h3>
         <div id="ustadPayments"></div>
+
+        <hr style="border:0;border-top:1px solid var(--gold-line);margin:18px 0;" />
+        <h4>Account Settings</h4>
+        <button type="button" class="danger-btn" onclick="deleteCurrentAccount()">Delete Account</button>
       </div>
 
       <!-- GUEST SECTION (ABOUT + APP LINKS IN ABOUT + DONATION QR + ENQUIRY) -->
@@ -941,7 +1010,6 @@
       bgEl.classList.remove("inner-mode");
       innerEl.classList.add("hidden", "entering");
       frontEl.classList.remove("hidden", "leaving");
-      document.getElementById("logoutBtn").classList.add("hidden");
     }
 
     function showInnerSection(sectionId) {
@@ -979,7 +1047,6 @@
       requestAnimationFrame(() => {
         innerEl.classList.remove("entering");
       });
-      document.getElementById("logoutBtn").classList.toggle("hidden", !activeUser);
     }
 
     function navigateSmoothly(targetSectionId) {
@@ -1004,7 +1071,44 @@
       showFrontPage();
     }
 
-    function logout() {
+    async function deleteCurrentAccount() {
+      if (!activeUser || !currentRole) return;
+      const confirmed = window.confirm(
+        "Are you sure you want to permanently delete this account? Once deleted, you will be returned to the home screen."
+      );
+      if (!confirmed) return;
+
+      try {
+        if (currentRole === "student" && activeUser.roll_number) {
+          const roll = activeUser.roll_number;
+          await fetch(`${SUPABASE_URL}/rest/v1/students?roll_number=eq.${encodeURIComponent(roll)}`, {
+            method: "DELETE",
+            headers: apiHeaders()
+          });
+          const extraMap = getLocalMap(PROFILE_EXTRA_KEY);
+          delete extraMap[`student:${roll}`];
+          setLocalMap(PROFILE_EXTRA_KEY, extraMap);
+        } else if (currentRole === "parent" && activeUser.roll_number) {
+          const roll = activeUser.roll_number;
+          const parentMap = getLocalMap(PARENT_ACCOUNTS_KEY);
+          delete parentMap[roll];
+          setLocalMap(PARENT_ACCOUNTS_KEY, parentMap);
+        } else if (currentRole === "ustad") {
+          if (isSuperAdmin) {
+            localStorage.removeItem(`mds_super_admin_pass_${SUPER_ADMIN_EMAIL}`);
+          } else if (activeUser.phone_number) {
+            const phone = activeUser.phone_number;
+            await fetch(`${SUPABASE_URL}/rest/v1/ustad_admins?phone_number=eq.${encodeURIComponent(phone)}`, {
+              method: "DELETE",
+              headers: apiHeaders()
+            });
+            const extraMap = getLocalMap(PROFILE_EXTRA_KEY);
+            delete extraMap[`ustad:${phone}`];
+            setLocalMap(PROFILE_EXTRA_KEY, extraMap);
+          }
+        }
+      } catch (e) {}
+
       localStorage.removeItem(ACTIVE_SESSION_KEY);
       activeUser = null;
       currentRole = null;
@@ -1085,23 +1189,23 @@
     function switchAuthMode(group, mode) {
       clearMessages();
       if (group === "student") {
-        const isLogin = mode === "login";
-        document.getElementById("tabStudentLogin").classList.toggle("active", isLogin);
-        document.getElementById("tabStudentSignup").classList.toggle("active", !isLogin);
-        document.getElementById("studentLoginForm").classList.toggle("hidden", !isLogin);
-        document.getElementById("studentSignupForm").classList.toggle("hidden", isLogin);
+        document.getElementById("tabStudentLogin").classList.toggle("active", mode === "login");
+        document.getElementById("tabStudentSignup").classList.toggle("active", mode === "signup");
+        document.getElementById("studentLoginForm").classList.toggle("hidden", mode !== "login");
+        document.getElementById("studentSignupForm").classList.toggle("hidden", mode !== "signup");
+        document.getElementById("studentForgotForm").classList.toggle("hidden", mode !== "forgot");
       } else if (group === "parent") {
-        const isLogin = mode === "login";
-        document.getElementById("tabParentLogin").classList.toggle("active", isLogin);
-        document.getElementById("tabParentSignup").classList.toggle("active", !isLogin);
-        document.getElementById("parentLoginForm").classList.toggle("hidden", !isLogin);
-        document.getElementById("parentSignupForm").classList.toggle("hidden", isLogin);
+        document.getElementById("tabParentLogin").classList.toggle("active", mode === "login");
+        document.getElementById("tabParentSignup").classList.toggle("active", mode === "signup");
+        document.getElementById("parentLoginForm").classList.toggle("hidden", mode !== "login");
+        document.getElementById("parentSignupForm").classList.toggle("hidden", mode !== "signup");
+        document.getElementById("parentForgotForm").classList.toggle("hidden", mode !== "forgot");
       } else {
-        const isLogin = mode === "login";
-        document.getElementById("tabUstadLogin").classList.toggle("active", isLogin);
-        document.getElementById("tabUstadSignup").classList.toggle("active", !isLogin);
-        document.getElementById("ustadLoginForm").classList.toggle("hidden", !isLogin);
-        document.getElementById("ustadSignupForm").classList.toggle("hidden", isLogin);
+        document.getElementById("tabUstadLogin").classList.toggle("active", mode === "login");
+        document.getElementById("tabUstadSignup").classList.toggle("active", mode === "signup");
+        document.getElementById("ustadLoginForm").classList.toggle("hidden", mode !== "login");
+        document.getElementById("ustadSignupForm").classList.toggle("hidden", mode !== "signup");
+        document.getElementById("ustadForgotForm").classList.toggle("hidden", mode !== "forgot");
       }
     }
 
@@ -1137,6 +1241,121 @@
       const extraMap = getLocalMap(PROFILE_EXTRA_KEY);
       extraMap[`${rolePrefix}:${keyId}`] = Object.assign({}, extraMap[`${rolePrefix}:${keyId}`] || {}, details);
       setLocalMap(PROFILE_EXTRA_KEY, extraMap);
+    }
+
+    async function resetStudentDob() {
+      const roll = normalizeRoll(document.getElementById("stuForgotRoll").value);
+      const newDob = document.getElementById("stuForgotNewDob").value.trim();
+
+      if (!isValidRoll(roll)) {
+        setErr("studentAuthMsg", "Please select a valid Roll Number (MDS01 to MDS52).");
+        return;
+      }
+      if (!/^\d{2}-\d{2}-\d{4}$/.test(newDob)) {
+        setErr("studentAuthMsg", "Please enter a valid Date of Birth in DD-MM-YYYY format.");
+        return;
+      }
+
+      try {
+        const checkRes = await fetch(
+          `${SUPABASE_URL}/rest/v1/students?roll_number=eq.${encodeURIComponent(roll)}&select=*`,
+          { headers: apiHeaders() }
+        );
+        const rows = await checkRes.json();
+        if (!Array.isArray(rows) || rows.length === 0) {
+          setErr("studentAuthMsg", "No student account found for this Roll Number.");
+          return;
+        }
+
+        await fetch(`${SUPABASE_URL}/rest/v1/students?roll_number=eq.${encodeURIComponent(roll)}`, {
+          method: "PATCH",
+          headers: apiHeaders(),
+          body: JSON.stringify({ dob: newDob })
+        });
+
+        switchAuthMode("student", "login");
+        document.getElementById("studentLoginRoll").value = roll;
+        document.getElementById("studentLoginDob").value = newDob;
+        setOk("studentAuthMsg", `Date of Birth updated for ${roll}. Please log in.`);
+      } catch (e) {
+        setErr("studentAuthMsg", "Unable to reset Date of Birth right now.");
+      }
+    }
+
+    function resetParentPassword() {
+      const roll = normalizeRoll(document.getElementById("parentForgotRoll").value);
+      const newPass = document.getElementById("parentForgotNewPass").value;
+
+      if (!isValidRoll(roll)) {
+        setErr("parentAuthMsg", "Please select your child's Roll Number (MDS01 to MDS52).");
+        return;
+      }
+      if (!newPass || newPass.length < 4) {
+        setErr("parentAuthMsg", "New password must be at least 4 characters long.");
+        return;
+      }
+
+      const parentMap = getLocalMap(PARENT_ACCOUNTS_KEY);
+      if (!parentMap[roll]) {
+        setErr("parentAuthMsg", `No parent account found for ${roll}. Please create an account first.`);
+        return;
+      }
+
+      parentMap[roll].password = newPass;
+      setLocalMap(PARENT_ACCOUNTS_KEY, parentMap);
+
+      switchAuthMode("parent", "login");
+      document.getElementById("parentLoginRoll").value = roll;
+      document.getElementById("parentLoginPass").value = newPass;
+      setOk("parentAuthMsg", `Password reset successfully for ${roll}. You can log in now.`);
+    }
+
+    async function resetUstadPassword() {
+      const identifier = document.getElementById("ustadForgotIdentifier").value.trim();
+      const newPass = document.getElementById("ustadForgotNewPass").value;
+
+      if (!identifier) {
+        setErr("ustadAuthMsg", "Please enter your registered Phone Number or Super Admin Email.");
+        return;
+      }
+      if (!newPass || newPass.length < 4) {
+        setErr("ustadAuthMsg", "New password must be at least 4 characters long.");
+        return;
+      }
+
+      if (identifier.toLowerCase() === SUPER_ADMIN_EMAIL) {
+        localStorage.setItem(`mds_super_admin_pass_${SUPER_ADMIN_EMAIL}`, newPass);
+        switchAuthMode("ustad", "login");
+        document.getElementById("ustadLoginPhone").value = SUPER_ADMIN_EMAIL;
+        document.getElementById("ustadLoginPass").value = newPass;
+        setOk("ustadAuthMsg", "Super Admin password reset successfully.");
+        return;
+      }
+
+      try {
+        const checkRes = await fetch(
+          `${SUPABASE_URL}/rest/v1/ustad_admins?phone_number=eq.${encodeURIComponent(identifier)}&select=*`,
+          { headers: apiHeaders() }
+        );
+        const rows = await checkRes.json();
+        if (!Array.isArray(rows) || rows.length === 0) {
+          setErr("ustadAuthMsg", "No Ustad account found with this phone number.");
+          return;
+        }
+
+        await fetch(`${SUPABASE_URL}/rest/v1/ustad_admins?phone_number=eq.${encodeURIComponent(identifier)}`, {
+          method: "PATCH",
+          headers: apiHeaders(),
+          body: JSON.stringify({ password: newPass })
+        });
+
+        switchAuthMode("ustad", "login");
+        document.getElementById("ustadLoginPhone").value = identifier;
+        document.getElementById("ustadLoginPass").value = newPass;
+        setOk("ustadAuthMsg", "Password reset successfully. Please log in.");
+      } catch (e) {
+        setErr("ustadAuthMsg", "Unable to reset password right now.");
+      }
     }
 
     async function loginStudent() {

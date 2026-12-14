@@ -11,9 +11,9 @@
     :root {
       --bg-ivory: #f8f5ec;
       --bg-white: #fcfbf7;
-      --glass-box: rgba(252, 251, 247, 0.85);
-      --glass-card: rgba(255, 255, 255, 0.89);
-      --glass-tile: rgba(255, 255, 255, 0.84);
+      --glass-box: rgba(252, 251, 247, 0.86);
+      --glass-card: rgba(255, 255, 255, 0.9);
+      --glass-tile: rgba(255, 255, 255, 0.86);
       --gold-line: rgba(196, 150, 32, 0.34);
       --gold-border: #cfa028;
       --gold-ink: #8a6206;
@@ -42,7 +42,6 @@
       overflow-x: hidden;
     }
 
-    /* SHARED FULL-SCREEN 3.JPG BACKGROUND */
     .shared-bg {
       position: fixed;
       inset: -12px;
@@ -70,7 +69,7 @@
       pointer-events: none;
     }
 
-    /* MAIN INTERFACE */
+    /* HOME PAGE */
     .front-stage {
       position: relative;
       z-index: 2;
@@ -93,13 +92,13 @@
 
     .portal-box {
       width: 100%;
-      max-width: 640px;
+      max-width: 680px;
       background: var(--glass-box);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid rgba(207, 160, 40, 0.42);
       border-radius: 26px;
-      padding: 30px 28px 22px;
+      padding: 30px 26px 22px;
       text-align: center;
       box-shadow: 0 20px 50px rgba(31, 27, 19, 0.18);
     }
@@ -121,7 +120,7 @@
     }
 
     .welcome-line {
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       font-weight: 400;
       color: var(--text-primary);
       margin: 4px 0 2px;
@@ -129,7 +128,7 @@
 
     .main-institute-name {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(1.8rem, 3.3vw, 2.55rem);
+      font-size: clamp(1.8rem, 3.3vw, 2.5rem);
       font-weight: 700;
       color: var(--text-primary);
       margin: 0 0 6px;
@@ -143,6 +142,53 @@
       margin: 0 0 18px;
     }
 
+    .home-quick-actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      max-width: 560px;
+      margin: 0 auto 18px;
+    }
+
+    .home-action-btn {
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1px solid var(--gold-border);
+      background: linear-gradient(135deg, rgba(226, 184, 66, 0.25), rgba(255, 255, 255, 0.92));
+      color: var(--gold-ink);
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(138, 98, 6, 0.08);
+      transition: transform 0.16s ease, background 0.16s ease;
+    }
+
+    .home-action-btn:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(135deg, rgba(226, 184, 66, 0.36), rgba(255, 255, 255, 0.98));
+    }
+
+    .home-notifs-box {
+      text-align: left;
+      max-width: 560px;
+      margin: 0 auto 18px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.84);
+      border: 1px solid var(--gold-line);
+    }
+
+    .home-notif-item {
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(196, 150, 32, 0.18);
+      font-size: 0.9rem;
+    }
+
+    .home-notif-item:last-child {
+      border-bottom: none;
+    }
+
     .select-label {
       font-size: 0.74rem;
       letter-spacing: 0.2em;
@@ -154,9 +200,9 @@
 
     .portal-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-      max-width: 540px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      max-width: 560px;
       margin: 0 auto;
     }
 
@@ -166,9 +212,9 @@
       -webkit-backdrop-filter: blur(12px);
       border: 1px solid rgba(196, 150, 32, 0.32);
       border-radius: 16px;
-      padding: 18px 16px;
+      padding: 15px 12px;
       font-family: inherit;
-      font-size: 1rem;
+      font-size: 0.95rem;
       font-weight: 600;
       color: var(--text-primary);
       cursor: pointer;
@@ -181,32 +227,6 @@
       border-color: var(--gold-border);
       background: var(--gold-hover);
       color: var(--gold-ink);
-    }
-
-    .front-extra-bar {
-      margin-top: 14px;
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .gallery-pill-btn {
-      padding: 8px 18px;
-      border-radius: 999px;
-      border: 1px solid var(--gold-border);
-      background: rgba(255, 255, 255, 0.9);
-      color: var(--gold-ink);
-      font-family: inherit;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.15s ease, transform 0.15s ease;
-    }
-
-    .gallery-pill-btn:hover {
-      background: var(--gold-hover);
-      transform: translateY(-1px);
     }
 
     .portal-footer {
@@ -564,13 +584,14 @@
       padding: 12px;
     }
 
-    .gallery-item img {
+    .gallery-item img, .gallery-item video {
       width: 100%;
-      height: 140px;
+      height: 150px;
       object-fit: cover;
       border-radius: 10px;
       display: block;
       margin-bottom: 8px;
+      background: #14120e;
     }
 
     .top-actions {
@@ -614,7 +635,7 @@
         padding: 24px 18px 18px;
         border-radius: 20px;
       }
-      .portal-grid, .admin-nav-grid, .inline-two-col {
+      .portal-grid, .home-quick-actions, .admin-nav-grid, .inline-two-col {
         grid-template-columns: 1fr;
       }
     }
@@ -624,7 +645,7 @@
   <div id="sharedBg" class="shared-bg"></div>
   <div class="shared-tint"></div>
 
-  <!-- MAIN INTERFACE -->
+  <!-- HOME PAGE (NO LOGIN REQUIRED FOR NOTIFICATIONS, DONATION, GALLERY) -->
   <section id="frontPage" class="front-stage">
     <div class="portal-box">
       <div class="logo-wrap">
@@ -635,17 +656,22 @@
       <h1 class="main-institute-name">Ma’din Daru Suffa</h1>
       <p class="campus-tagline">An Islamic Daawa Campus for Huffaz</p>
 
-      <div class="select-label">SELECT YOUR PORTAL</div>
-
-      <div class="portal-grid">
-        <button class="portal-card" onclick="openRole('student')">Student Login</button>
-        <button class="portal-card" onclick="openRole('parent')">Parent Login</button>
-        <button class="portal-card" onclick="openRole('ustad')">Ustad Login</button>
-        <button class="portal-card" onclick="openRole('guest')">Guest Login</button>
+      <div class="home-quick-actions">
+        <button type="button" class="home-action-btn" onclick="openDonationPage()">Donation (More Details)</button>
+        <button type="button" class="home-action-btn" onclick="openPublicGallery()">Gallery (Photos & Videos)</button>
       </div>
 
-      <div class="front-extra-bar">
-        <button class="gallery-pill-btn" onclick="openPublicGallery()">Gallery</button>
+      <div class="home-notifs-box">
+        <h4 style="margin-bottom:6px;">Notifications</h4>
+        <div id="homeNotificationsList"><p>Loading notifications...</p></div>
+      </div>
+
+      <div class="select-label">LOGIN PORTAL</div>
+
+      <div class="portal-grid">
+        <button type="button" class="portal-card" onclick="openRole('student')">Student Login</button>
+        <button type="button" class="portal-card" onclick="openRole('ustad')">Ustad Login</button>
+        <button type="button" class="portal-card" onclick="openRole('parent')">Parent Login</button>
       </div>
 
       <div class="portal-footer">CORNICHE CAMPUS KADALUNDI</div>
@@ -657,18 +683,55 @@
     <header class="inner-header">
       <span class="brand">Ma’din Daru Suffa</span>
       <div class="top-actions">
-        <button class="ghost" onclick="openPublicGallery()">Gallery</button>
-        <button id="homeBtn" class="ghost" onclick="goHome()">Portal Home</button>
-        <button id="logoutBtn" class="ghost hidden" onclick="logout()">Logout</button>
-        <button id="deleteAccountTopBtn" class="danger-top hidden" onclick="deleteCurrentAccount()">Delete Account</button>
+        <button type="button" class="ghost" onclick="openDonationPage()">Donation</button>
+        <button type="button" class="ghost" onclick="openPublicGallery()">Gallery</button>
+        <button id="homeBtn" type="button" class="ghost" onclick="goHome()">Home</button>
+        <button id="logoutBtn" type="button" class="ghost hidden" onclick="logout()">Logout</button>
+        <button id="deleteAccountTopBtn" type="button" class="danger-top hidden" onclick="deleteCurrentAccount()">Delete Account</button>
       </div>
     </header>
 
     <div class="container">
-      <!-- PUBLIC GALLERY -->
+      <!-- DONATION MORE DETAILS PAGE (ACCESSIBLE WITHOUT LOGIN) -->
+      <div id="donationMoreDetailsSection" class="glass-card hidden">
+        <h2>Donation — More Details</h2>
+        <p><strong>Ma’din Daru Suffa</strong> (Corniche Campus, Kadalundi) supports Huffaz education, daily meals, boarding, and Islamic scholarship. Your contribution directly helps students on campus.</p>
+
+        <div id="donationMoreDetailsInfo" class="upi-launch-panel"></div>
+
+        <input id="gName" placeholder="Your Name (Optional)" />
+        <input id="gPurpose" value="Campus Donation" placeholder="Donation Purpose (e.g. Huffaz Support, Meal Fund)" />
+        <input id="gAmount" placeholder="Amount (INR)" />
+
+        <div class="upi-launch-panel">
+          <p style="font-size:0.86rem;"><strong>Pay Directly via UPI Apps:</strong> Tap any UPI app below to open payment directly.</p>
+          <button type="button" class="action-btn" onclick="launchUpiApp('guest', '')">Pay via UPI App</button>
+          <div class="upi-apps-row">
+            <button type="button" class="ghost" onclick="launchUpiApp('guest', 'gpay')">GPay</button>
+            <button type="button" class="ghost" onclick="launchUpiApp('guest', 'phonepe')">PhonePe</button>
+            <button type="button" class="ghost" onclick="launchUpiApp('guest', 'paytm')">Paytm</button>
+            <button type="button" class="ghost" onclick="launchUpiApp('guest', 'bhim')">BHIM</button>
+          </div>
+        </div>
+
+        <hr style="border:0;border-top:1px solid var(--gold-line);margin:18px 0;" />
+        <h3>Enquiry / Support</h3>
+        <input id="gInquiry" placeholder="Write your enquiry" />
+        <button type="button" class="action-btn" onclick="sendInquiry()">Send Enquiry</button>
+        <p id="gMsg" class="ok"></p>
+      </div>
+
+      <!-- PUBLIC GALLERY (MORE PHOTOS AND VIDEOS) -->
       <div id="publicGallerySection" class="glass-card hidden">
-        <h2>Campus Gallery</h2>
-        <p>Photos and highlights from Ma’din Daru Suffa — Corniche Campus Kadalundi.</p>
+        <h2>Gallery — More Photos & Videos</h2>
+        <p>Photos and videos from Ma’din Daru Suffa — Corniche Campus Kadalundi.</p>
+
+        <div class="sub-tabs">
+          <button id="tabGalAll" type="button" class="ghost active" onclick="filterGalleryMedia('all')">All Media</button>
+          <button id="tabGalPhotos" type="button" class="ghost" onclick="filterGalleryMedia('photo')">More Photos</button>
+          <button id="tabGalVideos" type="button" class="ghost" onclick="filterGalleryMedia('video')">More Videos</button>
+        </div>
+
         <div id="publicGalleryContent"></div>
       </div>
 
@@ -676,14 +739,14 @@
       <div id="studentAuthSection" class="glass-card hidden">
         <h2>Student Portal</h2>
         <div class="sub-tabs">
-          <button id="tabStudentLogin" class="ghost active" onclick="switchAuthMode('student', 'login')">Login</button>
-          <button id="tabStudentSignup" class="ghost" onclick="switchAuthMode('student', 'signup')">Create Account</button>
+          <button id="tabStudentLogin" type="button" class="ghost active" onclick="switchAuthMode('student', 'login')">Login</button>
+          <button id="tabStudentSignup" type="button" class="ghost" onclick="switchAuthMode('student', 'signup')">Create Account</button>
         </div>
 
         <div id="studentLoginForm">
           <input id="studentLoginRoll" placeholder="Roll Number" />
           <input id="studentLoginDob" placeholder="Date of Birth (DD-MM-YYYY)" />
-          <button class="action-btn" onclick="loginStudent()">Login</button>
+          <button type="button" class="action-btn" onclick="loginStudent()">Login</button>
           <button type="button" class="link-text-btn" onclick="switchAuthMode('student', 'forgot')">Forgot Date of Birth?</button>
         </div>
 
@@ -691,7 +754,7 @@
           <p style="font-size:0.86rem;">Reset Student Date of Birth (DD-MM-YYYY) using Roll Number.</p>
           <input id="stuForgotRoll" placeholder="Roll Number" />
           <input id="stuForgotNewDob" placeholder="New Date of Birth (DD-MM-YYYY)" />
-          <button class="action-btn" onclick="resetStudentDob()">Update Date of Birth</button>
+          <button type="button" class="action-btn" onclick="resetStudentDob()">Update Date of Birth</button>
           <button type="button" class="link-text-btn" onclick="switchAuthMode('student', 'login')">Back to Login</button>
         </div>
 
@@ -710,7 +773,7 @@
           <input id="stuRegPhotoFile" type="file" accept="image/*" onchange="handlePhotoUpload(event, 'student')" />
           <input id="stuRegPhotoUrl" placeholder="Or paste Student Photo URL (optional)" />
 
-          <button class="action-btn" onclick="createStudentAccount()">Create Student Account</button>
+          <button type="button" class="action-btn" onclick="createStudentAccount()">Create Student Account</button>
         </div>
         <p id="studentAuthMsg" class="err"></p>
       </div>
@@ -719,14 +782,14 @@
       <div id="parentAuthSection" class="glass-card hidden">
         <h2>Parent Portal</h2>
         <div class="sub-tabs">
-          <button id="tabParentLogin" class="ghost active" onclick="switchAuthMode('parent', 'login')">Login</button>
-          <button id="tabParentSignup" class="ghost" onclick="switchAuthMode('parent', 'signup')">Create Account</button>
+          <button id="tabParentLogin" type="button" class="ghost active" onclick="switchAuthMode('parent', 'login')">Login</button>
+          <button id="tabParentSignup" type="button" class="ghost" onclick="switchAuthMode('parent', 'signup')">Create Account</button>
         </div>
 
         <div id="parentLoginForm">
           <input id="parentLoginRoll" placeholder="Child's Roll Number" />
           <input id="parentLoginPass" type="password" placeholder="Password" />
-          <button class="action-btn" onclick="loginParent()">Login</button>
+          <button type="button" class="action-btn" onclick="loginParent()">Login</button>
           <button type="button" class="link-text-btn" onclick="switchAuthMode('parent', 'forgot')">Forgot Password?</button>
         </div>
 
@@ -734,7 +797,7 @@
           <p style="font-size:0.86rem;">Enter child's Roll Number to set a new Parent Portal password.</p>
           <input id="parentForgotRoll" placeholder="Child's Roll Number" />
           <input id="parentForgotNewPass" type="password" placeholder="New Password (min 4 characters)" />
-          <button class="action-btn" onclick="resetParentPassword()">Reset Password</button>
+          <button type="button" class="action-btn" onclick="resetParentPassword()">Reset Password</button>
           <button type="button" class="link-text-btn" onclick="switchAuthMode('parent', 'login')">Back to Login</button>
         </div>
 
@@ -744,7 +807,7 @@
           <input id="parentRegName" placeholder="Parent Name (Optional)" />
           <input id="parentRegPhone" placeholder="Parent Phone Number (Optional)" />
           <input id="parentRegPass" type="password" placeholder="Create Password" />
-          <button class="action-btn" onclick="createParentAccount()">Create Parent Account</button>
+          <button type="button" class="action-btn" onclick="createParentAccount()">Create Parent Account</button>
         </div>
         <p id="parentAuthMsg" class="err"></p>
       </div>
@@ -753,14 +816,14 @@
       <div id="ustadAuthSection" class="glass-card hidden">
         <h2>Ustad / Admin Portal</h2>
         <div class="sub-tabs">
-          <button id="tabUstadLogin" class="ghost active" onclick="switchAuthMode('ustad', 'login')">Login</button>
-          <button id="tabUstadSignup" class="ghost" onclick="switchAuthMode('ustad', 'signup')">Create Account</button>
+          <button id="tabUstadLogin" type="button" class="ghost active" onclick="switchAuthMode('ustad', 'login')">Login</button>
+          <button id="tabUstadSignup" type="button" class="ghost" onclick="switchAuthMode('ustad', 'signup')">Create Account</button>
         </div>
 
         <div id="ustadLoginForm">
           <input id="ustadLoginPhone" placeholder="Phone Number or Email" />
           <input id="ustadLoginPass" type="password" placeholder="Password" />
-          <button class="action-btn" onclick="loginUstad()">Login</button>
+          <button type="button" class="action-btn" onclick="loginUstad()">Login</button>
           <button type="button" class="link-text-btn" onclick="switchAuthMode('ustad', 'forgot')">Forgot Password?</button>
         </div>
 
@@ -768,7 +831,7 @@
           <p style="font-size:0.86rem;">Enter registered Phone Number or Email to set a new password.</p>
           <input id="ustadForgotIdentifier" placeholder="Registered Phone Number or Email" />
           <input id="ustadForgotNewPass" type="password" placeholder="New Password (min 4 characters)" />
-          <button class="action-btn" onclick="resetUstadPassword()">Reset Password</button>
+          <button type="button" class="action-btn" onclick="resetUstadPassword()">Reset Password</button>
           <button type="button" class="link-text-btn" onclick="switchAuthMode('ustad', 'login')">Back to Login</button>
         </div>
 
@@ -784,7 +847,7 @@
           <input id="ustadRegPhotoUrl" placeholder="Or paste Ustad Photo URL (optional)" />
 
           <input id="ustadRegPass" type="password" placeholder="Create Password" />
-          <button class="action-btn" onclick="createUstadAccount()">Create Ustad Account</button>
+          <button type="button" class="action-btn" onclick="createUstadAccount()">Create Ustad Account</button>
         </div>
         <p id="ustadAuthMsg" class="err"></p>
       </div>
@@ -817,9 +880,9 @@
         <div id="studentDetails"></div>
 
         <div class="sub-tabs" style="margin-top:14px;">
-          <button id="tabExamMarks" class="ghost active" onclick="switchStudentTab('marks')">Exam Marks</button>
-          <button id="tabStudentNotifs" class="ghost" onclick="switchStudentTab('notifs')">Notifications</button>
-          <button id="tabStudentGal" class="ghost" onclick="switchStudentTab('gallery')">Gallery</button>
+          <button id="tabExamMarks" type="button" class="ghost active" onclick="switchStudentTab('marks')">Exam Marks</button>
+          <button id="tabStudentNotifs" type="button" class="ghost" onclick="switchStudentTab('notifs')">Notifications</button>
+          <button id="tabStudentGal" type="button" class="ghost" onclick="switchStudentTab('gallery')">Gallery</button>
         </div>
 
         <div id="studentMarksPanel">
@@ -839,7 +902,7 @@
         </div>
       </div>
 
-      <!-- USTAD / ADMIN DASHBOARD (4 BUTTONS ONLY) -->
+      <!-- USTAD / ADMIN DASHBOARD -->
       <div id="ustadDashboard" class="glass-card hidden">
         <div id="ustadProfileHeader"></div>
         <div id="ustadLatestPaymentBanner" class="payment-alert-banner hidden"></div>
@@ -847,11 +910,11 @@
         <div class="admin-nav-grid">
           <button id="btnAdminStudents" type="button" class="admin-nav-btn active" onclick="openAdminSection('students')">Total Students</button>
           <button id="btnAdminExams" type="button" class="admin-nav-btn" onclick="openAdminSection('exams')">Exams & Marks</button>
-          <button id="btnAdminPayments" type="button" class="admin-nav-btn" onclick="openAdminSection('payments')">Payments Control</button>
+          <button id="btnAdminPayments" type="button" class="admin-nav-btn" onclick="openAdminSection('payments')">Payments & UPI</button>
           <button id="btnAdminNotifications" type="button" class="admin-nav-btn" onclick="openAdminSection('notifications')">Notifications</button>
         </div>
 
-        <!-- SECTION 1: TOTAL STUDENTS & ADD STUDENT -->
+        <!-- SECTION 1: TOTAL STUDENTS -->
         <div id="adminSectionStudents" class="admin-box">
           <h3>Total Students List</h3>
           <div id="totalStudentsList"></div>
@@ -867,7 +930,7 @@
           <span class="field-label">Student Photo (Upload or URL)</span>
           <input id="admStuPhotoFile" type="file" accept="image/*" onchange="handlePhotoUpload(event, 'adminStudent')" />
           <input id="admStuPhotoUrl" placeholder="Or paste Student Photo URL (optional)" />
-          <button class="action-btn" onclick="adminAddOrUpdateStudent()">Add / Save Student</button>
+          <button type="button" class="action-btn" onclick="adminAddOrUpdateStudent()">Add / Save Student</button>
           <p id="admStuMsg" class="ok"></p>
         </div>
 
@@ -895,7 +958,7 @@
             <input id="uSubjectTotalMark" value="100" placeholder="Subject Total Mark (Editable, e.g. 50 / 100)" />
           </div>
           <input id="uReply" placeholder="Reply to Parent / Student" />
-          <button class="action-btn" onclick="saveMarkReply()">Save / Update Subject Mark & Total</button>
+          <button type="button" class="action-btn" onclick="saveMarkReply()">Save / Update Subject Mark & Total</button>
 
           <div class="total-marks-box">
             <h4 style="margin-bottom:6px;">Edit Overall Total Marks</h4>
@@ -907,66 +970,30 @@
           <p id="uMsg" class="ok"></p>
         </div>
 
-        <!-- SECTION 3: PAYMENTS CONTROL + QR UPI ACCOUNT LINK -->
+        <!-- SECTION 3: PAYMENTS CONTROL + UPDATABLE UPI DETAILS -->
         <div id="adminSectionPayments" class="admin-box hidden">
           <h3>Payments Control</h3>
           <div id="ustadPayments"></div>
 
           <hr style="border:0;border-top:1px solid var(--gold-line);margin:16px 0;" />
-          <h4>QR Code UPI Account for Direct UPI Apps</h4>
-          <p style="font-size:0.84rem;">Upload your QR Code image to extract its UPI ID automatically, or enter/confirm the UPI ID linked to your QR Code.</p>
+          <h4>Update UPI Details Anytime (Syncs to All Devices)</h4>
+          <p style="font-size:0.84rem;">Upload QR Code image or edit UPI ID & Payee Name anytime. Once saved, all devices automatically show the updated UPI details.</p>
           <input id="qrDecodeFile" type="file" accept="image/*" onchange="handleQrImageForUpi(event)" />
-          <input id="qrUpiIdInput" placeholder="UPI ID from QR Code (e.g. name@okaxis)" />
-          <input id="qrPayeeNameInput" placeholder="Account / Payee Name (Optional)" />
-          <button type="button" class="action-btn" onclick="saveQrUpiTarget()">Save QR UPI Account</button>
+          <input id="qrUpiIdInput" placeholder="UPI ID (e.g. name@okaxis)" />
+          <input id="qrPayeeNameInput" placeholder="Account / Payee Name (e.g. Madin Daru Suffa)" />
+          <button type="button" class="action-btn" onclick="saveQrUpiTarget()">Save / Update UPI Details for All Devices</button>
           <p id="qrUpiMsg" class="ok"></p>
         </div>
 
-        <!-- SECTION 4: NOTIFICATIONS -->
+        <!-- SECTION 4: NOTIFICATIONS (SHOWN ON HOME PAGE WITHOUT LOGIN) -->
         <div id="adminSectionNotifications" class="admin-box hidden">
-          <h3>Notifications</h3>
+          <h3>Notifications (Visible on Home Page)</h3>
           <input id="notifTitle" placeholder="Notification Title" />
           <input id="notifBody" placeholder="Notification Message / Details" />
-          <button class="action-btn" onclick="addNotification()">Add Notification</button>
+          <button type="button" class="action-btn" onclick="addNotification()">Add Notification</button>
           <p id="notifMsg" class="ok"></p>
           <div id="ustadNotifsList" style="margin-top:12px;"></div>
         </div>
-      </div>
-
-      <!-- GUEST SECTION -->
-      <div id="guestDashboard" class="glass-card hidden">
-        <div class="glass-card" style="padding:18px;margin-bottom:18px;background:rgba(255,255,255,0.78);">
-          <h3>About Ma’din Daru Suffa</h3>
-          <p><strong>Ma’din Daru Suffa</strong> (Corniche Campus, Kadalundi) is an Islamic Daawa Campus dedicated to nurturing Huffaz with strong Quranic memorization, Islamic scholarship, and modern academic values.</p>
-          <div class="about-links-row">
-            <a id="linkInstagram" class="app-link-btn" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
-            <a id="linkFacebook" class="app-link-btn" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Facebook</a>
-            <a id="linkWhatsapp" class="app-link-btn" href="https://whatsapp.com/" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-          </div>
-        </div>
-
-        <h3>Guest Donation (Direct UPI to QR Account)</h3>
-        <div id="guestQrAccountInfo" class="upi-launch-panel" style="padding:10px 12px;margin-bottom:8px;"></div>
-        <input id="gName" placeholder="Your Name" />
-        <input id="gPurpose" value="Donation" placeholder="Purpose" />
-        <input id="gAmount" placeholder="Amount (INR)" />
-
-        <div class="upi-launch-panel">
-          <p style="font-size:0.86rem;"><strong>Pay Directly via UPI Apps:</strong> Enter amount and tap your UPI app. Payment message will be sent automatically.</p>
-          <button type="button" class="action-btn" onclick="launchUpiApp('guest', '')">Pay via UPI App</button>
-          <div class="upi-apps-row">
-            <button type="button" class="ghost" onclick="launchUpiApp('guest', 'gpay')">GPay</button>
-            <button type="button" class="ghost" onclick="launchUpiApp('guest', 'phonepe')">PhonePe</button>
-            <button type="button" class="ghost" onclick="launchUpiApp('guest', 'paytm')">Paytm</button>
-            <button type="button" class="ghost" onclick="launchUpiApp('guest', 'bhim')">BHIM</button>
-          </div>
-        </div>
-
-        <hr style="border:0;border-top:1px solid var(--gold-line);margin:18px 0;" />
-        <h3>Enquiry</h3>
-        <input id="gInquiry" placeholder="Write your enquiry" />
-        <button class="action-btn" onclick="sendInquiry()">Send Enquiry</button>
-        <p id="gMsg" class="ok"></p>
       </div>
     </div>
   </div>
@@ -982,12 +1009,6 @@
     const SUBJECT_TOTALS_KEY = "mds_subject_total_marks_v1";
     const ACTIVE_SESSION_KEY = "mds_locked_session_v1";
 
-    const APP_LINKS = {
-      instagram: "https://www.instagram.com/",
-      facebook: "https://www.facebook.com/",
-      whatsapp: "https://whatsapp.com/"
-    };
-
     let currentRole = null;
     let activeUser = null;
     let activeAdminSection = "students";
@@ -995,10 +1016,8 @@
     let uploadedStudentPhoto = null;
     let uploadedAdminStudentPhoto = null;
     let uploadedUstadPhoto = null;
-
-    document.getElementById("linkInstagram").href = APP_LINKS.instagram;
-    document.getElementById("linkFacebook").href = APP_LINKS.facebook;
-    document.getElementById("linkWhatsapp").href = APP_LINKS.whatsapp;
+    let cachedGalleryItems = [];
+    let currentGalleryFilter = "all";
 
     function apiHeaders() {
       return {
@@ -1064,11 +1083,16 @@
     }
 
     function renderQrLabels(target) {
-      const labelText = `<p style="font-size:0.84rem;margin:0;"><strong>QR Account UPI ID:</strong> ${target.upiId}</p>`;
+      const compactHtml = `<p style="font-size:0.84rem;margin:0;"><strong>QR Account UPI ID:</strong> ${target.upiId} (${target.payeeName})</p>`;
+      const detailedHtml = `
+        <p style="font-size:0.9rem;margin:0 0 4px;"><strong>Payee Name:</strong> ${target.payeeName}</p>
+        <p style="font-size:0.9rem;margin:0;"><strong>UPI ID:</strong> ${target.upiId}</p>
+        <p style="font-size:0.82rem;margin:4px 0 0;">Campus: Corniche Campus, Kadalundi — Ma’din Daru Suffa</p>
+      `;
       const pInfo = document.getElementById("parentQrAccountInfo");
-      const gInfo = document.getElementById("guestQrAccountInfo");
-      if (pInfo) pInfo.innerHTML = labelText;
-      if (gInfo) gInfo.innerHTML = labelText;
+      const dInfo = document.getElementById("donationMoreDetailsInfo");
+      if (pInfo) pInfo.innerHTML = compactHtml;
+      if (dInfo) dInfo.innerHTML = detailedHtml;
     }
 
     async function fetchRemoteQrUpiTarget() {
@@ -1152,13 +1176,13 @@
                 if (extracted.payeeName) {
                   document.getElementById("qrPayeeNameInput").value = extracted.payeeName;
                 }
-                setOk("qrUpiMsg", `Detected UPI ID from QR: ${extracted.upiId}. Click Save QR UPI Account.`);
+                setOk("qrUpiMsg", `Detected UPI ID from QR: ${extracted.upiId}. Click Save / Update UPI Details.`);
                 return;
               }
             }
           } catch (err) {}
         }
-        setOk("qrUpiMsg", "QR image selected. Enter or confirm the UPI ID from your QR code and save.");
+        setOk("qrUpiMsg", "QR image selected. Enter or confirm the UPI ID and save.");
       };
       reader.readAsDataURL(file);
     }
@@ -1167,14 +1191,14 @@
       const upiId = document.getElementById("qrUpiIdInput").value.trim();
       const payeeName = document.getElementById("qrPayeeNameInput").value.trim() || "Madin Daru Suffa";
       if (!upiId || !upiId.includes("@")) {
-        setErr("qrUpiMsg", "Please enter a valid UPI ID from your QR Code (example: name@okaxis).");
+        setErr("qrUpiMsg", "Please enter a valid UPI ID (example: name@okaxis).");
         return;
       }
 
       setLocalMap(QR_UPI_STORAGE_KEY, { upiId, payeeName });
 
       try {
-        const existingRes = await fetch(`${SUPABASE_URL}/rest/v1/${QR_UPI_TABLE}?select=id&order=id.desc&limit=1`, {
+        const existingRes = await fetch(`${SUPABASE_URL}/rest/v1/${QR_UPI_TABLE}?select=id&order=id.asc&limit=1`, {
           cache: "no-store",
           headers: apiHeaders()
         });
@@ -1189,7 +1213,7 @@
           const patchRes = await fetch(`${SUPABASE_URL}/rest/v1/${QR_UPI_TABLE}?id=eq.${encodeURIComponent(existingRows[0].id)}`, {
             method: "PATCH",
             headers: apiHeaders(),
-            body: JSON.stringify({ upi_id: upiId, payee_name: payeeName })
+            body: JSON.stringify({ upi_id: upiId, payee_name: payeeName, updated_at: new Date().toISOString() })
           });
           if (!patchRes.ok) {
             const patchErr = await patchRes.text();
@@ -1201,7 +1225,7 @@
           const postRes = await fetch(`${SUPABASE_URL}/rest/v1/${QR_UPI_TABLE}`, {
             method: "POST",
             headers: apiHeaders(),
-            body: JSON.stringify({ upi_id: upiId, payee_name: payeeName })
+            body: JSON.stringify({ id: 1, upi_id: upiId, payee_name: payeeName })
           });
           if (!postRes.ok) {
             const postErr = await postRes.text();
@@ -1217,7 +1241,7 @@
       }
 
       await syncQrUpiInputsAndLabels();
-      setOk("qrUpiMsg", `Saved QR UPI Account (${upiId}) to Supabase for all phones.`);
+      setOk("qrUpiMsg", `Updated UPI Details (${upiId}) across all devices.`);
     }
 
     function saveLockedSession(role, userObj) {
@@ -1245,12 +1269,34 @@
       }
     }
 
-    syncQrUpiInputsAndLabels();
+    async function loadHomeNotifications() {
+      const box = document.getElementById("homeNotificationsList");
+      if (!box) return;
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/notifications?select=*&_t=${Date.now()}`, {
+          cache: "no-store",
+          headers: apiHeaders()
+        });
+        const list = await res.json();
+        if (!Array.isArray(list) || list.length === 0) {
+          box.innerHTML = `<p style="font-size:0.86rem;">No notifications added yet.</p>`;
+          return;
+        }
+        const latestItems = list.slice().reverse().slice(0, 5);
+        box.innerHTML = latestItems.map(n => `
+          <div class="home-notif-item">
+            <strong>${n.title || "Notice"}</strong>: ${n.body || ""}
+          </div>
+        `).join("");
+      } catch (e) {
+        box.innerHTML = `<p style="font-size:0.86rem;">Unable to load notifications.</p>`;
+      }
+    }
 
     async function recordPaymentMessageAutomatic(senderName, roleLabel, purpose, amountVal) {
       const refCode = `UPI-${Date.now().toString().slice(-6)}`;
       const cleanAmount = !Number.isNaN(amountVal) && amountVal > 0 ? amountVal : 0;
-      const cleanPurpose = purpose || "Payment";
+      const cleanPurpose = purpose || "Donation";
 
       try {
         await fetch(`${SUPABASE_URL}/rest/v1/payments`, {
@@ -1283,16 +1329,16 @@
     async function launchUpiApp(source, appScheme) {
       const isGuest = source === "guest";
       const amountVal = Number(document.getElementById(isGuest ? "gAmount" : "pAmount").value);
-      const purposeVal = document.getElementById(isGuest ? "gPurpose" : "pPurpose").value.trim() || "Payment";
+      const purposeVal = document.getElementById(isGuest ? "gPurpose" : "pPurpose").value.trim() || "Donation";
       const senderName = isGuest
-        ? `${(document.getElementById("gName").value.trim() || "Guest")} (Guest)`
+        ? `${(document.getElementById("gName").value.trim() || "Donor")} (Donation)`
         : `${(document.getElementById("pName").value.trim() || activeUser.full_name)} (${activeUser.roll_number})`;
       const msgId = isGuest ? "gMsg" : "pPayMsg";
       const target = await syncQrUpiInputsAndLabels();
 
       await recordPaymentMessageAutomatic(
         senderName,
-        isGuest ? "Guest" : "Parent",
+        isGuest ? "Donor" : "Parent",
         purposeVal,
         amountVal
       );
@@ -1319,7 +1365,7 @@
         targetUrl = `bhim://pay?${queryStr}`;
       }
 
-      setOk(msgId, `Opening UPI app to ${target.upiId}. Payment message sent to Admin.`);
+      setOk(msgId, `Opening UPI app to ${target.upiId}. Payment message recorded.`);
       window.location.href = targetUrl;
     }
 
@@ -1397,6 +1443,7 @@
       innerEl.classList.add("hidden", "entering");
       frontEl.classList.remove("hidden", "leaving");
       updateTopSessionButtons();
+      loadHomeNotifications();
       syncQrUpiInputsAndLabels();
     }
 
@@ -1411,14 +1458,14 @@
       innerEl.classList.remove("hidden");
 
       const ids = [
+        "donationMoreDetailsSection",
         "publicGallerySection",
         "studentAuthSection",
         "parentAuthSection",
         "ustadAuthSection",
         "parentDashboard",
         "studentDashboard",
-        "ustadDashboard",
-        "guestDashboard"
+        "ustadDashboard"
       ];
       ids.forEach(id => {
         document.getElementById(id).classList.toggle("hidden", id !== sectionId);
@@ -1516,38 +1563,75 @@
       });
     }
 
-    function buildGalleryCardsHtml(gList) {
-      const items = Array.isArray(gList) && gList.length
-        ? gList
-        : [
-            { title: "Corniche Campus View", caption: "Ma’din Daru Suffa — Kadalundi", image_url: "3.jpg" },
-            { title: "Campus Dome & Courtyard", caption: "An Islamic Daawa Campus for Huffaz", image_url: "Mosque_Square_Transparent.jpg" }
-          ];
+    function isVideoMedia(item) {
+      const url = String(item.video_url || item.media_url || item.image_url || item.url || "").toLowerCase();
+      const mediaType = String(item.media_type || item.type || "").toLowerCase();
+      return mediaType.includes("video") || url.endsWith(".mp4") || url.endsWith(".webm") || url.endsWith(".mov");
+    }
 
-      return `<div class="gallery-grid">` + items.map(g => {
-        const imgSrc = g.image_url || g.url || "3.jpg";
+    function buildGalleryCardsHtml(gList, filterMode = "all") {
+      const defaultItems = [
+        { media_type: "photo", title: "Corniche Campus View", caption: "Ma’din Daru Suffa — Kadalundi", image_url: "3.jpg" },
+        { media_type: "photo", title: "Campus Dome & Courtyard", caption: "An Islamic Daawa Campus for Huffaz", image_url: "Mosque_Square_Transparent.jpg" }
+      ];
+      const sourceList = Array.isArray(gList) && gList.length ? gList : defaultItems;
+      const filtered = sourceList.filter(item => {
+        const vid = isVideoMedia(item);
+        if (filterMode === "video") return vid;
+        if (filterMode === "photo") return !vid;
+        return true;
+      });
+
+      if (!filtered.length) {
+        return `<p>No ${filterMode === "video" ? "videos" : "photos"} added yet.</p>`;
+      }
+
+      return `<div class="gallery-grid">` + filtered.map(g => {
+        const mediaSrc = g.video_url || g.media_url || g.image_url || g.url || "3.jpg";
+        const vid = isVideoMedia(g);
+        const mediaEl = vid
+          ? `<video controls preload="metadata" src="${mediaSrc}"></video>`
+          : `<img src="${mediaSrc}" alt="${g.title || "Gallery"}" onerror="this.src='3.jpg'" />`;
         return `
           <div class="gallery-item">
-            <img src="${imgSrc}" alt="${g.title || "Gallery"}" onerror="this.src='3.jpg'" />
-            <div><strong>${g.title || "Campus Moment"}</strong></div>
+            ${mediaEl}
+            <div><strong>${g.title || (vid ? "Campus Video" : "Campus Photo")}</strong></div>
             <p style="font-size:0.84rem;">${g.caption || ""}</p>
           </div>
         `;
       }).join("") + `</div>`;
     }
 
+    function filterGalleryMedia(mode) {
+      currentGalleryFilter = mode;
+      document.getElementById("tabGalAll").classList.toggle("active", mode === "all");
+      document.getElementById("tabGalPhotos").classList.toggle("active", mode === "photo");
+      document.getElementById("tabGalVideos").classList.toggle("active", mode === "video");
+      document.getElementById("publicGalleryContent").innerHTML = buildGalleryCardsHtml(cachedGalleryItems, mode);
+    }
+
+    async function openDonationPage() {
+      clearMessages();
+      await syncQrUpiInputsAndLabels();
+      navigateSmoothly("donationMoreDetailsSection");
+    }
+
     async function openPublicGallery() {
       clearMessages();
       navigateSmoothly("publicGallerySection");
       const box = document.getElementById("publicGalleryContent");
-      box.innerHTML = `<p>Loading gallery...</p>`;
+      box.innerHTML = `<p>Loading photos and videos...</p>`;
       try {
-        const gRes = await fetch(`${SUPABASE_URL}/rest/v1/gallery?select=*`, { cache: "no-store", headers: apiHeaders() });
+        const gRes = await fetch(`${SUPABASE_URL}/rest/v1/gallery?select=*&_t=${Date.now()}`, {
+          cache: "no-store",
+          headers: apiHeaders()
+        });
         const gList = await gRes.json();
-        box.innerHTML = buildGalleryCardsHtml(gList);
+        cachedGalleryItems = Array.isArray(gList) ? gList : [];
       } catch (e) {
-        box.innerHTML = buildGalleryCardsHtml([]);
+        cachedGalleryItems = [];
       }
+      filterGalleryMedia(currentGalleryFilter || "all");
     }
 
     function openRole(role) {
@@ -1567,8 +1651,6 @@
       } else if (role === "ustad") {
         switchAuthMode("ustad", "login");
         navigateSmoothly("ustadAuthSection");
-      } else if (role === "guest") {
-        navigateSmoothly("guestDashboard");
       }
     }
 
@@ -2113,16 +2195,16 @@
         `<strong>Total Marks: ${totalMarks}</strong>`;
       switchStudentTab("marks");
 
-      const nRes = await fetch(`${SUPABASE_URL}/rest/v1/notifications?select=*`, { cache: "no-store", headers: apiHeaders() });
+      const nRes = await fetch(`${SUPABASE_URL}/rest/v1/notifications?select=*&_t=${Date.now()}`, { cache: "no-store", headers: apiHeaders() });
       const nList = await nRes.json();
       document.getElementById("studentNotifs").innerHTML =
         Array.isArray(nList) && nList.length
           ? nList.map(n => `<p><strong>${n.title}</strong>: ${n.body}</p>`).join("")
           : `<p>No notifications available.</p>`;
 
-      const gRes = await fetch(`${SUPABASE_URL}/rest/v1/gallery?select=*`, { cache: "no-store", headers: apiHeaders() });
+      const gRes = await fetch(`${SUPABASE_URL}/rest/v1/gallery?select=*&_t=${Date.now()}`, { cache: "no-store", headers: apiHeaders() });
       const gList = await gRes.json();
-      document.getElementById("studentGal").innerHTML = buildGalleryCardsHtml(gList);
+      document.getElementById("studentGal").innerHTML = buildGalleryCardsHtml(gList, "all");
     }
 
     async function editStudentRollNumber(oldRoll, currentName) {
@@ -2180,7 +2262,7 @@
     async function renderTotalStudentsList() {
       const box = document.getElementById("totalStudentsList");
       try {
-        const res = await fetch(`${SUPABASE_URL}/rest/v1/students?select=*`, {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/students?select=*&_t=${Date.now()}`, {
           cache: "no-store",
           headers: apiHeaders()
         });
@@ -2285,7 +2367,7 @@
       const box = document.getElementById("ustadPayments");
       const banner = document.getElementById("ustadLatestPaymentBanner");
       try {
-        const res = await fetch(`${SUPABASE_URL}/rest/v1/payments?select=*`, {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/payments?select=*&_t=${Date.now()}`, {
           cache: "no-store",
           headers: apiHeaders()
         });
@@ -2336,7 +2418,8 @@
         });
         document.getElementById("notifTitle").value = "";
         document.getElementById("notifBody").value = "";
-        setOk("notifMsg", "Notification added.");
+        setOk("notifMsg", "Notification published to Home Page.");
+        await loadHomeNotifications();
         await renderUstadNotifications();
       } catch (e) {
         setErr("notifMsg", "Unable to add notification right now.");
@@ -2346,7 +2429,7 @@
     async function renderUstadNotifications() {
       const box = document.getElementById("ustadNotifsList");
       try {
-        const res = await fetch(`${SUPABASE_URL}/rest/v1/notifications?select=*`, { cache: "no-store", headers: apiHeaders() });
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/notifications?select=*&_t=${Date.now()}`, { cache: "no-store", headers: apiHeaders() });
         const list = await res.json();
         box.innerHTML = Array.isArray(list) && list.length
           ? list.slice().reverse().map(n => `<div class="row"><span><strong>${n.title}</strong>: ${n.body}</span></div>`).join("")
@@ -2517,6 +2600,9 @@
       document.getElementById("gInquiry").value = "";
       setOk("gMsg", "Enquiry sent successfully.");
     }
+
+    loadHomeNotifications();
+    syncQrUpiInputsAndLabels();
 
     if (restoreLockedSession()) {
       openLockedDashboardDirectly();

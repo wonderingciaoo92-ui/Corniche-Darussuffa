@@ -8,8 +8,8 @@
     :root {
       --bg-ivory: #f8f5ec;
       --bg-white: #fcfbf7;
-      --glass-card: rgba(255, 255, 255, 0.78);
-      --glass-tile: rgba(255, 255, 255, 0.72);
+      --glass-card: rgba(255, 255, 255, 0.82);
+      --glass-tile: rgba(255, 255, 255, 0.78);
       --gold-line: rgba(196, 150, 32, 0.34);
       --gold-border: #cfa028;
       --gold-ink: #8a6206;
@@ -23,6 +23,10 @@
 
     * {
       box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
     }
 
     body {
@@ -39,40 +43,67 @@
     /* SPLIT HERO FRONT PAGE */
     .hero-split {
       display: grid;
-      grid-template-columns: 44% 56%;
+      grid-template-columns: minmax(320px, 44%) minmax(360px, 56%);
       min-height: 100vh;
+      width: 100%;
       position: relative;
       background: linear-gradient(180deg, var(--bg-white), var(--bg-ivory));
     }
 
     .left-visual {
       position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 100vh;
       overflow: hidden;
       background: var(--bg-ivory);
     }
 
+    /* Zooms slightly to crop out the right black edge of Mosque_Square_Transparent.jpg */
     .left-visual img {
-      width: 108%;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 116%;
       height: 100%;
+      max-width: none;
       object-fit: cover;
-      object-position: 35% center;
+      object-position: 18% center;
       display: block;
     }
 
+    /* Smooth gold curve edge blending into the right ivory panel */
+    .left-visual::after {
+      content: "";
+      position: absolute;
+      top: -6%;
+      right: -28px;
+      width: 56px;
+      height: 112%;
+      border-top-left-radius: 100% 50%;
+      border-bottom-left-radius: 100% 50%;
+      background: var(--bg-ivory);
+      border-left: 3px solid var(--gold-border);
+      z-index: 2;
+      pointer-events: none;
+    }
+
     .right-portal {
+      position: relative;
+      z-index: 3;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       align-items: center;
-      padding: 36px 32px 24px;
+      padding: 2.25rem 2rem 1.5rem;
       background:
-        radial-gradient(circle at 85% 12%, rgba(212, 168, 46, 0.1), transparent 42%),
+        radial-gradient(circle at 85% 12%, rgba(212, 168, 46, 0.11), transparent 42%),
         linear-gradient(180deg, var(--bg-white), var(--bg-ivory));
     }
 
     .portal-center {
       width: 100%;
-      max-width: 560px;
+      max-width: 35rem;
       text-align: center;
       margin: auto 0;
     }
@@ -81,12 +112,12 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      margin-bottom: 14px;
+      margin-bottom: 0.9rem;
     }
 
     .logo-img {
-      max-width: 190px;
-      max-height: 120px;
+      max-width: 12.5rem;
+      max-height: 7.8rem;
       width: auto;
       height: auto;
       object-fit: contain;
@@ -97,22 +128,22 @@
       font-size: 1.35rem;
       font-weight: 400;
       color: var(--text-primary);
-      margin: 10px 0 4px;
+      margin: 0.5rem 0 0.25rem;
     }
 
     .main-institute-name {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(2rem, 3.6vw, 2.85rem);
+      font-size: clamp(1.9rem, 3vw, 2.8rem);
       font-weight: 700;
       color: var(--text-primary);
-      margin: 0 0 10px;
+      margin: 0 0 0.6rem;
       letter-spacing: -0.01em;
     }
 
     .campus-tagline {
       font-size: 0.96rem;
       color: var(--text-secondary);
-      margin: 0 0 26px;
+      margin: 0 0 1.65rem;
     }
 
     .select-label {
@@ -120,14 +151,14 @@
       letter-spacing: 0.18em;
       text-transform: uppercase;
       color: var(--text-secondary);
-      margin-bottom: 16px;
+      margin-bottom: 1rem;
     }
 
     .portal-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-      max-width: 520px;
+      gap: 1rem;
+      max-width: 32.5rem;
       margin: 0 auto;
     }
 
@@ -136,8 +167,8 @@
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid rgba(196, 150, 32, 0.28);
-      border-radius: 16px;
-      padding: 26px 18px;
+      border-radius: 1rem;
+      padding: 1.6rem 1.1rem;
       font-family: inherit;
       font-size: 1.05rem;
       font-weight: 600;
@@ -160,7 +191,7 @@
       text-transform: uppercase;
       color: var(--text-secondary);
       text-align: center;
-      margin-top: 20px;
+      margin-top: 1.25rem;
     }
 
     /* INNER WORKSPACE / DASHBOARDS */
@@ -324,12 +355,17 @@
         grid-template-columns: 1fr;
       }
       .left-visual {
-        min-height: 250px;
+        min-height: 16rem;
+        height: 16rem;
         border-bottom: 3px solid var(--gold-border);
       }
       .left-visual img {
         width: 100%;
+        height: 100%;
         object-position: left center;
+      }
+      .left-visual::after {
+        display: none;
       }
       .portal-grid {
         grid-template-columns: 1fr;
@@ -341,13 +377,13 @@
   <!-- FRONT SPLIT PAGE (4 PORTAL OPTIONS ONLY) -->
   <section id="frontPage" class="hero-split">
     <div class="left-visual">
-      <img id="campusBgImg" src="Mosque_Square_Transparent.jpg" alt="Ma'din Daru Suffa Campus" onerror="this.style.display='none'" />
+      <img id="campusBgImg" src="Mosque_Square_Transparent.jpg" alt="Ma'din Daru Suffa Campus" />
     </div>
 
     <div class="right-portal">
       <div class="portal-center">
         <div class="logo-wrap">
-          <img class="logo-img" src="Madin_Daru_Suffa_Transparent_Logo.png" alt="Ma'din Daru Suffa Logo" onerror="this.style.display='none'" />
+          <img class="logo-img" src="Madin_Daru_Suffa_Transparent_Logo.png" alt="Ma'din Daru Suffa Logo" />
         </div>
 
         <div class="welcome-line">Welcome to</div>

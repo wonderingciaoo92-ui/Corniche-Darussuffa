@@ -69,7 +69,6 @@
       pointer-events: none;
     }
 
-    /* HOME PAGE */
     .front-stage {
       position: relative;
       z-index: 2;
@@ -240,7 +239,6 @@
       border-top: 1px solid rgba(196, 150, 32, 0.18);
     }
 
-    /* INNER WORKSPACE / DASHBOARDS */
     #innerWorkspace {
       position: relative;
       z-index: 2;
@@ -460,39 +458,7 @@
       margin-top: 8px;
     }
 
-    button.danger-top {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 8px 14px;
-      border-radius: 10px;
-      border: 1px solid rgba(185, 28, 28, 0.45);
-      background: rgba(185, 28, 28, 0.08);
-      color: var(--error-text);
-      font-family: inherit;
-      font-size: 0.86rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    button.danger-top:hover {
-      background: rgba(185, 28, 28, 0.15);
-    }
-
-    button.link-text-btn {
-      background: none;
-      border: none;
-      padding: 4px 2px;
-      margin-top: 4px;
-      color: var(--gold-ink);
-      font-family: inherit;
-      font-size: 0.86rem;
-      font-weight: 600;
-      text-decoration: underline;
-      cursor: pointer;
-    }
-
-    button.ghost, a.app-link-btn {
+    button.ghost {
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -505,12 +471,11 @@
       font-family: inherit;
       font-size: 0.86rem;
       font-weight: 500;
-      text-decoration: none;
       cursor: pointer;
       transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
     }
 
-    button.ghost:hover, a.app-link-btn:hover {
+    button.ghost:hover {
       color: var(--gold-ink);
       border-color: var(--gold-border);
       background: var(--gold-hover);
@@ -535,15 +500,6 @@
       border: 2px solid var(--gold-border);
       background: #ffffff;
       flex-shrink: 0;
-    }
-
-    .about-links-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 12px;
-      padding-top: 10px;
-      border-top: 1px solid rgba(196, 150, 32, 0.2);
     }
 
     .subject-chip-list {
@@ -687,12 +643,11 @@
         <button type="button" class="ghost" onclick="openPublicGallery()">Gallery</button>
         <button id="homeBtn" type="button" class="ghost" onclick="goHome()">Home</button>
         <button id="logoutBtn" type="button" class="ghost hidden" onclick="logout()">Logout</button>
-        <button id="deleteAccountTopBtn" type="button" class="danger-top hidden" onclick="deleteCurrentAccount()">Delete Account</button>
       </div>
     </header>
 
     <div class="container">
-      <!-- DONATION MORE DETAILS PAGE (ACCESSIBLE WITHOUT LOGIN) -->
+      <!-- DONATION MORE DETAILS PAGE -->
       <div id="donationMoreDetailsSection" class="glass-card hidden">
         <h2>Donation — More Details</h2>
         <p><strong>Ma’din Daru Suffa</strong> (Corniche Campus, Kadalundi) supports Huffaz education, daily meals, boarding, and Islamic scholarship. Your contribution directly helps students on campus.</p>
@@ -747,20 +702,11 @@
           <input id="studentLoginRoll" placeholder="Roll Number" />
           <input id="studentLoginDob" placeholder="Date of Birth (DD-MM-YYYY)" />
           <button type="button" class="action-btn" onclick="loginStudent()">Login</button>
-          <button type="button" class="link-text-btn" onclick="switchAuthMode('student', 'forgot')">Forgot Date of Birth?</button>
-        </div>
-
-        <div id="studentForgotForm" class="hidden">
-          <p style="font-size:0.86rem;">Reset Student Date of Birth (DD-MM-YYYY) using Roll Number.</p>
-          <input id="stuForgotRoll" placeholder="Roll Number" />
-          <input id="stuForgotNewDob" placeholder="New Date of Birth (DD-MM-YYYY)" />
-          <button type="button" class="action-btn" onclick="resetStudentDob()">Update Date of Birth</button>
-          <button type="button" class="link-text-btn" onclick="switchAuthMode('student', 'login')">Back to Login</button>
         </div>
 
         <div id="studentSignupForm" class="hidden">
           <input id="stuRegName" placeholder="Student Full Name" />
-          <input id="stuRegRoll" placeholder="Roll Number (Editable anytime)" />
+          <input id="stuRegRoll" placeholder="Roll Number" />
           <input id="stuRegDob" placeholder="Date of Birth (DD-MM-YYYY)" />
           <input id="stuRegPhone" placeholder="Student Phone Number" />
 
@@ -788,25 +734,16 @@
 
         <div id="parentLoginForm">
           <input id="parentLoginRoll" placeholder="Child's Roll Number" />
-          <input id="parentLoginPass" type="password" placeholder="Password" />
+          <input id="parentLoginDob" placeholder="Child's Date of Birth (DD-MM-YYYY)" />
           <button type="button" class="action-btn" onclick="loginParent()">Login</button>
-          <button type="button" class="link-text-btn" onclick="switchAuthMode('parent', 'forgot')">Forgot Password?</button>
-        </div>
-
-        <div id="parentForgotForm" class="hidden">
-          <p style="font-size:0.86rem;">Enter child's Roll Number to set a new Parent Portal password.</p>
-          <input id="parentForgotRoll" placeholder="Child's Roll Number" />
-          <input id="parentForgotNewPass" type="password" placeholder="New Password (min 4 characters)" />
-          <button type="button" class="action-btn" onclick="resetParentPassword()">Reset Password</button>
-          <button type="button" class="link-text-btn" onclick="switchAuthMode('parent', 'login')">Back to Login</button>
         </div>
 
         <div id="parentSignupForm" class="hidden">
           <input id="parentChildName" placeholder="Child's Full Name" />
           <input id="parentChildRoll" placeholder="Child's Roll Number" />
+          <input id="parentChildDob" placeholder="Child's Date of Birth (DD-MM-YYYY)" />
           <input id="parentRegName" placeholder="Parent Name (Optional)" />
           <input id="parentRegPhone" placeholder="Parent Phone Number (Optional)" />
-          <input id="parentRegPass" type="password" placeholder="Create Password" />
           <button type="button" class="action-btn" onclick="createParentAccount()">Create Parent Account</button>
         </div>
         <p id="parentAuthMsg" class="err"></p>
@@ -821,18 +758,9 @@
         </div>
 
         <div id="ustadLoginForm">
-          <input id="ustadLoginPhone" placeholder="Phone Number or Email" />
+          <input id="ustadLoginPhone" placeholder="Phone Number" />
           <input id="ustadLoginPass" type="password" placeholder="Password" />
           <button type="button" class="action-btn" onclick="loginUstad()">Login</button>
-          <button type="button" class="link-text-btn" onclick="switchAuthMode('ustad', 'forgot')">Forgot Password?</button>
-        </div>
-
-        <div id="ustadForgotForm" class="hidden">
-          <p style="font-size:0.86rem;">Enter registered Phone Number or Email to set a new password.</p>
-          <input id="ustadForgotIdentifier" placeholder="Registered Phone Number or Email" />
-          <input id="ustadForgotNewPass" type="password" placeholder="New Password (min 4 characters)" />
-          <button type="button" class="action-btn" onclick="resetUstadPassword()">Reset Password</button>
-          <button type="button" class="link-text-btn" onclick="switchAuthMode('ustad', 'login')">Back to Login</button>
         </div>
 
         <div id="ustadSignupForm" class="hidden">
@@ -846,7 +774,7 @@
           <input id="ustadRegPhotoFile" type="file" accept="image/*" onchange="handlePhotoUpload(event, 'ustad')" />
           <input id="ustadRegPhotoUrl" placeholder="Or paste Ustad Photo URL (optional)" />
 
-          <input id="ustadRegPass" type="password" placeholder="Create Password" />
+          <input id="ustadRegPass" type="password" placeholder="Create Password (min 4 chars)" />
           <button type="button" class="action-btn" onclick="createUstadAccount()">Create Ustad Account</button>
         </div>
         <p id="ustadAuthMsg" class="err"></p>
@@ -920,9 +848,9 @@
           <div id="totalStudentsList"></div>
 
           <hr style="border:0;border-top:1px solid var(--gold-line);margin:16px 0;" />
-          <h4>Add / Save Student (Any Roll Number)</h4>
+          <h4>Add Student (RLS Protected)</h4>
           <input id="admStuName" placeholder="Student Full Name" />
-          <input id="admStuRoll" placeholder="Roll Number (Editable anytime)" />
+          <input id="admStuRoll" placeholder="Roll Number" />
           <input id="admStuDob" placeholder="Date of Birth (DD-MM-YYYY)" />
           <input id="admStuPhone" placeholder="Student Phone Number" />
           <input id="admStuGuardian" placeholder="Guardian Name & Phone" />
@@ -930,13 +858,13 @@
           <span class="field-label">Student Photo (Upload or URL)</span>
           <input id="admStuPhotoFile" type="file" accept="image/*" onchange="handlePhotoUpload(event, 'adminStudent')" />
           <input id="admStuPhotoUrl" placeholder="Or paste Student Photo URL (optional)" />
-          <button type="button" class="action-btn" onclick="adminAddOrUpdateStudent()">Add / Save Student</button>
+          <button type="button" class="action-btn" onclick="adminAddStudent()">Add Student</button>
           <p id="admStuMsg" class="ok"></p>
         </div>
 
         <!-- SECTION 2: EXAMS & EXAM MARKS -->
         <div id="adminSectionExams" class="admin-box hidden">
-          <h3>Exams & Exam Marks (With Semester)</h3>
+          <h3>Exams & Exam Marks (RLS Protected)</h3>
           <input id="uRoll" placeholder="Student Roll Number" oninput="loadStudentSubjectsForUstad()" />
           <select id="uSemester">
             <option value="">Select Semester</option>
@@ -955,18 +883,10 @@
           <input id="uSubject" placeholder="Subject Name (Add new or edit existing)" />
           <div class="inline-two-col">
             <input id="uMark" placeholder="Obtained Mark (e.g. 45)" />
-            <input id="uSubjectTotalMark" value="100" placeholder="Subject Total Mark (Editable, e.g. 50 / 100)" />
+            <input id="uSubjectTotalMark" value="100" placeholder="Subject Total Mark (e.g. 50 / 100)" />
           </div>
           <input id="uReply" placeholder="Reply to Parent / Student" />
-          <button type="button" class="action-btn" onclick="saveMarkReply()">Save / Update Subject Mark & Total</button>
-
-          <div class="total-marks-box">
-            <h4 style="margin-bottom:6px;">Edit Overall Total Marks</h4>
-            <p style="font-size:0.84rem;">Edit the student's overall Total Marks directly.</p>
-            <input id="uTotalMarksInput" placeholder="Overall Total Marks (e.g. 450)" />
-            <button type="button" class="action-btn" onclick="saveCustomTotalMarks()">Save / Update Overall Total Marks</button>
-          </div>
-
+          <button type="button" class="action-btn" onclick="saveMarkReply()">Save / Update Subject Mark & Reply</button>
           <p id="uMsg" class="ok"></p>
         </div>
 
@@ -976,7 +896,7 @@
           <div id="ustadPayments"></div>
 
           <hr style="border:0;border-top:1px solid var(--gold-line);margin:16px 0;" />
-          <h4>Update UPI Details Anytime (Syncs to All Devices)</h4>
+          <h4>Update UPI Details Anytime (RLS Secured — Syncs to All Devices)</h4>
           <p style="font-size:0.84rem;">Upload QR Code image or edit UPI ID & Payee Name anytime. Once saved, all devices automatically show the updated UPI details.</p>
           <input id="qrDecodeFile" type="file" accept="image/*" onchange="handleQrImageForUpi(event)" />
           <input id="qrUpiIdInput" placeholder="UPI ID (e.g. name@okaxis)" />
@@ -1001,16 +921,13 @@
   <script>
     const SUPABASE_URL = "https://yvnmfbmadykxfcnubhyn.supabase.co";
     const ANON_KEY = "sb_publishable_bCdLYPNE0fp9CSq_XxOA2A_tRWf9xyr";
-    const QR_UPI_TABLE = "qr_upi_config";
-    const QR_UPI_STORAGE_KEY = "mds_qr_upi_target_v1";
-    const PARENT_ACCOUNTS_KEY = "mds_parent_accounts_v1";
-    const PROFILE_EXTRA_KEY = "mds_profile_extra_v1";
-    const TOTAL_MARKS_KEY = "mds_custom_total_marks_v1";
-    const SUBJECT_TOTALS_KEY = "mds_subject_total_marks_v1";
-    const ACTIVE_SESSION_KEY = "mds_locked_session_v1";
+    const QR_UPI_STORAGE_KEY = "mds_qr_upi_target_v2";
+    const ACTIVE_SESSION_KEY = "mds_locked_session_v2";
+    const SUBJECT_TOTALS_KEY = "mds_subject_total_marks_v2";
 
     let currentRole = null;
     let activeUser = null;
+    let activeAdminCreds = null;
     let activeAdminSection = "students";
     let navTimer = null;
     let uploadedStudentPhoto = null;
@@ -1018,6 +935,7 @@
     let uploadedUstadPhoto = null;
     let cachedGalleryItems = [];
     let currentGalleryFilter = "all";
+    let cachedStudentsList = [];
 
     function apiHeaders() {
       return {
@@ -1026,6 +944,27 @@
         "Content-Type": "application/json",
         "Prefer": "return=representation"
       };
+    }
+
+    async function callRpc(fnName, payload) {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${fnName}`, {
+        method: "POST",
+        cache: "no-store",
+        headers: apiHeaders(),
+        body: JSON.stringify(payload || {})
+      });
+      const text = await res.text();
+      let parsed = null;
+      try {
+        parsed = text ? JSON.parse(text) : null;
+      } catch (e) {
+        parsed = text;
+      }
+      if (!res.ok) {
+        const msg = (parsed && parsed.message) ? parsed.message : `RPC error (${res.status})`;
+        throw new Error(msg);
+      }
+      return parsed;
     }
 
     function getLocalMap(key) {
@@ -1059,25 +998,15 @@
       setLocalMap(SUBJECT_TOTALS_KEY, subMap);
     }
 
-    function getStudentTotalMarks(roll, marksObj) {
-      const totalMap = getLocalMap(TOTAL_MARKS_KEY);
-      if (roll && totalMap[roll] !== undefined && totalMap[roll] !== "") {
-        return totalMap[roll];
-      }
+    function getStudentTotalMarks(marksObj) {
       const vals = Object.values(marksObj || {}).map(v => Number(v)).filter(n => !Number.isNaN(n));
       return vals.reduce((acc, cur) => acc + cur, 0);
-    }
-
-    function setStudentTotalMarks(roll, val) {
-      const totalMap = getLocalMap(TOTAL_MARKS_KEY);
-      totalMap[roll] = Number(val);
-      setLocalMap(TOTAL_MARKS_KEY, totalMap);
     }
 
     function getQrUpiTarget() {
       const saved = getLocalMap(QR_UPI_STORAGE_KEY);
       return {
-        upiId: (saved.upiId || "cornichesuffacampus@gmail.com").trim(),
+        upiId: (saved.upiId || "wasilmuhammed0@okhdfcbank").trim(),
         payeeName: (saved.payeeName || "Madin Daru Suffa").trim()
       };
     }
@@ -1097,14 +1026,9 @@
 
     async function fetchRemoteQrUpiTarget() {
       try {
-        const bust = Date.now();
         const res = await fetch(
-          `${SUPABASE_URL}/rest/v1/${QR_UPI_TABLE}?select=*&order=id.desc&limit=1&_t=${bust}`,
-          {
-            method: "GET",
-            cache: "no-store",
-            headers: apiHeaders()
-          }
+          `${SUPABASE_URL}/rest/v1/mds_upi_config?select=*&id=eq.1&_t=${Date.now()}`,
+          { method: "GET", cache: "no-store", headers: apiHeaders() }
         );
         if (!res.ok) return null;
         const rows = await res.json();
@@ -1194,63 +1118,35 @@
         setErr("qrUpiMsg", "Please enter a valid UPI ID (example: name@okaxis).");
         return;
       }
-
-      setLocalMap(QR_UPI_STORAGE_KEY, { upiId, payeeName });
-
-      try {
-        const existingRes = await fetch(`${SUPABASE_URL}/rest/v1/${QR_UPI_TABLE}?select=id&order=id.asc&limit=1`, {
-          cache: "no-store",
-          headers: apiHeaders()
-        });
-        if (!existingRes.ok) {
-          const errText = await existingRes.text();
-          setErr("qrUpiMsg", `Saved locally, but Supabase read failed (${existingRes.status}): ${errText}`);
-          await syncQrUpiInputsAndLabels();
-          return;
-        }
-        const existingRows = await existingRes.json();
-        if (Array.isArray(existingRows) && existingRows.length > 0) {
-          const patchRes = await fetch(`${SUPABASE_URL}/rest/v1/${QR_UPI_TABLE}?id=eq.${encodeURIComponent(existingRows[0].id)}`, {
-            method: "PATCH",
-            headers: apiHeaders(),
-            body: JSON.stringify({ upi_id: upiId, payee_name: payeeName, updated_at: new Date().toISOString() })
-          });
-          if (!patchRes.ok) {
-            const patchErr = await patchRes.text();
-            setErr("qrUpiMsg", `Saved locally, but Supabase update failed (${patchRes.status}): ${patchErr}`);
-            await syncQrUpiInputsAndLabels();
-            return;
-          }
-        } else {
-          const postRes = await fetch(`${SUPABASE_URL}/rest/v1/${QR_UPI_TABLE}`, {
-            method: "POST",
-            headers: apiHeaders(),
-            body: JSON.stringify({ id: 1, upi_id: upiId, payee_name: payeeName })
-          });
-          if (!postRes.ok) {
-            const postErr = await postRes.text();
-            setErr("qrUpiMsg", `Saved locally, but Supabase insert failed (${postRes.status}): ${postErr}`);
-            await syncQrUpiInputsAndLabels();
-            return;
-          }
-        }
-      } catch (e) {
-        setErr("qrUpiMsg", `Saved locally, but network error occurred: ${e.message}`);
-        await syncQrUpiInputsAndLabels();
+      if (!activeAdminCreds) {
+        setErr("qrUpiMsg", "Admin session expired. Please log in again.");
         return;
       }
 
-      await syncQrUpiInputsAndLabels();
-      setOk("qrUpiMsg", `Updated UPI Details (${upiId}) across all devices.`);
+      try {
+        await callRpc("admin_update_upi", {
+          p_phone: activeAdminCreds.phone,
+          p_password: activeAdminCreds.password,
+          p_upi_id: upiId,
+          p_payee_name: payeeName
+        });
+        setLocalMap(QR_UPI_STORAGE_KEY, { upiId, payeeName });
+        await syncQrUpiInputsAndLabels();
+        setOk("qrUpiMsg", `Updated UPI Details (${upiId}) securely across all devices.`);
+      } catch (e) {
+        setErr("qrUpiMsg", `Update failed: ${e.message}`);
+      }
     }
 
-    function saveLockedSession(role, userObj) {
+    function saveLockedSession(role, userObj, adminCreds = null) {
       currentRole = role;
       activeUser = userObj;
+      activeAdminCreds = adminCreds;
       try {
         localStorage.setItem(ACTIVE_SESSION_KEY, JSON.stringify({
           role: currentRole,
-          user: activeUser
+          user: activeUser,
+          adminCreds: activeAdminCreds
         }));
       } catch (e) {}
     }
@@ -1263,6 +1159,7 @@
         if (!parsed || !parsed.role || !parsed.user) return false;
         currentRole = parsed.role;
         activeUser = parsed.user;
+        activeAdminCreds = parsed.adminCreds || null;
         return true;
       } catch (e) {
         return false;
@@ -1273,7 +1170,7 @@
       const box = document.getElementById("homeNotificationsList");
       if (!box) return;
       try {
-        const res = await fetch(`${SUPABASE_URL}/rest/v1/notifications?select=*&_t=${Date.now()}`, {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/mds_notifications?select=*&order=id.desc&limit=5&_t=${Date.now()}`, {
           cache: "no-store",
           headers: apiHeaders()
         });
@@ -1282,8 +1179,7 @@
           box.innerHTML = `<p style="font-size:0.86rem;">No notifications added yet.</p>`;
           return;
         }
-        const latestItems = list.slice().reverse().slice(0, 5);
-        box.innerHTML = latestItems.map(n => `
+        box.innerHTML = list.map(n => `
           <div class="home-notif-item">
             <strong>${n.title || "Notice"}</strong>: ${n.body || ""}
           </div>
@@ -1299,7 +1195,7 @@
       const cleanPurpose = purpose || "Donation";
 
       try {
-        await fetch(`${SUPABASE_URL}/rest/v1/payments`, {
+        await fetch(`${SUPABASE_URL}/rest/v1/mds_payments`, {
           method: "POST",
           headers: apiHeaders(),
           body: JSON.stringify({
@@ -1308,19 +1204,7 @@
             amount: cleanAmount,
             purpose: cleanPurpose,
             utr_or_ref: refCode,
-            status: "Initiated via UPI App",
-            admin_reply: ""
-          })
-        });
-      } catch (e) {}
-
-      try {
-        await fetch(`${SUPABASE_URL}/rest/v1/notifications`, {
-          method: "POST",
-          headers: apiHeaders(),
-          body: JSON.stringify({
-            title: `Payment Message — ${senderName}`,
-            body: cleanAmount > 0 ? `INR ${cleanAmount} for ${cleanPurpose}` : `Opened UPI app for ${cleanPurpose}`
+            status: "Initiated via UPI App"
           })
         });
       } catch (e) {}
@@ -1355,17 +1239,12 @@
 
       const queryStr = params.toString();
       let targetUrl = `upi://pay?${queryStr}`;
-      if (appScheme === "gpay") {
-        targetUrl = `tez://upi/pay?${queryStr}`;
-      } else if (appScheme === "phonepe") {
-        targetUrl = `phonepe://pay?${queryStr}`;
-      } else if (appScheme === "paytm") {
-        targetUrl = `paytmmp://pay?${queryStr}`;
-      } else if (appScheme === "bhim") {
-        targetUrl = `bhim://pay?${queryStr}`;
-      }
+      if (appScheme === "gpay") targetUrl = `tez://upi/pay?${queryStr}`;
+      else if (appScheme === "phonepe") targetUrl = `phonepe://pay?${queryStr}`;
+      else if (appScheme === "paytm") targetUrl = `paytmmp://pay?${queryStr}`;
+      else if (appScheme === "bhim") targetUrl = `bhim://pay?${queryStr}`;
 
-      setOk(msgId, `Opening UPI app to ${target.upiId}. Payment message recorded.`);
+      setOk(msgId, `Opening UPI app to ${target.upiId}. Payment recorded.`);
       window.location.href = targetUrl;
     }
 
@@ -1374,13 +1253,9 @@
       if (!file) return;
       const reader = new FileReader();
       reader.onload = function (e) {
-        if (target === "student") {
-          uploadedStudentPhoto = e.target.result;
-        } else if (target === "adminStudent") {
-          uploadedAdminStudentPhoto = e.target.result;
-        } else if (target === "ustad") {
-          uploadedUstadPhoto = e.target.result;
-        }
+        if (target === "student") uploadedStudentPhoto = e.target.result;
+        else if (target === "adminStudent") uploadedAdminStudentPhoto = e.target.result;
+        else if (target === "ustad") uploadedUstadPhoto = e.target.result;
       };
       reader.readAsDataURL(file);
     }
@@ -1388,7 +1263,6 @@
     function updateTopSessionButtons() {
       const isLoggedIn = !!(activeUser && currentRole);
       document.getElementById("logoutBtn").classList.toggle("hidden", !isLoggedIn);
-      document.getElementById("deleteAccountTopBtn").classList.toggle("hidden", !isLoggedIn);
     }
 
     async function openAdminSection(sectionName) {
@@ -1505,52 +1379,12 @@
       localStorage.removeItem(ACTIVE_SESSION_KEY);
       activeUser = null;
       currentRole = null;
+      activeAdminCreds = null;
       uploadedStudentPhoto = null;
       uploadedAdminStudentPhoto = null;
       uploadedUstadPhoto = null;
       clearMessages();
       showFrontPage();
-    }
-
-    async function deleteCurrentAccount() {
-      if (!activeUser || !currentRole) return;
-      const confirmed = window.confirm(
-        "Are you sure you want to permanently delete this account?"
-      );
-      if (!confirmed) return;
-
-      try {
-        if (currentRole === "student" && activeUser.roll_number) {
-          const roll = activeUser.roll_number;
-          await fetch(`${SUPABASE_URL}/rest/v1/students?roll_number=eq.${encodeURIComponent(roll)}`, {
-            method: "DELETE",
-            headers: apiHeaders()
-          });
-          const extraMap = getLocalMap(PROFILE_EXTRA_KEY);
-          delete extraMap[`student:${roll}`];
-          setLocalMap(PROFILE_EXTRA_KEY, extraMap);
-        } else if (currentRole === "parent" && activeUser.roll_number) {
-          const roll = activeUser.roll_number;
-          const parentMap = getLocalMap(PARENT_ACCOUNTS_KEY);
-          delete parentMap[roll];
-          setLocalMap(PARENT_ACCOUNTS_KEY, parentMap);
-        } else if (currentRole === "ustad") {
-          if (activeUser.phone_number) {
-            const phone = activeUser.phone_number;
-            await fetch(`${SUPABASE_URL}/rest/v1/ustad_admins?phone_number=eq.${encodeURIComponent(phone)}`, {
-              method: "DELETE",
-              headers: apiHeaders()
-            });
-            const extraMap = getLocalMap(PROFILE_EXTRA_KEY);
-            delete extraMap[`ustad:${phone}`];
-            setLocalMap(PROFILE_EXTRA_KEY, extraMap);
-          } else if (activeUser.email) {
-            localStorage.removeItem(`mds_super_admin_pass_${activeUser.email.toLowerCase()}`);
-          }
-        }
-      } catch (e) {}
-
-      logout();
     }
 
     function clearMessages() {
@@ -1564,15 +1398,15 @@
     }
 
     function isVideoMedia(item) {
-      const url = String(item.video_url || item.media_url || item.image_url || item.url || "").toLowerCase();
+      const url = String(item.media_url || item.video_url || item.image_url || item.url || "").toLowerCase();
       const mediaType = String(item.media_type || item.type || "").toLowerCase();
       return mediaType.includes("video") || url.endsWith(".mp4") || url.endsWith(".webm") || url.endsWith(".mov");
     }
 
     function buildGalleryCardsHtml(gList, filterMode = "all") {
       const defaultItems = [
-        { media_type: "photo", title: "Corniche Campus View", caption: "Ma’din Daru Suffa — Kadalundi", image_url: "3.jpg" },
-        { media_type: "photo", title: "Campus Dome & Courtyard", caption: "An Islamic Daawa Campus for Huffaz", image_url: "Mosque_Square_Transparent.jpg" }
+        { media_type: "photo", title: "Corniche Campus View", caption: "Ma’din Daru Suffa — Kadalundi", media_url: "3.jpg" },
+        { media_type: "photo", title: "Campus Dome & Courtyard", caption: "An Islamic Daawa Campus for Huffaz", media_url: "Mosque_Square_Transparent.jpg" }
       ];
       const sourceList = Array.isArray(gList) && gList.length ? gList : defaultItems;
       const filtered = sourceList.filter(item => {
@@ -1587,7 +1421,7 @@
       }
 
       return `<div class="gallery-grid">` + filtered.map(g => {
-        const mediaSrc = g.video_url || g.media_url || g.image_url || g.url || "3.jpg";
+        const mediaSrc = g.media_url || g.video_url || g.image_url || g.url || "3.jpg";
         const vid = isVideoMedia(g);
         const mediaEl = vid
           ? `<video controls preload="metadata" src="${mediaSrc}"></video>`
@@ -1622,7 +1456,7 @@
       const box = document.getElementById("publicGalleryContent");
       box.innerHTML = `<p>Loading photos and videos...</p>`;
       try {
-        const gRes = await fetch(`${SUPABASE_URL}/rest/v1/gallery?select=*&_t=${Date.now()}`, {
+        const gRes = await fetch(`${SUPABASE_URL}/rest/v1/mds_gallery?select=*&order=id.desc&_t=${Date.now()}`, {
           cache: "no-store",
           headers: apiHeaders()
         });
@@ -1661,19 +1495,16 @@
         document.getElementById("tabStudentSignup").classList.toggle("active", mode === "signup");
         document.getElementById("studentLoginForm").classList.toggle("hidden", mode !== "login");
         document.getElementById("studentSignupForm").classList.toggle("hidden", mode !== "signup");
-        document.getElementById("studentForgotForm").classList.toggle("hidden", mode !== "forgot");
       } else if (group === "parent") {
         document.getElementById("tabParentLogin").classList.toggle("active", mode === "login");
         document.getElementById("tabParentSignup").classList.toggle("active", mode === "signup");
         document.getElementById("parentLoginForm").classList.toggle("hidden", mode !== "login");
         document.getElementById("parentSignupForm").classList.toggle("hidden", mode !== "signup");
-        document.getElementById("parentForgotForm").classList.toggle("hidden", mode !== "forgot");
       } else {
         document.getElementById("tabUstadLogin").classList.toggle("active", mode === "login");
         document.getElementById("tabUstadSignup").classList.toggle("active", mode === "signup");
         document.getElementById("ustadLoginForm").classList.toggle("hidden", mode !== "login");
         document.getElementById("ustadSignupForm").classList.toggle("hidden", mode !== "signup");
-        document.getElementById("ustadForgotForm").classList.toggle("hidden", mode !== "forgot");
       }
     }
 
@@ -1699,164 +1530,30 @@
       el.textContent = text;
     }
 
-    function mergeExtraProfile(rolePrefix, keyId, record) {
-      const extraMap = getLocalMap(PROFILE_EXTRA_KEY);
-      const saved = extraMap[`${rolePrefix}:${keyId}`] || {};
-      return Object.assign({}, saved, record);
-    }
-
-    function saveExtraProfile(rolePrefix, keyId, details) {
-      const extraMap = getLocalMap(PROFILE_EXTRA_KEY);
-      extraMap[`${rolePrefix}:${keyId}`] = Object.assign({}, extraMap[`${rolePrefix}:${keyId}`] || {}, details);
-      setLocalMap(PROFILE_EXTRA_KEY, extraMap);
-    }
-
-    async function resetStudentDob() {
-      const roll = normalizeRoll(document.getElementById("stuForgotRoll").value);
-      const newDob = document.getElementById("stuForgotNewDob").value.trim();
-
-      if (!roll) {
-        setErr("studentAuthMsg", "Please enter Roll Number.");
-        return;
-      }
-      if (!/^\d{2}-\d{2}-\d{4}$/.test(newDob)) {
-        setErr("studentAuthMsg", "Please enter a valid Date of Birth in DD-MM-YYYY format.");
-        return;
-      }
-
-      try {
-        const checkRes = await fetch(
-          `${SUPABASE_URL}/rest/v1/students?roll_number=eq.${encodeURIComponent(roll)}&select=*`,
-          { cache: "no-store", headers: apiHeaders() }
-        );
-        const rows = await checkRes.json();
-        if (!Array.isArray(rows) || rows.length === 0) {
-          setErr("studentAuthMsg", "No student account found for this Roll Number.");
-          return;
-        }
-
-        await fetch(`${SUPABASE_URL}/rest/v1/students?roll_number=eq.${encodeURIComponent(roll)}`, {
-          method: "PATCH",
-          headers: apiHeaders(),
-          body: JSON.stringify({ dob: newDob })
-        });
-
-        switchAuthMode("student", "login");
-        document.getElementById("studentLoginRoll").value = roll;
-        document.getElementById("studentLoginDob").value = newDob;
-        setOk("studentAuthMsg", `Date of Birth updated for ${roll}. Please log in.`);
-      } catch (e) {
-        setErr("studentAuthMsg", "Unable to reset Date of Birth right now.");
-      }
-    }
-
-    function resetParentPassword() {
-      const roll = normalizeRoll(document.getElementById("parentForgotRoll").value);
-      const newPass = document.getElementById("parentForgotNewPass").value;
-
-      if (!roll) {
-        setErr("parentAuthMsg", "Please enter child's Roll Number.");
-        return;
-      }
-      if (!newPass || newPass.length < 4) {
-        setErr("parentAuthMsg", "New password must be at least 4 characters long.");
-        return;
-      }
-
-      const parentMap = getLocalMap(PARENT_ACCOUNTS_KEY);
-      if (!parentMap[roll]) {
-        setErr("parentAuthMsg", `No parent account found for ${roll}. Please create an account first.`);
-        return;
-      }
-
-      parentMap[roll].password = newPass;
-      setLocalMap(PARENT_ACCOUNTS_KEY, parentMap);
-
-      switchAuthMode("parent", "login");
-      document.getElementById("parentLoginRoll").value = roll;
-      document.getElementById("parentLoginPass").value = newPass;
-      setOk("parentAuthMsg", `Password reset successfully for ${roll}. You can log in now.`);
-    }
-
-    async function resetUstadPassword() {
-      const identifier = document.getElementById("ustadForgotIdentifier").value.trim();
-      const newPass = document.getElementById("ustadForgotNewPass").value;
-
-      if (!identifier) {
-        setErr("ustadAuthMsg", "Please enter registered Phone Number or Email.");
-        return;
-      }
-      if (!newPass || newPass.length < 4) {
-        setErr("ustadAuthMsg", "New password must be at least 4 characters long.");
-        return;
-      }
-
-      try {
-        const checkRes = await fetch(
-          `${SUPABASE_URL}/rest/v1/ustad_admins?phone_number=eq.${encodeURIComponent(identifier)}&select=*`,
-          { cache: "no-store", headers: apiHeaders() }
-        );
-        const rows = await checkRes.json();
-        if (Array.isArray(rows) && rows.length > 0) {
-          await fetch(`${SUPABASE_URL}/rest/v1/ustad_admins?phone_number=eq.${encodeURIComponent(identifier)}`, {
-            method: "PATCH",
-            headers: apiHeaders(),
-            body: JSON.stringify({ password: newPass })
-          });
-        }
-        localStorage.setItem(`mds_super_admin_pass_${identifier.toLowerCase()}`, newPass);
-        switchAuthMode("ustad", "login");
-        document.getElementById("ustadLoginPhone").value = identifier;
-        document.getElementById("ustadLoginPass").value = newPass;
-        setOk("ustadAuthMsg", "Password reset successfully. Please log in.");
-      } catch (e) {
-        setErr("ustadAuthMsg", "Unable to reset password right now.");
-      }
-    }
-
     async function loginStudent() {
-      if (activeUser && currentRole) {
-        openLockedDashboardDirectly();
-        return;
-      }
       const roll = normalizeRoll(document.getElementById("studentLoginRoll").value);
       const dob = document.getElementById("studentLoginDob").value.trim();
 
-      if (!roll) {
-        setErr("studentAuthMsg", "Please enter Roll Number.");
-        return;
-      }
-      if (!dob) {
-        setErr("studentAuthMsg", "Please enter Date of Birth (DD-MM-YYYY).");
+      if (!roll || !dob) {
+        setErr("studentAuthMsg", "Please enter Roll Number and Date of Birth.");
         return;
       }
 
       try {
-        const url = `${SUPABASE_URL}/rest/v1/students?roll_number=eq.${encodeURIComponent(roll)}&select=*`;
-        const res = await fetch(url, { cache: "no-store", headers: apiHeaders() });
-        const rows = await res.json();
-        const matched = Array.isArray(rows)
-          ? rows.find(r => String(r.roll_number).trim() === roll && String(r.dob || "").trim() === dob)
-          : null;
-
-        if (!matched) {
+        const studentObj = await callRpc("student_login", { p_roll: roll, p_dob: dob });
+        if (!studentObj) {
           setErr("studentAuthMsg", "Incorrect roll number or date of birth.");
           return;
         }
-        const merged = mergeExtraProfile("student", roll, matched);
-        saveLockedSession("student", merged);
+        saveLockedSession("student", studentObj);
         await renderStudent();
         showInnerSection("studentDashboard");
       } catch (e) {
-        setErr("studentAuthMsg", "Unable to connect right now. Please try again.");
+        setErr("studentAuthMsg", `Login error: ${e.message}`);
       }
     }
 
     async function createStudentAccount() {
-      if (activeUser && currentRole) {
-        openLockedDashboardDirectly();
-        return;
-      }
       const full_name = document.getElementById("stuRegName").value.trim();
       const roll_number = normalizeRoll(document.getElementById("stuRegRoll").value);
       const dob = document.getElementById("stuRegDob").value.trim();
@@ -1867,218 +1564,122 @@
       const photoUrl = document.getElementById("stuRegPhotoUrl").value.trim();
       const photo = uploadedStudentPhoto || photoUrl || "";
 
-      if (!full_name) {
-        setErr("studentAuthMsg", "Please enter student full name.");
-        return;
-      }
-      if (!roll_number) {
-        setErr("studentAuthMsg", "Please enter a Roll Number.");
+      if (!full_name || !roll_number) {
+        setErr("studentAuthMsg", "Please enter student full name and Roll Number.");
         return;
       }
       if (!/^\d{2}-\d{2}-\d{4}$/.test(dob)) {
-        setErr("studentAuthMsg", "Invalid date of birth format. Please use DD-MM-YYYY.");
+        setErr("studentAuthMsg", "Invalid date of birth format. Use DD-MM-YYYY.");
         return;
       }
 
-      const extraDetails = { phone, guardian_name, guardian_phone, address, photo };
-
       try {
-        const checkRes = await fetch(
-          `${SUPABASE_URL}/rest/v1/students?roll_number=eq.${encodeURIComponent(roll_number)}&select=roll_number`,
-          { cache: "no-store", headers: apiHeaders() }
-        );
-        const existing = await checkRes.json();
-        if (Array.isArray(existing) && existing.length > 0) {
-          setErr("studentAuthMsg", "An account with this roll number already exists. Please log in.");
-          return;
-        }
-
-        const createRes = await fetch(`${SUPABASE_URL}/rest/v1/students`, {
-          method: "POST",
-          headers: apiHeaders(),
-          body: JSON.stringify({
-            full_name,
-            roll_number,
-            dob,
-            marks: {},
-            ustad_reply: ""
-          })
+        const studentObj = await callRpc("student_register", {
+          p_roll: roll_number,
+          p_name: full_name,
+          p_dob: dob,
+          p_phone: phone,
+          p_guardian_name: guardian_name,
+          p_guardian_phone: guardian_phone,
+          p_address: address,
+          p_photo: photo
         });
-        const data = await createRes.json();
-        if (!createRes.ok) {
-          const detail = (data && data.message) ? ` (${data.message})` : "";
-          setErr("studentAuthMsg", `Could not create account.${detail}`);
-          return;
-        }
-
-        saveExtraProfile("student", roll_number, extraDetails);
-        const base = Array.isArray(data) && data.length > 0
-          ? data[0]
-          : { full_name, roll_number, dob, marks: {}, ustad_reply: "" };
-        const userObj = Object.assign({}, base, extraDetails);
         uploadedStudentPhoto = null;
-
-        saveLockedSession("student", userObj);
+        saveLockedSession("student", studentObj);
         await renderStudent();
         showInnerSection("studentDashboard");
       } catch (e) {
-        setErr("studentAuthMsg", "Network error while creating account. Please try again.");
+        setErr("studentAuthMsg", `Could not create account: ${e.message}`);
       }
     }
 
     async function createParentAccount() {
-      if (activeUser && currentRole) {
-        openLockedDashboardDirectly();
-        return;
-      }
       const child_name = document.getElementById("parentChildName").value.trim();
       const child_roll = normalizeRoll(document.getElementById("parentChildRoll").value);
+      const child_dob = document.getElementById("parentChildDob").value.trim();
       const parent_name = document.getElementById("parentRegName").value.trim();
       const parent_phone = document.getElementById("parentRegPhone").value.trim();
-      const password = document.getElementById("parentRegPass").value;
 
-      if (!child_name) {
-        setErr("parentAuthMsg", "Please enter child's full name.");
-        return;
-      }
-      if (!child_roll) {
-        setErr("parentAuthMsg", "Please enter child's Roll Number.");
-        return;
-      }
-      if (!password || password.length < 4) {
-        setErr("parentAuthMsg", "Password must be at least 4 characters long.");
+      if (!child_roll || !child_dob) {
+        setErr("parentAuthMsg", "Please enter child's Roll Number and Date of Birth (DD-MM-YYYY).");
         return;
       }
 
-      const parentMap = getLocalMap(PARENT_ACCOUNTS_KEY);
-      if (parentMap[child_roll]) {
-        setErr("parentAuthMsg", `A parent account for ${child_roll} already exists. Please log in.`);
-        return;
-      }
-
-      parentMap[child_roll] = {
-        child_name,
-        roll_number: child_roll,
-        parent_name,
-        parent_phone,
-        password
-      };
-      setLocalMap(PARENT_ACCOUNTS_KEY, parentMap);
-
-      await loginParentWithCredentials(child_roll, child_name, parent_name, parent_phone);
-    }
-
-    async function loginParent() {
-      if (activeUser && currentRole) {
-        openLockedDashboardDirectly();
-        return;
-      }
-      const roll = normalizeRoll(document.getElementById("parentLoginRoll").value);
-      const pass = document.getElementById("parentLoginPass").value;
-
-      if (!roll) {
-        setErr("parentAuthMsg", "Please enter child's Roll Number.");
-        return;
-      }
-      if (!pass) {
-        setErr("parentAuthMsg", "Please enter password.");
-        return;
-      }
-
-      const parentMap = getLocalMap(PARENT_ACCOUNTS_KEY);
-      const savedAccount = parentMap[roll];
-      if (!savedAccount || savedAccount.password !== pass) {
-        setErr("parentAuthMsg", "Incorrect roll number or password.");
-        return;
-      }
-
-      await loginParentWithCredentials(
-        roll,
-        savedAccount.child_name,
-        savedAccount.parent_name,
-        savedAccount.parent_phone
-      );
-    }
-
-    async function loginParentWithCredentials(roll, childName, parentName, parentPhone) {
       try {
-        const res = await fetch(
-          `${SUPABASE_URL}/rest/v1/students?roll_number=eq.${encodeURIComponent(roll)}&select=*`,
-          { cache: "no-store", headers: apiHeaders() }
-        );
-        const rows = await res.json();
-        const studentRow = Array.isArray(rows) && rows.length > 0 ? rows[0] : {};
-        const studentExtra = mergeExtraProfile("student", roll, {});
-
-        const userObj = Object.assign({}, studentExtra, studentRow, {
-          full_name: studentRow.full_name || childName || `Student (${roll})`,
-          roll_number: roll,
-          parent_name: parentName || studentExtra.guardian_name || "",
-          parent_phone: parentPhone || studentExtra.guardian_phone || ""
-        });
-
-        saveLockedSession("parent", userObj);
+        let studentObj = await callRpc("student_login", { p_roll: child_roll, p_dob: child_dob });
+        if (!studentObj) {
+          studentObj = await callRpc("student_register", {
+            p_roll: child_roll,
+            p_name: child_name || `Student (${child_roll})`,
+            p_dob: child_dob,
+            p_phone: "",
+            p_guardian_name: parent_name,
+            p_guardian_phone: parent_phone,
+            p_address: "",
+            p_photo: ""
+          });
+        }
+        saveLockedSession("parent", Object.assign({}, studentObj, {
+          parent_name: parent_name || studentObj.guardian_name || "",
+          parent_phone: parent_phone || studentObj.guardian_phone || ""
+        }));
         await renderParent();
         showInnerSection("parentDashboard");
       } catch (e) {
-        const userObj = {
-          full_name: childName || `Student (${roll})`,
-          roll_number: roll,
-          parent_name: parentName || "",
-          parent_phone: parentPhone || "",
-          marks: {},
-          ustad_reply: ""
-        };
-        saveLockedSession("parent", userObj);
+        setErr("parentAuthMsg", `Error: ${e.message}`);
+      }
+    }
+
+    async function loginParent() {
+      const roll = normalizeRoll(document.getElementById("parentLoginRoll").value);
+      const dob = document.getElementById("parentLoginDob").value.trim();
+
+      if (!roll || !dob) {
+        setErr("parentAuthMsg", "Please enter child's Roll Number and Date of Birth.");
+        return;
+      }
+
+      try {
+        const studentObj = await callRpc("student_login", { p_roll: roll, p_dob: dob });
+        if (!studentObj) {
+          setErr("parentAuthMsg", "Incorrect Roll Number or Date of Birth.");
+          return;
+        }
+        saveLockedSession("parent", Object.assign({}, studentObj, {
+          parent_name: studentObj.guardian_name || "",
+          parent_phone: studentObj.guardian_phone || ""
+        }));
         await renderParent();
         showInnerSection("parentDashboard");
+      } catch (e) {
+        setErr("parentAuthMsg", `Login error: ${e.message}`);
       }
     }
 
     async function loginUstad() {
-      if (activeUser && currentRole) {
-        openLockedDashboardDirectly();
-        return;
-      }
-      const identifier = document.getElementById("ustadLoginPhone").value.trim();
+      const phone = document.getElementById("ustadLoginPhone").value.trim();
       const pass = document.getElementById("ustadLoginPass").value;
 
-      if (!identifier || !pass) {
-        setErr("ustadAuthMsg", "Please enter phone number / email and password.");
+      if (!phone || !pass) {
+        setErr("ustadAuthMsg", "Please enter phone number and password.");
         return;
       }
 
       try {
-        const url = `${SUPABASE_URL}/rest/v1/ustad_admins?phone_number=eq.${encodeURIComponent(identifier)}&password=eq.${encodeURIComponent(pass)}&select=*`;
-        const res = await fetch(url, { cache: "no-store", headers: apiHeaders() });
-        const rows = await res.json();
-        if (Array.isArray(rows) && rows.length > 0) {
-          const merged = mergeExtraProfile("ustad", identifier, rows[0]);
-          saveLockedSession("ustad", merged);
-          await renderUstad();
-          showInnerSection("ustadDashboard");
+        const ustadObj = await callRpc("login_ustad", { p_phone: phone, p_password: pass });
+        if (!ustadObj) {
+          setErr("ustadAuthMsg", "Incorrect phone number or password.");
           return;
         }
-      } catch (e) {}
-
-      const localPassKey = `mds_super_admin_pass_${identifier.toLowerCase()}`;
-      const savedLocalPass = localStorage.getItem(localPassKey);
-      if (savedLocalPass && savedLocalPass === pass) {
-        const userObj = { name: identifier, phone_number: identifier };
-        saveLockedSession("ustad", userObj);
+        saveLockedSession("ustad", ustadObj, { phone, password: pass });
         await renderUstad();
         showInnerSection("ustadDashboard");
-        return;
+      } catch (e) {
+        setErr("ustadAuthMsg", `Login error: ${e.message}`);
       }
-
-      setErr("ustadAuthMsg", "Incorrect credentials.");
     }
 
     async function createUstadAccount() {
-      if (activeUser && currentRole) {
-        openLockedDashboardDirectly();
-        return;
-      }
       const name = document.getElementById("ustadRegName").value.trim();
       const phone_number = document.getElementById("ustadRegPhone").value.trim();
       const subject = document.getElementById("ustadRegSubject").value.trim();
@@ -2088,61 +1689,34 @@
       const photo = uploadedUstadPhoto || photoUrl || "";
       const password = document.getElementById("ustadRegPass").value;
 
-      if (!name) {
-        setErr("ustadAuthMsg", "Please enter Ustad name.");
+      if (!name || phone_number.length < 7 || password.length < 4) {
+        setErr("ustadAuthMsg", "Enter valid name, phone number, and password (min 4 chars).");
         return;
       }
-      if (phone_number.replace(/\D/g, "").length < 7) {
-        setErr("ustadAuthMsg", "Please enter a valid phone number.");
-        return;
-      }
-      if (!password || password.length < 4) {
-        setErr("ustadAuthMsg", "Password must be at least 4 characters long.");
-        return;
-      }
-
-      const extraDetails = { subject, guardian_contact, address, photo };
 
       try {
-        const checkRes = await fetch(
-          `${SUPABASE_URL}/rest/v1/ustad_admins?phone_number=eq.${encodeURIComponent(phone_number)}&select=phone_number`,
-          { cache: "no-store", headers: apiHeaders() }
-        );
-        const existing = await checkRes.json();
-        if (Array.isArray(existing) && existing.length > 0) {
-          setErr("ustadAuthMsg", "An Ustad account with this phone number already exists.");
-          return;
-        }
-
-        const res = await fetch(`${SUPABASE_URL}/rest/v1/ustad_admins`, {
-          method: "POST",
-          headers: apiHeaders(),
-          body: JSON.stringify({ name, phone_number, password })
+        const ustadObj = await callRpc("register_ustad", {
+          p_phone: phone_number,
+          p_name: name,
+          p_password: password,
+          p_subject: subject,
+          p_guardian: guardian_contact,
+          p_address: address,
+          p_photo: photo
         });
-        const data = await res.json();
-        if (!res.ok) {
-          const detail = (data && data.message) ? ` (${data.message})` : "";
-          setErr("ustadAuthMsg", `Could not create Ustad account.${detail}`);
-          return;
-        }
-
-        saveExtraProfile("ustad", phone_number, extraDetails);
-        const base = Array.isArray(data) && data.length > 0 ? data[0] : { name, phone_number };
-        const userObj = Object.assign({}, base, extraDetails);
         uploadedUstadPhoto = null;
-
-        saveLockedSession("ustad", userObj);
+        saveLockedSession("ustad", ustadObj, { phone: phone_number, password });
         await renderUstad();
         showInnerSection("ustadDashboard");
       } catch (e) {
-        setErr("ustadAuthMsg", "Network error while creating account. Please try again.");
+        setErr("ustadAuthMsg", `Could not create Ustad account: ${e.message}`);
       }
     }
 
     async function renderParent() {
       const s = activeUser;
       const entries = Object.entries(s.marks || {});
-      const totalMarks = getStudentTotalMarks(s.roll_number, s.marks);
+      const totalMarks = getStudentTotalMarks(s.marks);
       const marksHtml = entries.length
         ? entries.map(([k, v]) => {
             const subTotal = getSubjectTotalMark(s.roll_number, k);
@@ -2165,7 +1739,7 @@
     async function renderStudent() {
       const s = activeUser;
       const entries = Object.entries(s.marks || {});
-      const totalMarks = getStudentTotalMarks(s.roll_number, s.marks);
+      const totalMarks = getStudentTotalMarks(s.marks);
       const marksHtml = entries.length
         ? entries.map(([k, v]) => {
             const subTotal = getSubjectTotalMark(s.roll_number, k);
@@ -2195,103 +1769,57 @@
         `<strong>Total Marks: ${totalMarks}</strong>`;
       switchStudentTab("marks");
 
-      const nRes = await fetch(`${SUPABASE_URL}/rest/v1/notifications?select=*&_t=${Date.now()}`, { cache: "no-store", headers: apiHeaders() });
-      const nList = await nRes.json();
-      document.getElementById("studentNotifs").innerHTML =
-        Array.isArray(nList) && nList.length
-          ? nList.map(n => `<p><strong>${n.title}</strong>: ${n.body}</p>`).join("")
-          : `<p>No notifications available.</p>`;
-
-      const gRes = await fetch(`${SUPABASE_URL}/rest/v1/gallery?select=*&_t=${Date.now()}`, { cache: "no-store", headers: apiHeaders() });
-      const gList = await gRes.json();
-      document.getElementById("studentGal").innerHTML = buildGalleryCardsHtml(gList, "all");
-    }
-
-    async function editStudentRollNumber(oldRoll, currentName) {
-      const nextRoll = prompt(`Enter new Roll Number for ${currentName} (Current: ${oldRoll}):`, oldRoll);
-      const cleanNextRoll = normalizeRoll(nextRoll);
-      if (!cleanNextRoll || cleanNextRoll === oldRoll) return;
+      try {
+        const nRes = await fetch(`${SUPABASE_URL}/rest/v1/mds_notifications?select=*&order=id.desc&_t=${Date.now()}`, { cache: "no-store", headers: apiHeaders() });
+        const nList = await nRes.json();
+        document.getElementById("studentNotifs").innerHTML =
+          Array.isArray(nList) && nList.length
+            ? nList.map(n => `<p><strong>${n.title}</strong>: ${n.body}</p>`).join("")
+            : `<p>No notifications available.</p>`;
+      } catch (e) {}
 
       try {
-        await fetch(`${SUPABASE_URL}/rest/v1/students?roll_number=eq.${encodeURIComponent(oldRoll)}`, {
-          method: "PATCH",
-          headers: apiHeaders(),
-          body: JSON.stringify({ roll_number: cleanNextRoll })
-        });
-
-        const extraMap = getLocalMap(PROFILE_EXTRA_KEY);
-        if (extraMap[`student:${oldRoll}`]) {
-          extraMap[`student:${cleanNextRoll}`] = extraMap[`student:${oldRoll}`];
-          delete extraMap[`student:${oldRoll}`];
-          setLocalMap(PROFILE_EXTRA_KEY, extraMap);
-        }
-
-        const totalMap = getLocalMap(TOTAL_MARKS_KEY);
-        if (totalMap[oldRoll] !== undefined) {
-          totalMap[cleanNextRoll] = totalMap[oldRoll];
-          delete totalMap[oldRoll];
-          setLocalMap(TOTAL_MARKS_KEY, totalMap);
-        }
-
-        const subTotalsMap = getLocalMap(SUBJECT_TOTALS_KEY);
-        if (subTotalsMap[oldRoll]) {
-          subTotalsMap[cleanNextRoll] = subTotalsMap[oldRoll];
-          delete subTotalsMap[oldRoll];
-          setLocalMap(SUBJECT_TOTALS_KEY, subTotalsMap);
-        }
-
-        const parentMap = getLocalMap(PARENT_ACCOUNTS_KEY);
-        if (parentMap[oldRoll]) {
-          parentMap[cleanNextRoll] = Object.assign({}, parentMap[oldRoll], { roll_number: cleanNextRoll });
-          delete parentMap[oldRoll];
-          setLocalMap(PARENT_ACCOUNTS_KEY, parentMap);
-        }
-
-        if (activeUser && String(activeUser.roll_number).trim() === oldRoll) {
-          activeUser.roll_number = cleanNextRoll;
-          saveLockedSession(currentRole, activeUser);
-        }
-
-        setOk("admStuMsg", `Updated Roll Number from ${oldRoll} to ${cleanNextRoll}. Student can now login with ${cleanNextRoll}.`);
-        await renderTotalStudentsList();
-      } catch (e) {
-        setErr("admStuMsg", "Unable to update Roll Number right now.");
-      }
+        const gRes = await fetch(`${SUPABASE_URL}/rest/v1/mds_gallery?select=*&order=id.desc&_t=${Date.now()}`, { cache: "no-store", headers: apiHeaders() });
+        const gList = await gRes.json();
+        document.getElementById("studentGal").innerHTML = buildGalleryCardsHtml(gList, "all");
+      } catch (e) {}
     }
 
     async function renderTotalStudentsList() {
       const box = document.getElementById("totalStudentsList");
+      if (!activeAdminCreds) {
+        box.innerHTML = `<p>Admin session required.</p>`;
+        return;
+      }
       try {
-        const res = await fetch(`${SUPABASE_URL}/rest/v1/students?select=*&_t=${Date.now()}`, {
-          cache: "no-store",
-          headers: apiHeaders()
+        const list = await callRpc("admin_get_students", {
+          p_phone: activeAdminCreds.phone,
+          p_password: activeAdminCreds.password
         });
-        const list = await res.json();
-        if (!Array.isArray(list) || list.length === 0) {
+        cachedStudentsList = Array.isArray(list) ? list : [];
+        if (!cachedStudentsList.length) {
           box.innerHTML = `<p>No students added yet.</p>`;
           return;
         }
         box.innerHTML =
-          `<p><strong>Total Students: ${list.length}</strong></p>` +
-          list.map(st => {
-            const extra = mergeExtraProfile("student", st.roll_number, {});
-            const totalMarks = getStudentTotalMarks(st.roll_number, st.marks);
+          `<p><strong>Total Students: ${cachedStudentsList.length}</strong></p>` +
+          cachedStudentsList.map(st => {
+            const totalMarks = getStudentTotalMarks(st.marks);
             return `
               <div class="row">
                 <div>
                   <strong>Roll No: ${st.roll_number}</strong> — ${st.full_name}
-                  <p style="font-size:0.82rem;">DOB: ${st.dob || "-"} | Total Marks: <strong>${totalMarks}</strong>${extra.phone ? ` | Phone: ${extra.phone}` : ""}${extra.guardian_name ? ` | Guardian: ${extra.guardian_name}` : ""}</p>
+                  <p style="font-size:0.82rem;">DOB: ${st.dob || "-"} | Total Marks: <strong>${totalMarks}</strong>${st.phone ? ` | Phone: ${st.phone}` : ""}${st.guardian_name ? ` | Guardian: ${st.guardian_name}` : ""}</p>
                 </div>
-                <button type="button" class="ghost" onclick="editStudentRollNumber('${String(st.roll_number).replace(/'/g, "\\'")}', '${String(st.full_name).replace(/'/g, "\\'")}')">Edit Roll No</button>
               </div>
             `;
           }).join("");
       } catch (e) {
-        box.innerHTML = `<p>Unable to load students list.</p>`;
+        box.innerHTML = `<p>Unable to load students: ${e.message}</p>`;
       }
     }
 
-    async function adminAddOrUpdateStudent() {
+    async function adminAddStudent() {
       const full_name = document.getElementById("admStuName").value.trim();
       const roll_number = normalizeRoll(document.getElementById("admStuRoll").value);
       const dob = document.getElementById("admStuDob").value.trim() || "01-01-2012";
@@ -2301,45 +1829,25 @@
       const photoUrl = document.getElementById("admStuPhotoUrl").value.trim();
       const photo = uploadedAdminStudentPhoto || photoUrl || "";
 
-      if (!full_name) {
-        setErr("admStuMsg", "Please enter student full name.");
-        return;
-      }
-      if (!roll_number) {
-        setErr("admStuMsg", "Please enter a Roll Number.");
+      if (!full_name || !roll_number) {
+        setErr("admStuMsg", "Please enter student full name and Roll Number.");
         return;
       }
 
       try {
-        const checkRes = await fetch(
-          `${SUPABASE_URL}/rest/v1/students?roll_number=eq.${encodeURIComponent(roll_number)}&select=*`,
-          { cache: "no-store", headers: apiHeaders() }
-        );
-        const existing = await checkRes.json();
-
-        if (Array.isArray(existing) && existing.length > 0) {
-          await fetch(`${SUPABASE_URL}/rest/v1/students?roll_number=eq.${encodeURIComponent(roll_number)}`, {
-            method: "PATCH",
-            headers: apiHeaders(),
-            body: JSON.stringify({ full_name, dob })
-          });
-        } else {
-          await fetch(`${SUPABASE_URL}/rest/v1/students`, {
-            method: "POST",
-            headers: apiHeaders(),
-            body: JSON.stringify({
-              full_name,
-              roll_number,
-              dob,
-              marks: {},
-              ustad_reply: ""
-            })
-          });
-        }
-
-        saveExtraProfile("student", roll_number, { phone, guardian_name, address, photo });
+        await callRpc("student_register", {
+          p_roll: roll_number,
+          p_name: full_name,
+          p_dob: dob,
+          p_phone: phone,
+          p_guardian_name: guardian_name,
+          p_guardian_phone: "",
+          p_address: address,
+          p_photo: photo
+        });
         uploadedAdminStudentPhoto = null;
         document.getElementById("admStuName").value = "";
+        document.getElementById("admStuRoll").value = "";
         document.getElementById("admStuPhone").value = "";
         document.getElementById("admStuGuardian").value = "";
         document.getElementById("admStuAddress").value = "";
@@ -2348,58 +1856,43 @@
         setOk("admStuMsg", `Saved student ${full_name} under Roll No ${roll_number}.`);
         await renderTotalStudentsList();
       } catch (e) {
-        setErr("admStuMsg", "Unable to save student right now.");
+        setErr("admStuMsg", `Could not add student: ${e.message}`);
       }
-    }
-
-    async function updatePaymentStatus(paymentId, status) {
-      try {
-        await fetch(`${SUPABASE_URL}/rest/v1/payments?id=eq.${encodeURIComponent(paymentId)}`, {
-          method: "PATCH",
-          headers: apiHeaders(),
-          body: JSON.stringify({ status })
-        });
-        await renderUstadPayments();
-      } catch (e) {}
     }
 
     async function renderUstadPayments() {
       const box = document.getElementById("ustadPayments");
       const banner = document.getElementById("ustadLatestPaymentBanner");
-      try {
-        const res = await fetch(`${SUPABASE_URL}/rest/v1/payments?select=*&_t=${Date.now()}`, {
-          cache: "no-store",
-          headers: apiHeaders()
-        });
-        const rawList = await res.json();
-        const list = Array.isArray(rawList) ? rawList.slice().reverse() : [];
+      if (!activeAdminCreds) return;
 
-        if (!list.length) {
+      try {
+        const list = await callRpc("admin_get_payments", {
+          p_phone: activeAdminCreds.phone,
+          p_password: activeAdminCreds.password
+        });
+        const items = Array.isArray(list) ? list : [];
+        if (!items.length) {
           box.innerHTML = `<p>No payment messages found.</p>`;
           if (banner) banner.classList.add("hidden");
           return;
         }
 
-        const latest = list[0];
+        const latest = items[0];
         if (banner) {
           banner.classList.remove("hidden");
           banner.innerHTML = `<strong>Latest Payment Message:</strong> ${latest.sender_name} — INR ${latest.amount} for ${latest.purpose} (${latest.status})`;
         }
 
-        box.innerHTML = list.map(p => `
+        box.innerHTML = items.map(p => `
           <div class="row">
             <div>
               <div><strong>${p.sender_name}</strong> — INR ${p.amount}</div>
-              <p style="font-size:0.84rem;">${p.purpose} | Status: <strong>${p.status}</strong></p>
-            </div>
-            <div style="display:flex;gap:6px;">
-              <button type="button" class="ghost" onclick="updatePaymentStatus('${p.id}', 'Verified')">Verify</button>
-              <button type="button" class="ghost" onclick="updatePaymentStatus('${p.id}', 'Rejected')">Reject</button>
+              <p style="font-size:0.84rem;">${p.purpose} | Ref: ${p.utr_or_ref || "-"} | Status: <strong>${p.status}</strong></p>
             </div>
           </div>
         `).join("");
       } catch (e) {
-        box.innerHTML = `<p>Unable to load payment messages right now.</p>`;
+        box.innerHTML = `<p>Unable to load payment messages: ${e.message}</p>`;
       }
     }
 
@@ -2410,29 +1903,38 @@
         setErr("notifMsg", "Please enter both notification title and message.");
         return;
       }
+      if (!activeAdminCreds) {
+        setErr("notifMsg", "Admin session expired. Please log in again.");
+        return;
+      }
+
       try {
-        await fetch(`${SUPABASE_URL}/rest/v1/notifications`, {
-          method: "POST",
-          headers: apiHeaders(),
-          body: JSON.stringify({ title, body })
+        await callRpc("admin_add_notification", {
+          p_phone: activeAdminCreds.phone,
+          p_password: activeAdminCreds.password,
+          p_title: title,
+          p_body: body
         });
         document.getElementById("notifTitle").value = "";
         document.getElementById("notifBody").value = "";
-        setOk("notifMsg", "Notification published to Home Page.");
+        setOk("notifMsg", "Notification published to Home Page (RLS Verified).");
         await loadHomeNotifications();
         await renderUstadNotifications();
       } catch (e) {
-        setErr("notifMsg", "Unable to add notification right now.");
+        setErr("notifMsg", `Failed to add notification: ${e.message}`);
       }
     }
 
     async function renderUstadNotifications() {
       const box = document.getElementById("ustadNotifsList");
       try {
-        const res = await fetch(`${SUPABASE_URL}/rest/v1/notifications?select=*&_t=${Date.now()}`, { cache: "no-store", headers: apiHeaders() });
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/mds_notifications?select=*&order=id.desc&_t=${Date.now()}`, {
+          cache: "no-store",
+          headers: apiHeaders()
+        });
         const list = await res.json();
         box.innerHTML = Array.isArray(list) && list.length
-          ? list.slice().reverse().map(n => `<div class="row"><span><strong>${n.title}</strong>: ${n.body}</span></div>`).join("")
+          ? list.map(n => `<div class="row"><span><strong>${n.title}</strong>: ${n.body}</span></div>`).join("")
           : `<p>No notifications yet.</p>`;
       } catch (e) {
         box.innerHTML = "";
@@ -2464,48 +1966,41 @@
     async function loadStudentSubjectsForUstad() {
       const roll = normalizeRoll(document.getElementById("uRoll").value);
       const chipsBox = document.getElementById("ustadExistingSubjects");
-      const totalInput = document.getElementById("uTotalMarksInput");
-
       if (!roll) {
         chipsBox.innerHTML = "";
-        if (totalInput) totalInput.value = "";
         return;
       }
 
-      try {
-        const res = await fetch(
-          `${SUPABASE_URL}/rest/v1/students?roll_number=eq.${encodeURIComponent(roll)}&select=*`,
-          { cache: "no-store", headers: apiHeaders() }
-        );
-        const rows = await res.json();
-        if (!Array.isArray(rows) || rows.length === 0) {
-          chipsBox.innerHTML = `<span style="font-size:0.82rem;color:var(--text-secondary);">Student not found yet.</span>`;
-          if (totalInput) totalInput.value = "";
-          return;
-        }
-
-        const marks = rows[0].marks || {};
-        if (totalInput) {
-          totalInput.value = getStudentTotalMarks(roll, marks);
-        }
-
-        const keys = Object.keys(marks);
-        if (!keys.length) {
-          chipsBox.innerHTML = `<span style="font-size:0.82rem;color:var(--text-secondary);">No marks added yet for ${roll}.</span>`;
-          return;
-        }
-
-        chipsBox.innerHTML = keys.map(sub => {
-          const subTotal = getSubjectTotalMark(roll, sub);
-          return `
-            <button type="button" class="subject-chip" onclick="selectSubjectToEdit('${String(sub).replace(/'/g, "\\'")}', ${marks[sub]}, ${subTotal}, this)">
-              ${sub}: ${marks[sub]}/${subTotal} (Edit)
-            </button>
-          `;
-        }).join("");
-      } catch (e) {
-        chipsBox.innerHTML = "";
+      if (!cachedStudentsList.length && activeAdminCreds) {
+        try {
+          cachedStudentsList = await callRpc("admin_get_students", {
+            p_phone: activeAdminCreds.phone,
+            p_password: activeAdminCreds.password
+          }) || [];
+        } catch (e) {}
       }
+
+      const student = cachedStudentsList.find(s => String(s.roll_number).trim() === roll);
+      if (!student) {
+        chipsBox.innerHTML = `<span style="font-size:0.82rem;color:var(--text-secondary);">Student not found in list yet.</span>`;
+        return;
+      }
+
+      const marks = student.marks || {};
+      const keys = Object.keys(marks);
+      if (!keys.length) {
+        chipsBox.innerHTML = `<span style="font-size:0.82rem;color:var(--text-secondary);">No marks added yet for ${roll}.</span>`;
+        return;
+      }
+
+      chipsBox.innerHTML = keys.map(sub => {
+        const subTotal = getSubjectTotalMark(roll, sub);
+        return `
+          <button type="button" class="subject-chip" onclick="selectSubjectToEdit('${String(sub).replace(/'/g, "\\'")}', ${marks[sub]}, ${subTotal}, this)">
+            ${sub}: ${marks[sub]}/${subTotal} (Edit)
+          </button>
+        `;
+      }).join("");
     }
 
     function selectSubjectToEdit(subjectName, currentMark, subjectTotal, btnEl) {
@@ -2514,22 +2009,6 @@
       document.getElementById("uSubjectTotalMark").value = subjectTotal || 100;
       document.querySelectorAll(".subject-chip").forEach(el => el.classList.remove("selected"));
       if (btnEl) btnEl.classList.add("selected");
-    }
-
-    async function saveCustomTotalMarks() {
-      const roll = normalizeRoll(document.getElementById("uRoll").value);
-      const totalVal = Number(document.getElementById("uTotalMarksInput").value);
-      if (!roll) {
-        setErr("uMsg", "Please enter a Student Roll Number first.");
-        return;
-      }
-      if (Number.isNaN(totalVal) || totalVal < 0) {
-        setErr("uMsg", "Please enter a valid Total Marks value.");
-        return;
-      }
-      setStudentTotalMarks(roll, totalVal);
-      setOk("uMsg", `Updated Overall Total Marks to ${totalVal} for Roll No ${roll}.`);
-      await renderTotalStudentsList();
     }
 
     async function saveMarkReply() {
@@ -2541,12 +2020,12 @@
       const subjectTotal = Number(document.getElementById("uSubjectTotalMark").value);
       const reply = document.getElementById("uReply").value.trim();
 
-      if (!roll) {
-        setErr("uMsg", "Please enter a Student Roll Number.");
+      if (!roll || !sub || Number.isNaN(mark) || mark < 0 || Number.isNaN(subjectTotal) || subjectTotal <= 0) {
+        setErr("uMsg", "Please enter valid Roll Number, subject name, and marks.");
         return;
       }
-      if (!sub || Number.isNaN(mark) || mark < 0 || Number.isNaN(subjectTotal) || subjectTotal <= 0) {
-        setErr("uMsg", "Please enter valid subject name, mark, and subject total mark.");
+      if (!activeAdminCreds) {
+        setErr("uMsg", "Admin session expired. Please log in again.");
         return;
       }
 
@@ -2556,34 +2035,31 @@
       labelParts.push(sub);
       const fullKey = labelParts.join(" — ");
 
-      const getRes = await fetch(
-        `${SUPABASE_URL}/rest/v1/students?roll_number=eq.${encodeURIComponent(roll)}&select=*`,
-        { cache: "no-store", headers: apiHeaders() }
-      );
-      const rows = await getRes.json();
-      if (!Array.isArray(rows) || rows.length === 0) {
-        setErr("uMsg", "No student record found for this roll number.");
-        return;
+      const student = cachedStudentsList.find(s => String(s.roll_number).trim() === roll);
+      const existingMarks = student ? (student.marks || {}) : {};
+      const updatedMarks = Object.assign({}, existingMarks, { [fullKey]: mark });
+      const finalReply = reply ? reply : (student ? (student.ustad_reply || "") : "");
+
+      try {
+        const ok = await callRpc("admin_upsert_student_marks", {
+          p_phone: activeAdminCreds.phone,
+          p_password: activeAdminCreds.password,
+          p_roll: roll,
+          p_marks: updatedMarks,
+          p_reply: finalReply
+        });
+        if (!ok) {
+          setErr("uMsg", "No student record found for this Roll Number.");
+          return;
+        }
+        setSubjectTotalMark(roll, fullKey, subjectTotal);
+        document.getElementById("uReply").value = "";
+        setOk("uMsg", `Saved "${fullKey}" (${mark}/${subjectTotal}) for Roll No ${roll}.`);
+        await renderTotalStudentsList();
+        await loadStudentSubjectsForUstad();
+      } catch (e) {
+        setErr("uMsg", `Error updating marks: ${e.message}`);
       }
-
-      const marks = Object.assign({}, rows[0].marks || {}, { [fullKey]: mark });
-      setSubjectTotalMark(roll, fullKey, subjectTotal);
-      const ustad_reply = reply ? reply : (rows[0].ustad_reply || "");
-
-      await fetch(`${SUPABASE_URL}/rest/v1/students?roll_number=eq.${encodeURIComponent(roll)}`, {
-        method: "PATCH",
-        headers: apiHeaders(),
-        body: JSON.stringify({ marks, ustad_reply })
-      });
-
-      const computedTotal = Object.values(marks).map(v => Number(v)).filter(n => !Number.isNaN(n)).reduce((a, b) => a + b, 0);
-      setStudentTotalMarks(roll, computedTotal);
-      document.getElementById("uTotalMarksInput").value = computedTotal;
-
-      document.getElementById("uReply").value = "";
-      setOk("uMsg", `Saved "${fullKey}" (${mark}/${subjectTotal}) for Roll No ${roll}.`);
-      await loadStudentSubjectsForUstad();
-      await renderTotalStudentsList();
     }
 
     async function sendInquiry() {
@@ -2592,13 +2068,17 @@
         setErr("gMsg", "Please write an enquiry message before sending.");
         return;
       }
-      await fetch(`${SUPABASE_URL}/rest/v1/inquiries`, {
-        method: "POST",
-        headers: apiHeaders(),
-        body: JSON.stringify({ message })
-      });
-      document.getElementById("gInquiry").value = "";
-      setOk("gMsg", "Enquiry sent successfully.");
+      try {
+        await fetch(`${SUPABASE_URL}/rest/v1/mds_inquiries`, {
+          method: "POST",
+          headers: apiHeaders(),
+          body: JSON.stringify({ message })
+        });
+        document.getElementById("gInquiry").value = "";
+        setOk("gMsg", "Enquiry sent successfully.");
+      } catch (e) {
+        setErr("gMsg", "Unable to send enquiry right now.");
+      }
     }
 
     loadHomeNotifications();

@@ -157,13 +157,13 @@
     }
 
     .home-action-btn {
-      padding: 14px 16px;
+      padding: 13px 16px;
       border-radius: 16px;
       border: 1px solid var(--gold-border);
       background: linear-gradient(135deg, rgba(226, 184, 66, 0.25), rgba(255, 255, 255, 0.92));
       color: var(--gold-ink);
       font-family: inherit;
-      font-size: 0.98rem;
+      font-size: 0.95rem;
       font-weight: 700;
       cursor: pointer;
       box-shadow: 0 6px 18px rgba(138, 98, 6, 0.08);
@@ -330,7 +330,7 @@
     .container {
       max-width: 820px;
       margin: 24px auto;
-      padding: 0 16px 110px;
+      padding: 0 16px 115px;
     }
 
     .glass-card {
@@ -366,7 +366,7 @@
       left: 50%;
       transform: translateX(-50%);
       width: calc(100% - 28px);
-      max-width: 520px;
+      max-width: 560px;
       border-radius: 24px;
       z-index: 65;
       background: rgba(255, 255, 255, 0.96);
@@ -376,8 +376,12 @@
       box-shadow: 0 12px 32px rgba(31, 27, 19, 0.18);
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 6px;
-      padding: 7px 10px;
+      gap: 4px;
+      padding: 7px 8px;
+    }
+
+    .bottom-app-nav.four-cols {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 
     .bottom-nav-btn {
@@ -385,9 +389,9 @@
       background: transparent;
       color: var(--text-secondary);
       font-family: inherit;
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       font-weight: 600;
-      padding: 8px 6px;
+      padding: 8px 4px;
       border-radius: 17px;
       display: flex;
       flex-direction: column;
@@ -399,8 +403,8 @@
     }
 
     .bottom-nav-btn svg {
-      width: 20px;
-      height: 20px;
+      width: 19px;
+      height: 19px;
       display: block;
       transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -423,14 +427,6 @@
       transform: scale(1.08);
     }
 
-    .ustad-home-panel {
-      padding: 16px;
-      border-radius: 16px;
-      background: rgba(255, 255, 255, 0.84);
-      border: 1px solid var(--gold-line);
-      margin-bottom: 18px;
-    }
-
     .donation-edit-hero {
       padding: 16px;
       border-radius: 16px;
@@ -439,12 +435,12 @@
       margin-bottom: 16px;
     }
 
-    .ustad-students-launcher-box {
-      padding: 16px;
-      border-radius: 16px;
-      background: rgba(255, 255, 255, 0.9);
-      border: 1px solid var(--gold-border);
-      margin-bottom: 16px;
+    .switch-row-card {
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--gold-line);
+      margin-bottom: 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -452,43 +448,28 @@
       flex-wrap: wrap;
     }
 
-    .admin-nav-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-      margin-bottom: 18px;
+    .qr-receipt-preview-box {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px dashed var(--gold-border);
     }
 
-    .admin-nav-btn {
-      padding: 12px 10px;
-      border-radius: 14px;
+    .qr-receipt-preview-box img {
+      max-width: 240px;
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      display: block;
+      margin-top: 8px;
       border: 1px solid var(--gold-line);
-      background: rgba(255, 255, 255, 0.88);
-      color: var(--text-primary);
-      font-family: inherit;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
-    }
-
-    .admin-nav-btn:hover {
-      transform: translateY(-1px);
-      border-color: var(--gold-border);
-      background: var(--gold-hover);
-      color: var(--gold-ink);
-    }
-
-    .admin-nav-btn.active {
-      border-color: var(--gold-border);
-      background: linear-gradient(135deg, rgba(226, 184, 66, 0.3), rgba(207, 160, 40, 0.18));
-      color: var(--gold-ink);
     }
 
     .admin-box {
       padding: 18px;
       border-radius: 16px;
-      background: rgba(255, 255, 255, 0.84);
+      background: rgba(255, 255, 255, 0.88);
       border: 1px solid var(--gold-line);
       margin-bottom: 14px;
       animation: tabFadeSlideIn 0.28s ease both;
@@ -507,8 +488,8 @@
     .total-marks-box {
       padding: 14px;
       border-radius: 14px;
-      background: rgba(255, 255, 255, 0.88);
-      border: 1px solid var(--gold-line);
+      background: linear-gradient(135deg, rgba(226, 184, 66, 0.16), rgba(255, 255, 255, 0.95));
+      border: 1px solid var(--gold-border);
       margin-top: 14px;
     }
 
@@ -690,6 +671,13 @@
       background: var(--gold-hover);
     }
 
+    button.ghost.active-switch {
+      color: var(--gold-ink);
+      border-color: var(--gold-border);
+      background: linear-gradient(135deg, rgba(226, 184, 66, 0.28), rgba(207, 160, 40, 0.16));
+      font-weight: 700;
+    }
+
     button.danger-ghost {
       color: var(--error-text);
       border-color: rgba(185, 28, 28, 0.32);
@@ -731,7 +719,6 @@
       margin-top: 16px;
     }
 
-    /* ELABORATE STACKED PROFILE DETAILS */
     .profile-hero-banner {
       display: flex;
       align-items: center;
@@ -818,14 +805,6 @@
       font-weight: 600;
     }
 
-    .gallery-editor-box {
-      padding: 16px;
-      border-radius: 16px;
-      background: rgba(255, 255, 255, 0.88);
-      border: 1px solid var(--gold-line);
-      margin-bottom: 16px;
-    }
-
     .gallery-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
@@ -850,25 +829,6 @@
       background: #14120e;
     }
 
-    .gallery-item-actions {
-      display: flex;
-      gap: 6px;
-      margin-top: 8px;
-      flex-wrap: wrap;
-    }
-
-    .program-mini-card {
-      padding: 11px 13px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.9);
-      border: 1px solid rgba(196, 150, 32, 0.24);
-      margin-bottom: 8px;
-    }
-
-    .program-mini-card:last-child {
-      margin-bottom: 0;
-    }
-
     .top-actions {
       display: flex;
       gap: 8px;
@@ -884,7 +844,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 9px 0;
+      padding: 10px 0;
       border-bottom: 1px solid var(--gold-line);
       font-size: 0.93rem;
       gap: 10px;
@@ -910,7 +870,7 @@
         padding: 24px 18px 18px;
         border-radius: 20px;
       }
-      .portal-grid, .home-quick-actions, .admin-nav-grid, .inline-two-col {
+      .portal-grid, .home-quick-actions, .inline-two-col {
         grid-template-columns: 1fr;
       }
       .phone-cc-row {
@@ -969,7 +929,6 @@
         <button type="button" class="portal-card" onclick="openRole('parent')">Parent Login</button>
       </div>
 
-      <!-- ABOUT SECTION BELOW LOGIN OPTIONS -->
       <div class="home-about-box">
         <h4 style="margin-bottom:6px;">About</h4>
         <p id="homeAboutText" style="margin:0;">Ma’din Daru Suffa (Corniche Campus, Kadalundi) is an Islamic Daawa Campus dedicated to nurturing Huffaz with sound Quranic memorization, Islamic scholarship, and modern moral values.</p>
@@ -1075,7 +1034,6 @@
           <button id="tabGalVideos" type="button" class="ghost" onclick="filterGalleryMedia('video')">Videos</button>
         </div>
 
-        <div id="publicGalleryEditorContainer"></div>
         <div id="publicGalleryContent"></div>
       </div>
 
@@ -1088,7 +1046,7 @@
         </div>
 
         <div id="studentLoginForm">
-          <input id="studentLoginRoll" placeholder="Roll Number" />
+          <input id="studentLoginRoll" placeholder="Roll Number (e.g. MDS 1)" />
           <span class="field-label">Date of Birth (dd/mm/yy)</span>
           <input id="studentLoginDob" type="text" inputmode="numeric" maxlength="8" placeholder="dd/mm/yy (e.g. 01/05/12)" oninput="formatDobDdMmYyInput(this)" />
           <button type="button" class="action-btn" onclick="loginStudent()">Login</button>
@@ -1096,7 +1054,7 @@
 
         <div id="studentSignupForm" class="hidden">
           <input id="stuRegName" placeholder="Student Full Name" />
-          <input id="stuRegRoll" placeholder="Roll Number" />
+          <input id="stuRegRoll" placeholder="Roll Number (e.g. MDS 1)" />
           <span class="field-label">Date of Birth (dd/mm/yy)</span>
           <input id="stuRegDob" type="text" inputmode="numeric" maxlength="8" placeholder="dd/mm/yy (e.g. 01/05/12)" oninput="formatDobDdMmYyInput(this)" />
 
@@ -1132,7 +1090,7 @@
         </div>
 
         <div id="parentLoginForm">
-          <input id="parentLoginRoll" placeholder="Roll Number" />
+          <input id="parentLoginRoll" placeholder="Roll Number (e.g. MDS 1)" />
           <span class="field-label">Date of Birth (dd/mm/yy)</span>
           <input id="parentLoginDob" type="text" inputmode="numeric" maxlength="8" placeholder="dd/mm/yy (e.g. 01/05/12)" oninput="formatDobDdMmYyInput(this)" />
           <button type="button" class="action-btn" onclick="loginParent()">Login</button>
@@ -1140,7 +1098,7 @@
 
         <div id="parentSignupForm" class="hidden">
           <input id="parentChildName" placeholder="Child's Full Name" />
-          <input id="parentChildRoll" placeholder="Roll Number" />
+          <input id="parentChildRoll" placeholder="Roll Number (e.g. MDS 1)" />
           <span class="field-label">Date of Birth (dd/mm/yy)</span>
           <input id="parentChildDob" type="text" inputmode="numeric" maxlength="8" placeholder="dd/mm/yy (e.g. 01/05/12)" oninput="formatDobDdMmYyInput(this)" />
           <input id="parentRegName" placeholder="Parent Name (Optional)" />
@@ -1201,24 +1159,10 @@
 
       <!-- LOGGED-IN APP WORKSPACE (STUDENT / PARENT / USTAD) -->
       <div id="loggedInAppSection" class="hidden">
-        <!-- TAB 1: HOME (FIRST: NOTIFICATIONS (+ USTAD ADD & PROGRAMS), THEN GALLERY BELOW) -->
+        <!-- TAB 1: HOME (FIRST: NOTIFICATIONS VIEW, THEN GALLERY PHOTOS & VIDEOS VIEW BELOW) -->
         <div id="appTabHome" class="glass-card tab-animated">
           <h2>Notifications</h2>
           <div id="appNotificationsList"><p>Loading notifications...</p></div>
-
-          <!-- USTAD HOME: ADD NOTIFICATION & CAMPUS PROGRAMS UNDER HOME -->
-          <div id="ustadHomeExtras" class="ustad-home-panel hidden">
-            <hr style="border:0;border-top:1px solid var(--gold-line);margin:0 0 16px;" />
-            <h4>Add New Notification</h4>
-            <input id="homeNotifTitle" placeholder="Notification Title" />
-            <input id="homeNotifBody" placeholder="Notification Message / Details" />
-            <button type="button" class="action-btn" onclick="addNotificationFromHome()">Publish Notification</button>
-            <p id="homeNotifMsg" class="ok"></p>
-
-            <hr style="border:0;border-top:1px solid var(--gold-line);margin:16px 0;" />
-            <h4>Programs — Ma’din Daru Suffa</h4>
-            <div id="ustadHomeProgramsList"></div>
-          </div>
 
           <hr style="border:0;border-top:1px solid var(--gold-line);margin:20px 0;" />
 
@@ -1228,67 +1172,18 @@
             <button id="appGalPhotos" type="button" class="ghost" onclick="filterAppGallery('photo')">Photos</button>
             <button id="appGalVideos" type="button" class="ghost" onclick="filterAppGallery('video')">Videos</button>
           </div>
-          <div id="appGalleryEditorContainer"></div>
           <div id="appGalleryContent"></div>
         </div>
 
-        <!-- TAB 2A: EXAM RESULTS (STUDENT & PARENT) -->
+        <!-- TAB 2A: EXAM RESULTS (STUDENT & PARENT — SEMESTER + MIDTERM/FINAL SELECTOR + EXAM TOTAL ONLY) -->
         <div id="appTabResults" class="glass-card tab-animated hidden">
           <h2>Exam Results</h2>
-          <div id="studentResultsList"></div>
-          <div id="studentTotalMarksDisplay" class="total-marks-box"></div>
-        </div>
 
-        <!-- TAB 2B: DONATIONS & STUDENTS BOX (USTAD) -->
-        <div id="appTabDonations" class="glass-card tab-animated hidden">
-          <div id="ustadAdminLatestAlert" class="payment-alert-banner hidden"></div>
-
-          <!-- STUDENTS BOX RIGHT BEFORE DONATION BOX -->
-          <div id="ustadStudentsBox" class="ustad-students-launcher-box hidden">
+          <div class="inline-two-col">
             <div>
-              <h4 style="margin-bottom:3px;">Students</h4>
-              <p style="font-size:0.86rem;margin:0;">View total students, add new students, and update exam marks.</p>
-            </div>
-            <button type="button" class="home-action-btn" onclick="toggleUstadStudentsWorkspace()">Open Students</button>
-          </div>
-
-          <div id="ustadStudentsWorkspace" class="admin-box hidden">
-            <h3>Students Management</h3>
-            <div class="sub-tabs">
-              <button id="subStuTotalBtn" type="button" class="ghost active" onclick="switchUstadStudentSub('total')">Total Students</button>
-              <button id="subStuAddBtn" type="button" class="ghost" onclick="switchUstadStudentSub('add')">Add Student</button>
-              <button id="subStuMarksBtn" type="button" class="ghost" onclick="switchUstadStudentSub('marks')">Exams & Marks</button>
-            </div>
-
-            <div id="ustadStudentSubTotal">
-              <div id="totalStudentsList"></div>
-            </div>
-
-            <div id="ustadStudentSubAdd" class="hidden">
-              <h4>Add Student</h4>
-              <input id="admStuName" placeholder="Student Full Name" />
-              <input id="admStuRoll" placeholder="Roll Number" />
-              <span class="field-label">Date of Birth (dd/mm/yy)</span>
-              <input id="admStuDob" type="text" inputmode="numeric" maxlength="8" placeholder="dd/mm/yy (e.g. 01/05/12)" oninput="formatDobDdMmYyInput(this)" />
-              <span class="field-label">Student Phone Number</span>
-              <div class="phone-cc-row">
-                <input id="admStuCc" class="cc-code-input" value="+91" placeholder="+91" />
-                <input id="admStuPhone" placeholder="Student Phone Number" />
-              </div>
-              <input id="admStuGuardian" placeholder="Guardian Name & Phone" />
-              <input id="admStuAddress" placeholder="Home Address" />
-              <span class="field-label">Student Photo (Upload or URL)</span>
-              <input id="admStuPhotoFile" type="file" accept="image/*" onchange="handlePhotoUpload(event, 'adminStudent')" />
-              <input id="admStuPhotoUrl" placeholder="Or paste Student Photo URL (optional)" />
-              <button type="button" class="action-btn" onclick="adminAddStudent()">Add Student</button>
-              <p id="admStuMsg" class="ok"></p>
-            </div>
-
-            <div id="ustadStudentSubMarks" class="hidden">
-              <h4>Exams & Exam Marks</h4>
-              <input id="uRoll" placeholder="Roll Number" oninput="loadStudentSubjectsForUstad()" />
-              <select id="uSemester">
-                <option value="">Select Semester</option>
+              <span class="field-label">Select Semester</span>
+              <select id="resSemesterSelect" onchange="renderStudentResultsTab()">
+                <option value="All">All Semesters</option>
                 <option value="Semester 1">Semester 1</option>
                 <option value="Semester 2">Semester 2</option>
                 <option value="Semester 3">Semester 3</option>
@@ -1298,56 +1193,161 @@
                 <option value="Semester 7">Semester 7</option>
                 <option value="Semester 8">Semester 8</option>
               </select>
-              <input id="uExamName" placeholder="Exam Name (e.g. Midterm, Final Exam)" />
-              <div id="ustadExistingSubjects" class="subject-chip-list"></div>
+            </div>
 
-              <input id="uSubject" placeholder="Subject Name (Add new or edit existing)" />
-              <div class="inline-two-col">
-                <input id="uMark" placeholder="Obtained Mark (e.g. 45)" />
-                <input id="uSubjectTotalMark" value="100" placeholder="Subject Total Mark (e.g. 50 / 100)" />
-              </div>
-              <input id="uReply" placeholder="Reply to Parent / Student" />
-              <button type="button" class="action-btn" onclick="saveMarkReply()">Save / Update Subject Mark & Reply</button>
-              <p id="uMsg" class="ok"></p>
+            <div>
+              <span class="field-label">Select Exam Type</span>
+              <select id="resExamTypeSelect" onchange="renderStudentResultsTab()">
+                <option value="Midterm Exam">Midterm Exam</option>
+                <option value="Final Term Exam">Final Term Exam</option>
+                <option value="All">All Exams</option>
+              </select>
             </div>
           </div>
 
-          <!-- DONATION BOX (ONLY DONATION-RELATED ITEMS FOR USTAD) -->
-          <div id="ustadDonationBox" class="donation-edit-hero">
-            <h2>Donation</h2>
-            <div id="appQrAccountInfo"></div>
+          <div id="studentResultsList" style="margin-top:10px;"></div>
+          <div id="studentTotalMarksDisplay" class="total-marks-box"></div>
+        </div>
 
-            <hr style="border:0;border-top:1px solid var(--gold-line);margin:14px 0;" />
-            <h4>Edit Donation & UPI Details</h4>
-            <input id="qrDecodeFile" type="file" accept="image/*" onchange="handleQrImageForUpi(event)" />
-            <input id="qrUpiIdInput" placeholder="UPI ID (e.g. name@okaxis)" oninput="autoMatchPayeeForUpi(this.value)" />
-            <input id="qrPayeeNameInput" placeholder="Account / Payee Name" />
-            <button type="button" class="action-btn" onclick="saveQrUpiTarget()">Save / Edit Donation UPI Details</button>
-            <p id="qrUpiMsg" class="ok"></p>
-
-            <hr style="border:0;border-top:1px solid var(--gold-line);margin:14px 0;" />
-            <h4>Donation Payment Messages</h4>
-            <div id="ustadPayments"></div>
+        <!-- TAB 2B: USTAD STUDENTS WORKSPACE (TOTAL STUDENTS, EXAMS & MARKS, ADD STUDENT) -->
+        <div id="appTabStudents" class="glass-card tab-animated hidden">
+          <h2>Students</h2>
+          <div class="sub-tabs">
+            <button id="subStuTotalBtn" type="button" class="ghost active" onclick="switchUstadStudentSub('total')">Total Students</button>
+            <button id="subStuMarksBtn" type="button" class="ghost" onclick="switchUstadStudentSub('marks')">Exams & Marks</button>
+            <button id="subStuAddBtn" type="button" class="ghost" onclick="switchUstadStudentSub('add')">Add Student</button>
           </div>
 
-          <!-- NOTIFICATIONS & ABOUT PANEL FOR USTAD -->
-          <div id="ustadExtraAdminPanel" class="admin-box hidden">
-            <h3>Notifications & About</h3>
-            <input id="notifTitle" placeholder="Notification Title" />
-            <input id="notifBody" placeholder="Notification Message / Details" />
-            <button type="button" class="action-btn" onclick="addNotification()">Add Notification</button>
-            <p id="notifMsg" class="ok"></p>
-            <div id="ustadNotifsList" style="margin-top:12px;"></div>
-
-            <hr style="border:0;border-top:1px solid var(--gold-line);margin:18px 0;" />
-            <h4>Edit About Section (Shown Below Login Options on Home Page)</h4>
-            <textarea id="adminAboutTextarea" placeholder="Write About description for Ma'din Daru Suffa..."></textarea>
-            <button type="button" class="action-btn" onclick="saveAboutText()">Save About Description</button>
-            <p id="aboutSaveMsg" class="ok"></p>
+          <div id="ustadStudentSubTotal">
+            <div id="totalStudentsList"></div>
           </div>
 
-          <div style="display:flex;justify-content:flex-end;">
-            <button type="button" class="ghost" onclick="toggleUstadExtraAdmin()">Notifications & About Settings</button>
+          <div id="ustadStudentSubMarks" class="hidden">
+            <h4>Exams & Exam Marks</h4>
+            <input id="uRoll" placeholder="Roll Number (e.g. MDS 1)" oninput="loadStudentSubjectsForUstad()" />
+            <select id="uSemester">
+              <option value="">Select Semester</option>
+              <option value="Semester 1">Semester 1</option>
+              <option value="Semester 2">Semester 2</option>
+              <option value="Semester 3">Semester 3</option>
+              <option value="Semester 4">Semester 4</option>
+              <option value="Semester 5">Semester 5</option>
+              <option value="Semester 6">Semester 6</option>
+              <option value="Semester 7">Semester 7</option>
+              <option value="Semester 8">Semester 8</option>
+            </select>
+            <select id="uExamName">
+              <option value="Midterm Exam">Midterm Exam</option>
+              <option value="Final Term Exam">Final Term Exam</option>
+            </select>
+            <div id="ustadExistingSubjects" class="subject-chip-list"></div>
+
+            <input id="uSubject" placeholder="Subject Name (e.g. Hifz, Quran, Fiqh, Arabic)" />
+            <div class="inline-two-col">
+              <input id="uMark" placeholder="Obtained Mark (e.g. 45)" />
+              <input id="uSubjectTotalMark" value="100" placeholder="Subject Total Mark (e.g. 50 / 100)" />
+            </div>
+            <input id="uReply" placeholder="Reply to Parent / Student" />
+            <button type="button" class="action-btn" onclick="saveMarkReply()">Save / Update Subject Mark & Reply</button>
+            <p id="uMsg" class="ok"></p>
+          </div>
+
+          <div id="ustadStudentSubAdd" class="hidden">
+            <h4>Add Student</h4>
+            <input id="admStuName" placeholder="Student Full Name" />
+            <input id="admStuRoll" placeholder="Roll Number (e.g. MDS 1)" />
+            <span class="field-label">Date of Birth (dd/mm/yy)</span>
+            <input id="admStuDob" type="text" inputmode="numeric" maxlength="8" placeholder="dd/mm/yy (e.g. 01/05/12)" oninput="formatDobDdMmYyInput(this)" />
+            <span class="field-label">Student Phone Number</span>
+            <div class="phone-cc-row">
+              <input id="admStuCc" class="cc-code-input" value="+91" placeholder="+91" />
+              <input id="admStuPhone" placeholder="Student Phone Number" />
+            </div>
+            <input id="admStuGuardian" placeholder="Guardian Name & Phone" />
+            <input id="admStuAddress" placeholder="Home Address" />
+            <span class="field-label">Student Photo (Upload or URL)</span>
+            <input id="admStuPhotoFile" type="file" accept="image/*" onchange="handlePhotoUpload(event, 'adminStudent')" />
+            <input id="admStuPhotoUrl" placeholder="Or paste Student Photo URL (optional)" />
+            <button type="button" class="action-btn" onclick="adminAddStudent()">Add Student</button>
+            <p id="admStuMsg" class="ok"></p>
+          </div>
+        </div>
+
+        <!-- TAB 2C: DONATIONS (USTAD — EDIT DONATION SWITCH + QR RECEIPT BELOW SWITCH + NOTIFICATIONS & ABOUT SWITCH) -->
+        <div id="appTabDonations" class="glass-card tab-animated hidden">
+          <h2>Donations</h2>
+          <div id="ustadAdminLatestAlert" class="payment-alert-banner hidden"></div>
+
+          <div class="donation-edit-hero">
+            <div class="switch-row-card" style="margin-bottom:0;">
+              <div>
+                <h4 style="margin-bottom:2px;">Edit Donations</h4>
+                <p style="font-size:0.84rem;margin:0;">Tap switch to edit UPI details and view QR Receipt.</p>
+              </div>
+              <button id="btnSwitchEditDonation" type="button" class="ghost active-switch" onclick="toggleEditDonationSwitch()">Edit Donations Switch</button>
+            </div>
+
+            <div id="editDonationPanel" style="margin-top:14px;">
+              <div id="appQrAccountInfo" class="upi-launch-panel"></div>
+
+              <span class="field-label">Upload / Change QR Receipt Image</span>
+              <input id="qrDecodeFile" type="file" accept="image/*" onchange="handleQrImageForUpi(event)" />
+
+              <span class="field-label">UPI ID</span>
+              <input id="qrUpiIdInput" placeholder="UPI ID (e.g. name@okaxis)" oninput="autoMatchPayeeForUpi(this.value)" />
+
+              <span class="field-label">Account / Payee Name</span>
+              <input id="qrPayeeNameInput" placeholder="Account / Payee Name" />
+
+              <button type="button" class="action-btn" onclick="saveQrUpiTarget()">Save Donation & QR Receipt</button>
+              <p id="qrUpiMsg" class="ok"></p>
+
+              <!-- QR RECEIPT RIGHT BELOW EDIT DONATIONS SWITCH -->
+              <div id="qrReceiptDisplayBox" class="qr-receipt-preview-box">
+                <strong>QR Receipt</strong>
+                <div id="qrReceiptContent" style="margin-top:6px;">
+                  <p style="font-size:0.86rem;margin:0;">No QR Receipt uploaded yet. Upload a QR image above to display the QR Receipt here.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- NOTIFICATIONS & ABOUT SWITCH -->
+          <div class="switch-row-card">
+            <div>
+              <h4 style="margin-bottom:2px;">Notifications & About</h4>
+              <p style="font-size:0.84rem;margin:0;">Edit About, Set Notifications, and General Edit.</p>
+            </div>
+            <button id="btnSwitchNotifAbout" type="button" class="ghost" onclick="toggleNotifAboutSwitch()">Notifications & About Switch</button>
+          </div>
+
+          <div id="notifAboutPanel" class="admin-box hidden">
+            <div class="sub-tabs">
+              <button id="subNaAboutBtn" type="button" class="ghost active" onclick="switchNotifAboutSub('about')">Edit About</button>
+              <button id="subNaNotifBtn" type="button" class="ghost" onclick="switchNotifAboutSub('notif')">Set Notification</button>
+              <button id="subNaGeneralBtn" type="button" class="ghost" onclick="switchNotifAboutSub('general')">General Edit</button>
+            </div>
+
+            <div id="naSubAbout">
+              <h4>Edit About</h4>
+              <textarea id="adminAboutTextarea" placeholder="Write About description for Ma'din Daru Suffa..."></textarea>
+              <button type="button" class="action-btn" onclick="saveAboutText()">Save About</button>
+              <p id="aboutSaveMsg" class="ok"></p>
+            </div>
+
+            <div id="naSubNotif" class="hidden">
+              <h4>Set Notification</h4>
+              <input id="notifTitle" placeholder="Notification Title" />
+              <input id="notifBody" placeholder="Notification Message / Details" />
+              <button type="button" class="action-btn" onclick="addNotification()">Publish Notification</button>
+              <p id="notifMsg" class="ok"></p>
+              <div id="ustadNotifsList" style="margin-top:10px;"></div>
+            </div>
+
+            <div id="naSubGeneral" class="hidden">
+              <h4>General Edit (Donation Messages)</h4>
+              <div id="ustadPayments"></div>
+            </div>
           </div>
         </div>
 
@@ -1370,10 +1370,17 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
         <span>Home</span>
       </button>
+
+      <button id="bnavStudents" type="button" class="bottom-nav-btn hidden" onclick="switchAppTab('students')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>Students</span>
+      </button>
+
       <button id="bnavSecond" type="button" class="bottom-nav-btn" onclick="switchAppTab('second')">
         <svg id="bnavSecondIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
         <span id="bnavSecondLabel">Exam Results</span>
       </button>
+
       <button id="bnavProfile" type="button" class="bottom-nav-btn" onclick="switchAppTab('profile')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
         <span>Profile</span>
@@ -1384,31 +1391,13 @@
   <script>
     const SUPABASE_URL = "https://yvnmfbmadykxfcnubhyn.supabase.co";
     const ANON_KEY = "sb_publishable_bCdLYPNE0fp9CSq_XxOA2A_tRWf9xyr";
-    const QR_UPI_STORAGE_KEY = "mds_qr_upi_target_v10";
-    const ACTIVE_SESSION_KEY = "mds_locked_session_v10";
-    const SUBJECT_TOTALS_KEY = "mds_subject_total_marks_v10";
+    const QR_UPI_STORAGE_KEY = "mds_qr_upi_target_v11";
+    const QR_RECEIPT_IMAGE_KEY = "mds_qr_receipt_img_v1";
+    const ACTIVE_SESSION_KEY = "mds_locked_session_v11";
+    const SUBJECT_TOTALS_KEY = "mds_subject_total_marks_v11";
     const ABOUT_STORAGE_KEY = "mds_about_text_v1";
-    const GALLERY_OWNERS_KEY = "mds_gallery_owners_v1";
     const DUA_ALERTS_KEY = "mds_dua_wasiyyath_alerts_v1";
     const DEFAULT_ABOUT_TEXT = "Ma’din Daru Suffa (Corniche Campus, Kadalundi) is an Islamic Daawa Campus dedicated to nurturing Huffaz with sound Quranic memorization, Islamic scholarship, and modern moral values.";
-
-    const CAMPUS_PROGRAMS = [
-      {
-        title: "Hifz-ul-Quran Integrated Program",
-        schedule: "Daily Residential Sessions — Corniche Campus, Kadalundi",
-        desc: "Structured memorization of the Holy Quran with tajweed mastery, daily revision circles, and academic guidance."
-      },
-      {
-        title: "Islamic Daawa & Scholarship Track",
-        schedule: "Weekly & Semester Modules",
-        desc: "Foundational studies in Hadith, Fiqh, Aqeedah, Arabic language, and public daawa communication for Huffaz."
-      },
-      {
-        title: "Tarbiyah & Campus Mentorship",
-        schedule: "Ongoing Campus Activities",
-        desc: "Character building, discipline, morning adhkar, and periodic parent-ustad academic reviews."
-      }
-    ];
 
     const KNOWN_UPI_PAYEES = {
       "wasilmuhammed0@okhdfcbank": "Wasil Kuttaloor",
@@ -1420,13 +1409,13 @@
     let activeAdminCreds = null;
     let activeAppTab = "home";
     let activeUstadStudentSub = "total";
+    let activeNotifAboutSub = "about";
     let navTimer = null;
     let uploadedStudentPhoto = null;
     let uploadedAdminStudentPhoto = null;
     let uploadedUstadPhoto = null;
     let uploadedEditPhoto = null;
-    let uploadedGalleryMedia = null;
-    let editingGalleryId = null;
+    let uploadedQrReceiptDataUrl = null;
     let cachedGalleryItems = [];
     let currentGalleryFilter = "all";
     let currentAppGalleryFilter = "all";
@@ -1481,6 +1470,22 @@
         set.add(`${dd}-${mm}-${yy}`);
       }
       return Array.from(set).filter(Boolean);
+    }
+
+    function compareRollNumberOrder(a, b) {
+      const ra = String((a && a.roll_number) || "").trim().toUpperCase();
+      const rb = String((b && b.roll_number) || "").trim().toUpperCase();
+      const ma = ra.match(/^([A-Z\s\-]+?)\s*(\d+)$/);
+      const mb = rb.match(/^([A-Z\s\-]+?)\s*(\d+)$/);
+
+      if (ma && mb) {
+        const prefixCmp = ma[1].trim().localeCompare(mb[1].trim());
+        if (prefixCmp !== 0) return prefixCmp;
+        const numA = parseInt(ma[2], 10);
+        const numB = parseInt(mb[2], 10);
+        if (numA !== numB) return numA - numB;
+      }
+      return ra.localeCompare(rb, undefined, { numeric: true, sensitivity: "base" });
     }
 
     function normalizeCodeInput(rawCode) {
@@ -1602,7 +1607,7 @@
     }
 
     function normalizeRoll(raw) {
-      return (raw || "").trim().toUpperCase();
+      return (raw || "").trim().toUpperCase().replace(/\s+/g, " ");
     }
 
     function replayTabAnimation(el) {
@@ -1678,7 +1683,7 @@
         });
       } catch (e) {}
 
-      setOk("aboutSaveMsg", "About section updated for all visitors.");
+      setOk("aboutSaveMsg", "About section saved.");
     }
 
     function getSubjectTotalMark(roll, subjectKey) {
@@ -1696,11 +1701,6 @@
       if (!subMap[normRoll]) subMap[normRoll] = {};
       subMap[normRoll][subjectKey] = Number(totalMark);
       setLocalMap(SUBJECT_TOTALS_KEY, subMap);
-    }
-
-    function getStudentTotalMarks(marksObj) {
-      const vals = Object.values(marksObj || {}).map(v => Number(v)).filter(n => !Number.isNaN(n));
-      return vals.reduce((acc, cur) => acc + cur, 0);
     }
 
     function resolvePayeeNameForUpi(upiId, rawPayeeName) {
@@ -1731,6 +1731,20 @@
       };
     }
 
+    function renderQrReceiptPreview(receiptSrc, target) {
+      const box = document.getElementById("qrReceiptContent");
+      if (!box) return;
+      const src = receiptSrc || localStorage.getItem(QR_RECEIPT_IMAGE_KEY) || "";
+      if (src) {
+        box.innerHTML = `
+          <p style="font-size:0.84rem;margin:0;">Payee: <strong>${target.payeeName}</strong> | UPI: <strong>${target.upiId}</strong></p>
+          <img src="${src}" alt="Donation QR Receipt" />
+        `;
+      } else {
+        box.innerHTML = `<p style="font-size:0.86rem;margin:0;">Payee: <strong>${target.payeeName}</strong> | UPI: <strong>${target.upiId}</strong> — Upload a QR image above to show QR Receipt preview.</p>`;
+      }
+    }
+
     function renderQrLabels(target) {
       const compactHtml = `
         <p style="font-size:0.9rem;margin:0 0 4px;"><strong>Payee Name:</strong> ${target.payeeName}</p>
@@ -1745,6 +1759,7 @@
       const dInfo = document.getElementById("donationMoreDetailsInfo");
       if (appInfo) appInfo.innerHTML = compactHtml;
       if (dInfo) dInfo.innerHTML = detailedHtml;
+      renderQrReceiptPreview(uploadedQrReceiptDataUrl, target);
     }
 
     async function fetchRemoteQrUpiTarget() {
@@ -1806,6 +1821,10 @@
       const reader = new FileReader();
       reader.onload = async function (e) {
         const dataUrl = e.target.result;
+        uploadedQrReceiptDataUrl = dataUrl;
+        localStorage.setItem(QR_RECEIPT_IMAGE_KEY, dataUrl);
+        renderQrReceiptPreview(dataUrl, getQrUpiTarget());
+
         if ("BarcodeDetector" in window) {
           try {
             const img = new Image();
@@ -1818,13 +1837,13 @@
               if (extracted && extracted.upiId) {
                 document.getElementById("qrUpiIdInput").value = extracted.upiId;
                 document.getElementById("qrPayeeNameInput").value = resolvePayeeNameForUpi(extracted.upiId, extracted.payeeName);
-                setOk("qrUpiMsg", `Detected UPI ID from QR: ${extracted.upiId}.`);
+                setOk("qrUpiMsg", `QR Receipt loaded & UPI detected: ${extracted.upiId}.`);
                 return;
               }
             }
           } catch (err) {}
         }
-        setOk("qrUpiMsg", "QR image selected.");
+        setOk("qrUpiMsg", "QR Receipt image ready.");
       };
       reader.readAsDataURL(file);
     }
@@ -1837,6 +1856,10 @@
       if (!upiId || !upiId.includes("@")) {
         setErr("qrUpiMsg", "Please enter a valid UPI ID (example: name@okaxis).");
         return;
+      }
+
+      if (uploadedQrReceiptDataUrl) {
+        localStorage.setItem(QR_RECEIPT_IMAGE_KEY, uploadedQrReceiptDataUrl);
       }
 
       try {
@@ -1877,9 +1900,52 @@
         setLocalMap(QR_UPI_STORAGE_KEY, { upiId: confirmedUpi, payeeName: confirmedPayee });
         document.getElementById("qrPayeeNameInput").value = confirmedPayee;
         renderQrLabels({ upiId: confirmedUpi, payeeName: confirmedPayee });
-        setOk("qrUpiMsg", `Saved UPI details: ${confirmedUpi} (${confirmedPayee}).`);
+        setOk("qrUpiMsg", `Saved UPI details & QR Receipt: ${confirmedUpi} (${confirmedPayee}).`);
       } catch (e) {
         setErr("qrUpiMsg", `Update failed: ${e.message}`);
+      }
+    }
+
+    function toggleEditDonationSwitch() {
+      const panel = document.getElementById("editDonationPanel");
+      const btn = document.getElementById("btnSwitchEditDonation");
+      if (!panel) return;
+      const willOpen = panel.classList.contains("hidden");
+      panel.classList.toggle("hidden", !willOpen);
+      if (btn) btn.classList.toggle("active-switch", willOpen);
+      if (willOpen) {
+        syncQrUpiInputsAndLabels();
+      }
+    }
+
+    function toggleNotifAboutSwitch() {
+      const panel = document.getElementById("notifAboutPanel");
+      const btn = document.getElementById("btnSwitchNotifAbout");
+      if (!panel) return;
+      const willOpen = panel.classList.contains("hidden");
+      panel.classList.toggle("hidden", !willOpen);
+      if (btn) btn.classList.toggle("active-switch", willOpen);
+      if (willOpen) {
+        switchNotifAboutSub(activeNotifAboutSub || "about");
+      }
+    }
+
+    async function switchNotifAboutSub(subName) {
+      activeNotifAboutSub = subName;
+      document.getElementById("subNaAboutBtn").classList.toggle("active", subName === "about");
+      document.getElementById("subNaNotifBtn").classList.toggle("active", subName === "notif");
+      document.getElementById("subNaGeneralBtn").classList.toggle("active", subName === "general");
+
+      document.getElementById("naSubAbout").classList.toggle("hidden", subName !== "about");
+      document.getElementById("naSubNotif").classList.toggle("hidden", subName !== "notif");
+      document.getElementById("naSubGeneral").classList.toggle("hidden", subName !== "general");
+
+      if (subName === "about") {
+        await loadAboutConfig();
+      } else if (subName === "notif") {
+        await renderUstadNotifications();
+      } else if (subName === "general") {
+        await renderUstadPayments();
       }
     }
 
@@ -1918,6 +1984,7 @@
       const loggedBadge = document.getElementById("loggedInTopBadge");
       const roleLabelEl = document.getElementById("loggedInRoleBadge");
       const bottomNav = document.getElementById("bottomAppNav");
+      const studentsBtn = document.getElementById("bnavStudents");
       const secondLabel = document.getElementById("bnavSecondLabel");
       const secondIcon = document.getElementById("bnavSecondIcon");
 
@@ -1933,7 +2000,11 @@
               ? "Parent Portal"
               : "Ustad / Admin Portal";
         }
-        if (currentRole === "ustad") {
+        const isUstad = currentRole === "ustad";
+        if (bottomNav) bottomNav.classList.toggle("four-cols", isUstad);
+        if (studentsBtn) studentsBtn.classList.toggle("hidden", !isUstad);
+
+        if (isUstad) {
           if (secondLabel) secondLabel.textContent = "Donations";
           if (secondIcon) {
             secondIcon.innerHTML = `<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>`;
@@ -1952,28 +2023,33 @@
       activeAppTab = tabName;
 
       document.getElementById("bnavHome").classList.toggle("active", tabName === "home");
+      document.getElementById("bnavStudents").classList.toggle("active", tabName === "students");
       document.getElementById("bnavSecond").classList.toggle("active", tabName === "second");
       document.getElementById("bnavProfile").classList.toggle("active", tabName === "profile");
 
       const homeCard = document.getElementById("appTabHome");
+      const studentsCard = document.getElementById("appTabStudents");
       const resultsCard = document.getElementById("appTabResults");
       const donationsCard = document.getElementById("appTabDonations");
       const profileCard = document.getElementById("appTabProfile");
 
       homeCard.classList.toggle("hidden", tabName !== "home");
+      studentsCard.classList.toggle("hidden", !(tabName === "students" && currentRole === "ustad"));
       resultsCard.classList.toggle("hidden", !(tabName === "second" && currentRole !== "ustad"));
       donationsCard.classList.toggle("hidden", !(tabName === "second" && currentRole === "ustad"));
       profileCard.classList.toggle("hidden", tabName !== "profile");
 
       if (tabName === "home") {
         replayTabAnimation(homeCard);
-        renderUstadHomeExtras();
         loadAppNotifications();
         fetchAndRenderAllGalleries();
+      } else if (tabName === "students" && currentRole === "ustad") {
+        replayTabAnimation(studentsCard);
+        switchUstadStudentSub(activeUstadStudentSub || "total");
       } else if (tabName === "second") {
         if (currentRole === "ustad") {
           replayTabAnimation(donationsCard);
-          renderUstadDonationsAndStudentsTab();
+          renderUstadDonationsTab();
         } else {
           replayTabAnimation(resultsCard);
           renderStudentResultsTab();
@@ -1984,69 +2060,97 @@
       }
     }
 
-    function renderUstadHomeExtras() {
-      const box = document.getElementById("ustadHomeExtras");
-      const progBox = document.getElementById("ustadHomeProgramsList");
-      if (!box) return;
-      const isUstad = currentRole === "ustad";
-      box.classList.toggle("hidden", !isUstad);
-      if (isUstad && progBox) {
-        progBox.innerHTML = CAMPUS_PROGRAMS.map(p => `
-          <div class="program-mini-card">
-            <div style="font-weight:700;color:var(--gold-ink);font-size:0.92rem;">${p.title}</div>
-            <div style="font-size:0.78rem;color:var(--text-secondary);margin:2px 0 4px;">${p.schedule}</div>
-            <p style="font-size:0.86rem;margin:0;">${p.desc}</p>
-          </div>
-        `).join("");
-      }
-    }
+    function parseExamSubjectKey(rawKey) {
+      const parts = String(rawKey || "").split("—").map(s => s.trim()).filter(Boolean);
+      let semester = "";
+      let examType = "";
+      let subject = rawKey;
 
-    async function addNotificationFromHome() {
-      const title = document.getElementById("homeNotifTitle").value.trim();
-      const body = document.getElementById("homeNotifBody").value.trim();
-      if (!title || !body) {
-        setErr("homeNotifMsg", "Please enter both notification title and message.");
-        return;
+      if (parts.length >= 3) {
+        semester = parts[0];
+        examType = parts[1];
+        subject = parts.slice(2).join(" — ");
+      } else if (parts.length === 2) {
+        if (/semester/i.test(parts[0])) {
+          semester = parts[0];
+          subject = parts[1];
+        } else {
+          examType = parts[0];
+          subject = parts[1];
+        }
       }
-      if (!activeAdminCreds) {
-        setErr("homeNotifMsg", "Admin session expired. Please log in again.");
-        return;
-      }
-      try {
-        await callRpc("admin_add_notification", {
-          p_phone: activeAdminCreds.phone,
-          p_password: activeAdminCreds.password,
-          p_title: title,
-          p_body: body
-        });
-        document.getElementById("homeNotifTitle").value = "";
-        document.getElementById("homeNotifBody").value = "";
-        setOk("homeNotifMsg", "Notification added.");
-        await loadHomeNotifications();
-        await loadAppNotifications();
-        await renderUstadNotifications();
-      } catch (e) {
-        setErr("homeNotifMsg", `Failed to add notification: ${e.message}`);
-      }
+
+      const normExamType = /final/i.test(examType)
+        ? "Final Term Exam"
+        : /mid/i.test(examType)
+          ? "Midterm Exam"
+          : examType;
+
+      return { semester, examType: normExamType, subject };
     }
 
     function renderStudentResultsTab() {
       const s = activeUser || {};
+      const selSem = (document.getElementById("resSemesterSelect") || {}).value || "All";
+      const selExam = (document.getElementById("resExamTypeSelect") || {}).value || "Midterm Exam";
       const entries = Object.entries(s.marks || {});
-      const totalMarks = getStudentTotalMarks(s.marks);
+
+      const matching = entries
+        .map(([k, v]) => {
+          const parsed = parseExamSubjectKey(k);
+          const subTotal = getSubjectTotalMark(s.roll_number, k);
+          return {
+            rawKey: k,
+            mark: Number(v),
+            subTotal,
+            semester: parsed.semester,
+            examType: parsed.examType,
+            subject: parsed.subject
+          };
+        })
+        .filter(item => {
+          const semOk = selSem === "All" || !item.semester || item.semester.toLowerCase() === selSem.toLowerCase();
+          const examOk = selExam === "All" || !item.examType || item.examType.toLowerCase() === selExam.toLowerCase();
+          return semOk && examOk;
+        });
+
       const listEl = document.getElementById("studentResultsList");
       const totalEl = document.getElementById("studentTotalMarksDisplay");
 
       if (listEl) {
-        listEl.innerHTML = entries.length
-          ? entries.map(([k, v]) => {
-              const subTotal = getSubjectTotalMark(s.roll_number, k);
-              return `<div class="row"><span><strong>${k}</strong></span><span>${v}/${subTotal}</span></div>`;
+        listEl.innerHTML = matching.length
+          ? matching.map(item => {
+              const metaLine = [item.semester, item.examType].filter(Boolean).join(" • ");
+              return `
+                <div class="row">
+                  <div>
+                    <strong>${item.subject}</strong>
+                    ${metaLine ? `<div style="font-size:0.78rem;color:var(--text-secondary);">${metaLine}</div>` : ""}
+                  </div>
+                  <strong>${item.mark} / ${item.subTotal}</strong>
+                </div>
+              `;
             }).join("")
-          : `<p>No exam results published yet.</p>`;
+          : `<p>No marks found for ${selSem === "All" ? "selected" : selSem} — ${selExam === "All" ? "All Exams" : selExam}.</p>`;
       }
+
+      const examTotal = matching
+        .map(m => m.mark)
+        .filter(n => !Number.isNaN(n))
+        .reduce((acc, cur) => acc + cur, 0);
+
+      const examMaxTotal = matching
+        .map(m => m.subTotal)
+        .filter(n => !Number.isNaN(n))
+        .reduce((acc, cur) => acc + cur, 0);
+
+      const examLabel = selExam === "All" ? "Selected Exams Total Marks" : `${selExam} Total Marks`;
+
       if (totalEl) {
-        totalEl.innerHTML = `<strong>Total Marks: ${totalMarks}</strong><p style="font-size:0.86rem;margin-top:6px;">Ustad Reply: ${s.ustad_reply || "No reply yet."}</p>`;
+        totalEl.innerHTML = `
+          <div style="font-size:1.02rem;"><strong>${examLabel}: ${examTotal}${examMaxTotal > 0 ? ` / ${examMaxTotal}` : ""}</strong></div>
+          <p style="font-size:0.86rem;margin-top:6px;">Ustad Reply: ${s.ustad_reply || "No reply yet."}</p>
+        `;
       }
     }
 
@@ -2061,25 +2165,15 @@
       }
     }
 
-    function toggleUstadStudentsWorkspace() {
-      const ws = document.getElementById("ustadStudentsWorkspace");
-      if (!ws) return;
-      const willOpen = ws.classList.contains("hidden");
-      ws.classList.toggle("hidden", !willOpen);
-      if (willOpen) {
-        switchUstadStudentSub(activeUstadStudentSub || "total");
-      }
-    }
-
     async function switchUstadStudentSub(subName) {
       activeUstadStudentSub = subName;
       document.getElementById("subStuTotalBtn").classList.toggle("active", subName === "total");
-      document.getElementById("subStuAddBtn").classList.toggle("active", subName === "add");
       document.getElementById("subStuMarksBtn").classList.toggle("active", subName === "marks");
+      document.getElementById("subStuAddBtn").classList.toggle("active", subName === "add");
 
       document.getElementById("ustadStudentSubTotal").classList.toggle("hidden", subName !== "total");
-      document.getElementById("ustadStudentSubAdd").classList.toggle("hidden", subName !== "add");
       document.getElementById("ustadStudentSubMarks").classList.toggle("hidden", subName !== "marks");
+      document.getElementById("ustadStudentSubAdd").classList.toggle("hidden", subName !== "add");
 
       if (subName === "total") {
         await renderTotalStudentsList();
@@ -2088,21 +2182,8 @@
       }
     }
 
-    function toggleUstadExtraAdmin() {
-      const panel = document.getElementById("ustadExtraAdminPanel");
-      if (!panel) return;
-      const willOpen = panel.classList.contains("hidden");
-      panel.classList.toggle("hidden", !willOpen);
-      if (willOpen) {
-        loadAboutConfig();
-        renderUstadNotifications();
-      }
-    }
-
-    async function renderUstadDonationsAndStudentsTab() {
+    async function renderUstadDonationsTab() {
       await syncQrUpiInputsAndLabels();
-      const stuBox = document.getElementById("ustadStudentsBox");
-      if (stuBox) stuBox.classList.toggle("hidden", currentRole !== "ustad");
       renderUstadAdminAlertsBanner();
       await renderUstadPayments();
     }
@@ -2471,20 +2552,13 @@
 
     async function launchUpiApp(source, appScheme) {
       const isGuest = source === "guest";
-      const amountVal = Number(document.getElementById(isGuest ? "gAmount" : "pAmount").value);
-      const purposeVal = document.getElementById(isGuest ? "gPurpose" : "pPurpose").value.trim() || "Donation";
-      const senderName = isGuest
-        ? `${(document.getElementById("gName").value.trim() || "Donor")} (Donation)`
-        : `${(document.getElementById("pName").value.trim() || activeUser.parent_name || activeUser.full_name)} (${activeUser.roll_number})`;
-      const msgId = isGuest ? "gMsg" : "pPayMsg";
+      const amountVal = Number(document.getElementById("gAmount").value);
+      const purposeVal = document.getElementById("gPurpose").value.trim() || "Donation";
+      const senderName = `${(document.getElementById("gName").value.trim() || "Donor")} (Donation)`;
+      const msgId = "gMsg";
       const target = await syncQrUpiInputsAndLabels();
 
-      await recordPaymentMessageAutomatic(
-        senderName,
-        isGuest ? "Donor" : "Parent",
-        purposeVal,
-        amountVal
-      );
+      await recordPaymentMessageAutomatic(senderName, "Donor", purposeVal, amountVal);
 
       const params = new URLSearchParams({
         pa: target.upiId,
@@ -2519,183 +2593,6 @@
       reader.readAsDataURL(file);
     }
 
-    function handleGalleryFileUpload(event, prefix) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      const isVid = file.type && file.type.startsWith("video/");
-      const typeSelect = document.getElementById(`${prefix}GalType`);
-      if (typeSelect) typeSelect.value = isVid ? "video" : "photo";
-      const reader = new FileReader();
-      reader.onload = function (e) {
-        uploadedGalleryMedia = e.target.result;
-        const urlInput = document.getElementById(`${prefix}GalUrl`);
-        if (urlInput) urlInput.value = "(Uploaded File Selected)";
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function getCurrentActorId() {
-      if (!activeUser || !currentRole) return "";
-      if (currentRole === "student") return `student:${normalizeRoll(activeUser.roll_number)}`;
-      if (currentRole === "parent") return `parent:${normalizeRoll(activeUser.roll_number)}`;
-      if (currentRole === "ustad") return `ustad:${(activeUser.phone_number || (activeAdminCreds && activeAdminCreds.phone) || "").trim()}`;
-      return "";
-    }
-
-    function canEditGallery() {
-      return currentRole === "ustad" || currentRole === "student";
-    }
-
-    function canDeleteGalleryItem(item) {
-      if (!activeUser || !currentRole) return false;
-      if (currentRole === "ustad") return true;
-      const actorId = getCurrentActorId();
-      const owners = getLocalMap(GALLERY_OWNERS_KEY);
-      const savedOwner = item && item.id ? (owners[String(item.id)] || item.owner_id || item.uploaded_by || "") : "";
-      if (savedOwner && actorId && savedOwner === actorId) return true;
-      return currentRole === "student";
-    }
-
-    function renderGalleryEditorForm(prefix) {
-      if (!canEditGallery()) {
-        return `<p style="font-size:0.84rem;"><em>Log in as Ustad or Student to add or edit gallery photos and videos.</em></p>`;
-      }
-      const isEditing = editingGalleryId !== null;
-      return `
-        <div class="gallery-editor-box">
-          <h4 style="margin-bottom:6px;">${isEditing ? "Edit Photo / Video" : "Add / Edit Gallery Photo or Video"}</h4>
-          <select id="${prefix}GalType">
-            <option value="photo">Photo</option>
-            <option value="video">Video</option>
-          </select>
-          <input id="${prefix}GalTitle" placeholder="Title (e.g. Campus Event, Hifz Ceremony)" />
-          <input id="${prefix}GalCaption" placeholder="Caption / Description" />
-          <span class="field-label">Upload Photo / Video File or Paste URL</span>
-          <input type="file" accept="image/*,video/*" onchange="handleGalleryFileUpload(event, '${prefix}')" />
-          <input id="${prefix}GalUrl" placeholder="Photo or Video URL (e.g. https://... or .mp4)" />
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="button" class="action-btn" onclick="saveGalleryItem('${prefix}')">${isEditing ? "Update Gallery Item" : "Add to Gallery"}</button>
-            ${isEditing ? `<button type="button" class="ghost" onclick="cancelGalleryEdit('${prefix}')">Cancel Edit</button>` : ""}
-          </div>
-          <p id="${prefix}GalMsg" class="ok"></p>
-        </div>
-      `;
-    }
-
-    function startEditGalleryItem(itemId, prefix) {
-      const item = cachedGalleryItems.find(g => String(g.id) === String(itemId));
-      if (!item) return;
-      editingGalleryId = item.id;
-      uploadedGalleryMedia = null;
-      refreshGalleryEditors();
-      const typeEl = document.getElementById(`${prefix}GalType`);
-      const titleEl = document.getElementById(`${prefix}GalTitle`);
-      const capEl = document.getElementById(`${prefix}GalCaption`);
-      const urlEl = document.getElementById(`${prefix}GalUrl`);
-      if (typeEl) typeEl.value = isVideoMedia(item) ? "video" : "photo";
-      if (titleEl) titleEl.value = item.title || "";
-      if (capEl) capEl.value = item.caption || "";
-      if (urlEl) urlEl.value = item.media_url || "";
-    }
-
-    function cancelGalleryEdit(prefix) {
-      editingGalleryId = null;
-      uploadedGalleryMedia = null;
-      refreshGalleryEditors();
-      const titleEl = document.getElementById(`${prefix}GalTitle`);
-      const capEl = document.getElementById(`${prefix}GalCaption`);
-      const urlEl = document.getElementById(`${prefix}GalUrl`);
-      if (titleEl) titleEl.value = "";
-      if (capEl) capEl.value = "";
-      if (urlEl) urlEl.value = "";
-    }
-
-    async function saveGalleryItem(prefix) {
-      if (!canEditGallery()) return;
-      const mediaType = document.getElementById(`${prefix}GalType`).value;
-      const title = document.getElementById(`${prefix}GalTitle`).value.trim();
-      const caption = document.getElementById(`${prefix}GalCaption`).value.trim();
-      const rawUrl = document.getElementById(`${prefix}GalUrl`).value.trim();
-      const existingItem = editingGalleryId !== null
-        ? cachedGalleryItems.find(g => String(g.id) === String(editingGalleryId))
-        : null;
-
-      let finalUrl = uploadedGalleryMedia || rawUrl;
-      if (rawUrl === "(Uploaded File Selected)" && existingItem && !uploadedGalleryMedia) {
-        finalUrl = existingItem.media_url;
-      }
-
-      if (!title || !finalUrl) {
-        setErr(`${prefix}GalMsg`, "Please provide both Title and Photo/Video URL or file.");
-        return;
-      }
-
-      const actorId = getCurrentActorId();
-
-      try {
-        if (editingGalleryId !== null) {
-          await fetch(`${SUPABASE_URL}/rest/v1/mds_gallery?id=eq.${encodeURIComponent(editingGalleryId)}`, {
-            method: "PATCH",
-            headers: apiHeaders(),
-            body: JSON.stringify({
-              media_type: mediaType,
-              title,
-              caption,
-              media_url: finalUrl
-            })
-          });
-          setOk(`${prefix}GalMsg`, "Gallery item updated.");
-        } else {
-          const createRes = await fetch(`${SUPABASE_URL}/rest/v1/mds_gallery`, {
-            method: "POST",
-            headers: apiHeaders(),
-            body: JSON.stringify({
-              media_type: mediaType,
-              title,
-              caption,
-              media_url: finalUrl
-            })
-          });
-          const createdRows = createRes.ok ? await createRes.json() : [];
-          if (Array.isArray(createdRows) && createdRows[0] && createdRows[0].id && actorId) {
-            const owners = getLocalMap(GALLERY_OWNERS_KEY);
-            owners[String(createdRows[0].id)] = actorId;
-            setLocalMap(GALLERY_OWNERS_KEY, owners);
-          }
-          setOk(`${prefix}GalMsg`, "Added to gallery.");
-        }
-
-        editingGalleryId = null;
-        uploadedGalleryMedia = null;
-        await fetchAndRenderAllGalleries();
-      } catch (e) {
-        setErr(`${prefix}GalMsg`, `Could not save gallery item: ${e.message}`);
-      }
-    }
-
-    async function deleteGalleryItem(itemId, prefix) {
-      const item = cachedGalleryItems.find(g => String(g.id) === String(itemId));
-      if (!item || !canDeleteGalleryItem(item)) return;
-      try {
-        await fetch(`${SUPABASE_URL}/rest/v1/mds_gallery?id=eq.${encodeURIComponent(itemId)}`, {
-          method: "DELETE",
-          headers: apiHeaders()
-        });
-        const owners = getLocalMap(GALLERY_OWNERS_KEY);
-        delete owners[String(itemId)];
-        setLocalMap(GALLERY_OWNERS_KEY, owners);
-        setOk(`${prefix}GalMsg`, "Deleted.");
-        await fetchAndRenderAllGalleries();
-      } catch (e) {}
-    }
-
-    function refreshGalleryEditors() {
-      const pubEd = document.getElementById("publicGalleryEditorContainer");
-      const appEd = document.getElementById("appGalleryEditorContainer");
-      if (pubEd) pubEd.innerHTML = renderGalleryEditorForm("pub");
-      if (appEd) appEd.innerHTML = renderGalleryEditorForm("app");
-    }
-
     async function fetchAndRenderAllGalleries() {
       try {
         const gRes = await fetch(`${SUPABASE_URL}/rest/v1/mds_gallery?select=*&order=id.desc&_t=${Date.now()}`, {
@@ -2708,12 +2605,11 @@
         cachedGalleryItems = [];
       }
 
-      refreshGalleryEditors();
       const pubBox = document.getElementById("publicGalleryContent");
-      if (pubBox) pubBox.innerHTML = buildGalleryCardsHtml(cachedGalleryItems, currentGalleryFilter || "all", "pub");
+      if (pubBox) pubBox.innerHTML = buildGalleryCardsHtml(cachedGalleryItems, currentGalleryFilter || "all");
 
       const appBox = document.getElementById("appGalleryContent");
-      if (appBox) appBox.innerHTML = buildGalleryCardsHtml(cachedGalleryItems, currentAppGalleryFilter || "all", "app");
+      if (appBox) appBox.innerHTML = buildGalleryCardsHtml(cachedGalleryItems, currentAppGalleryFilter || "all");
     }
 
     async function openLockedDashboardDirectly() {
@@ -2823,18 +2719,17 @@
       currentRole = null;
       activeAdminCreds = null;
       activeAppTab = "home";
-      editingGalleryId = null;
       uploadedStudentPhoto = null;
       uploadedAdminStudentPhoto = null;
       uploadedUstadPhoto = null;
       uploadedEditPhoto = null;
-      uploadedGalleryMedia = null;
+      uploadedQrReceiptDataUrl = null;
       clearMessages();
       showFrontPage();
     }
 
     function clearMessages() {
-      ["studentAuthMsg", "parentAuthMsg", "ustadAuthMsg", "uMsg", "gMsg", "admStuMsg", "notifMsg", "homeNotifMsg", "qrUpiMsg", "aboutSaveMsg", "pubGalMsg", "appGalMsg", "editAccountMsg"].forEach(id => {
+      ["studentAuthMsg", "parentAuthMsg", "ustadAuthMsg", "uMsg", "gMsg", "admStuMsg", "notifMsg", "qrUpiMsg", "aboutSaveMsg", "editAccountMsg"].forEach(id => {
         const el = document.getElementById(id);
         if (el) {
           el.textContent = "";
@@ -2849,7 +2744,7 @@
       return mediaType.includes("video") || url.startsWith("data:video/") || url.endsWith(".mp4") || url.endsWith(".webm") || url.endsWith(".mov");
     }
 
-    function buildGalleryCardsHtml(gList, filterMode = "all", editorPrefix = "pub") {
+    function buildGalleryCardsHtml(gList, filterMode = "all") {
       const sourceList = Array.isArray(gList) ? gList : [];
       const filtered = sourceList.filter(item => {
         const vid = isVideoMedia(item);
@@ -2869,24 +2764,11 @@
           ? `<video controls preload="metadata" src="${mediaSrc}"></video>`
           : `<img src="${mediaSrc}" alt="${g.title || "Gallery"}" />`;
 
-        const allowEdit = canEditGallery() && g.id;
-        const allowDel = canDeleteGalleryItem(g) && g.id;
-
-        const actionBtns = (allowEdit || allowDel)
-          ? `
-            <div class="gallery-item-actions">
-              ${allowEdit ? `<button type="button" class="ghost" onclick="startEditGalleryItem(${g.id}, '${editorPrefix}')">Edit</button>` : ""}
-              ${allowDel ? `<button type="button" class="ghost danger-ghost" onclick="deleteGalleryItem(${g.id}, '${editorPrefix}')">Delete</button>` : ""}
-            </div>
-          `
-          : "";
-
         return `
           <div class="gallery-item">
             ${mediaEl}
             <div><strong>${g.title || (vid ? "Campus Video" : "Campus Photo")}</strong></div>
             <p style="font-size:0.84rem;">${g.caption || ""}</p>
-            ${actionBtns}
           </div>
         `;
       }).join("") + `</div>`;
@@ -2897,7 +2779,7 @@
       document.getElementById("tabGalAll").classList.toggle("active", mode === "all");
       document.getElementById("tabGalPhotos").classList.toggle("active", mode === "photo");
       document.getElementById("tabGalVideos").classList.toggle("active", mode === "video");
-      document.getElementById("publicGalleryContent").innerHTML = buildGalleryCardsHtml(cachedGalleryItems, mode, "pub");
+      document.getElementById("publicGalleryContent").innerHTML = buildGalleryCardsHtml(cachedGalleryItems, mode);
     }
 
     function filterAppGallery(mode) {
@@ -2905,7 +2787,7 @@
       document.getElementById("appGalAll").classList.toggle("active", mode === "all");
       document.getElementById("appGalPhotos").classList.toggle("active", mode === "photo");
       document.getElementById("appGalVideos").classList.toggle("active", mode === "video");
-      document.getElementById("appGalleryContent").innerHTML = buildGalleryCardsHtml(cachedGalleryItems, mode, "app");
+      document.getElementById("appGalleryContent").innerHTML = buildGalleryCardsHtml(cachedGalleryItems, mode);
     }
 
     async function openDonationPage() {
@@ -3197,20 +3079,19 @@
           p_phone: activeAdminCreds.phone,
           p_password: activeAdminCreds.password
         });
-        cachedStudentsList = Array.isArray(list) ? list : [];
+        cachedStudentsList = (Array.isArray(list) ? list : []).slice().sort(compareRollNumberOrder);
         if (!cachedStudentsList.length) {
           box.innerHTML = `<p>No students added yet.</p>`;
           return;
         }
         box.innerHTML =
-          `<p><strong>Total Students: ${cachedStudentsList.length}</strong></p>` +
+          `<p><strong>Total Students: ${cachedStudentsList.length}</strong> (Sorted by Roll Number: MDS 1, MDS 2...)</p>` +
           cachedStudentsList.map(st => {
-            const totalMarks = getStudentTotalMarks(st.marks);
             return `
               <div class="row">
                 <div>
-                  <strong>Roll No: ${st.roll_number}</strong> — ${st.full_name}
-                  <p style="font-size:0.82rem;">DOB: ${normalizeDobDdMmYy(st.dob) || "-"} | Total Marks: <strong>${totalMarks}</strong>${st.phone ? ` | Phone: ${st.phone}` : ""}${st.guardian_name ? ` | Guardian: ${st.guardian_name}` : ""}</p>
+                  <strong>${st.roll_number}</strong> — ${st.full_name}
+                  <p style="font-size:0.82rem;">DOB: ${normalizeDobDdMmYy(st.dob) || "-"}${st.phone ? ` | Phone: ${st.phone}` : ""}${st.guardian_name ? ` | Guardian: ${st.guardian_name}` : ""}</p>
                 </div>
               </div>
             `;
@@ -3378,7 +3259,16 @@
     }
 
     function selectSubjectToEdit(subjectName, currentMark, subjectTotal, btnEl) {
-      document.getElementById("uSubject").value = subjectName;
+      const parsed = parseExamSubjectKey(subjectName);
+      if (parsed.semester) {
+        const semEl = document.getElementById("uSemester");
+        if (semEl) semEl.value = parsed.semester;
+      }
+      if (parsed.examType) {
+        const exEl = document.getElementById("uExamName");
+        if (exEl) exEl.value = parsed.examType;
+      }
+      document.getElementById("uSubject").value = parsed.subject;
       document.getElementById("uMark").value = currentMark;
       document.getElementById("uSubjectTotalMark").value = subjectTotal || 100;
       document.querySelectorAll(".subject-chip").forEach(el => el.classList.remove("selected"));
@@ -3429,7 +3319,7 @@
         }
         setSubjectTotalMark(targetRoll, fullKey, subjectTotal);
         document.getElementById("uReply").value = "";
-        setOk("uMsg", `Published "${fullKey}" (${mark}/${subjectTotal}) for Roll No ${targetRoll} (visible in Student & Parent portals).`);
+        setOk("uMsg", `Published "${fullKey}" (${mark}/${subjectTotal}) for Roll No ${targetRoll}.`);
         await renderTotalStudentsList();
         await loadStudentSubjectsForUstad();
       } catch (e) {

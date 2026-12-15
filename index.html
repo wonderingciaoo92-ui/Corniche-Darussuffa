@@ -439,21 +439,34 @@
       margin-bottom: 16px;
     }
 
+    .ustad-students-launcher-box {
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--gold-border);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
     .admin-nav-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 10px;
       margin-bottom: 18px;
     }
 
     .admin-nav-btn {
-      padding: 13px 12px;
+      padding: 12px 10px;
       border-radius: 14px;
       border: 1px solid var(--gold-line);
       background: rgba(255, 255, 255, 0.88);
       color: var(--text-primary);
       font-family: inherit;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
       transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
@@ -939,7 +952,7 @@
       <p class="campus-tagline">An Islamic Daawa Campus for Huffaz</p>
 
       <div class="home-quick-actions">
-        <button type="button" class="home-action-btn" onclick="openDonationPage()">Donation (More Details)</button>
+        <button type="button" class="home-action-btn" onclick="openDonationPage()">Free Donation & Dua</button>
         <button type="button" class="home-action-btn" onclick="openPublicGallery()">Gallery (Photos & Videos)</button>
       </div>
 
@@ -1000,7 +1013,7 @@
         <img class="header-logo-img" src="Madin_Daru_Suffa_Transparent_Logo.png" alt="Ma'din Daru Suffa Logo" />
       </a>
       <div id="guestTopActions" class="top-actions">
-        <button type="button" class="ghost" onclick="openDonationPage()">Donation</button>
+        <button type="button" class="ghost" onclick="openDonationPage()">Free Donation & Dua</button>
         <button type="button" class="ghost" onclick="openPublicGallery()">Gallery</button>
         <button type="button" class="ghost" onclick="goHome()">Home</button>
       </div>
@@ -1021,16 +1034,16 @@
         <p id="editAccountMsg" class="ok"></p>
       </div>
 
-      <!-- DONATION MORE DETAILS PAGE (GUEST) -->
+      <!-- FREE DONATION & DUA / WASIYYATH PAGE (GUEST) -->
       <div id="donationMoreDetailsSection" class="glass-card tab-animated hidden">
-        <h2>Donation — More Details</h2>
-        <p><strong>Ma’din Daru Suffa</strong> (Corniche Campus, Kadalundi) supports Huffaz education, daily meals, boarding, and Islamic scholarship. Your contribution directly helps students on campus.</p>
+        <h2>Free Donation & Dua / Wasiyyath</h2>
+        <p><strong>Ma’din Daru Suffa</strong> (Corniche Campus, Kadalundi) supports Huffaz education, daily meals, boarding, and Islamic scholarship. Submit your Dua / Wasiyyath request directly to the Admins/Ustads.</p>
 
         <div id="donationMoreDetailsInfo" class="upi-launch-panel"></div>
 
         <input id="gName" placeholder="Your Name (Optional)" />
-        <input id="gPurpose" value="Campus Donation" placeholder="Donation Purpose (e.g. Huffaz Support, Meal Fund)" />
-        <input id="gAmount" placeholder="Amount (INR)" />
+        <input id="gPurpose" value="Free Campus Donation" placeholder="Donation Purpose (e.g. Free Donation, Huffaz Support, Meal Fund)" />
+        <input id="gAmount" placeholder="Amount (INR — optional for Dua / Wasiyyath)" />
 
         <div class="upi-launch-panel">
           <p style="font-size:0.86rem;"><strong>Pay Directly via UPI Apps:</strong> Tap any UPI app below to open payment directly.</p>
@@ -1044,9 +1057,10 @@
         </div>
 
         <hr style="border:0;border-top:1px solid var(--gold-line);margin:18px 0;" />
-        <h3>Enquiry / Support</h3>
-        <input id="gInquiry" placeholder="Write your enquiry" />
-        <button type="button" class="action-btn" onclick="sendInquiry()">Send Enquiry</button>
+        <h3>Dua / Wasiyyath (Notifies Admins)</h3>
+        <input id="gDuaName" placeholder="Name for Dua / Wasiyyath (Optional)" />
+        <textarea id="gDuaWasiyyath" placeholder="Write your Dua / Wasiyyath message here (will notify Admins/Ustads)"></textarea>
+        <button type="button" class="action-btn" onclick="sendDuaWasiyyath()">Submit Dua / Wasiyyath to Admins</button>
         <p id="gMsg" class="ok"></p>
       </div>
 
@@ -1075,16 +1089,16 @@
 
         <div id="studentLoginForm">
           <input id="studentLoginRoll" placeholder="Roll Number" />
-          <span class="field-label">Date of Birth</span>
-          <input id="studentLoginDob" type="date" />
+          <span class="field-label">Date of Birth (dd/mm/yy)</span>
+          <input id="studentLoginDob" type="text" inputmode="numeric" maxlength="8" placeholder="dd/mm/yy (e.g. 01/05/12)" oninput="formatDobDdMmYyInput(this)" />
           <button type="button" class="action-btn" onclick="loginStudent()">Login</button>
         </div>
 
         <div id="studentSignupForm" class="hidden">
           <input id="stuRegName" placeholder="Student Full Name" />
           <input id="stuRegRoll" placeholder="Roll Number" />
-          <span class="field-label">Date of Birth</span>
-          <input id="stuRegDob" type="date" />
+          <span class="field-label">Date of Birth (dd/mm/yy)</span>
+          <input id="stuRegDob" type="text" inputmode="numeric" maxlength="8" placeholder="dd/mm/yy (e.g. 01/05/12)" oninput="formatDobDdMmYyInput(this)" />
 
           <span class="field-label">Student Phone Number (Type +91 or country code)</span>
           <div class="phone-cc-row">
@@ -1119,16 +1133,16 @@
 
         <div id="parentLoginForm">
           <input id="parentLoginRoll" placeholder="Roll Number" />
-          <span class="field-label">Date of Birth</span>
-          <input id="parentLoginDob" type="date" />
+          <span class="field-label">Date of Birth (dd/mm/yy)</span>
+          <input id="parentLoginDob" type="text" inputmode="numeric" maxlength="8" placeholder="dd/mm/yy (e.g. 01/05/12)" oninput="formatDobDdMmYyInput(this)" />
           <button type="button" class="action-btn" onclick="loginParent()">Login</button>
         </div>
 
         <div id="parentSignupForm" class="hidden">
           <input id="parentChildName" placeholder="Child's Full Name" />
           <input id="parentChildRoll" placeholder="Roll Number" />
-          <span class="field-label">Date of Birth</span>
-          <input id="parentChildDob" type="date" />
+          <span class="field-label">Date of Birth (dd/mm/yy)</span>
+          <input id="parentChildDob" type="text" inputmode="numeric" maxlength="8" placeholder="dd/mm/yy (e.g. 01/05/12)" oninput="formatDobDdMmYyInput(this)" />
           <input id="parentRegName" placeholder="Parent Name (Optional)" />
           <span class="field-label">Parent Phone Number (Optional — Type +91)</span>
           <div class="phone-cc-row">
@@ -1225,68 +1239,37 @@
           <div id="studentTotalMarksDisplay" class="total-marks-box"></div>
         </div>
 
-        <!-- TAB 2B: DONATIONS & ADMIN EDITING (USTAD) -->
+        <!-- TAB 2B: DONATIONS & STUDENTS BOX (USTAD) -->
         <div id="appTabDonations" class="glass-card tab-animated hidden">
-          <h2>Donations & Admin Controls</h2>
+          <div id="ustadAdminLatestAlert" class="payment-alert-banner hidden"></div>
 
-          <div class="donation-edit-hero">
-            <h4 style="margin-bottom:6px;">Active Donation / UPI Details</h4>
-            <div id="appQrAccountInfo"></div>
+          <!-- STUDENTS BOX RIGHT BEFORE DONATION BOX -->
+          <div id="ustadStudentsBox" class="ustad-students-launcher-box hidden">
+            <div>
+              <h4 style="margin-bottom:3px;">Students</h4>
+              <p style="font-size:0.86rem;margin:0;">View total students, add new students, and update exam marks.</p>
+            </div>
+            <button type="button" class="home-action-btn" onclick="toggleUstadStudentsWorkspace()">Open Students</button>
           </div>
 
-          <div id="appDonationPayForm" class="hidden">
-            <input id="pName" placeholder="Sender Name (Optional)" />
-            <input id="pPurpose" value="Monthly Fee / Campus Donation" placeholder="Purpose" />
-            <input id="pAmount" placeholder="Amount (INR)" />
-            <div class="upi-launch-panel">
-              <p style="font-size:0.86rem;"><strong>Pay Directly via UPI Apps:</strong> Tap any UPI app below to open payment directly.</p>
-              <button type="button" class="action-btn" onclick="launchUpiApp('parent', '')">Pay via UPI App</button>
-              <div class="upi-apps-row">
-                <button type="button" class="ghost" onclick="launchUpiApp('parent', 'gpay')">GPay</button>
-                <button type="button" class="ghost" onclick="launchUpiApp('parent', 'phonepe')">PhonePe</button>
-                <button type="button" class="ghost" onclick="launchUpiApp('parent', 'paytm')">Paytm</button>
-                <button type="button" class="ghost" onclick="launchUpiApp('parent', 'bhim')">BHIM</button>
-              </div>
-            </div>
-            <p id="pPayMsg" class="ok"></p>
-          </div>
-
-          <!-- USTAD ADMIN CONTROLS -->
-          <div id="ustadAdminControlsPanel" class="hidden">
-            <div id="ustadLatestPaymentBanner" class="payment-alert-banner hidden"></div>
-
-            <div class="admin-nav-grid">
-              <button id="btnAdminPayments" type="button" class="admin-nav-btn active" onclick="openAdminSection('payments')">Edit Donation & UPI</button>
-              <button id="btnAdminStudents" type="button" class="admin-nav-btn" onclick="openAdminSection('students')">Total Students</button>
-              <button id="btnAdminExams" type="button" class="admin-nav-btn" onclick="openAdminSection('exams')">Exams & Marks</button>
-              <button id="btnAdminNotifications" type="button" class="admin-nav-btn" onclick="openAdminSection('notifications')">Notifications & About</button>
+          <div id="ustadStudentsWorkspace" class="admin-box hidden">
+            <h3>Students Management</h3>
+            <div class="sub-tabs">
+              <button id="subStuTotalBtn" type="button" class="ghost active" onclick="switchUstadStudentSub('total')">Total Students</button>
+              <button id="subStuAddBtn" type="button" class="ghost" onclick="switchUstadStudentSub('add')">Add Student</button>
+              <button id="subStuMarksBtn" type="button" class="ghost" onclick="switchUstadStudentSub('marks')">Exams & Marks</button>
             </div>
 
-            <!-- ADMIN SECTION: EDIT DONATION, UPI & PAYMENTS -->
-            <div id="adminSectionPayments" class="admin-box">
-              <h3>Edit Donation & UPI Details</h3>
-              <input id="qrDecodeFile" type="file" accept="image/*" onchange="handleQrImageForUpi(event)" />
-              <input id="qrUpiIdInput" placeholder="UPI ID (e.g. name@okaxis)" oninput="autoMatchPayeeForUpi(this.value)" />
-              <input id="qrPayeeNameInput" placeholder="Account / Payee Name" />
-              <button type="button" class="action-btn" onclick="saveQrUpiTarget()">Save / Edit Donation UPI Details</button>
-              <p id="qrUpiMsg" class="ok"></p>
-
-              <hr style="border:0;border-top:1px solid var(--gold-line);margin:16px 0;" />
-              <h4>Recent Payment Messages</h4>
-              <div id="ustadPayments"></div>
-            </div>
-
-            <!-- ADMIN SECTION: TOTAL STUDENTS -->
-            <div id="adminSectionStudents" class="admin-box hidden">
-              <h3>Total Students List</h3>
+            <div id="ustadStudentSubTotal">
               <div id="totalStudentsList"></div>
+            </div>
 
-              <hr style="border:0;border-top:1px solid var(--gold-line);margin:16px 0;" />
+            <div id="ustadStudentSubAdd" class="hidden">
               <h4>Add Student</h4>
               <input id="admStuName" placeholder="Student Full Name" />
               <input id="admStuRoll" placeholder="Roll Number" />
-              <span class="field-label">Date of Birth</span>
-              <input id="admStuDob" type="date" />
+              <span class="field-label">Date of Birth (dd/mm/yy)</span>
+              <input id="admStuDob" type="text" inputmode="numeric" maxlength="8" placeholder="dd/mm/yy (e.g. 01/05/12)" oninput="formatDobDdMmYyInput(this)" />
               <span class="field-label">Student Phone Number</span>
               <div class="phone-cc-row">
                 <input id="admStuCc" class="cc-code-input" value="+91" placeholder="+91" />
@@ -1301,9 +1284,8 @@
               <p id="admStuMsg" class="ok"></p>
             </div>
 
-            <!-- ADMIN SECTION: EXAMS & MARKS -->
-            <div id="adminSectionExams" class="admin-box hidden">
-              <h3>Exams & Exam Marks</h3>
+            <div id="ustadStudentSubMarks" class="hidden">
+              <h4>Exams & Exam Marks</h4>
               <input id="uRoll" placeholder="Roll Number" oninput="loadStudentSubjectsForUstad()" />
               <select id="uSemester">
                 <option value="">Select Semester</option>
@@ -1328,22 +1310,44 @@
               <button type="button" class="action-btn" onclick="saveMarkReply()">Save / Update Subject Mark & Reply</button>
               <p id="uMsg" class="ok"></p>
             </div>
+          </div>
 
-            <!-- ADMIN SECTION: NOTIFICATIONS & ABOUT -->
-            <div id="adminSectionNotifications" class="admin-box hidden">
-              <h3>Notifications (Visible on Home Page)</h3>
-              <input id="notifTitle" placeholder="Notification Title" />
-              <input id="notifBody" placeholder="Notification Message / Details" />
-              <button type="button" class="action-btn" onclick="addNotification()">Add Notification</button>
-              <p id="notifMsg" class="ok"></p>
-              <div id="ustadNotifsList" style="margin-top:12px;"></div>
+          <!-- DONATION BOX (ONLY DONATION-RELATED ITEMS FOR USTAD) -->
+          <div id="ustadDonationBox" class="donation-edit-hero">
+            <h2>Donation</h2>
+            <div id="appQrAccountInfo"></div>
 
-              <hr style="border:0;border-top:1px solid var(--gold-line);margin:18px 0;" />
-              <h4>Edit About Section (Shown Below Login Options on Home Page)</h4>
-              <textarea id="adminAboutTextarea" placeholder="Write About description for Ma'din Daru Suffa..."></textarea>
-              <button type="button" class="action-btn" onclick="saveAboutText()">Save About Description</button>
-              <p id="aboutSaveMsg" class="ok"></p>
-            </div>
+            <hr style="border:0;border-top:1px solid var(--gold-line);margin:14px 0;" />
+            <h4>Edit Donation & UPI Details</h4>
+            <input id="qrDecodeFile" type="file" accept="image/*" onchange="handleQrImageForUpi(event)" />
+            <input id="qrUpiIdInput" placeholder="UPI ID (e.g. name@okaxis)" oninput="autoMatchPayeeForUpi(this.value)" />
+            <input id="qrPayeeNameInput" placeholder="Account / Payee Name" />
+            <button type="button" class="action-btn" onclick="saveQrUpiTarget()">Save / Edit Donation UPI Details</button>
+            <p id="qrUpiMsg" class="ok"></p>
+
+            <hr style="border:0;border-top:1px solid var(--gold-line);margin:14px 0;" />
+            <h4>Donation Payment Messages</h4>
+            <div id="ustadPayments"></div>
+          </div>
+
+          <!-- NOTIFICATIONS & ABOUT PANEL FOR USTAD -->
+          <div id="ustadExtraAdminPanel" class="admin-box hidden">
+            <h3>Notifications & About</h3>
+            <input id="notifTitle" placeholder="Notification Title" />
+            <input id="notifBody" placeholder="Notification Message / Details" />
+            <button type="button" class="action-btn" onclick="addNotification()">Add Notification</button>
+            <p id="notifMsg" class="ok"></p>
+            <div id="ustadNotifsList" style="margin-top:12px;"></div>
+
+            <hr style="border:0;border-top:1px solid var(--gold-line);margin:18px 0;" />
+            <h4>Edit About Section (Shown Below Login Options on Home Page)</h4>
+            <textarea id="adminAboutTextarea" placeholder="Write About description for Ma'din Daru Suffa..."></textarea>
+            <button type="button" class="action-btn" onclick="saveAboutText()">Save About Description</button>
+            <p id="aboutSaveMsg" class="ok"></p>
+          </div>
+
+          <div style="display:flex;justify-content:flex-end;">
+            <button type="button" class="ghost" onclick="toggleUstadExtraAdmin()">Notifications & About Settings</button>
           </div>
         </div>
 
@@ -1385,6 +1389,7 @@
     const SUBJECT_TOTALS_KEY = "mds_subject_total_marks_v10";
     const ABOUT_STORAGE_KEY = "mds_about_text_v1";
     const GALLERY_OWNERS_KEY = "mds_gallery_owners_v1";
+    const DUA_ALERTS_KEY = "mds_dua_wasiyyath_alerts_v1";
     const DEFAULT_ABOUT_TEXT = "Ma’din Daru Suffa (Corniche Campus, Kadalundi) is an Islamic Daawa Campus dedicated to nurturing Huffaz with sound Quranic memorization, Islamic scholarship, and modern moral values.";
 
     const CAMPUS_PROGRAMS = [
@@ -1414,7 +1419,7 @@
     let activeUser = null;
     let activeAdminCreds = null;
     let activeAppTab = "home";
-    let activeAdminSection = "payments";
+    let activeUstadStudentSub = "total";
     let navTimer = null;
     let uploadedStudentPhoto = null;
     let uploadedAdminStudentPhoto = null;
@@ -1427,13 +1432,55 @@
     let currentAppGalleryFilter = "all";
     let cachedStudentsList = [];
 
-    function isoToDobDmy(isoStr) {
-      if (!isoStr) return "";
-      const parts = isoStr.trim().split("-");
-      if (parts.length === 3 && parts[0].length === 4) {
-        return `${parts[2]}-${parts[1]}-${parts[0]}`;
+    function formatDobDdMmYyInput(inputEl) {
+      if (!inputEl) return;
+      const digits = inputEl.value.replace(/\D/g, "").slice(0, 6);
+      let formatted = digits;
+      if (digits.length > 4) {
+        formatted = `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(4, 6)}`;
+      } else if (digits.length > 2) {
+        formatted = `${digits.slice(0, 2)}/${digits.slice(2, 4)}`;
       }
-      return isoStr.trim();
+      inputEl.value = formatted;
+    }
+
+    function normalizeDobDdMmYy(rawStr) {
+      const clean = (rawStr || "").trim();
+      if (!clean) return "";
+      const slashMatch = clean.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2}|\d{4})$/);
+      if (slashMatch) {
+        const dd = slashMatch[1].padStart(2, "0");
+        const mm = slashMatch[2].padStart(2, "0");
+        const yy = slashMatch[3].length === 4 ? slashMatch[3].slice(-2) : slashMatch[3];
+        return `${dd}/${mm}/${yy}`;
+      }
+      const dashMatch = clean.match(/^(\d{1,2})-(\d{1,2})-(\d{2}|\d{4})$/);
+      if (dashMatch) {
+        if (dashMatch[1].length === 4) {
+          return `${dashMatch[3].padStart(2, "0")}/${dashMatch[2].padStart(2, "0")}/${dashMatch[1].slice(-2)}`;
+        }
+        const dd = dashMatch[1].padStart(2, "0");
+        const mm = dashMatch[2].padStart(2, "0");
+        const yy = dashMatch[3].length === 4 ? dashMatch[3].slice(-2) : dashMatch[3];
+        return `${dd}/${mm}/${yy}`;
+      }
+      return clean;
+    }
+
+    function getDobLookupCandidates(rawStr) {
+      const ddMmYy = normalizeDobDdMmYy(rawStr);
+      const set = new Set([ddMmYy, (rawStr || "").trim()]);
+      const m = ddMmYy.match(/^(\d{2})\/(\d{2})\/(\d{2})$/);
+      if (m) {
+        const dd = m[1];
+        const mm = m[2];
+        const yy = m[3];
+        const yyyy = Number(yy) > 50 ? `19${yy}` : `20${yy}`;
+        set.add(`${dd}-${mm}-${yyyy}`);
+        set.add(`${yyyy}-${mm}-${dd}`);
+        set.add(`${dd}-${mm}-${yy}`);
+      }
+      return Array.from(set).filter(Boolean);
     }
 
     function normalizeCodeInput(rawCode) {
@@ -1537,6 +1584,21 @@
 
     function setLocalMap(key, mapObj) {
       localStorage.setItem(key, JSON.stringify(mapObj));
+    }
+
+    function getLocalList(key) {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(key) || "[]");
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function pushLocalAlert(key, item) {
+      const list = getLocalList(key);
+      list.unshift(item);
+      localStorage.setItem(key, JSON.stringify(list.slice(0, 20)));
     }
 
     function normalizeRoll(raw) {
@@ -1911,7 +1973,7 @@
       } else if (tabName === "second") {
         if (currentRole === "ustad") {
           replayTabAnimation(donationsCard);
-          renderDonationsTab();
+          renderUstadDonationsAndStudentsTab();
         } else {
           replayTabAnimation(resultsCard);
           renderStudentResultsTab();
@@ -1988,19 +2050,61 @@
       }
     }
 
-    async function renderDonationsTab() {
-      await syncQrUpiInputsAndLabels();
-      const payForm = document.getElementById("appDonationPayForm");
-      const adminPanel = document.getElementById("ustadAdminControlsPanel");
-
-      if (currentRole === "ustad") {
-        if (payForm) payForm.classList.add("hidden");
-        if (adminPanel) adminPanel.classList.remove("hidden");
-        await openAdminSection(activeAdminSection || "payments");
-      } else {
-        if (payForm) payForm.classList.remove("hidden");
-        if (adminPanel) adminPanel.classList.add("hidden");
+    function renderUstadAdminAlertsBanner() {
+      const banner = document.getElementById("ustadAdminLatestAlert");
+      if (!banner) return;
+      const duaAlerts = getLocalList(DUA_ALERTS_KEY);
+      if (duaAlerts.length > 0) {
+        const latest = duaAlerts[0];
+        banner.classList.remove("hidden");
+        banner.innerHTML = `<strong>Dua / Wasiyyath Notification for Admin:</strong> ${latest.sender ? `${latest.sender} — ` : ""}${latest.text}`;
       }
+    }
+
+    function toggleUstadStudentsWorkspace() {
+      const ws = document.getElementById("ustadStudentsWorkspace");
+      if (!ws) return;
+      const willOpen = ws.classList.contains("hidden");
+      ws.classList.toggle("hidden", !willOpen);
+      if (willOpen) {
+        switchUstadStudentSub(activeUstadStudentSub || "total");
+      }
+    }
+
+    async function switchUstadStudentSub(subName) {
+      activeUstadStudentSub = subName;
+      document.getElementById("subStuTotalBtn").classList.toggle("active", subName === "total");
+      document.getElementById("subStuAddBtn").classList.toggle("active", subName === "add");
+      document.getElementById("subStuMarksBtn").classList.toggle("active", subName === "marks");
+
+      document.getElementById("ustadStudentSubTotal").classList.toggle("hidden", subName !== "total");
+      document.getElementById("ustadStudentSubAdd").classList.toggle("hidden", subName !== "add");
+      document.getElementById("ustadStudentSubMarks").classList.toggle("hidden", subName !== "marks");
+
+      if (subName === "total") {
+        await renderTotalStudentsList();
+      } else if (subName === "marks") {
+        await loadStudentSubjectsForUstad();
+      }
+    }
+
+    function toggleUstadExtraAdmin() {
+      const panel = document.getElementById("ustadExtraAdminPanel");
+      if (!panel) return;
+      const willOpen = panel.classList.contains("hidden");
+      panel.classList.toggle("hidden", !willOpen);
+      if (willOpen) {
+        loadAboutConfig();
+        renderUstadNotifications();
+      }
+    }
+
+    async function renderUstadDonationsAndStudentsTab() {
+      await syncQrUpiInputsAndLabels();
+      const stuBox = document.getElementById("ustadStudentsBox");
+      if (stuBox) stuBox.classList.toggle("hidden", currentRole !== "ustad");
+      renderUstadAdminAlertsBanner();
+      await renderUstadPayments();
     }
 
     function buildDetailRow(label, value) {
@@ -2030,7 +2134,7 @@
           <div class="profile-detail-stack">
             ${buildDetailRow("Full Name", s.full_name)}
             ${buildDetailRow("Roll Number", s.roll_number)}
-            ${buildDetailRow("Date of Birth", s.dob)}
+            ${buildDetailRow("Date of Birth", normalizeDobDdMmYy(s.dob))}
             ${buildDetailRow("Student Phone Number", s.phone)}
             ${buildDetailRow("Guardian Name", s.guardian_name)}
             ${buildDetailRow("Guardian Phone Number", s.guardian_phone)}
@@ -2052,7 +2156,7 @@
             ${buildDetailRow("Parent Phone Number", p.parent_phone || p.guardian_phone)}
             ${buildDetailRow("Student Full Name", p.full_name)}
             ${buildDetailRow("Student Roll Number", p.roll_number)}
-            ${buildDetailRow("Student Date of Birth", p.dob)}
+            ${buildDetailRow("Student Date of Birth", normalizeDobDdMmYy(p.dob))}
             ${buildDetailRow("Ustad Reply / Remarks", p.ustad_reply || "No reply yet.")}
           </div>
         `;
@@ -2212,7 +2316,7 @@
           await callRpc("student_register", {
             p_roll: activeUser.roll_number,
             p_name: updatedName,
-            p_dob: activeUser.dob || "01-01-2012",
+            p_dob: activeUser.dob || "01/01/12",
             p_phone: updatedPhone,
             p_guardian_name: updatedGName,
             p_guardian_phone: updatedGPhone,
@@ -2240,7 +2344,7 @@
           await callRpc("student_register", {
             p_roll: activeUser.roll_number,
             p_name: updatedChildName,
-            p_dob: activeUser.dob || "01-01-2012",
+            p_dob: activeUser.dob || "01/01/12",
             p_phone: activeUser.phone || "",
             p_guardian_name: updatedParentName,
             p_guardian_phone: updatedParentPhone,
@@ -2302,7 +2406,7 @@
       });
       const list = await res.json();
       return Array.isArray(list)
-        ? list.filter(n => !String(n.title || "").startsWith("[ADMIN_ENQUIRY]"))
+        ? list.filter(n => !String(n.title || "").startsWith("[ADMIN_ENQUIRY]") && !String(n.title || "").startsWith("[DUA_WASIYYATH]"))
         : [];
     }
 
@@ -2612,31 +2716,6 @@
       if (appBox) appBox.innerHTML = buildGalleryCardsHtml(cachedGalleryItems, currentAppGalleryFilter || "all", "app");
     }
 
-    async function openAdminSection(sectionName) {
-      activeAdminSection = sectionName;
-      document.getElementById("btnAdminPayments").classList.toggle("active", sectionName === "payments");
-      document.getElementById("btnAdminStudents").classList.toggle("active", sectionName === "students");
-      document.getElementById("btnAdminExams").classList.toggle("active", sectionName === "exams");
-      document.getElementById("btnAdminNotifications").classList.toggle("active", sectionName === "notifications");
-
-      document.getElementById("adminSectionPayments").classList.toggle("hidden", sectionName !== "payments");
-      document.getElementById("adminSectionStudents").classList.toggle("hidden", sectionName !== "students");
-      document.getElementById("adminSectionExams").classList.toggle("hidden", sectionName !== "exams");
-      document.getElementById("adminSectionNotifications").classList.toggle("hidden", sectionName !== "notifications");
-
-      if (sectionName === "payments") {
-        await syncQrUpiInputsAndLabels();
-        await renderUstadPayments();
-      } else if (sectionName === "notifications") {
-        await loadAboutConfig();
-        await renderUstadNotifications();
-      } else if (sectionName === "students") {
-        await renderTotalStudentsList();
-      } else if (sectionName === "exams") {
-        await loadStudentSubjectsForUstad();
-      }
-    }
-
     async function openLockedDashboardDirectly() {
       if (!activeUser || !currentRole) return;
       if (currentRole === "student" || currentRole === "parent") {
@@ -2650,13 +2729,17 @@
     async function refreshActiveStudentRecord() {
       if (!activeUser || !activeUser.roll_number || !activeUser.dob) return;
       try {
-        const latest = await callRpc("student_login", {
-          p_roll: activeUser.roll_number,
-          p_dob: activeUser.dob
-        });
-        if (latest) {
-          activeUser = Object.assign({}, activeUser, latest);
-          saveLockedSession(currentRole, activeUser, activeAdminCreds);
+        const candidates = getDobLookupCandidates(activeUser.dob);
+        for (const dCand of candidates) {
+          const latest = await callRpc("student_login", {
+            p_roll: activeUser.roll_number,
+            p_dob: dCand
+          });
+          if (latest) {
+            activeUser = Object.assign({}, activeUser, latest);
+            saveLockedSession(currentRole, activeUser, activeAdminCreds);
+            return;
+          }
         }
       } catch (e) {}
     }
@@ -2751,7 +2834,7 @@
     }
 
     function clearMessages() {
-      ["studentAuthMsg", "parentAuthMsg", "ustadAuthMsg", "pPayMsg", "uMsg", "gMsg", "admStuMsg", "notifMsg", "homeNotifMsg", "qrUpiMsg", "aboutSaveMsg", "pubGalMsg", "appGalMsg", "editAccountMsg"].forEach(id => {
+      ["studentAuthMsg", "parentAuthMsg", "ustadAuthMsg", "uMsg", "gMsg", "admStuMsg", "notifMsg", "homeNotifMsg", "qrUpiMsg", "aboutSaveMsg", "pubGalMsg", "appGalMsg", "editAccountMsg"].forEach(id => {
         const el = document.getElementById(id);
         if (el) {
           el.textContent = "";
@@ -2892,21 +2975,32 @@
       el.textContent = text;
     }
 
+    async function findStudentByRollAndDob(rawRoll, rawDob) {
+      const normRoll = normalizeRoll(rawRoll);
+      const rollCandidates = Array.from(new Set([normRoll, (rawRoll || "").trim()])).filter(Boolean);
+      const dobCandidates = getDobLookupCandidates(rawDob);
+
+      for (const rCand of rollCandidates) {
+        for (const dCand of dobCandidates) {
+          const obj = await callRpc("student_login", { p_roll: rCand, p_dob: dCand });
+          if (obj) return obj;
+        }
+      }
+      return null;
+    }
+
     async function loginStudent() {
       const rawRoll = document.getElementById("studentLoginRoll").value.trim();
-      const roll = normalizeRoll(rawRoll);
-      const dob = isoToDobDmy(document.getElementById("studentLoginDob").value);
+      const rawDob = document.getElementById("studentLoginDob").value.trim();
+      const dobFormatted = normalizeDobDdMmYy(rawDob);
 
-      if (!roll || !dob) {
-        setErr("studentAuthMsg", "Please enter Roll Number and Date of Birth.");
+      if (!rawRoll || !/^\d{2}\/\d{2}\/\d{2}$/.test(dobFormatted)) {
+        setErr("studentAuthMsg", "Please enter Roll Number and Date of Birth in dd/mm/yy format.");
         return;
       }
 
       try {
-        let studentObj = await callRpc("student_login", { p_roll: roll, p_dob: dob });
-        if (!studentObj) {
-          studentObj = await callRpc("student_login", { p_roll: rawRoll, p_dob: dob });
-        }
+        const studentObj = await findStudentByRollAndDob(rawRoll, dobFormatted);
         if (!studentObj) {
           setErr("studentAuthMsg", "Incorrect Roll Number or Date of Birth.");
           return;
@@ -2923,7 +3017,7 @@
     async function createStudentAccount() {
       const full_name = document.getElementById("stuRegName").value.trim();
       const roll_number = normalizeRoll(document.getElementById("stuRegRoll").value);
-      const dob = isoToDobDmy(document.getElementById("stuRegDob").value);
+      const dob = normalizeDobDdMmYy(document.getElementById("stuRegDob").value);
       const phone = combinePhoneWithCode("stuRegCc", "stuRegPhone");
       const guardian_name = document.getElementById("stuRegGuardianName").value.trim();
       const guardian_phone = combinePhoneWithCode("stuRegGuardianCc", "stuRegGuardianPhone");
@@ -2935,8 +3029,8 @@
         setErr("studentAuthMsg", "Please enter student full name and Roll Number.");
         return;
       }
-      if (!/^\d{2}-\d{2}-\d{4}$/.test(dob)) {
-        setErr("studentAuthMsg", "Please select Date of Birth from the calendar.");
+      if (!/^\d{2}\/\d{2}\/\d{2}$/.test(dob)) {
+        setErr("studentAuthMsg", "Please enter Date of Birth in dd/mm/yy format (e.g. 01/05/12).");
         return;
       }
 
@@ -2964,17 +3058,17 @@
     async function createParentAccount() {
       const child_name = document.getElementById("parentChildName").value.trim();
       const child_roll = normalizeRoll(document.getElementById("parentChildRoll").value);
-      const child_dob = isoToDobDmy(document.getElementById("parentChildDob").value);
+      const child_dob = normalizeDobDdMmYy(document.getElementById("parentChildDob").value);
       const parent_name = document.getElementById("parentRegName").value.trim();
       const parent_phone = combinePhoneWithCode("parentRegCc", "parentRegPhone");
 
-      if (!child_roll || !child_dob) {
-        setErr("parentAuthMsg", "Please enter Roll Number and select Date of Birth.");
+      if (!child_roll || !/^\d{2}\/\d{2}\/\d{2}$/.test(child_dob)) {
+        setErr("parentAuthMsg", "Please enter Roll Number and Date of Birth in dd/mm/yy format.");
         return;
       }
 
       try {
-        let studentObj = await callRpc("student_login", { p_roll: child_roll, p_dob: child_dob });
+        let studentObj = await findStudentByRollAndDob(child_roll, child_dob);
         if (!studentObj) {
           studentObj = await callRpc("student_register", {
             p_roll: child_roll,
@@ -3001,19 +3095,16 @@
 
     async function loginParent() {
       const rawRoll = document.getElementById("parentLoginRoll").value.trim();
-      const roll = normalizeRoll(rawRoll);
-      const dob = isoToDobDmy(document.getElementById("parentLoginDob").value);
+      const rawDob = document.getElementById("parentLoginDob").value.trim();
+      const dobFormatted = normalizeDobDdMmYy(rawDob);
 
-      if (!roll || !dob) {
-        setErr("parentAuthMsg", "Please enter Roll Number and select Date of Birth.");
+      if (!rawRoll || !/^\d{2}\/\d{2}\/\d{2}$/.test(dobFormatted)) {
+        setErr("parentAuthMsg", "Please enter Roll Number and Date of Birth in dd/mm/yy format.");
         return;
       }
 
       try {
-        let studentObj = await callRpc("student_login", { p_roll: roll, p_dob: dob });
-        if (!studentObj) {
-          studentObj = await callRpc("student_login", { p_roll: rawRoll, p_dob: dob });
-        }
+        const studentObj = await findStudentByRollAndDob(rawRoll, dobFormatted);
         if (!studentObj) {
           setErr("parentAuthMsg", "Incorrect Roll Number or Date of Birth.");
           return;
@@ -3119,7 +3210,7 @@
               <div class="row">
                 <div>
                   <strong>Roll No: ${st.roll_number}</strong> — ${st.full_name}
-                  <p style="font-size:0.82rem;">DOB: ${st.dob || "-"} | Total Marks: <strong>${totalMarks}</strong>${st.phone ? ` | Phone: ${st.phone}` : ""}${st.guardian_name ? ` | Guardian: ${st.guardian_name}` : ""}</p>
+                  <p style="font-size:0.82rem;">DOB: ${normalizeDobDdMmYy(st.dob) || "-"} | Total Marks: <strong>${totalMarks}</strong>${st.phone ? ` | Phone: ${st.phone}` : ""}${st.guardian_name ? ` | Guardian: ${st.guardian_name}` : ""}</p>
                 </div>
               </div>
             `;
@@ -3132,7 +3223,8 @@
     async function adminAddStudent() {
       const full_name = document.getElementById("admStuName").value.trim();
       const roll_number = normalizeRoll(document.getElementById("admStuRoll").value);
-      const dob = isoToDobDmy(document.getElementById("admStuDob").value) || "01-01-2012";
+      const rawDob = document.getElementById("admStuDob").value.trim();
+      const dob = normalizeDobDdMmYy(rawDob) || "01/01/12";
       const phone = combinePhoneWithCode("admStuCc", "admStuPhone");
       const guardian_name = document.getElementById("admStuGuardian").value.trim();
       const address = document.getElementById("admStuAddress").value.trim();
@@ -3141,6 +3233,10 @@
 
       if (!full_name || !roll_number) {
         setErr("admStuMsg", "Please enter student full name and Roll Number.");
+        return;
+      }
+      if (rawDob && !/^\d{2}\/\d{2}\/\d{2}$/.test(dob)) {
+        setErr("admStuMsg", "Please enter DOB in dd/mm/yy format (e.g. 01/05/12).");
         return;
       }
 
@@ -3164,7 +3260,7 @@
         document.getElementById("admStuAddress").value = "";
         document.getElementById("admStuPhotoUrl").value = "";
 
-        setOk("admStuMsg", `Saved student ${full_name} under Roll No ${roll_number}.`);
+        setOk("admStuMsg", `Saved student ${full_name} under Roll No ${roll_number} (DOB: ${dob}).`);
         await renderTotalStudentsList();
       } catch (e) {
         setErr("admStuMsg", `Could not add student: ${e.message}`);
@@ -3173,8 +3269,7 @@
 
     async function renderUstadPayments() {
       const box = document.getElementById("ustadPayments");
-      const banner = document.getElementById("ustadLatestPaymentBanner");
-      if (!activeAdminCreds) return;
+      if (!activeAdminCreds || !box) return;
 
       try {
         const list = await callRpc("admin_get_payments", {
@@ -3183,15 +3278,8 @@
         });
         const items = Array.isArray(list) ? list : [];
         if (!items.length) {
-          box.innerHTML = `<p>No payment messages found.</p>`;
-          if (banner) banner.classList.add("hidden");
+          box.innerHTML = `<p>No donation payment messages found.</p>`;
           return;
-        }
-
-        const latest = items[0];
-        if (banner) {
-          banner.classList.remove("hidden");
-          banner.innerHTML = `<strong>Latest Payment Message:</strong> ${latest.sender_name} — INR ${latest.amount} for ${latest.purpose} (${latest.status})`;
         }
 
         box.innerHTML = items.map(p => `
@@ -3203,7 +3291,7 @@
           </div>
         `).join("");
       } catch (e) {
-        box.innerHTML = `<p>Unable to load payment messages: ${e.message}</p>`;
+        box.innerHTML = `<p>Unable to load donation messages: ${e.message}</p>`;
       }
     }
 
@@ -3363,39 +3451,44 @@
       } catch (e) {}
     }
 
-    async function sendInquiry() {
-      const senderName = (document.getElementById("gName").value || "").trim();
-      const message = document.getElementById("gInquiry").value.trim();
-      if (!message) {
-        setErr("gMsg", "Please write an enquiry message before sending.");
+    async function sendDuaWasiyyath() {
+      const senderName = (document.getElementById("gDuaName").value || document.getElementById("gName").value || "").trim();
+      const duaText = document.getElementById("gDuaWasiyyath").value.trim();
+      if (!duaText) {
+        setErr("gMsg", "Please enter your Dua / Wasiyyath message before submitting.");
         return;
       }
+
+      const formattedMsg = senderName
+        ? `Dua / Wasiyyath from ${senderName}: ${duaText}`
+        : `Dua / Wasiyyath: ${duaText}`;
+
+      pushLocalAlert(DUA_ALERTS_KEY, {
+        sender: senderName,
+        text: duaText,
+        time: new Date().toISOString()
+      });
+
       try {
         await fetch(`${SUPABASE_URL}/rest/v1/mds_inquiries`, {
           method: "POST",
           headers: apiHeaders(),
-          body: JSON.stringify({ message })
+          body: JSON.stringify({ message: formattedMsg })
         });
+      } catch (e) {}
 
-        const adminAlertTitle = senderName ? `Enquiry from ${senderName}` : "New Enquiry";
-        await triggerAdminMobileNotification(adminAlertTitle, message);
+      const adminAlertTitle = senderName ? `Dua / Wasiyyath from ${senderName}` : "New Dua / Wasiyyath";
+      await triggerAdminMobileNotification(adminAlertTitle, duaText);
+      renderUstadAdminAlertsBanner();
 
-        const banner = document.getElementById("ustadLatestPaymentBanner");
-        if (banner) {
-          banner.classList.remove("hidden");
-          banner.innerHTML = `<strong>${adminAlertTitle}:</strong> ${message}`;
-        }
-
-        document.getElementById("gInquiry").value = "";
-        setOk("gMsg", "Enquiry sent to Admin notification.");
-      } catch (e) {
-        setErr("gMsg", "Unable to send enquiry right now.");
-      }
+      document.getElementById("gDuaWasiyyath").value = "";
+      setOk("gMsg", "Dua / Wasiyyath submitted and notification sent to Admins.");
     }
 
     loadHomeNotifications();
     loadAboutConfig();
     syncQrUpiInputsAndLabels();
+    renderUstadAdminAlertsBanner();
 
     if (restoreLockedSession()) {
       openLockedDashboardDirectly();

@@ -12,7 +12,7 @@
       --bg-ivory: #f8f5ec;
       --bg-white: #fcfbf7;
       --glass-box: rgba(252, 251, 247, 0.88);
-      --glass-card: rgba(255, 255, 255, 0.92);
+      --glass-card: rgba(255, 255, 255, 0.93);
       --glass-tile: rgba(255, 255, 255, 0.88);
       --gold-line: rgba(196, 150, 32, 0.34);
       --gold-border: #cfa028;
@@ -186,9 +186,9 @@
     }
 
     .home-notif-item {
-      padding: 8px 0;
+      padding: 9px 0;
       border-bottom: 1px solid rgba(196, 150, 32, 0.18);
-      font-size: 0.9rem;
+      font-size: 0.92rem;
     }
 
     .home-notif-item:last-child {
@@ -330,7 +330,7 @@
     .container {
       max-width: 820px;
       margin: 24px auto;
-      padding: 0 16px 96px;
+      padding: 0 16px 110px;
     }
 
     .glass-card {
@@ -344,21 +344,40 @@
       box-shadow: 0 12px 32px rgba(31, 27, 19, 0.14);
     }
 
-    /* BOTTOM APP NAVIGATION BAR (MA'DIN FAMILY STYLE) */
+    .tab-animated {
+      animation: tabFadeSlideIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes tabFadeSlideIn {
+      0% {
+        opacity: 0;
+        transform: translateY(14px) scale(0.985);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* ROUNDED RECTANGULAR BOTTOM NAVIGATION BAR */
     .bottom-app-nav {
       position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 28px);
+      max-width: 520px;
+      border-radius: 24px;
       z-index: 65;
       background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border-top: 1px solid var(--gold-line);
-      box-shadow: 0 -8px 24px rgba(31, 27, 19, 0.12);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--gold-border);
+      box-shadow: 0 12px 32px rgba(31, 27, 19, 0.18);
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      padding: 7px 10px;
     }
 
     .bottom-nav-btn {
@@ -366,33 +385,58 @@
       background: transparent;
       color: var(--text-secondary);
       font-family: inherit;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 600;
-      padding: 6px 4px;
-      border-radius: 12px;
+      padding: 8px 6px;
+      border-radius: 17px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 3px;
       cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+      transition: background 0.22s ease, color 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .bottom-nav-btn svg {
       width: 20px;
       height: 20px;
       display: block;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .bottom-nav-btn:hover,
-    .bottom-nav-btn.active {
+    .bottom-nav-btn:hover {
       color: var(--gold-ink);
       background: var(--gold-hover);
+      transform: translateY(-1px);
     }
 
     .bottom-nav-btn.active {
+      color: var(--gold-ink);
+      background: linear-gradient(135deg, rgba(226, 184, 66, 0.28), rgba(207, 160, 40, 0.16));
+      box-shadow: inset 0 0 0 1px rgba(207, 160, 40, 0.32);
       font-weight: 700;
+      transform: translateY(-1px);
+    }
+
+    .bottom-nav-btn.active svg {
+      transform: scale(1.08);
+    }
+
+    .ustad-home-panel {
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.84);
+      border: 1px solid var(--gold-line);
+      margin-bottom: 18px;
+    }
+
+    .donation-edit-hero {
+      padding: 16px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(226, 184, 66, 0.14), rgba(255, 255, 255, 0.94));
+      border: 1px solid var(--gold-border);
+      margin-bottom: 16px;
     }
 
     .admin-nav-grid {
@@ -403,13 +447,13 @@
     }
 
     .admin-nav-btn {
-      padding: 14px 12px;
+      padding: 13px 12px;
       border-radius: 14px;
       border: 1px solid var(--gold-line);
-      background: rgba(255, 255, 255, 0.86);
+      background: rgba(255, 255, 255, 0.88);
       color: var(--text-primary);
       font-family: inherit;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       font-weight: 600;
       cursor: pointer;
       transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
@@ -431,9 +475,10 @@
     .admin-box {
       padding: 18px;
       border-radius: 16px;
-      background: rgba(255, 255, 255, 0.78);
+      background: rgba(255, 255, 255, 0.84);
       border: 1px solid var(--gold-line);
       margin-bottom: 14px;
+      animation: tabFadeSlideIn 0.28s ease both;
     }
 
     .payment-alert-banner {
@@ -449,7 +494,7 @@
     .total-marks-box {
       padding: 14px;
       border-radius: 14px;
-      background: rgba(255, 255, 255, 0.86);
+      background: rgba(255, 255, 255, 0.88);
       border: 1px solid var(--gold-line);
       margin-top: 14px;
     }
@@ -597,7 +642,7 @@
     .upi-launch-panel {
       padding: 14px;
       border-radius: 14px;
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.88);
       border: 1px solid var(--gold-line);
       margin: 10px 0 14px;
     }
@@ -630,10 +675,6 @@
       color: var(--gold-ink);
       border-color: var(--gold-border);
       background: var(--gold-hover);
-    }
-
-    button.icon-only-btn {
-      padding: 8px 10px;
     }
 
     button.danger-ghost {
@@ -677,20 +718,21 @@
       margin-top: 16px;
     }
 
-    .profile-header-card {
+    /* ELABORATE STACKED PROFILE DETAILS */
+    .profile-hero-banner {
       display: flex;
       align-items: center;
-      gap: 14px;
-      margin-bottom: 14px;
-      padding: 12px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.72);
+      gap: 16px;
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.86);
       border: 1px solid var(--gold-line);
+      margin-bottom: 14px;
     }
 
     .profile-avatar {
-      width: 68px;
-      height: 68px;
+      width: 76px;
+      height: 76px;
       border-radius: 50%;
       object-fit: cover;
       border: 2px solid var(--gold-border);
@@ -698,11 +740,43 @@
       flex-shrink: 0;
     }
 
+    .profile-detail-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .profile-detail-row {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(196, 150, 32, 0.24);
+    }
+
+    .profile-detail-label {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--gold-ink);
+      font-weight: 700;
+    }
+
+    .profile-detail-value {
+      font-size: 0.96rem;
+      color: var(--text-primary);
+      font-weight: 500;
+      word-break: break-word;
+    }
+
     .profile-actions-bar {
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
-      margin-top: 16px;
+      margin-top: 18px;
       padding-top: 14px;
       border-top: 1px solid var(--gold-line);
     }
@@ -734,7 +808,7 @@
     .gallery-editor-box {
       padding: 16px;
       border-radius: 16px;
-      background: rgba(255, 255, 255, 0.84);
+      background: rgba(255, 255, 255, 0.88);
       border: 1px solid var(--gold-line);
       margin-bottom: 16px;
     }
@@ -747,7 +821,7 @@
     }
 
     .gallery-item {
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.9);
       border: 1px solid var(--gold-line);
       border-radius: 14px;
       padding: 12px;
@@ -770,12 +844,16 @@
       flex-wrap: wrap;
     }
 
-    .program-card {
-      padding: 14px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.86);
-      border: 1px solid var(--gold-line);
-      margin-bottom: 10px;
+    .program-mini-card {
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(196, 150, 32, 0.24);
+      margin-bottom: 8px;
+    }
+
+    .program-mini-card:last-child {
+      margin-bottom: 0;
     }
 
     .top-actions {
@@ -824,6 +902,11 @@
       }
       .phone-cc-row {
         grid-template-columns: 88px 1fr;
+      }
+      .bottom-app-nav {
+        width: calc(100% - 20px);
+        bottom: 10px;
+        border-radius: 22px;
       }
     }
   </style>
@@ -928,7 +1011,7 @@
 
     <div class="container">
       <!-- DEDICATED EDIT ACCOUNT VIEW -->
-      <div id="editAccountView" class="glass-card hidden">
+      <div id="editAccountView" class="glass-card tab-animated hidden">
         <h2>Edit Account</h2>
         <div id="editAccountFields"></div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
@@ -939,7 +1022,7 @@
       </div>
 
       <!-- DONATION MORE DETAILS PAGE (GUEST) -->
-      <div id="donationMoreDetailsSection" class="glass-card hidden">
+      <div id="donationMoreDetailsSection" class="glass-card tab-animated hidden">
         <h2>Donation — More Details</h2>
         <p><strong>Ma’din Daru Suffa</strong> (Corniche Campus, Kadalundi) supports Huffaz education, daily meals, boarding, and Islamic scholarship. Your contribution directly helps students on campus.</p>
 
@@ -968,7 +1051,7 @@
       </div>
 
       <!-- PUBLIC GALLERY (GUEST) -->
-      <div id="publicGallerySection" class="glass-card hidden">
+      <div id="publicGallerySection" class="glass-card tab-animated hidden">
         <h2>Gallery — Photos & Videos</h2>
         <p>Photos and videos from Ma’din Daru Suffa — Corniche Campus Kadalundi.</p>
 
@@ -983,7 +1066,7 @@
       </div>
 
       <!-- STUDENT AUTH -->
-      <div id="studentAuthSection" class="glass-card hidden">
+      <div id="studentAuthSection" class="glass-card tab-animated hidden">
         <h2>Student Portal</h2>
         <div class="sub-tabs">
           <button id="tabStudentLogin" type="button" class="ghost active" onclick="switchAuthMode('student', 'login')">Login</button>
@@ -1027,7 +1110,7 @@
       </div>
 
       <!-- PARENT AUTH -->
-      <div id="parentAuthSection" class="glass-card hidden">
+      <div id="parentAuthSection" class="glass-card tab-animated hidden">
         <h2>Parent Portal</h2>
         <div class="sub-tabs">
           <button id="tabParentLogin" type="button" class="ghost active" onclick="switchAuthMode('parent', 'login')">Login</button>
@@ -1058,7 +1141,7 @@
       </div>
 
       <!-- USTAD / ADMIN AUTH -->
-      <div id="ustadAuthSection" class="glass-card hidden">
+      <div id="ustadAuthSection" class="glass-card tab-animated hidden">
         <h2>Ustad / Admin Portal</h2>
         <div class="sub-tabs">
           <button id="tabUstadLogin" type="button" class="ghost active" onclick="switchAuthMode('ustad', 'login')">Login</button>
@@ -1104,10 +1187,24 @@
 
       <!-- LOGGED-IN APP WORKSPACE (STUDENT / PARENT / USTAD) -->
       <div id="loggedInAppSection" class="hidden">
-        <!-- TAB 1: HOME (NOTIFICATIONS & GALLERY) -->
-        <div id="appTabHome" class="glass-card">
+        <!-- TAB 1: HOME (FIRST: NOTIFICATIONS (+ USTAD ADD & PROGRAMS), THEN GALLERY BELOW) -->
+        <div id="appTabHome" class="glass-card tab-animated">
           <h2>Notifications</h2>
           <div id="appNotificationsList"><p>Loading notifications...</p></div>
+
+          <!-- USTAD HOME: ADD NOTIFICATION & CAMPUS PROGRAMS UNDER HOME -->
+          <div id="ustadHomeExtras" class="ustad-home-panel hidden">
+            <hr style="border:0;border-top:1px solid var(--gold-line);margin:0 0 16px;" />
+            <h4>Add New Notification</h4>
+            <input id="homeNotifTitle" placeholder="Notification Title" />
+            <input id="homeNotifBody" placeholder="Notification Message / Details" />
+            <button type="button" class="action-btn" onclick="addNotificationFromHome()">Publish Notification</button>
+            <p id="homeNotifMsg" class="ok"></p>
+
+            <hr style="border:0;border-top:1px solid var(--gold-line);margin:16px 0;" />
+            <h4>Programs — Ma’din Daru Suffa</h4>
+            <div id="ustadHomeProgramsList"></div>
+          </div>
 
           <hr style="border:0;border-top:1px solid var(--gold-line);margin:20px 0;" />
 
@@ -1121,26 +1218,23 @@
           <div id="appGalleryContent"></div>
         </div>
 
-        <!-- TAB 2: PROGRAMS -->
-        <div id="appTabPrograms" class="glass-card hidden">
-          <h2>Programs — Ma’din Daru Suffa</h2>
-          <p>Corniche Campus, Kadalundi — Islamic Daawa & Hifz Programs</p>
-          <div id="programsListContainer"></div>
-        </div>
-
-        <!-- TAB 3A: STUDENT EXAM RESULTS -->
-        <div id="appTabResults" class="glass-card hidden">
+        <!-- TAB 2A: EXAM RESULTS (STUDENT & PARENT) -->
+        <div id="appTabResults" class="glass-card tab-animated hidden">
           <h2>Exam Results</h2>
           <div id="studentResultsList"></div>
           <div id="studentTotalMarksDisplay" class="total-marks-box"></div>
         </div>
 
-        <!-- TAB 3B: DONATIONS (PARENT & USTAD) -->
-        <div id="appTabDonations" class="glass-card hidden">
-          <h2>Donations & Payments</h2>
-          <div id="appQrAccountInfo" class="upi-launch-panel"></div>
+        <!-- TAB 2B: DONATIONS & ADMIN EDITING (USTAD) -->
+        <div id="appTabDonations" class="glass-card tab-animated hidden">
+          <h2>Donations & Admin Controls</h2>
 
-          <div id="appDonationPayForm">
+          <div class="donation-edit-hero">
+            <h4 style="margin-bottom:6px;">Active Donation / UPI Details</h4>
+            <div id="appQrAccountInfo"></div>
+          </div>
+
+          <div id="appDonationPayForm" class="hidden">
             <input id="pName" placeholder="Sender Name (Optional)" />
             <input id="pPurpose" value="Monthly Fee / Campus Donation" placeholder="Purpose" />
             <input id="pAmount" placeholder="Amount (INR)" />
@@ -1157,30 +1251,29 @@
             <p id="pPayMsg" class="ok"></p>
           </div>
 
-          <!-- USTAD ADMIN CONTROLS FOR PAYMENTS, UPI, STUDENTS, EXAMS, NOTIFICATIONS & ABOUT -->
+          <!-- USTAD ADMIN CONTROLS -->
           <div id="ustadAdminControlsPanel" class="hidden">
-            <hr style="border:0;border-top:1px solid var(--gold-line);margin:18px 0;" />
             <div id="ustadLatestPaymentBanner" class="payment-alert-banner hidden"></div>
 
             <div class="admin-nav-grid">
-              <button id="btnAdminPayments" type="button" class="admin-nav-btn active" onclick="openAdminSection('payments')">Payments & UPI</button>
+              <button id="btnAdminPayments" type="button" class="admin-nav-btn active" onclick="openAdminSection('payments')">Edit Donation & UPI</button>
               <button id="btnAdminStudents" type="button" class="admin-nav-btn" onclick="openAdminSection('students')">Total Students</button>
               <button id="btnAdminExams" type="button" class="admin-nav-btn" onclick="openAdminSection('exams')">Exams & Marks</button>
               <button id="btnAdminNotifications" type="button" class="admin-nav-btn" onclick="openAdminSection('notifications')">Notifications & About</button>
             </div>
 
-            <!-- ADMIN SECTION: PAYMENTS & UPI -->
+            <!-- ADMIN SECTION: EDIT DONATION, UPI & PAYMENTS -->
             <div id="adminSectionPayments" class="admin-box">
-              <h3>Payments Control</h3>
-              <div id="ustadPayments"></div>
-
-              <hr style="border:0;border-top:1px solid var(--gold-line);margin:16px 0;" />
-              <h4>Update UPI details</h4>
+              <h3>Edit Donation & UPI Details</h3>
               <input id="qrDecodeFile" type="file" accept="image/*" onchange="handleQrImageForUpi(event)" />
               <input id="qrUpiIdInput" placeholder="UPI ID (e.g. name@okaxis)" oninput="autoMatchPayeeForUpi(this.value)" />
               <input id="qrPayeeNameInput" placeholder="Account / Payee Name" />
-              <button type="button" class="action-btn" onclick="saveQrUpiTarget()">Save or update UPI details</button>
+              <button type="button" class="action-btn" onclick="saveQrUpiTarget()">Save / Edit Donation UPI Details</button>
               <p id="qrUpiMsg" class="ok"></p>
+
+              <hr style="border:0;border-top:1px solid var(--gold-line);margin:16px 0;" />
+              <h4>Recent Payment Messages</h4>
+              <div id="ustadPayments"></div>
             </div>
 
             <!-- ADMIN SECTION: TOTAL STUDENTS -->
@@ -1254,9 +1347,9 @@
           </div>
         </div>
 
-        <!-- TAB 4: PROFILE (INCLUDES EDIT ACCOUNT, LOGOUT & DELETE) -->
-        <div id="appTabProfile" class="glass-card hidden">
-          <h2>Profile</h2>
+        <!-- TAB 3: ELABORATE PROFILE (STACKED DETAILS + EDIT + LOGOUT + DELETE) -->
+        <div id="appTabProfile" class="glass-card tab-animated hidden">
+          <h2>Profile Details</h2>
           <div id="profileDetailsContainer"></div>
           <div class="profile-actions-bar">
             <button type="button" class="ghost" onclick="toggleEditAccountView()">Edit Account</button>
@@ -1267,19 +1360,15 @@
       </div>
     </div>
 
-    <!-- BOTTOM NAVIGATION BAR FOR LOGGED-IN USERS -->
+    <!-- ROUNDED RECTANGULAR BOTTOM NAVIGATION BAR FOR LOGGED-IN USERS -->
     <nav id="bottomAppNav" class="bottom-app-nav hidden" aria-label="Portal Navigation">
       <button id="bnavHome" type="button" class="bottom-nav-btn active" onclick="switchAppTab('home')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
         <span>Home</span>
       </button>
-      <button id="bnavPrograms" type="button" class="bottom-nav-btn" onclick="switchAppTab('programs')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-        <span>Programs</span>
-      </button>
-      <button id="bnavThird" type="button" class="bottom-nav-btn" onclick="switchAppTab('third')">
-        <svg id="bnavThirdIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-        <span id="bnavThirdLabel">Donations</span>
+      <button id="bnavSecond" type="button" class="bottom-nav-btn" onclick="switchAppTab('second')">
+        <svg id="bnavSecondIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        <span id="bnavSecondLabel">Exam Results</span>
       </button>
       <button id="bnavProfile" type="button" class="bottom-nav-btn" onclick="switchAppTab('profile')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
@@ -1454,6 +1543,13 @@
       return (raw || "").trim().toUpperCase();
     }
 
+    function replayTabAnimation(el) {
+      if (!el) return;
+      el.classList.remove("tab-animated");
+      void el.offsetWidth;
+      el.classList.add("tab-animated");
+    }
+
     function togglePasswordVisibility(inputId, btnEl) {
       const input = document.getElementById(inputId);
       if (!input) return;
@@ -1574,7 +1670,10 @@
     }
 
     function renderQrLabels(target) {
-      const compactHtml = `<p style="font-size:0.86rem;margin:0;"><strong>QR Account UPI ID:</strong> ${target.upiId} (${target.payeeName})</p>`;
+      const compactHtml = `
+        <p style="font-size:0.9rem;margin:0 0 4px;"><strong>Payee Name:</strong> ${target.payeeName}</p>
+        <p style="font-size:0.9rem;margin:0;"><strong>UPI ID:</strong> ${target.upiId}</p>
+      `;
       const detailedHtml = `
         <p style="font-size:0.9rem;margin:0 0 4px;"><strong>Payee Name:</strong> ${target.payeeName}</p>
         <p style="font-size:0.9rem;margin:0;"><strong>UPI ID:</strong> ${target.upiId}</p>
@@ -1757,8 +1856,8 @@
       const loggedBadge = document.getElementById("loggedInTopBadge");
       const roleLabelEl = document.getElementById("loggedInRoleBadge");
       const bottomNav = document.getElementById("bottomAppNav");
-      const thirdLabel = document.getElementById("bnavThirdLabel");
-      const thirdIcon = document.getElementById("bnavThirdIcon");
+      const secondLabel = document.getElementById("bnavSecondLabel");
+      const secondIcon = document.getElementById("bnavSecondIcon");
 
       if (guestTop) guestTop.classList.toggle("hidden", isLoggedIn);
       if (loggedBadge) loggedBadge.classList.toggle("hidden", !isLoggedIn);
@@ -1772,15 +1871,15 @@
               ? "Parent Portal"
               : "Ustad / Admin Portal";
         }
-        if (currentRole === "student") {
-          if (thirdLabel) thirdLabel.textContent = "Results";
-          if (thirdIcon) {
-            thirdIcon.innerHTML = `<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>`;
+        if (currentRole === "ustad") {
+          if (secondLabel) secondLabel.textContent = "Donations";
+          if (secondIcon) {
+            secondIcon.innerHTML = `<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>`;
           }
         } else {
-          if (thirdLabel) thirdLabel.textContent = "Donations";
-          if (thirdIcon) {
-            thirdIcon.innerHTML = `<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>`;
+          if (secondLabel) secondLabel.textContent = "Exam Results";
+          if (secondIcon) {
+            secondIcon.innerHTML = `<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>`;
           }
         }
       }
@@ -1791,42 +1890,82 @@
       activeAppTab = tabName;
 
       document.getElementById("bnavHome").classList.toggle("active", tabName === "home");
-      document.getElementById("bnavPrograms").classList.toggle("active", tabName === "programs");
-      document.getElementById("bnavThird").classList.toggle("active", tabName === "third");
+      document.getElementById("bnavSecond").classList.toggle("active", tabName === "second");
       document.getElementById("bnavProfile").classList.toggle("active", tabName === "profile");
 
-      document.getElementById("appTabHome").classList.toggle("hidden", tabName !== "home");
-      document.getElementById("appTabPrograms").classList.toggle("hidden", tabName !== "programs");
-      document.getElementById("appTabResults").classList.toggle("hidden", !(tabName === "third" && currentRole === "student"));
-      document.getElementById("appTabDonations").classList.toggle("hidden", !(tabName === "third" && currentRole !== "student"));
-      document.getElementById("appTabProfile").classList.toggle("hidden", tabName !== "profile");
+      const homeCard = document.getElementById("appTabHome");
+      const resultsCard = document.getElementById("appTabResults");
+      const donationsCard = document.getElementById("appTabDonations");
+      const profileCard = document.getElementById("appTabProfile");
+
+      homeCard.classList.toggle("hidden", tabName !== "home");
+      resultsCard.classList.toggle("hidden", !(tabName === "second" && currentRole !== "ustad"));
+      donationsCard.classList.toggle("hidden", !(tabName === "second" && currentRole === "ustad"));
+      profileCard.classList.toggle("hidden", tabName !== "profile");
 
       if (tabName === "home") {
+        replayTabAnimation(homeCard);
+        renderUstadHomeExtras();
         loadAppNotifications();
         fetchAndRenderAllGalleries();
-      } else if (tabName === "programs") {
-        renderProgramsList();
-      } else if (tabName === "third") {
-        if (currentRole === "student") {
-          renderStudentResultsTab();
-        } else {
+      } else if (tabName === "second") {
+        if (currentRole === "ustad") {
+          replayTabAnimation(donationsCard);
           renderDonationsTab();
+        } else {
+          replayTabAnimation(resultsCard);
+          renderStudentResultsTab();
         }
       } else if (tabName === "profile") {
+        replayTabAnimation(profileCard);
         renderProfileTab();
       }
     }
 
-    function renderProgramsList() {
-      const box = document.getElementById("programsListContainer");
+    function renderUstadHomeExtras() {
+      const box = document.getElementById("ustadHomeExtras");
+      const progBox = document.getElementById("ustadHomeProgramsList");
       if (!box) return;
-      box.innerHTML = CAMPUS_PROGRAMS.map(p => `
-        <div class="program-card">
-          <h4 style="margin-bottom:4px;">${p.title}</h4>
-          <p style="font-size:0.82rem;font-weight:600;color:var(--gold-ink);">${p.schedule}</p>
-          <p style="margin-top:4px;">${p.desc}</p>
-        </div>
-      `).join("");
+      const isUstad = currentRole === "ustad";
+      box.classList.toggle("hidden", !isUstad);
+      if (isUstad && progBox) {
+        progBox.innerHTML = CAMPUS_PROGRAMS.map(p => `
+          <div class="program-mini-card">
+            <div style="font-weight:700;color:var(--gold-ink);font-size:0.92rem;">${p.title}</div>
+            <div style="font-size:0.78rem;color:var(--text-secondary);margin:2px 0 4px;">${p.schedule}</div>
+            <p style="font-size:0.86rem;margin:0;">${p.desc}</p>
+          </div>
+        `).join("");
+      }
+    }
+
+    async function addNotificationFromHome() {
+      const title = document.getElementById("homeNotifTitle").value.trim();
+      const body = document.getElementById("homeNotifBody").value.trim();
+      if (!title || !body) {
+        setErr("homeNotifMsg", "Please enter both notification title and message.");
+        return;
+      }
+      if (!activeAdminCreds) {
+        setErr("homeNotifMsg", "Admin session expired. Please log in again.");
+        return;
+      }
+      try {
+        await callRpc("admin_add_notification", {
+          p_phone: activeAdminCreds.phone,
+          p_password: activeAdminCreds.password,
+          p_title: title,
+          p_body: body
+        });
+        document.getElementById("homeNotifTitle").value = "";
+        document.getElementById("homeNotifBody").value = "";
+        setOk("homeNotifMsg", "Notification added.");
+        await loadHomeNotifications();
+        await loadAppNotifications();
+        await renderUstadNotifications();
+      } catch (e) {
+        setErr("homeNotifMsg", `Failed to add notification: ${e.message}`);
+      }
     }
 
     function renderStudentResultsTab() {
@@ -1854,18 +1993,23 @@
       const payForm = document.getElementById("appDonationPayForm");
       const adminPanel = document.getElementById("ustadAdminControlsPanel");
 
-      if (currentRole === "parent") {
-        if (payForm) payForm.classList.remove("hidden");
-        if (adminPanel) adminPanel.classList.add("hidden");
-        const pNameEl = document.getElementById("pName");
-        if (pNameEl && !pNameEl.value) {
-          pNameEl.value = activeUser.parent_name || activeUser.guardian_name || activeUser.full_name || "";
-        }
-      } else if (currentRole === "ustad") {
+      if (currentRole === "ustad") {
         if (payForm) payForm.classList.add("hidden");
         if (adminPanel) adminPanel.classList.remove("hidden");
         await openAdminSection(activeAdminSection || "payments");
+      } else {
+        if (payForm) payForm.classList.remove("hidden");
+        if (adminPanel) adminPanel.classList.add("hidden");
       }
+    }
+
+    function buildDetailRow(label, value) {
+      return `
+        <div class="profile-detail-row">
+          <span class="profile-detail-label">${label}</span>
+          <span class="profile-detail-value">${value || "-"}</span>
+        </div>
+      `;
     }
 
     function renderProfileTab() {
@@ -1876,42 +2020,59 @@
         const s = activeUser;
         const avatarHtml = s.photo ? `<img class="profile-avatar" src="${s.photo}" alt="${s.full_name}" />` : "";
         box.innerHTML = `
-          <div class="profile-header-card">
+          <div class="profile-hero-banner">
             ${avatarHtml}
             <div>
-              <h3 style="margin-bottom:4px;">${s.full_name}</h3>
-              <p style="font-size:0.86rem;">Roll No: <strong>${s.roll_number}</strong> | DOB: ${s.dob || "-"}</p>
-              ${s.phone ? `<p style="font-size:0.86rem;">Phone: ${s.phone}</p>` : ""}
-              ${s.guardian_name ? `<p style="font-size:0.86rem;">Guardian: ${s.guardian_name}${s.guardian_phone ? ` (${s.guardian_phone})` : ""}</p>` : ""}
-              ${s.address ? `<p style="font-size:0.86rem;">Address: ${s.address}</p>` : ""}
+              <h3 style="margin-bottom:4px;">${s.full_name || "Student"}</h3>
+              <p style="font-size:0.86rem;margin:0;">Student Account • Corniche Campus, Kadalundi</p>
             </div>
+          </div>
+          <div class="profile-detail-stack">
+            ${buildDetailRow("Full Name", s.full_name)}
+            ${buildDetailRow("Roll Number", s.roll_number)}
+            ${buildDetailRow("Date of Birth", s.dob)}
+            ${buildDetailRow("Student Phone Number", s.phone)}
+            ${buildDetailRow("Guardian Name", s.guardian_name)}
+            ${buildDetailRow("Guardian Phone Number", s.guardian_phone)}
+            ${buildDetailRow("Home Address", s.address)}
+            ${buildDetailRow("Ustad Reply / Remarks", s.ustad_reply || "No reply yet.")}
           </div>
         `;
       } else if (currentRole === "parent") {
         const p = activeUser;
         box.innerHTML = `
-          <div class="profile-header-card">
+          <div class="profile-hero-banner">
             <div>
-              <h3 style="margin-bottom:4px;">Parent Account — ${p.parent_name || p.guardian_name || "Parent"}</h3>
-              <p style="font-size:0.86rem;">Student: <strong>${p.full_name}</strong> (Roll No: <strong>${p.roll_number}</strong>)</p>
-              ${(p.parent_phone || p.guardian_phone) ? `<p style="font-size:0.86rem;">Phone: ${p.parent_phone || p.guardian_phone}</p>` : ""}
-              <p style="font-size:0.86rem;">Ustad Reply: ${p.ustad_reply || "No reply yet."}</p>
+              <h3 style="margin-bottom:4px;">${p.parent_name || p.guardian_name || "Parent Account"}</h3>
+              <p style="font-size:0.86rem;margin:0;">Parent Portal • Linked Student: ${p.full_name || "-"}</p>
             </div>
+          </div>
+          <div class="profile-detail-stack">
+            ${buildDetailRow("Parent Name", p.parent_name || p.guardian_name)}
+            ${buildDetailRow("Parent Phone Number", p.parent_phone || p.guardian_phone)}
+            ${buildDetailRow("Student Full Name", p.full_name)}
+            ${buildDetailRow("Student Roll Number", p.roll_number)}
+            ${buildDetailRow("Student Date of Birth", p.dob)}
+            ${buildDetailRow("Ustad Reply / Remarks", p.ustad_reply || "No reply yet.")}
           </div>
         `;
       } else if (currentRole === "ustad") {
         const u = activeUser;
         const avatarHtml = u.photo ? `<img class="profile-avatar" src="${u.photo}" alt="${u.name || "Ustad"}" />` : "";
         box.innerHTML = `
-          <div class="profile-header-card">
+          <div class="profile-hero-banner">
             ${avatarHtml}
             <div>
               <h3 style="margin-bottom:4px;">${u.name || "Ustad / Admin"}</h3>
-              ${u.phone_number ? `<p style="font-size:0.86rem;">Phone: ${u.phone_number}</p>` : ""}
-              ${u.subject ? `<p style="font-size:0.86rem;">Subject / Qualification: ${u.subject}</p>` : ""}
-              ${u.guardian_contact ? `<p style="font-size:0.86rem;">Emergency Contact: ${u.guardian_contact}</p>` : ""}
-              ${u.address ? `<p style="font-size:0.86rem;">Address: ${u.address}</p>` : ""}
+              <p style="font-size:0.86rem;margin:0;">Faculty & Campus Administration • Ma’din Daru Suffa</p>
             </div>
+          </div>
+          <div class="profile-detail-stack">
+            ${buildDetailRow("Ustad Full Name", u.name)}
+            ${buildDetailRow("Phone Number", u.phone_number || (activeAdminCreds && activeAdminCreds.phone))}
+            ${buildDetailRow("Qualification / Teaching Subject", u.subject)}
+            ${buildDetailRow("Emergency / Guardian Contact", u.guardian_contact)}
+            ${buildDetailRow("Residential Address", u.address)}
           </div>
         `;
       }
@@ -2298,7 +2459,7 @@
       const isEditing = editingGalleryId !== null;
       return `
         <div class="gallery-editor-box">
-          <h4 style="margin-bottom:6px;">${isEditing ? "Edit Photo / Video" : "Add New Photo or Video"}</h4>
+          <h4 style="margin-bottom:6px;">${isEditing ? "Edit Photo / Video" : "Add / Edit Gallery Photo or Video"}</h4>
           <select id="${prefix}GalType">
             <option value="photo">Photo</option>
             <option value="video">Video</option>
@@ -2590,7 +2751,7 @@
     }
 
     function clearMessages() {
-      ["studentAuthMsg", "parentAuthMsg", "ustadAuthMsg", "pPayMsg", "uMsg", "gMsg", "admStuMsg", "notifMsg", "qrUpiMsg", "aboutSaveMsg", "pubGalMsg", "appGalMsg", "editAccountMsg"].forEach(id => {
+      ["studentAuthMsg", "parentAuthMsg", "ustadAuthMsg", "pPayMsg", "uMsg", "gMsg", "admStuMsg", "notifMsg", "homeNotifMsg", "qrUpiMsg", "aboutSaveMsg", "pubGalMsg", "appGalMsg", "editAccountMsg"].forEach(id => {
         const el = document.getElementById(id);
         if (el) {
           el.textContent = "";

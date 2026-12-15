@@ -427,6 +427,49 @@
       transform: scale(1.08);
     }
 
+    .minus-remove-box {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      border: 1px solid rgba(185, 28, 28, 0.45);
+      background: rgba(185, 28, 28, 0.08);
+      color: var(--error-text);
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.14s ease, background 0.14s ease;
+    }
+
+    .minus-remove-box:hover {
+      transform: scale(1.06);
+      background: rgba(185, 28, 28, 0.16);
+    }
+
+    .dua-inbox-box {
+      margin-top: 16px;
+      padding: 15px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--gold-border);
+    }
+
+    .dua-message-item {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(248, 245, 236, 0.85);
+      border: 1px solid rgba(196, 150, 32, 0.24);
+      margin-bottom: 8px;
+    }
+
+    .dua-message-item:last-child {
+      margin-bottom: 0;
+    }
+
     .donation-edit-hero {
       padding: 16px;
       border-radius: 16px;
@@ -848,7 +891,6 @@
       border-bottom: 1px solid var(--gold-line);
       font-size: 0.93rem;
       gap: 10px;
-      flex-wrap: wrap;
     }
 
     .err {
@@ -888,14 +930,26 @@
   <div id="sharedBg" class="shared-bg"></div>
   <div class="shared-tint"></div>
 
-  <!-- DELETE VERIFICATION POPUP -->
+  <!-- ACCOUNT DELETE VERIFICATION POPUP -->
   <div id="deleteConfirmModal" class="confirm-modal-backdrop hidden" role="dialog" aria-modal="true">
     <div class="confirm-modal-card">
       <h3>Delete Account</h3>
-      <p>Are you sure you want to delete this account? This action cannot be undone.</p>
+      <p>Are you ready to delete this account? This action cannot be undone.</p>
       <div class="confirm-modal-actions">
-        <button type="button" class="ghost danger-ghost" onclick="confirmDeleteAccount()">Yes, Delete</button>
-        <button type="button" class="ghost" onclick="closeDeleteConfirmModal()">Cancel</button>
+        <button type="button" class="ghost danger-ghost" onclick="confirmDeleteAccount()">Yes</button>
+        <button type="button" class="ghost" onclick="closeDeleteConfirmModal()">No</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STUDENT REMOVE (-) POPUP -->
+  <div id="studentRemoveModal" class="confirm-modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="confirm-modal-card">
+      <h3>Remove Student</h3>
+      <p id="studentRemoveModalText">Are you ready to remove this student from the list?</p>
+      <div class="confirm-modal-actions">
+        <button type="button" class="ghost danger-ghost" onclick="confirmRemoveStudentFromList()">Yes</button>
+        <button type="button" class="ghost" onclick="closeStudentRemoveModal()">No</button>
       </div>
     </div>
   </div>
@@ -1047,16 +1101,16 @@
 
         <div id="studentLoginForm">
           <input id="studentLoginRoll" placeholder="Roll Number (e.g. MDS 1)" />
-          <span class="field-label">Date of Birth (dd/mm/yy)</span>
-          <input id="studentLoginDob" type="text" inputmode="numeric" maxlength="8" placeholder="dd/mm/yy (e.g. 01/05/12)" oninput="formatDobDdMmYyInput(this)" />
+          <span class="field-label">Date of Birth (DD/MM/YYYY)</span>
+          <input id="studentLoginDob" type="text" inputmode="numeric" maxlength="10" placeholder="DD/MM/YYYY (e.g. 01/05/2012)" oninput="formatDobDdMmYyyyInput(this)" />
           <button type="button" class="action-btn" onclick="loginStudent()">Login</button>
         </div>
 
         <div id="studentSignupForm" class="hidden">
           <input id="stuRegName" placeholder="Student Full Name" />
           <input id="stuRegRoll" placeholder="Roll Number (e.g. MDS 1)" />
-          <span class="field-label">Date of Birth (dd/mm/yy)</span>
-          <input id="stuRegDob" type="text" inputmode="numeric" maxlength="8" placeholder="dd/mm/yy (e.g. 01/05/12)" oninput="formatDobDdMmYyInput(this)" />
+          <span class="field-label">Date of Birth (DD/MM/YYYY)</span>
+          <input id="stuRegDob" type="text" inputmode="numeric" maxlength="10" placeholder="DD/MM/YYYY (e.g. 01/05/2012)" oninput="formatDobDdMmYyyyInput(this)" />
 
           <span class="field-label">Student Phone Number (Type +91 or country code)</span>
           <div class="phone-cc-row">
@@ -1091,16 +1145,16 @@
 
         <div id="parentLoginForm">
           <input id="parentLoginRoll" placeholder="Roll Number (e.g. MDS 1)" />
-          <span class="field-label">Date of Birth (dd/mm/yy)</span>
-          <input id="parentLoginDob" type="text" inputmode="numeric" maxlength="8" placeholder="dd/mm/yy (e.g. 01/05/12)" oninput="formatDobDdMmYyInput(this)" />
+          <span class="field-label">Date of Birth (DD/MM/YYYY)</span>
+          <input id="parentLoginDob" type="text" inputmode="numeric" maxlength="10" placeholder="DD/MM/YYYY (e.g. 01/05/2012)" oninput="formatDobDdMmYyyyInput(this)" />
           <button type="button" class="action-btn" onclick="loginParent()">Login</button>
         </div>
 
         <div id="parentSignupForm" class="hidden">
           <input id="parentChildName" placeholder="Child's Full Name" />
           <input id="parentChildRoll" placeholder="Roll Number (e.g. MDS 1)" />
-          <span class="field-label">Date of Birth (dd/mm/yy)</span>
-          <input id="parentChildDob" type="text" inputmode="numeric" maxlength="8" placeholder="dd/mm/yy (e.g. 01/05/12)" oninput="formatDobDdMmYyInput(this)" />
+          <span class="field-label">Date of Birth (DD/MM/YYYY)</span>
+          <input id="parentChildDob" type="text" inputmode="numeric" maxlength="10" placeholder="DD/MM/YYYY (e.g. 01/05/2012)" oninput="formatDobDdMmYyyyInput(this)" />
           <input id="parentRegName" placeholder="Parent Name (Optional)" />
           <span class="field-label">Parent Phone Number (Optional — Type +91)</span>
           <div class="phone-cc-row">
@@ -1175,7 +1229,7 @@
           <div id="appGalleryContent"></div>
         </div>
 
-        <!-- TAB 2A: EXAM RESULTS (STUDENT & PARENT — SEMESTER + MIDTERM/FINAL SELECTOR + EXAM TOTAL ONLY) -->
+        <!-- TAB 2A: EXAM RESULTS (STUDENT & PARENT) -->
         <div id="appTabResults" class="glass-card tab-animated hidden">
           <h2>Exam Results</h2>
 
@@ -1209,7 +1263,7 @@
           <div id="studentTotalMarksDisplay" class="total-marks-box"></div>
         </div>
 
-        <!-- TAB 2B: USTAD STUDENTS WORKSPACE (TOTAL STUDENTS, EXAMS & MARKS, ADD STUDENT) -->
+        <!-- TAB 2B: USTAD STUDENTS WORKSPACE (TOTAL STUDENTS WITH '-' REMOVE BOX, EXAMS & MARKS, ADD STUDENT) -->
         <div id="appTabStudents" class="glass-card tab-animated hidden">
           <h2>Students</h2>
           <div class="sub-tabs">
@@ -1256,8 +1310,8 @@
             <h4>Add Student</h4>
             <input id="admStuName" placeholder="Student Full Name" />
             <input id="admStuRoll" placeholder="Roll Number (e.g. MDS 1)" />
-            <span class="field-label">Date of Birth (dd/mm/yy)</span>
-            <input id="admStuDob" type="text" inputmode="numeric" maxlength="8" placeholder="dd/mm/yy (e.g. 01/05/12)" oninput="formatDobDdMmYyInput(this)" />
+            <span class="field-label">Date of Birth (DD/MM/YYYY)</span>
+            <input id="admStuDob" type="text" inputmode="numeric" maxlength="10" placeholder="DD/MM/YYYY (e.g. 01/05/2012)" oninput="formatDobDdMmYyyyInput(this)" />
             <span class="field-label">Student Phone Number</span>
             <div class="phone-cc-row">
               <input id="admStuCc" class="cc-code-input" value="+91" placeholder="+91" />
@@ -1273,7 +1327,7 @@
           </div>
         </div>
 
-        <!-- TAB 2C: DONATIONS (USTAD — EDIT DONATION SWITCH + QR RECEIPT BELOW SWITCH + NOTIFICATIONS & ABOUT SWITCH) -->
+        <!-- TAB 2C: DONATIONS (USTAD — EDIT DONATION SWITCH + QR RECEIPT + DUA / WASIYYATH VIEWER + NOTIFICATIONS & ABOUT SWITCH) -->
         <div id="appTabDonations" class="glass-card tab-animated hidden">
           <h2>Donations</h2>
           <div id="ustadAdminLatestAlert" class="payment-alert-banner hidden"></div>
@@ -1309,6 +1363,12 @@
                   <p style="font-size:0.86rem;margin:0;">No QR Receipt uploaded yet. Upload a QR image above to display the QR Receipt here.</p>
                 </div>
               </div>
+            </div>
+
+            <!-- DUA / WASIYYATH MESSAGES IN DONATIONS -->
+            <div id="ustadDuaWasiyyathBox" class="dua-inbox-box">
+              <h4>Dua / Wasiyyath Messages</h4>
+              <div id="ustadDuaWasiyyathList"><p style="font-size:0.86rem;margin:0;">Loading Dua / Wasiyyath messages...</p></div>
             </div>
           </div>
 
@@ -1391,12 +1451,13 @@
   <script>
     const SUPABASE_URL = "https://yvnmfbmadykxfcnubhyn.supabase.co";
     const ANON_KEY = "sb_publishable_bCdLYPNE0fp9CSq_XxOA2A_tRWf9xyr";
-    const QR_UPI_STORAGE_KEY = "mds_qr_upi_target_v11";
+    const QR_UPI_STORAGE_KEY = "mds_qr_upi_target_v12";
     const QR_RECEIPT_IMAGE_KEY = "mds_qr_receipt_img_v1";
-    const ACTIVE_SESSION_KEY = "mds_locked_session_v11";
-    const SUBJECT_TOTALS_KEY = "mds_subject_total_marks_v11";
+    const ACTIVE_SESSION_KEY = "mds_locked_session_v12";
+    const SUBJECT_TOTALS_KEY = "mds_subject_total_marks_v12";
     const ABOUT_STORAGE_KEY = "mds_about_text_v1";
     const DUA_ALERTS_KEY = "mds_dua_wasiyyath_alerts_v1";
+    const REMOVED_ROLLS_KEY = "mds_removed_student_rolls_v1";
     const DEFAULT_ABOUT_TEXT = "Ma’din Daru Suffa (Corniche Campus, Kadalundi) is an Islamic Daawa Campus dedicated to nurturing Huffaz with sound Quranic memorization, Islamic scholarship, and modern moral values.";
 
     const KNOWN_UPI_PAYEES = {
@@ -1410,6 +1471,7 @@
     let activeAppTab = "home";
     let activeUstadStudentSub = "total";
     let activeNotifAboutSub = "about";
+    let pendingStudentToRemove = null;
     let navTimer = null;
     let uploadedStudentPhoto = null;
     let uploadedAdminStudentPhoto = null;
@@ -1421,55 +1483,91 @@
     let currentAppGalleryFilter = "all";
     let cachedStudentsList = [];
 
-    function formatDobDdMmYyInput(inputEl) {
+    function formatDobDdMmYyyyInput(inputEl) {
       if (!inputEl) return;
-      const digits = inputEl.value.replace(/\D/g, "").slice(0, 6);
+      const digits = inputEl.value.replace(/\D/g, "").slice(0, 8);
       let formatted = digits;
       if (digits.length > 4) {
-        formatted = `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(4, 6)}`;
+        formatted = `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(4, 8)}`;
       } else if (digits.length > 2) {
         formatted = `${digits.slice(0, 2)}/${digits.slice(2, 4)}`;
       }
       inputEl.value = formatted;
     }
 
-    function normalizeDobDdMmYy(rawStr) {
+    function isValidDobDdMmYyyy(val) {
+      const m = String(val || "").trim().match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+      if (!m) return false;
+      const dd = Number(m[1]);
+      const mm = Number(m[2]);
+      const yyyy = Number(m[3]);
+      return dd >= 1 && dd <= 31 && mm >= 1 && mm <= 12 && yyyy >= 1900 && yyyy <= 2100;
+    }
+
+    function normalizeDobDdMmYyyy(rawStr) {
       const clean = (rawStr || "").trim();
       if (!clean) return "";
       const slashMatch = clean.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2}|\d{4})$/);
       if (slashMatch) {
         const dd = slashMatch[1].padStart(2, "0");
         const mm = slashMatch[2].padStart(2, "0");
-        const yy = slashMatch[3].length === 4 ? slashMatch[3].slice(-2) : slashMatch[3];
-        return `${dd}/${mm}/${yy}`;
+        let yyyy = slashMatch[3];
+        if (yyyy.length === 2) {
+          yyyy = Number(yyyy) > 50 ? `19${yyyy}` : `20${yyyy}`;
+        }
+        return `${dd}/${mm}/${yyyy}`;
       }
       const dashMatch = clean.match(/^(\d{1,2})-(\d{1,2})-(\d{2}|\d{4})$/);
       if (dashMatch) {
         if (dashMatch[1].length === 4) {
-          return `${dashMatch[3].padStart(2, "0")}/${dashMatch[2].padStart(2, "0")}/${dashMatch[1].slice(-2)}`;
+          return `${dashMatch[3].padStart(2, "0")}/${dashMatch[2].padStart(2, "0")}/${dashMatch[1]}`;
         }
         const dd = dashMatch[1].padStart(2, "0");
         const mm = dashMatch[2].padStart(2, "0");
-        const yy = dashMatch[3].length === 4 ? dashMatch[3].slice(-2) : dashMatch[3];
-        return `${dd}/${mm}/${yy}`;
+        let yyyy = dashMatch[3];
+        if (yyyy.length === 2) {
+          yyyy = Number(yyyy) > 50 ? `19${yyyy}` : `20${yyyy}`;
+        }
+        return `${dd}/${mm}/${yyyy}`;
       }
       return clean;
     }
 
     function getDobLookupCandidates(rawStr) {
-      const ddMmYy = normalizeDobDdMmYy(rawStr);
-      const set = new Set([ddMmYy, (rawStr || "").trim()]);
-      const m = ddMmYy.match(/^(\d{2})\/(\d{2})\/(\d{2})$/);
+      const ddMmYyyy = normalizeDobDdMmYyyy(rawStr);
+      const set = new Set([ddMmYyyy, (rawStr || "").trim()]);
+      const m = ddMmYyyy.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
       if (m) {
         const dd = m[1];
         const mm = m[2];
-        const yy = m[3];
-        const yyyy = Number(yy) > 50 ? `19${yy}` : `20${yy}`;
+        const yyyy = m[3];
+        const yy = yyyy.slice(-2);
+        set.add(`${dd}/${mm}/${yy}`);
         set.add(`${dd}-${mm}-${yyyy}`);
         set.add(`${yyyy}-${mm}-${dd}`);
         set.add(`${dd}-${mm}-${yy}`);
       }
       return Array.from(set).filter(Boolean);
+    }
+
+    function getRemovedRollsSet() {
+      const list = getLocalList(REMOVED_ROLLS_KEY);
+      return new Set(list.map(r => normalizeRoll(r)));
+    }
+
+    function addRemovedRoll(roll) {
+      const norm = normalizeRoll(roll);
+      if (!norm) return;
+      const set = getRemovedRollsSet();
+      set.add(norm);
+      localStorage.setItem(REMOVED_ROLLS_KEY, JSON.stringify(Array.from(set)));
+    }
+
+    function clearRemovedRoll(roll) {
+      const norm = normalizeRoll(roll);
+      const set = getRemovedRollsSet();
+      set.delete(norm);
+      localStorage.setItem(REMOVED_ROLLS_KEY, JSON.stringify(Array.from(set)));
     }
 
     function compareRollNumberOrder(a, b) {
@@ -1603,7 +1701,7 @@
     function pushLocalAlert(key, item) {
       const list = getLocalList(key);
       list.unshift(item);
-      localStorage.setItem(key, JSON.stringify(list.slice(0, 20)));
+      localStorage.setItem(key, JSON.stringify(list.slice(0, 30)));
     }
 
     function normalizeRoll(raw) {
@@ -1949,6 +2047,65 @@
       }
     }
 
+    async function renderDuaWasiyyathInDonations() {
+      const listBox = document.getElementById("ustadDuaWasiyyathList");
+      if (!listBox) return;
+
+      const localAlerts = getLocalList(DUA_ALERTS_KEY);
+      let remoteItems = [];
+
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/mds_inquiries?select=*&order=id.desc&_t=${Date.now()}`, {
+          cache: "no-store",
+          headers: apiHeaders()
+        });
+        if (res.ok) {
+          const rows = await res.json();
+          if (Array.isArray(rows)) {
+            remoteItems = rows
+              .filter(r => String(r.message || "").toLowerCase().includes("dua") || String(r.message || "").toLowerCase().includes("wasiyyath"))
+              .map(r => ({
+                sender: "",
+                text: String(r.message || "").replace(/^Dua\s*\/\s*Wasiyyath(\s+from\s+[^:]+)?:\s*/i, ""),
+                fullRaw: r.message || "",
+                time: r.created_at || ""
+              }));
+          }
+        }
+      } catch (e) {}
+
+      const merged = [];
+      const seen = new Set();
+
+      localAlerts.forEach(a => {
+        const key = `${a.sender || ""}|${a.text || ""}`;
+        if (!seen.has(key) && a.text) {
+          seen.add(key);
+          merged.push(a);
+        }
+      });
+
+      remoteItems.forEach(r => {
+        const key = `remote|${r.text || r.fullRaw}`;
+        if (!seen.has(key) && (r.text || r.fullRaw)) {
+          seen.add(key);
+          merged.push(r);
+        }
+      });
+
+      if (!merged.length) {
+        listBox.innerHTML = `<p style="font-size:0.86rem;margin:0;">No Dua / Wasiyyath messages received yet.</p>`;
+        return;
+      }
+
+      listBox.innerHTML = merged.map(m => `
+        <div class="dua-message-item">
+          <div style="font-weight:700;color:var(--gold-ink);font-size:0.9rem;">${m.sender ? `From: ${m.sender}` : "Dua / Wasiyyath Request"}</div>
+          <p style="margin:4px 0 0;color:var(--text-primary);font-size:0.92rem;">${m.text || m.fullRaw}</p>
+        </div>
+      `).join("");
+    }
+
     function saveLockedSession(role, userObj, adminCreds = null) {
       currentRole = role;
       activeUser = userObj;
@@ -2185,6 +2342,7 @@
     async function renderUstadDonationsTab() {
       await syncQrUpiInputsAndLabels();
       renderUstadAdminAlertsBanner();
+      await renderDuaWasiyyathInDonations();
       await renderUstadPayments();
     }
 
@@ -2215,7 +2373,7 @@
           <div class="profile-detail-stack">
             ${buildDetailRow("Full Name", s.full_name)}
             ${buildDetailRow("Roll Number", s.roll_number)}
-            ${buildDetailRow("Date of Birth", normalizeDobDdMmYy(s.dob))}
+            ${buildDetailRow("Date of Birth", normalizeDobDdMmYyyy(s.dob))}
             ${buildDetailRow("Student Phone Number", s.phone)}
             ${buildDetailRow("Guardian Name", s.guardian_name)}
             ${buildDetailRow("Guardian Phone Number", s.guardian_phone)}
@@ -2237,7 +2395,7 @@
             ${buildDetailRow("Parent Phone Number", p.parent_phone || p.guardian_phone)}
             ${buildDetailRow("Student Full Name", p.full_name)}
             ${buildDetailRow("Student Roll Number", p.roll_number)}
-            ${buildDetailRow("Student Date of Birth", normalizeDobDdMmYy(p.dob))}
+            ${buildDetailRow("Student Date of Birth", normalizeDobDdMmYyyy(p.dob))}
             ${buildDetailRow("Ustad Reply / Remarks", p.ustad_reply || "No reply yet.")}
           </div>
         `;
@@ -2279,10 +2437,14 @@
 
       try {
         if ((currentRole === "student" || currentRole === "parent") && activeUser.roll_number) {
+          addRemovedRoll(activeUser.roll_number);
           await fetch(`${SUPABASE_URL}/rest/v1/mds_students?roll_number=eq.${encodeURIComponent(activeUser.roll_number)}`, {
             method: "DELETE",
             headers: apiHeaders()
           });
+          cachedStudentsList = cachedStudentsList.filter(
+            st => normalizeRoll(st.roll_number) !== normalizeRoll(activeUser.roll_number)
+          );
         } else if (currentRole === "ustad" && activeAdminCreds && activeAdminCreds.phone) {
           await fetch(`${SUPABASE_URL}/rest/v1/mds_ustads?phone_number=eq.${encodeURIComponent(activeAdminCreds.phone)}`, {
             method: "DELETE",
@@ -2292,6 +2454,45 @@
       } catch (e) {}
 
       logout();
+    }
+
+    function promptRemoveStudent(rollNumber, fullName) {
+      pendingStudentToRemove = {
+        roll_number: normalizeRoll(rollNumber),
+        full_name: fullName || rollNumber
+      };
+      const textEl = document.getElementById("studentRemoveModalText");
+      if (textEl) {
+        textEl.textContent = `Are you ready to remove ${pendingStudentToRemove.full_name} (${pendingStudentToRemove.roll_number}) from the list?`;
+      }
+      const modal = document.getElementById("studentRemoveModal");
+      if (modal) modal.classList.remove("hidden");
+    }
+
+    function closeStudentRemoveModal() {
+      pendingStudentToRemove = null;
+      const modal = document.getElementById("studentRemoveModal");
+      if (modal) modal.classList.add("hidden");
+    }
+
+    async function confirmRemoveStudentFromList() {
+      const target = pendingStudentToRemove;
+      closeStudentRemoveModal();
+      if (!target || !target.roll_number) return;
+
+      addRemovedRoll(target.roll_number);
+
+      try {
+        await fetch(`${SUPABASE_URL}/rest/v1/mds_students?roll_number=ilike.${encodeURIComponent(target.roll_number)}`, {
+          method: "DELETE",
+          headers: apiHeaders()
+        });
+      } catch (e) {}
+
+      cachedStudentsList = cachedStudentsList.filter(
+        st => normalizeRoll(st.roll_number) !== target.roll_number
+      );
+      await renderTotalStudentsList();
     }
 
     function toggleEditAccountView() {
@@ -2397,7 +2598,7 @@
           await callRpc("student_register", {
             p_roll: activeUser.roll_number,
             p_name: updatedName,
-            p_dob: activeUser.dob || "01/01/12",
+            p_dob: activeUser.dob || "01/01/2012",
             p_phone: updatedPhone,
             p_guardian_name: updatedGName,
             p_guardian_phone: updatedGPhone,
@@ -2425,7 +2626,7 @@
           await callRpc("student_register", {
             p_roll: activeUser.roll_number,
             p_name: updatedChildName,
-            p_dob: activeUser.dob || "01/01/12",
+            p_dob: activeUser.dob || "01/01/2012",
             p_phone: activeUser.phone || "",
             p_guardian_name: updatedParentName,
             p_guardian_phone: updatedParentPhone,
@@ -2551,7 +2752,6 @@
     }
 
     async function launchUpiApp(source, appScheme) {
-      const isGuest = source === "guest";
       const amountVal = Number(document.getElementById("gAmount").value);
       const purposeVal = document.getElementById("gPurpose").value.trim() || "Donation";
       const senderName = `${(document.getElementById("gName").value.trim() || "Donor")} (Donation)`;
@@ -2874,10 +3074,10 @@
     async function loginStudent() {
       const rawRoll = document.getElementById("studentLoginRoll").value.trim();
       const rawDob = document.getElementById("studentLoginDob").value.trim();
-      const dobFormatted = normalizeDobDdMmYy(rawDob);
+      const dobFormatted = normalizeDobDdMmYyyy(rawDob);
 
-      if (!rawRoll || !/^\d{2}\/\d{2}\/\d{2}$/.test(dobFormatted)) {
-        setErr("studentAuthMsg", "Please enter Roll Number and Date of Birth in dd/mm/yy format.");
+      if (!rawRoll || !isValidDobDdMmYyyy(dobFormatted)) {
+        setErr("studentAuthMsg", "Please enter Roll Number and Date of Birth in DD/MM/YYYY format.");
         return;
       }
 
@@ -2887,6 +3087,7 @@
           setErr("studentAuthMsg", "Incorrect Roll Number or Date of Birth.");
           return;
         }
+        clearRemovedRoll(studentObj.roll_number);
         activeAppTab = "home";
         saveLockedSession("student", studentObj);
         showInnerSection("loggedInAppSection");
@@ -2899,7 +3100,7 @@
     async function createStudentAccount() {
       const full_name = document.getElementById("stuRegName").value.trim();
       const roll_number = normalizeRoll(document.getElementById("stuRegRoll").value);
-      const dob = normalizeDobDdMmYy(document.getElementById("stuRegDob").value);
+      const dob = normalizeDobDdMmYyyy(document.getElementById("stuRegDob").value);
       const phone = combinePhoneWithCode("stuRegCc", "stuRegPhone");
       const guardian_name = document.getElementById("stuRegGuardianName").value.trim();
       const guardian_phone = combinePhoneWithCode("stuRegGuardianCc", "stuRegGuardianPhone");
@@ -2911,8 +3112,8 @@
         setErr("studentAuthMsg", "Please enter student full name and Roll Number.");
         return;
       }
-      if (!/^\d{2}\/\d{2}\/\d{2}$/.test(dob)) {
-        setErr("studentAuthMsg", "Please enter Date of Birth in dd/mm/yy format (e.g. 01/05/12).");
+      if (!isValidDobDdMmYyyy(dob)) {
+        setErr("studentAuthMsg", "Please enter Date of Birth in DD/MM/YYYY format (e.g. 01/05/2012).");
         return;
       }
 
@@ -2927,6 +3128,7 @@
           p_address: address,
           p_photo: photo
         });
+        clearRemovedRoll(roll_number);
         uploadedStudentPhoto = null;
         activeAppTab = "home";
         saveLockedSession("student", studentObj);
@@ -2940,12 +3142,12 @@
     async function createParentAccount() {
       const child_name = document.getElementById("parentChildName").value.trim();
       const child_roll = normalizeRoll(document.getElementById("parentChildRoll").value);
-      const child_dob = normalizeDobDdMmYy(document.getElementById("parentChildDob").value);
+      const child_dob = normalizeDobDdMmYyyy(document.getElementById("parentChildDob").value);
       const parent_name = document.getElementById("parentRegName").value.trim();
       const parent_phone = combinePhoneWithCode("parentRegCc", "parentRegPhone");
 
-      if (!child_roll || !/^\d{2}\/\d{2}\/\d{2}$/.test(child_dob)) {
-        setErr("parentAuthMsg", "Please enter Roll Number and Date of Birth in dd/mm/yy format.");
+      if (!child_roll || !isValidDobDdMmYyyy(child_dob)) {
+        setErr("parentAuthMsg", "Please enter Roll Number and Date of Birth in DD/MM/YYYY format.");
         return;
       }
 
@@ -2963,6 +3165,7 @@
             p_photo: ""
           });
         }
+        clearRemovedRoll(child_roll);
         activeAppTab = "home";
         saveLockedSession("parent", Object.assign({}, studentObj, {
           parent_name: parent_name || studentObj.guardian_name || "",
@@ -2978,10 +3181,10 @@
     async function loginParent() {
       const rawRoll = document.getElementById("parentLoginRoll").value.trim();
       const rawDob = document.getElementById("parentLoginDob").value.trim();
-      const dobFormatted = normalizeDobDdMmYy(rawDob);
+      const dobFormatted = normalizeDobDdMmYyyy(rawDob);
 
-      if (!rawRoll || !/^\d{2}\/\d{2}\/\d{2}$/.test(dobFormatted)) {
-        setErr("parentAuthMsg", "Please enter Roll Number and Date of Birth in dd/mm/yy format.");
+      if (!rawRoll || !isValidDobDdMmYyyy(dobFormatted)) {
+        setErr("parentAuthMsg", "Please enter Roll Number and Date of Birth in DD/MM/YYYY format.");
         return;
       }
 
@@ -2991,6 +3194,7 @@
           setErr("parentAuthMsg", "Incorrect Roll Number or Date of Birth.");
           return;
         }
+        clearRemovedRoll(studentObj.roll_number);
         activeAppTab = "home";
         saveLockedSession("parent", Object.assign({}, studentObj, {
           parent_name: studentObj.guardian_name || "",
@@ -3079,20 +3283,27 @@
           p_phone: activeAdminCreds.phone,
           p_password: activeAdminCreds.password
         });
-        cachedStudentsList = (Array.isArray(list) ? list : []).slice().sort(compareRollNumberOrder);
+        const removedSet = getRemovedRollsSet();
+        cachedStudentsList = (Array.isArray(list) ? list : [])
+          .filter(st => !removedSet.has(normalizeRoll(st.roll_number)))
+          .sort(compareRollNumberOrder);
+
         if (!cachedStudentsList.length) {
-          box.innerHTML = `<p>No students added yet.</p>`;
+          box.innerHTML = `<p>No students in the list yet.</p>`;
           return;
         }
         box.innerHTML =
           `<p><strong>Total Students: ${cachedStudentsList.length}</strong> (Sorted by Roll Number: MDS 1, MDS 2...)</p>` +
           cachedStudentsList.map(st => {
+            const safeRoll = String(st.roll_number || "").replace(/'/g, "\\'");
+            const safeName = String(st.full_name || "").replace(/'/g, "\\'");
             return `
               <div class="row">
                 <div>
                   <strong>${st.roll_number}</strong> — ${st.full_name}
-                  <p style="font-size:0.82rem;">DOB: ${normalizeDobDdMmYy(st.dob) || "-"}${st.phone ? ` | Phone: ${st.phone}` : ""}${st.guardian_name ? ` | Guardian: ${st.guardian_name}` : ""}</p>
+                  <p style="font-size:0.82rem;margin:2px 0 0;">DOB: ${normalizeDobDdMmYyyy(st.dob) || "-"}${st.phone ? ` | Phone: ${st.phone}` : ""}${st.guardian_name ? ` | Guardian: ${st.guardian_name}` : ""}</p>
                 </div>
+                <button type="button" class="minus-remove-box" title="Remove Student" aria-label="Remove Student" onclick="promptRemoveStudent('${safeRoll}', '${safeName}')">−</button>
               </div>
             `;
           }).join("");
@@ -3105,7 +3316,7 @@
       const full_name = document.getElementById("admStuName").value.trim();
       const roll_number = normalizeRoll(document.getElementById("admStuRoll").value);
       const rawDob = document.getElementById("admStuDob").value.trim();
-      const dob = normalizeDobDdMmYy(rawDob) || "01/01/12";
+      const dob = normalizeDobDdMmYyyy(rawDob) || "01/01/2012";
       const phone = combinePhoneWithCode("admStuCc", "admStuPhone");
       const guardian_name = document.getElementById("admStuGuardian").value.trim();
       const address = document.getElementById("admStuAddress").value.trim();
@@ -3116,8 +3327,8 @@
         setErr("admStuMsg", "Please enter student full name and Roll Number.");
         return;
       }
-      if (rawDob && !/^\d{2}\/\d{2}\/\d{2}$/.test(dob)) {
-        setErr("admStuMsg", "Please enter DOB in dd/mm/yy format (e.g. 01/05/12).");
+      if (rawDob && !isValidDobDdMmYyyy(dob)) {
+        setErr("admStuMsg", "Please enter DOB in DD/MM/YYYY format (e.g. 01/05/2012).");
         return;
       }
 
@@ -3132,6 +3343,7 @@
           p_address: address,
           p_photo: photo
         });
+        clearRemovedRoll(roll_number);
         uploadedAdminStudentPhoto = null;
         document.getElementById("admStuName").value = "";
         document.getElementById("admStuRoll").value = "";
@@ -3370,6 +3582,7 @@
       const adminAlertTitle = senderName ? `Dua / Wasiyyath from ${senderName}` : "New Dua / Wasiyyath";
       await triggerAdminMobileNotification(adminAlertTitle, duaText);
       renderUstadAdminAlertsBanner();
+      renderDuaWasiyyathInDonations();
 
       document.getElementById("gDuaWasiyyath").value = "";
       setOk("gMsg", "Dua / Wasiyyath submitted and notification sent to Admins.");
@@ -3379,6 +3592,7 @@
     loadAboutConfig();
     syncQrUpiInputsAndLabels();
     renderUstadAdminAlertsBanner();
+    renderDuaWasiyyathInDonations();
 
     if (restoreLockedSession()) {
       openLockedDashboardDirectly();

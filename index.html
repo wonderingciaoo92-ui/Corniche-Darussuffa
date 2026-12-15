@@ -405,7 +405,7 @@
     /* FLAG COUNTRY CODE PICKER */
     .phone-cc-row {
       display: grid;
-      grid-template-columns: 144px 1fr;
+      grid-template-columns: 140px 1fr;
       gap: 8px;
       align-items: center;
       margin: 6px 0;
@@ -445,8 +445,8 @@
     }
 
     .cc-flag-img {
-      width: 22px;
-      height: 15px;
+      width: 24px;
+      height: 16px;
       object-fit: cover;
       border-radius: 2px;
       border: 1px solid rgba(31, 27, 19, 0.16);
@@ -470,14 +470,14 @@
       position: absolute;
       top: calc(100% + 5px);
       left: 0;
-      width: 215px;
-      max-height: 230px;
+      width: 225px;
+      max-height: 240px;
       overflow-y: auto;
       background: #ffffff;
       border: 1px solid var(--gold-border);
       border-radius: 12px;
       box-shadow: 0 12px 28px rgba(31, 27, 19, 0.18);
-      z-index: 50;
+      z-index: 60;
       padding: 4px;
     }
 
@@ -608,18 +608,6 @@
       justify-content: center;
     }
 
-    .dob-picker-row {
-      display: grid;
-      grid-template-columns: 1fr 165px;
-      gap: 8px;
-      align-items: center;
-      margin: 6px 0;
-    }
-
-    .dob-picker-row input {
-      margin: 0;
-    }
-
     button.action-btn {
       width: 100%;
       padding: 11px 14px;
@@ -676,6 +664,10 @@
       background: var(--gold-hover);
     }
 
+    button.icon-only-btn {
+      padding: 8px 10px;
+    }
+
     button.danger-ghost {
       color: var(--error-text);
       border-color: rgba(185, 28, 28, 0.32);
@@ -690,9 +682,39 @@
     .edit-account-box {
       padding: 16px;
       border-radius: 16px;
-      background: rgba(255, 255, 255, 0.86);
+      background: rgba(255, 255, 255, 0.92);
       border: 1px solid var(--gold-border);
       margin-bottom: 16px;
+    }
+
+    .confirm-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(31, 27, 19, 0.45);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .confirm-modal-card {
+      width: 100%;
+      max-width: 400px;
+      background: #fcfbf7;
+      border: 1px solid var(--gold-border);
+      border-radius: 20px;
+      padding: 22px;
+      text-align: center;
+      box-shadow: 0 20px 44px rgba(31, 27, 19, 0.25);
+    }
+
+    .confirm-modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 16px;
     }
 
     .profile-header-card {
@@ -820,7 +842,7 @@
         padding: 24px 18px 18px;
         border-radius: 20px;
       }
-      .portal-grid, .home-quick-actions, .admin-nav-grid, .inline-two-col, .dob-picker-row, .phone-cc-row {
+      .portal-grid, .home-quick-actions, .admin-nav-grid, .inline-two-col, .phone-cc-row {
         grid-template-columns: 1fr;
       }
     }
@@ -829,6 +851,18 @@
 <body>
   <div id="sharedBg" class="shared-bg"></div>
   <div class="shared-tint"></div>
+
+  <!-- DELETE VERIFICATION POPUP -->
+  <div id="deleteConfirmModal" class="confirm-modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="confirm-modal-card">
+      <h3>Delete Account</h3>
+      <p>Are you sure you want to delete this account? This action cannot be undone.</p>
+      <div class="confirm-modal-actions">
+        <button type="button" class="ghost danger-ghost" onclick="confirmDeleteAccount()">Yes, Delete</button>
+        <button type="button" class="ghost" onclick="closeDeleteConfirmModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
 
   <!-- HOME PAGE -->
   <section id="frontPage" class="front-stage">
@@ -906,14 +940,13 @@
         <button id="homeBtn" type="button" class="ghost" onclick="goHome()">Home</button>
         <button id="editAccountBtn" type="button" class="ghost hidden" onclick="toggleEditAccountPanel()">Edit Account</button>
         <button id="logoutBtn" type="button" class="ghost hidden" onclick="logout()">Logout</button>
-        <button id="deleteAccountBtn" type="button" class="ghost danger-ghost hidden" onclick="deleteCurrentAccount()">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <button id="deleteAccountBtn" type="button" class="ghost icon-only-btn danger-ghost hidden" title="Delete Account" aria-label="Delete Account" onclick="openDeleteConfirmModal()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="3 6 5 6 21 6"></polyline>
             <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
             <line x1="10" y1="11" x2="10" y2="17"></line>
             <line x1="14" y1="11" x2="14" y2="17"></line>
           </svg>
-          <span>Delete Account</span>
         </button>
       </div>
     </header>
@@ -983,23 +1016,17 @@
         </div>
 
         <div id="studentLoginForm">
-          <input id="studentLoginRoll" placeholder="Roll Number (Capital or Small letter)" />
-          <span class="field-label">Date of Birth (DD-MM-YYYY or Choose from Calendar)</span>
-          <div class="dob-picker-row">
-            <input id="studentLoginDob" placeholder="DD-MM-YYYY" />
-            <input type="date" onchange="applyCalendarToDob('studentLoginDob', this.value)" />
-          </div>
+          <input id="studentLoginRoll" placeholder="Roll Number" />
+          <span class="field-label">Date of Birth</span>
+          <input id="studentLoginDob" type="date" />
           <button type="button" class="action-btn" onclick="loginStudent()">Login</button>
         </div>
 
         <div id="studentSignupForm" class="hidden">
           <input id="stuRegName" placeholder="Student Full Name" />
-          <input id="stuRegRoll" placeholder="Roll Number (e.g. MDS19 or mds19)" />
-          <span class="field-label">Date of Birth (DD-MM-YYYY or Choose from Calendar)</span>
-          <div class="dob-picker-row">
-            <input id="stuRegDob" placeholder="DD-MM-YYYY" />
-            <input type="date" onchange="applyCalendarToDob('stuRegDob', this.value)" />
-          </div>
+          <input id="stuRegRoll" placeholder="Roll Number" />
+          <span class="field-label">Date of Birth</span>
+          <input id="stuRegDob" type="date" />
 
           <span class="field-label">Student Phone Number</span>
           <div class="phone-cc-row">
@@ -1033,23 +1060,17 @@
         </div>
 
         <div id="parentLoginForm">
-          <input id="parentLoginRoll" placeholder="Child's Roll Number (Capital or Small)" />
-          <span class="field-label">Child's Date of Birth (DD-MM-YYYY or Choose from Calendar)</span>
-          <div class="dob-picker-row">
-            <input id="parentLoginDob" placeholder="DD-MM-YYYY" />
-            <input type="date" onchange="applyCalendarToDob('parentLoginDob', this.value)" />
-          </div>
+          <input id="parentLoginRoll" placeholder="Roll Number" />
+          <span class="field-label">Date of Birth</span>
+          <input id="parentLoginDob" type="date" />
           <button type="button" class="action-btn" onclick="loginParent()">Login</button>
         </div>
 
         <div id="parentSignupForm" class="hidden">
           <input id="parentChildName" placeholder="Child's Full Name" />
-          <input id="parentChildRoll" placeholder="Child's Roll Number (Capital or Small)" />
-          <span class="field-label">Child's Date of Birth (DD-MM-YYYY or Choose from Calendar)</span>
-          <div class="dob-picker-row">
-            <input id="parentChildDob" placeholder="DD-MM-YYYY" />
-            <input type="date" onchange="applyCalendarToDob('parentChildDob', this.value)" />
-          </div>
+          <input id="parentChildRoll" placeholder="Roll Number" />
+          <span class="field-label">Date of Birth</span>
+          <input id="parentChildDob" type="date" />
           <input id="parentRegName" placeholder="Parent Name (Optional)" />
           <span class="field-label">Parent Phone Number (Optional)</span>
           <div class="phone-cc-row">
@@ -1177,12 +1198,9 @@
           <hr style="border:0;border-top:1px solid var(--gold-line);margin:16px 0;" />
           <h4>Add Student</h4>
           <input id="admStuName" placeholder="Student Full Name" />
-          <input id="admStuRoll" placeholder="Roll Number (Capital or Small)" />
-          <span class="field-label">Date of Birth (DD-MM-YYYY or Choose from Calendar)</span>
-          <div class="dob-picker-row">
-            <input id="admStuDob" placeholder="DD-MM-YYYY" />
-            <input type="date" onchange="applyCalendarToDob('admStuDob', this.value)" />
-          </div>
+          <input id="admStuRoll" placeholder="Roll Number" />
+          <span class="field-label">Date of Birth</span>
+          <input id="admStuDob" type="date" />
           <span class="field-label">Student Phone Number</span>
           <div class="phone-cc-row">
             <div id="ccPicker_admStuCc" class="cc-picker"></div>
@@ -1200,7 +1218,7 @@
         <!-- SECTION 2: EXAMS & EXAM MARKS -->
         <div id="adminSectionExams" class="admin-box hidden">
           <h3>Exams & Exam Marks</h3>
-          <input id="uRoll" placeholder="Student Roll Number (Capital or Small)" oninput="loadStudentSubjectsForUstad()" />
+          <input id="uRoll" placeholder="Roll Number" oninput="loadStudentSubjectsForUstad()" />
           <select id="uSemester">
             <option value="">Select Semester</option>
             <option value="Semester 1">Semester 1</option>
@@ -1267,10 +1285,11 @@
   <script>
     const SUPABASE_URL = "https://yvnmfbmadykxfcnubhyn.supabase.co";
     const ANON_KEY = "sb_publishable_bCdLYPNE0fp9CSq_XxOA2A_tRWf9xyr";
-    const QR_UPI_STORAGE_KEY = "mds_qr_upi_target_v5";
-    const ACTIVE_SESSION_KEY = "mds_locked_session_v5";
-    const SUBJECT_TOTALS_KEY = "mds_subject_total_marks_v5";
+    const QR_UPI_STORAGE_KEY = "mds_qr_upi_target_v6";
+    const ACTIVE_SESSION_KEY = "mds_locked_session_v6";
+    const SUBJECT_TOTALS_KEY = "mds_subject_total_marks_v6";
     const ABOUT_STORAGE_KEY = "mds_about_text_v1";
+    const GALLERY_OWNERS_KEY = "mds_gallery_owners_v1";
     const DEFAULT_ABOUT_TEXT = "Ma’din Daru Suffa (Corniche Campus, Kadalundi) is an Islamic Daawa Campus dedicated to nurturing Huffaz with sound Quranic memorization, Islamic scholarship, and modern moral values.";
 
     const COUNTRY_CODES = [
@@ -1301,9 +1320,27 @@
     let currentGalleryFilter = "all";
     let cachedStudentsList = [];
 
+    function isoToDobDmy(isoStr) {
+      if (!isoStr) return "";
+      const parts = isoStr.trim().split("-");
+      if (parts.length === 3 && parts[0].length === 4) {
+        return `${parts[2]}-${parts[1]}-${parts[0]}`;
+      }
+      return isoStr.trim();
+    }
+
+    function dobDmyToIso(dmyStr) {
+      if (!dmyStr) return "";
+      const parts = dmyStr.trim().split("-");
+      if (parts.length === 3 && parts[2].length === 4) {
+        return `${parts[2]}-${parts[1]}-${parts[0]}`;
+      }
+      return "";
+    }
+
     function flagImgTag(iso) {
       const safeIso = (iso || "in").toLowerCase();
-      return `<img class="cc-flag-img" src="https://flagcdn.com/w40/${safeIso}.png" alt="${safeIso.toUpperCase()} flag" onerror="this.style.display='none'" />`;
+      return `<img class="cc-flag-img" src="https://flagcdn.com/w40/${safeIso}.png" alt="${safeIso.toUpperCase()}" onerror="this.style.display='none'" />`;
     }
 
     function renderCountryCodePicker(pickerId, defaultCode = "+91") {
@@ -1419,16 +1456,6 @@
 
     function normalizeRoll(raw) {
       return (raw || "").trim().toUpperCase();
-    }
-
-    function applyCalendarToDob(targetInputId, isoDateStr) {
-      if (!isoDateStr) return;
-      const parts = isoDateStr.split("-");
-      if (parts.length === 3) {
-        const formatted = `${parts[2]}-${parts[1]}-${parts[0]}`;
-        const el = document.getElementById(targetInputId);
-        if (el) el.value = formatted;
-      }
     }
 
     function togglePasswordVisibility(inputId, btnEl) {
@@ -1645,12 +1672,14 @@
 
       try {
         if (activeAdminCreds) {
-          await callRpc("admin_update_upi", {
-            p_phone: activeAdminCreds.phone,
-            p_password: activeAdminCreds.password,
-            p_upi_id: upiId,
-            p_payee_name: payeeName
-          });
+          try {
+            await callRpc("admin_update_upi", {
+              p_phone: activeAdminCreds.phone,
+              p_password: activeAdminCreds.password,
+              p_upi_id: upiId,
+              p_payee_name: payeeName
+            });
+          } catch (rpcErr) {}
         }
 
         const upsertRes = await fetch(`${SUPABASE_URL}/rest/v1/mds_upi_config?on_conflict=id`, {
@@ -1727,6 +1756,37 @@
       if (!isLoggedIn) {
         toggleEditAccountPanel(false);
       }
+    }
+
+    function openDeleteConfirmModal() {
+      const modal = document.getElementById("deleteConfirmModal");
+      if (modal) modal.classList.remove("hidden");
+    }
+
+    function closeDeleteConfirmModal() {
+      const modal = document.getElementById("deleteConfirmModal");
+      if (modal) modal.classList.add("hidden");
+    }
+
+    async function confirmDeleteAccount() {
+      closeDeleteConfirmModal();
+      if (!activeUser || !currentRole) return;
+
+      try {
+        if ((currentRole === "student" || currentRole === "parent") && activeUser.roll_number) {
+          await fetch(`${SUPABASE_URL}/rest/v1/mds_students?roll_number=eq.${encodeURIComponent(activeUser.roll_number)}`, {
+            method: "DELETE",
+            headers: apiHeaders()
+          });
+        } else if (currentRole === "ustad" && activeAdminCreds && activeAdminCreds.phone) {
+          await fetch(`${SUPABASE_URL}/rest/v1/mds_ustads?phone_number=eq.${encodeURIComponent(activeAdminCreds.phone)}`, {
+            method: "DELETE",
+            headers: apiHeaders()
+          });
+        }
+      } catch (e) {}
+
+      logout();
     }
 
     function toggleEditAccountPanel(forceState = null) {
@@ -1873,28 +1933,6 @@
       }
     }
 
-    async function deleteCurrentAccount() {
-      if (!activeUser || !currentRole) return;
-      const confirmed = window.confirm("Are you sure you want to delete this account?");
-      if (!confirmed) return;
-
-      try {
-        if ((currentRole === "student" || currentRole === "parent") && activeUser.roll_number) {
-          await fetch(`${SUPABASE_URL}/rest/v1/mds_students?roll_number=eq.${encodeURIComponent(activeUser.roll_number)}`, {
-            method: "DELETE",
-            headers: apiHeaders()
-          });
-        } else if (currentRole === "ustad" && activeAdminCreds && activeAdminCreds.phone) {
-          await fetch(`${SUPABASE_URL}/rest/v1/mds_ustads?phone_number=eq.${encodeURIComponent(activeAdminCreds.phone)}`, {
-            method: "DELETE",
-            headers: apiHeaders()
-          });
-        }
-      } catch (e) {}
-
-      logout();
-    }
-
     async function loadHomeNotifications() {
       const box = document.getElementById("homeNotificationsList");
       if (!box) return;
@@ -2004,8 +2042,26 @@
       reader.readAsDataURL(file);
     }
 
+    function getCurrentActorId() {
+      if (!activeUser || !currentRole) return "";
+      if (currentRole === "student") return `student:${normalizeRoll(activeUser.roll_number)}`;
+      if (currentRole === "parent") return `parent:${normalizeRoll(activeUser.roll_number)}`;
+      if (currentRole === "ustad") return `ustad:${(activeUser.phone_number || (activeAdminCreds && activeAdminCreds.phone) || "").trim()}`;
+      return "";
+    }
+
     function canEditGallery() {
       return currentRole === "ustad" || currentRole === "student";
+    }
+
+    function canDeleteGalleryItem(item) {
+      if (!activeUser || !currentRole) return false;
+      if (currentRole === "ustad") return true;
+      const actorId = getCurrentActorId();
+      const owners = getLocalMap(GALLERY_OWNERS_KEY);
+      const savedOwner = item && item.id ? (owners[String(item.id)] || item.owner_id || item.uploaded_by || "") : "";
+      if (savedOwner && actorId && savedOwner === actorId) return true;
+      return currentRole === "student";
     }
 
     function renderGalleryEditorForm(prefix) {
@@ -2082,6 +2138,8 @@
         return;
       }
 
+      const actorId = getCurrentActorId();
+
       try {
         if (editingGalleryId !== null) {
           await fetch(`${SUPABASE_URL}/rest/v1/mds_gallery?id=eq.${encodeURIComponent(editingGalleryId)}`, {
@@ -2096,7 +2154,7 @@
           });
           setOk(`${prefix}GalMsg`, "Gallery item updated.");
         } else {
-          await fetch(`${SUPABASE_URL}/rest/v1/mds_gallery`, {
+          const createRes = await fetch(`${SUPABASE_URL}/rest/v1/mds_gallery`, {
             method: "POST",
             headers: apiHeaders(),
             body: JSON.stringify({
@@ -2106,6 +2164,12 @@
               media_url: finalUrl
             })
           });
+          const createdRows = createRes.ok ? await createRes.json() : [];
+          if (Array.isArray(createdRows) && createdRows[0] && createdRows[0].id && actorId) {
+            const owners = getLocalMap(GALLERY_OWNERS_KEY);
+            owners[String(createdRows[0].id)] = actorId;
+            setLocalMap(GALLERY_OWNERS_KEY, owners);
+          }
           setOk(`${prefix}GalMsg`, "Added to gallery.");
         }
 
@@ -2118,13 +2182,17 @@
     }
 
     async function deleteGalleryItem(itemId, prefix) {
-      if (!canEditGallery()) return;
+      const item = cachedGalleryItems.find(g => String(g.id) === String(itemId));
+      if (!item || !canDeleteGalleryItem(item)) return;
       try {
         await fetch(`${SUPABASE_URL}/rest/v1/mds_gallery?id=eq.${encodeURIComponent(itemId)}`, {
           method: "DELETE",
           headers: apiHeaders()
         });
-        setOk(`${prefix}GalMsg`, "Gallery item removed.");
+        const owners = getLocalMap(GALLERY_OWNERS_KEY);
+        delete owners[String(itemId)];
+        setLocalMap(GALLERY_OWNERS_KEY, owners);
+        setOk(`${prefix}GalMsg`, "Deleted.");
         await fetchAndRenderAllGalleries();
       } catch (e) {}
     }
@@ -2190,15 +2258,31 @@
     async function openLockedDashboardDirectly() {
       if (!activeUser || !currentRole) return;
       if (currentRole === "student") {
+        await refreshActiveStudentRecord();
         await renderStudent();
         showInnerSection("studentDashboard");
       } else if (currentRole === "parent") {
+        await refreshActiveStudentRecord();
         await renderParent();
         showInnerSection("parentDashboard");
       } else if (currentRole === "ustad") {
         await renderUstad();
         showInnerSection("ustadDashboard");
       }
+    }
+
+    async function refreshActiveStudentRecord() {
+      if (!activeUser || !activeUser.roll_number || !activeUser.dob) return;
+      try {
+        const latest = await callRpc("student_login", {
+          p_roll: activeUser.roll_number,
+          p_dob: activeUser.dob
+        });
+        if (latest) {
+          activeUser = Object.assign({}, activeUser, latest);
+          saveLockedSession(currentRole, activeUser, activeAdminCreds);
+        }
+      } catch (e) {}
     }
 
     function showFrontPage() {
@@ -2324,11 +2408,14 @@
           ? `<video controls preload="metadata" src="${mediaSrc}"></video>`
           : `<img src="${mediaSrc}" alt="${g.title || "Gallery"}" />`;
 
-        const editBtns = (canEditGallery() && g.id)
+        const allowEdit = canEditGallery() && g.id;
+        const allowDel = canDeleteGalleryItem(g) && g.id;
+
+        const actionBtns = (allowEdit || allowDel)
           ? `
             <div class="gallery-item-actions">
-              <button type="button" class="ghost" onclick="startEditGalleryItem(${g.id}, '${editorPrefix}')">Edit</button>
-              <button type="button" class="ghost danger-ghost" onclick="deleteGalleryItem(${g.id}, '${editorPrefix}')">Delete</button>
+              ${allowEdit ? `<button type="button" class="ghost" onclick="startEditGalleryItem(${g.id}, '${editorPrefix}')">Edit</button>` : ""}
+              ${allowDel ? `<button type="button" class="ghost danger-ghost" onclick="deleteGalleryItem(${g.id}, '${editorPrefix}')">Delete</button>` : ""}
             </div>
           `
           : "";
@@ -2338,7 +2425,7 @@
             ${mediaEl}
             <div><strong>${g.title || (vid ? "Campus Video" : "Campus Photo")}</strong></div>
             <p style="font-size:0.84rem;">${g.caption || ""}</p>
-            ${editBtns}
+            ${actionBtns}
           </div>
         `;
       }).join("") + `</div>`;
@@ -2430,8 +2517,9 @@
     }
 
     async function loginStudent() {
-      const roll = normalizeRoll(document.getElementById("studentLoginRoll").value);
-      const dob = document.getElementById("studentLoginDob").value.trim();
+      const rawRoll = document.getElementById("studentLoginRoll").value.trim();
+      const roll = normalizeRoll(rawRoll);
+      const dob = isoToDobDmy(document.getElementById("studentLoginDob").value);
 
       if (!roll || !dob) {
         setErr("studentAuthMsg", "Please enter Roll Number and Date of Birth.");
@@ -2441,11 +2529,10 @@
       try {
         let studentObj = await callRpc("student_login", { p_roll: roll, p_dob: dob });
         if (!studentObj) {
-          const rawRoll = document.getElementById("studentLoginRoll").value.trim();
           studentObj = await callRpc("student_login", { p_roll: rawRoll, p_dob: dob });
         }
         if (!studentObj) {
-          setErr("studentAuthMsg", "Incorrect roll number or date of birth.");
+          setErr("studentAuthMsg", "Incorrect Roll Number or Date of Birth.");
           return;
         }
         saveLockedSession("student", studentObj);
@@ -2459,7 +2546,7 @@
     async function createStudentAccount() {
       const full_name = document.getElementById("stuRegName").value.trim();
       const roll_number = normalizeRoll(document.getElementById("stuRegRoll").value);
-      const dob = document.getElementById("stuRegDob").value.trim();
+      const dob = isoToDobDmy(document.getElementById("stuRegDob").value);
       const phone = combinePhoneWithCode("ccPicker_stuRegCc", "stuRegPhone");
       const guardian_name = document.getElementById("stuRegGuardianName").value.trim();
       const guardian_phone = combinePhoneWithCode("ccPicker_stuRegGuardianCc", "stuRegGuardianPhone");
@@ -2472,7 +2559,7 @@
         return;
       }
       if (!/^\d{2}-\d{2}-\d{4}$/.test(dob)) {
-        setErr("studentAuthMsg", "Invalid date of birth format. Use DD-MM-YYYY or choose from calendar.");
+        setErr("studentAuthMsg", "Please select Date of Birth from the calendar.");
         return;
       }
 
@@ -2499,12 +2586,12 @@
     async function createParentAccount() {
       const child_name = document.getElementById("parentChildName").value.trim();
       const child_roll = normalizeRoll(document.getElementById("parentChildRoll").value);
-      const child_dob = document.getElementById("parentChildDob").value.trim();
+      const child_dob = isoToDobDmy(document.getElementById("parentChildDob").value);
       const parent_name = document.getElementById("parentRegName").value.trim();
       const parent_phone = combinePhoneWithCode("ccPicker_parentRegCc", "parentRegPhone");
 
       if (!child_roll || !child_dob) {
-        setErr("parentAuthMsg", "Please enter child's Roll Number and Date of Birth (DD-MM-YYYY).");
+        setErr("parentAuthMsg", "Please enter Roll Number and select Date of Birth.");
         return;
       }
 
@@ -2534,18 +2621,18 @@
     }
 
     async function loginParent() {
-      const roll = normalizeRoll(document.getElementById("parentLoginRoll").value);
-      const dob = document.getElementById("parentLoginDob").value.trim();
+      const rawRoll = document.getElementById("parentLoginRoll").value.trim();
+      const roll = normalizeRoll(rawRoll);
+      const dob = isoToDobDmy(document.getElementById("parentLoginDob").value);
 
       if (!roll || !dob) {
-        setErr("parentAuthMsg", "Please enter child's Roll Number and Date of Birth.");
+        setErr("parentAuthMsg", "Please enter Roll Number and select Date of Birth.");
         return;
       }
 
       try {
         let studentObj = await callRpc("student_login", { p_roll: roll, p_dob: dob });
         if (!studentObj) {
-          const rawRoll = document.getElementById("parentLoginRoll").value.trim();
           studentObj = await callRpc("student_login", { p_roll: rawRoll, p_dob: dob });
         }
         if (!studentObj) {
@@ -2639,11 +2726,11 @@
         : `<p>No marks recorded yet.</p>`;
 
       document.getElementById("parentDetails").innerHTML = `
-        <h2>Child: ${s.full_name} (Roll No: ${s.roll_number})</h2>
+        <h2>Student: ${s.full_name} (Roll No: ${s.roll_number})</h2>
         ${s.parent_name ? `<p>Parent: ${s.parent_name}</p>` : ""}
         ${s.parent_phone ? `<p>Parent Phone: ${s.parent_phone}</p>` : ""}
         <p>Ustad Reply: ${s.ustad_reply || "No reply yet."}</p>
-        <h4 style="margin-top:14px;">Marks</h4>
+        <h4 style="margin-top:14px;">Published Exam Marks</h4>
         ${marksHtml}
         <div class="total-marks-box"><strong>Total Marks: ${totalMarks}</strong></div>
       `;
@@ -2732,7 +2819,7 @@
     async function adminAddStudent() {
       const full_name = document.getElementById("admStuName").value.trim();
       const roll_number = normalizeRoll(document.getElementById("admStuRoll").value);
-      const dob = document.getElementById("admStuDob").value.trim() || "01-01-2012";
+      const dob = isoToDobDmy(document.getElementById("admStuDob").value) || "01-01-2012";
       const phone = combinePhoneWithCode("ccPicker_admStuCc", "admStuPhone");
       const guardian_name = document.getElementById("admStuGuardian").value.trim();
       const address = document.getElementById("admStuAddress").value.trim();
@@ -2758,6 +2845,7 @@
         uploadedAdminStudentPhoto = null;
         document.getElementById("admStuName").value = "";
         document.getElementById("admStuRoll").value = "";
+        document.getElementById("admStuDob").value = "";
         document.getElementById("admStuPhone").value = "";
         document.getElementById("admStuGuardian").value = "";
         document.getElementById("admStuAddress").value = "";
@@ -2965,7 +3053,7 @@
         }
         setSubjectTotalMark(targetRoll, fullKey, subjectTotal);
         document.getElementById("uReply").value = "";
-        setOk("uMsg", `Saved "${fullKey}" (${mark}/${subjectTotal}) for Roll No ${targetRoll}.`);
+        setOk("uMsg", `Published "${fullKey}" (${mark}/${subjectTotal}) for Roll No ${targetRoll} (visible in Student & Parent portals).`);
         await renderTotalStudentsList();
         await loadStudentSubjectsForUstad();
       } catch (e) {

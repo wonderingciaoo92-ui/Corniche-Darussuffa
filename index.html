@@ -409,113 +409,17 @@
       gap: 10px;
     }
 
-    /* FLAG COUNTRY CODE PICKER */
     .phone-cc-row {
       display: grid;
-      grid-template-columns: 132px 1fr;
+      grid-template-columns: 125px 1fr;
       gap: 8px;
       align-items: center;
       margin: 6px 0;
-      position: relative;
-      z-index: 25;
     }
 
+    .phone-cc-row select,
     .phone-cc-row input {
       margin: 0;
-    }
-
-    .cc-picker {
-      position: relative;
-      width: 100%;
-      z-index: 30;
-    }
-
-    .cc-trigger {
-      width: 100%;
-      padding: 10px 10px;
-      border-radius: 12px;
-      border: 1px solid var(--gold-border);
-      background: #ffffff;
-      color: var(--text-primary);
-      font-family: inherit;
-      font-size: 0.92rem;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      cursor: pointer;
-    }
-
-    .cc-trigger:hover, .cc-trigger:focus {
-      border-color: var(--gold-border);
-      box-shadow: 0 0 0 3px rgba(207, 160, 40, 0.14);
-      outline: none;
-    }
-
-    .cc-flag-svg {
-      width: 24px;
-      height: 16px;
-      border-radius: 2px;
-      border: 1px solid rgba(31, 27, 19, 0.18);
-      flex-shrink: 0;
-      display: inline-block;
-    }
-
-    .cc-trigger-left {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      white-space: nowrap;
-    }
-
-    .cc-caret {
-      font-size: 0.72rem;
-      color: var(--gold-ink);
-    }
-
-    .cc-menu {
-      position: absolute;
-      top: calc(100% + 5px);
-      left: 0;
-      width: 235px;
-      max-height: 245px;
-      overflow-y: auto;
-      background: #ffffff;
-      border: 1px solid var(--gold-border);
-      border-radius: 12px;
-      box-shadow: 0 14px 32px rgba(31, 27, 19, 0.22);
-      z-index: 95;
-      padding: 4px;
-    }
-
-    .cc-option {
-      width: 100%;
-      border: none;
-      background: transparent;
-      padding: 8px 10px;
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-family: inherit;
-      font-size: 0.88rem;
-      color: var(--text-primary);
-      cursor: pointer;
-      text-align: left;
-    }
-
-    .cc-option:hover, .cc-option.selected {
-      background: var(--gold-hover);
-      color: var(--gold-ink);
-      font-weight: 600;
-    }
-
-    .cc-option-left {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
     }
 
     h2, h3, h4 {
@@ -1032,14 +936,14 @@
 
           <span class="field-label">Student Phone Number</span>
           <div class="phone-cc-row">
-            <div id="ccPicker_stuRegCc" class="cc-picker"></div>
+            <select id="stuRegCc"></select>
             <input id="stuRegPhone" placeholder="Phone Number" />
           </div>
 
           <span class="field-label">Guardian Details</span>
           <input id="stuRegGuardianName" placeholder="Guardian Name & Relation (e.g. Father / Mother)" />
           <div class="phone-cc-row">
-            <div id="ccPicker_stuRegGuardianCc" class="cc-picker"></div>
+            <select id="stuRegGuardianCc"></select>
             <input id="stuRegGuardianPhone" placeholder="Guardian Phone Number" />
           </div>
           <input id="stuRegAddress" placeholder="Home Address" />
@@ -1076,7 +980,7 @@
           <input id="parentRegName" placeholder="Parent Name (Optional)" />
           <span class="field-label">Parent Phone Number (Optional)</span>
           <div class="phone-cc-row">
-            <div id="ccPicker_parentRegCc" class="cc-picker"></div>
+            <select id="parentRegCc"></select>
             <input id="parentRegPhone" placeholder="Parent Phone Number (Optional)" />
           </div>
           <button type="button" class="action-btn" onclick="createParentAccount()">Create Parent Account</button>
@@ -1095,7 +999,7 @@
         <div id="ustadLoginForm">
           <span class="field-label">Phone Number</span>
           <div class="phone-cc-row">
-            <div id="ccPicker_ustadLoginCc" class="cc-picker"></div>
+            <select id="ustadLoginCc"></select>
             <input id="ustadLoginPhone" placeholder="Phone Number" />
           </div>
           <div class="password-wrap">
@@ -1109,7 +1013,7 @@
           <input id="ustadRegName" placeholder="Ustad Full Name" />
           <span class="field-label">Phone Number</span>
           <div class="phone-cc-row">
-            <div id="ccPicker_ustadRegCc" class="cc-picker"></div>
+            <select id="ustadRegCc"></select>
             <input id="ustadRegPhone" placeholder="Phone Number" />
           </div>
           <input id="ustadRegSubject" placeholder="Qualification / Teaching Subject" />
@@ -1205,7 +1109,7 @@
           <input id="admStuDob" type="date" />
           <span class="field-label">Student Phone Number</span>
           <div class="phone-cc-row">
-            <div id="ccPicker_admStuCc" class="cc-picker"></div>
+            <select id="admStuCc"></select>
             <input id="admStuPhone" placeholder="Student Phone Number" />
           </div>
           <input id="admStuGuardian" placeholder="Guardian Name & Phone" />
@@ -1299,45 +1203,18 @@
     };
 
     const COUNTRY_CODES = [
-      { code: "+91", iso: "in", name: "India" },
-      { code: "+971", iso: "ae", name: "UAE" },
-      { code: "+966", iso: "sa", name: "Saudi Arabia" },
-      { code: "+974", iso: "qa", name: "Qatar" },
-      { code: "+968", iso: "om", name: "Oman" },
-      { code: "+973", iso: "bh", name: "Bahrain" },
-      { code: "+965", iso: "kw", name: "Kuwait" },
-      { code: "+1", iso: "us", name: "USA" },
-      { code: "+44", iso: "gb", name: "UK" },
-      { code: "+60", iso: "my", name: "Malaysia" }
+      { code: "+91", label: "🇮🇳 +91" },
+      { code: "+971", label: "🇦🇪 +971" },
+      { code: "+966", label: "🇸🇦 +966" },
+      { code: "+974", label: "🇶🇦 +974" },
+      { code: "+968", label: "🇴🇲 +968" },
+      { code: "+973", label: "🇧🇭 +973" },
+      { code: "+965", label: "🇰🇼 +965" },
+      { code: "+1", label: "🇺🇸 +1" },
+      { code: "+44", label: "🇬🇧 +44" },
+      { code: "+60", label: "🇲🇾 +60" }
     ];
 
-    function getFlagSvg(iso) {
-      switch ((iso || "in").toLowerCase()) {
-        case "ae":
-          return `<svg class="cc-flag-svg" viewBox="0 0 24 16"><rect width="24" height="5.33" y="0" fill="#00732f"/><rect width="24" height="5.33" y="5.33" fill="#ffffff"/><rect width="24" height="5.34" y="10.66" fill="#000000"/><rect width="6.5" height="16" x="0" y="0" fill="#ff0000"/></svg>`;
-        case "sa":
-          return `<svg class="cc-flag-svg" viewBox="0 0 24 16"><rect width="24" height="16" fill="#165b33"/><path d="M5 11.5h14" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/></svg>`;
-        case "qa":
-          return `<svg class="cc-flag-svg" viewBox="0 0 24 16"><rect width="24" height="16" fill="#8d1b3d"/><path d="M0 0h7l2 1.33L7 2.66 9 4 7 5.33 9 6.66 7 8l2 1.33-2 1.33 2 1.34-2 1.33 2 1.33-2 1.34H0z" fill="#ffffff"/></svg>`;
-        case "om":
-          return `<svg class="cc-flag-svg" viewBox="0 0 24 16"><rect width="24" height="5.33" y="0" fill="#ffffff"/><rect width="24" height="5.33" y="5.33" fill="#db161b"/><rect width="24" height="5.34" y="10.66" fill="#008000"/><rect width="6.5" height="16" x="0" y="0" fill="#db161b"/></svg>`;
-        case "bh":
-          return `<svg class="cc-flag-svg" viewBox="0 0 24 16"><rect width="24" height="16" fill="#ce1126"/><path d="M0 0h7l2.5 1.6L7 3.2l2.5 1.6L7 6.4l2.5 1.6L7 9.6l2.5 1.6L7 12.8l2.5 1.6L7 16H0z" fill="#ffffff"/></svg>`;
-        case "kw":
-          return `<svg class="cc-flag-svg" viewBox="0 0 24 16"><rect width="24" height="5.33" y="0" fill="#007a3d"/><rect width="24" height="5.33" y="5.33" fill="#ffffff"/><rect width="24" height="5.34" y="10.66" fill="#ce1126"/><polygon points="0,0 7,5.33 7,10.66 0,16" fill="#000000"/></svg>`;
-        case "us":
-          return `<svg class="cc-flag-svg" viewBox="0 0 24 16"><rect width="24" height="16" fill="#ffffff"/><rect width="24" height="2.3" y="0" fill="#b22234"/><rect width="24" height="2.3" y="4.6" fill="#b22234"/><rect width="24" height="2.3" y="9.2" fill="#b22234"/><rect width="24" height="2.3" y="13.8" fill="#b22234"/><rect width="10" height="9" fill="#3c3b6e"/></svg>`;
-        case "gb":
-          return `<svg class="cc-flag-svg" viewBox="0 0 24 16"><rect width="24" height="16" fill="#012169"/><path d="M0 0L24 16M24 0L0 16" stroke="#ffffff" stroke-width="2.6"/><path d="M12 0v16M0 8h24" stroke="#ffffff" stroke-width="4"/><path d="M12 0v16M0 8h24" stroke="#c8102e" stroke-width="2.2"/></svg>`;
-        case "my":
-          return `<svg class="cc-flag-svg" viewBox="0 0 24 16"><rect width="24" height="16" fill="#cc0001"/><rect width="24" height="2.28" y="2.28" fill="#ffffff"/><rect width="24" height="2.28" y="6.84" fill="#ffffff"/><rect width="24" height="2.28" y="11.4" fill="#ffffff"/><rect width="12" height="9.14" fill="#010066"/><circle cx="5.5" cy="4.5" r="2.6" fill="#ffcc00"/></svg>`;
-        case "in":
-        default:
-          return `<svg class="cc-flag-svg" viewBox="0 0 24 16"><rect width="24" height="5.33" y="0" fill="#ff9933"/><rect width="24" height="5.33" y="5.33" fill="#ffffff"/><rect width="24" height="5.34" y="10.66" fill="#138808"/><circle cx="12" cy="8" r="2.1" fill="none" stroke="#000080" stroke-width="0.9"/></svg>`;
-      }
-    }
-
-    const ccState = {};
     let currentRole = null;
     let activeUser = null;
     let activeAdminCreds = null;
@@ -1362,113 +1239,71 @@
       return isoStr.trim();
     }
 
-    function renderCountryCodePicker(pickerId, defaultCode = "+91") {
-      const container = document.getElementById(pickerId);
-      if (!container) return;
-      const selected = COUNTRY_CODES.find(c => c.code === defaultCode) || COUNTRY_CODES[0];
-      ccState[pickerId] = selected.code;
-
-      container.innerHTML = `
-        <button type="button" class="cc-trigger" onclick="toggleCcMenu('${pickerId}', event)">
-          <span class="cc-trigger-left">
-            ${getFlagSvg(selected.iso)}
-            <span>${selected.code}</span>
-          </span>
-          <span class="cc-caret">▼</span>
-        </button>
-        <div id="${pickerId}_menu" class="cc-menu hidden">
-          ${COUNTRY_CODES.map(c => `
-            <button type="button" class="cc-option ${c.code === selected.code ? "selected" : ""}" onclick="selectCountryCode('${pickerId}', '${c.code}', event)">
-              <span class="cc-option-left">
-                ${getFlagSvg(c.iso)}
-                <span>${c.name}</span>
-              </span>
-              <strong>${c.code}</strong>
-            </button>
-          `).join("")}
-        </div>
-      `;
-    }
-
-    function toggleCcMenu(pickerId, ev) {
-      if (ev) ev.stopPropagation();
-      const targetMenu = document.getElementById(`${pickerId}_menu`);
-      const wasHidden = !targetMenu || targetMenu.classList.contains("hidden");
-      document.querySelectorAll(".cc-menu").forEach(m => m.classList.add("hidden"));
-      if (targetMenu && wasHidden) {
-        targetMenu.classList.remove("hidden");
-      }
-    }
-
-    function selectCountryCode(pickerId, code, ev) {
-      if (ev) ev.stopPropagation();
-      renderCountryCodePicker(pickerId, code);
-      document.querySelectorAll(".cc-menu").forEach(m => m.classList.add("hidden"));
-    }
-
-    document.addEventListener("click", function () {
-      document.querySelectorAll(".cc-menu").forEach(m => m.classList.add("hidden"));
-    });
-
     function initAllCountryPickers() {
-      [
-        "ustadLoginCc",
-        "ustadRegCc",
-        "stuRegCc",
-        "stuRegGuardianCc",
-        "parentRegCc",
-        "admStuCc"
-      ].forEach(id => renderCountryCodePicker(id, "+91"));
+      ["ustadLoginCc", "ustadRegCc", "stuRegCc", "stuRegGuardianCc", "parentRegCc", "admStuCc"].forEach(id => {
+        const sel = document.getElementById(id);
+        if (!sel) return;
+        const currentVal = sel.value || "+91";
+        if (!sel.options.length) {
+          sel.innerHTML = COUNTRY_CODES.map(c => `<option value="${c.code}">${c.label}</option>`).join("");
+        }
+        sel.value = currentVal;
+      });
     }
 
-    function combinePhoneWithCode(pickerId, phoneInputId) {
+    function combinePhoneWithCode(selectId, phoneInputId) {
+      const selEl = document.getElementById(selectId);
       const phoneEl = document.getElementById(phoneInputId);
-      let rawPhone = (phoneEl ? phoneEl.value : "").trim().replace(/\s+/g, "");
+      const cc = (selEl ? selEl.value : "+91").trim();
+      const rawPhone = (phoneEl ? phoneEl.value : "").trim().replace(/[\s\-()]+/g, "");
       if (!rawPhone) return "";
       if (rawPhone.startsWith("+")) return rawPhone;
-      const cc = (ccState[pickerId] || "+91").trim();
       const ccDigits = cc.replace("+", "");
       if (rawPhone.startsWith(ccDigits) && rawPhone.length > 10) {
         return `+${rawPhone}`;
       }
-      const digitsOnly = rawPhone.replace(/^0+/, "");
-      return `${cc}${digitsOnly}`;
+      return `${cc}${rawPhone.replace(/^0+/, "")}`;
     }
 
-    function getPhoneLoginCandidates(pickerId, phoneInputId) {
+    function getPhoneLoginCandidates(selectId, phoneInputId) {
+      const selEl = document.getElementById(selectId);
       const phoneEl = document.getElementById(phoneInputId);
-      const raw = (phoneEl ? phoneEl.value : "").trim().replace(/\s+/g, "");
-      if (!raw) return [];
-      const cc = (ccState[pickerId] || "+91").trim();
+      const cc = (selEl ? selEl.value : "+91").trim();
       const ccDigits = cc.replace("+", "");
-      const set = new Set();
+      const raw = (phoneEl ? phoneEl.value : "").trim().replace(/[\s\-()]+/g, "");
+      if (!raw) return [];
 
-      set.add(raw);
+      const candidates = new Set();
+      candidates.add(raw);
+
       if (raw.startsWith("+")) {
         const noPlus = raw.slice(1);
-        set.add(noPlus);
+        candidates.add(noPlus);
         const stripped = raw.replace(/^\+\d{1,3}/, "").replace(/^0+/, "");
         if (stripped) {
-          set.add(stripped);
-          set.add(`+91${stripped}`);
-          set.add(`91${stripped}`);
+          candidates.add(stripped);
+          candidates.add(`+91${stripped}`);
+          candidates.add(`91${stripped}`);
+          candidates.add(`${cc}${stripped}`);
+          candidates.add(`${ccDigits}${stripped}`);
         }
       } else {
         const cleanDigits = raw.replace(/^0+/, "");
-        set.add(cleanDigits);
-        set.add(`${cc}${cleanDigits}`);
-        set.add(`${ccDigits}${cleanDigits}`);
-        set.add(`+91${cleanDigits}`);
-        set.add(`91${cleanDigits}`);
+        candidates.add(cleanDigits);
+        candidates.add(`${cc}${cleanDigits}`);
+        candidates.add(`${ccDigits}${cleanDigits}`);
+        candidates.add(`+91${cleanDigits}`);
+        candidates.add(`91${cleanDigits}`);
         if (raw.startsWith(ccDigits) && raw.length > 10) {
           const tail = raw.slice(ccDigits.length).replace(/^0+/, "");
-          set.add(`+${raw}`);
-          set.add(tail);
-          set.add(`+91${tail}`);
-          set.add(`91${tail}`);
+          candidates.add(`+${raw}`);
+          candidates.add(tail);
+          candidates.add(`+91${tail}`);
+          candidates.add(`91${tail}`);
         }
       }
-      return Array.from(set).filter(Boolean);
+
+      return Array.from(candidates).filter(Boolean);
     }
 
     function apiHeaders() {
@@ -2665,9 +2500,9 @@
       const full_name = document.getElementById("stuRegName").value.trim();
       const roll_number = normalizeRoll(document.getElementById("stuRegRoll").value);
       const dob = isoToDobDmy(document.getElementById("stuRegDob").value);
-      const phone = combinePhoneWithCode("ccPicker_stuRegCc", "stuRegPhone");
+      const phone = combinePhoneWithCode("stuRegCc", "stuRegPhone");
       const guardian_name = document.getElementById("stuRegGuardianName").value.trim();
-      const guardian_phone = combinePhoneWithCode("ccPicker_stuRegGuardianCc", "stuRegGuardianPhone");
+      const guardian_phone = combinePhoneWithCode("stuRegGuardianCc", "stuRegGuardianPhone");
       const address = document.getElementById("stuRegAddress").value.trim();
       const photoUrl = document.getElementById("stuRegPhotoUrl").value.trim();
       const photo = uploadedStudentPhoto || photoUrl || "";
@@ -2706,7 +2541,7 @@
       const child_roll = normalizeRoll(document.getElementById("parentChildRoll").value);
       const child_dob = isoToDobDmy(document.getElementById("parentChildDob").value);
       const parent_name = document.getElementById("parentRegName").value.trim();
-      const parent_phone = combinePhoneWithCode("ccPicker_parentRegCc", "parentRegPhone");
+      const parent_phone = combinePhoneWithCode("parentRegCc", "parentRegPhone");
 
       if (!child_roll || !child_dob) {
         setErr("parentAuthMsg", "Please enter Roll Number and select Date of Birth.");
@@ -2769,8 +2604,8 @@
     }
 
     async function loginUstad() {
-      const candidates = getPhoneLoginCandidates("ccPicker_ustadLoginCc", "ustadLoginPhone");
-      const pass = document.getElementById("ustadLoginPass").value;
+      const candidates = getPhoneLoginCandidates("ustadLoginCc", "ustadLoginPhone");
+      const pass = document.getElementById("ustadLoginPass").value.trim();
 
       if (!candidates.length || !pass) {
         setErr("ustadAuthMsg", "Please enter phone number and password.");
@@ -2799,7 +2634,7 @@
     async function createUstadAccount() {
       const name = document.getElementById("ustadRegName").value.trim();
       const rawPhone = document.getElementById("ustadRegPhone").value.trim();
-      const phone_number = combinePhoneWithCode("ccPicker_ustadRegCc", "ustadRegPhone");
+      const phone_number = combinePhoneWithCode("ustadRegCc", "ustadRegPhone");
       const subject = document.getElementById("ustadRegSubject").value.trim();
       const guardian_contact = document.getElementById("ustadRegGuardian").value.trim();
       const address = document.getElementById("ustadRegAddress").value.trim();
@@ -2940,7 +2775,7 @@
       const full_name = document.getElementById("admStuName").value.trim();
       const roll_number = normalizeRoll(document.getElementById("admStuRoll").value);
       const dob = isoToDobDmy(document.getElementById("admStuDob").value) || "01-01-2012";
-      const phone = combinePhoneWithCode("ccPicker_admStuCc", "admStuPhone");
+      const phone = combinePhoneWithCode("admStuCc", "admStuPhone");
       const guardian_name = document.getElementById("admStuGuardian").value.trim();
       const address = document.getElementById("admStuAddress").value.trim();
       const photoUrl = document.getElementById("admStuPhotoUrl").value.trim();

@@ -118,6 +118,13 @@
       display: block;
     }
 
+    .header-logo-img {
+      height: 38px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+
     .welcome-line {
       font-size: 1.15rem;
       font-weight: 400;
@@ -300,12 +307,12 @@
     header.inner-header {
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 40;
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       background: rgba(255, 255, 255, 0.88);
       border-bottom: 1px solid var(--gold-line);
-      padding: 12px 20px;
+      padding: 10px 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -314,10 +321,10 @@
     }
 
     .brand {
-      font-size: 1.02rem;
-      font-weight: 600;
-      color: var(--gold-ink);
-      letter-spacing: 0.02em;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
     }
 
     .container {
@@ -405,10 +412,12 @@
     /* FLAG COUNTRY CODE PICKER */
     .phone-cc-row {
       display: grid;
-      grid-template-columns: 140px 1fr;
+      grid-template-columns: 142px 1fr;
       gap: 8px;
       align-items: center;
       margin: 6px 0;
+      position: relative;
+      z-index: 25;
     }
 
     .phone-cc-row input {
@@ -418,6 +427,7 @@
     .cc-picker {
       position: relative;
       width: 100%;
+      z-index: 30;
     }
 
     .cc-trigger {
@@ -425,7 +435,7 @@
       padding: 10px 11px;
       border-radius: 12px;
       border: 1px solid var(--gold-line);
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(255, 255, 255, 0.98);
       color: var(--text-primary);
       font-family: inherit;
       font-size: 0.92rem;
@@ -470,14 +480,14 @@
       position: absolute;
       top: calc(100% + 5px);
       left: 0;
-      width: 225px;
+      width: 230px;
       max-height: 240px;
       overflow-y: auto;
       background: #ffffff;
       border: 1px solid var(--gold-border);
       border-radius: 12px;
-      box-shadow: 0 12px 28px rgba(31, 27, 19, 0.18);
-      z-index: 60;
+      box-shadow: 0 14px 32px rgba(31, 27, 19, 0.22);
+      z-index: 90;
       padding: 4px;
     }
 
@@ -679,20 +689,12 @@
       background: rgba(185, 28, 28, 0.08);
     }
 
-    .edit-account-box {
-      padding: 16px;
-      border-radius: 16px;
-      background: rgba(255, 255, 255, 0.92);
-      border: 1px solid var(--gold-border);
-      margin-bottom: 16px;
-    }
-
     .confirm-modal-backdrop {
       position: fixed;
       inset: 0;
       background: rgba(31, 27, 19, 0.45);
       backdrop-filter: blur(4px);
-      z-index: 100;
+      z-index: 120;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -933,12 +935,14 @@
   <!-- INNER PORTAL WORKSPACE -->
   <div id="innerWorkspace" class="hidden entering">
     <header class="inner-header">
-      <span class="brand">Ma’din Daru Suffa</span>
+      <a class="brand" href="javascript:void(0)" onclick="goHome()" aria-label="Ma'din Daru Suffa Logo">
+        <img class="header-logo-img" src="Madin_Daru_Suffa_Transparent_Logo.png" alt="Ma'din Daru Suffa Logo" />
+      </a>
       <div class="top-actions">
         <button type="button" class="ghost" onclick="openDonationPage()">Donation</button>
         <button type="button" class="ghost" onclick="openPublicGallery()">Gallery</button>
         <button id="homeBtn" type="button" class="ghost" onclick="goHome()">Home</button>
-        <button id="editAccountBtn" type="button" class="ghost hidden" onclick="toggleEditAccountPanel()">Edit Account</button>
+        <button id="editAccountBtn" type="button" class="ghost hidden" onclick="toggleEditAccountView()">Edit Account</button>
         <button id="logoutBtn" type="button" class="ghost hidden" onclick="logout()">Logout</button>
         <button id="deleteAccountBtn" type="button" class="ghost icon-only-btn danger-ghost hidden" title="Delete Account" aria-label="Delete Account" onclick="openDeleteConfirmModal()">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -952,13 +956,13 @@
     </header>
 
     <div class="container">
-      <!-- EDIT ACCOUNT PANEL (FOR LOGGED-IN ACCOUNT HOLDERS) -->
-      <div id="editAccountPanel" class="edit-account-box hidden">
-        <h3>Edit Account Details</h3>
+      <!-- DEDICATED EDIT ACCOUNT VIEW (REPLACES DASHBOARD UNTIL SAVED) -->
+      <div id="editAccountView" class="glass-card hidden">
+        <h2>Edit Account</h2>
         <div id="editAccountFields"></div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
           <button type="button" class="action-btn" onclick="saveAccountChanges()">Save Account Changes</button>
-          <button type="button" class="ghost" onclick="toggleEditAccountPanel(false)">Close</button>
+          <button type="button" class="ghost" onclick="returnToDashboardFromEdit()">Back to Account</button>
         </div>
         <p id="editAccountMsg" class="ok"></p>
       </div>
@@ -1252,7 +1256,7 @@
           <h4>Update UPI Details Anytime (Syncs to All Devices)</h4>
           <p style="font-size:0.84rem;">Upload QR Code image or edit UPI ID & Payee Name anytime. Once saved, all devices automatically show the updated UPI details.</p>
           <input id="qrDecodeFile" type="file" accept="image/*" onchange="handleQrImageForUpi(event)" />
-          <input id="qrUpiIdInput" placeholder="UPI ID (e.g. name@okaxis)" />
+          <input id="qrUpiIdInput" placeholder="UPI ID (e.g. name@okaxis)" oninput="autoMatchPayeeForUpi(this.value)" />
           <input id="qrPayeeNameInput" placeholder="Account / Payee Name" />
           <button type="button" class="action-btn" onclick="saveQrUpiTarget()">Save / Update UPI Details for All Devices</button>
           <p id="qrUpiMsg" class="ok"></p>
@@ -1285,12 +1289,17 @@
   <script>
     const SUPABASE_URL = "https://yvnmfbmadykxfcnubhyn.supabase.co";
     const ANON_KEY = "sb_publishable_bCdLYPNE0fp9CSq_XxOA2A_tRWf9xyr";
-    const QR_UPI_STORAGE_KEY = "mds_qr_upi_target_v6";
-    const ACTIVE_SESSION_KEY = "mds_locked_session_v6";
-    const SUBJECT_TOTALS_KEY = "mds_subject_total_marks_v6";
+    const QR_UPI_STORAGE_KEY = "mds_qr_upi_target_v7";
+    const ACTIVE_SESSION_KEY = "mds_locked_session_v7";
+    const SUBJECT_TOTALS_KEY = "mds_subject_total_marks_v7";
     const ABOUT_STORAGE_KEY = "mds_about_text_v1";
     const GALLERY_OWNERS_KEY = "mds_gallery_owners_v1";
     const DEFAULT_ABOUT_TEXT = "Ma’din Daru Suffa (Corniche Campus, Kadalundi) is an Islamic Daawa Campus dedicated to nurturing Huffaz with sound Quranic memorization, Islamic scholarship, and modern moral values.";
+
+    const KNOWN_UPI_PAYEES = {
+      "wasilmuhammed0@okhdfcbank": "Wasil Kuttaloor",
+      "vasilmuhammed0@okhdfcbank": "Wasil Kuttaloor"
+    };
 
     const COUNTRY_CODES = [
       { code: "+91", iso: "in", name: "India" },
@@ -1327,15 +1336,6 @@
         return `${parts[2]}-${parts[1]}-${parts[0]}`;
       }
       return isoStr.trim();
-    }
-
-    function dobDmyToIso(dmyStr) {
-      if (!dmyStr) return "";
-      const parts = dmyStr.trim().split("-");
-      if (parts.length === 3 && parts[2].length === 4) {
-        return `${parts[2]}-${parts[1]}-${parts[0]}`;
-      }
-      return "";
     }
 
     function flagImgTag(iso) {
@@ -1549,13 +1549,31 @@
       return vals.reduce((acc, cur) => acc + cur, 0);
     }
 
+    function resolvePayeeNameForUpi(upiId, rawPayeeName) {
+      const cleanUpi = (upiId || "").trim().toLowerCase();
+      if (KNOWN_UPI_PAYEES[cleanUpi]) {
+        return KNOWN_UPI_PAYEES[cleanUpi];
+      }
+      if (rawPayeeName && rawPayeeName.trim()) {
+        return rawPayeeName.trim();
+      }
+      return cleanUpi.includes("@") ? cleanUpi.split("@")[0] : "Recipient";
+    }
+
+    function autoMatchPayeeForUpi(upiVal) {
+      const cleanUpi = (upiVal || "").trim().toLowerCase();
+      const nameEl = document.getElementById("qrPayeeNameInput");
+      if (nameEl && KNOWN_UPI_PAYEES[cleanUpi]) {
+        nameEl.value = KNOWN_UPI_PAYEES[cleanUpi];
+      }
+    }
+
     function getQrUpiTarget() {
       const saved = getLocalMap(QR_UPI_STORAGE_KEY);
       const upiId = (saved.upiId || "wasilmuhammed0@okhdfcbank").trim();
-      const defaultName = upiId.includes("@") ? upiId.split("@")[0] : "Recipient";
       return {
         upiId,
-        payeeName: (saved.payeeName && saved.payeeName.trim()) ? saved.payeeName.trim() : defaultName
+        payeeName: resolvePayeeNameForUpi(upiId, saved.payeeName)
       };
     }
 
@@ -1583,10 +1601,9 @@
         if (Array.isArray(rows) && rows.length > 0 && rows[0].upi_id) {
           const cleanUpi = String(rows[0].upi_id).trim();
           const rawPayee = rows[0].payee_name ? String(rows[0].payee_name).trim() : "";
-          const fallbackName = cleanUpi.includes("@") ? cleanUpi.split("@")[0] : "Recipient";
           const remoteTarget = {
             upiId: cleanUpi,
-            payeeName: rawPayee || fallbackName
+            payeeName: resolvePayeeNameForUpi(cleanUpi, rawPayee)
           };
           setLocalMap(QR_UPI_STORAGE_KEY, remoteTarget);
           return remoteTarget;
@@ -1643,9 +1660,7 @@
               const extracted = extractUpiFromDecodedText(barcodes[0].rawValue);
               if (extracted && extracted.upiId) {
                 document.getElementById("qrUpiIdInput").value = extracted.upiId;
-                if (extracted.payeeName) {
-                  document.getElementById("qrPayeeNameInput").value = extracted.payeeName;
-                }
+                document.getElementById("qrPayeeNameInput").value = resolvePayeeNameForUpi(extracted.upiId, extracted.payeeName);
                 setOk("qrUpiMsg", `Detected UPI ID from QR: ${extracted.upiId}. Click Save / Update UPI Details.`);
                 return;
               }
@@ -1659,14 +1674,11 @@
 
     async function saveQrUpiTarget() {
       const upiId = document.getElementById("qrUpiIdInput").value.trim();
-      const payeeName = document.getElementById("qrPayeeNameInput").value.trim();
+      const rawPayee = document.getElementById("qrPayeeNameInput").value.trim();
+      const payeeName = resolvePayeeNameForUpi(upiId, rawPayee);
 
       if (!upiId || !upiId.includes("@")) {
         setErr("qrUpiMsg", "Please enter a valid UPI ID (example: name@okaxis).");
-        return;
-      }
-      if (!payeeName) {
-        setErr("qrUpiMsg", "Please enter Account / Payee Name.");
         return;
       }
 
@@ -1697,14 +1709,16 @@
         });
 
         const savedRows = upsertRes.ok ? await upsertRes.json() : [];
-        const confirmedPayee = (Array.isArray(savedRows) && savedRows[0] && savedRows[0].payee_name)
-          ? String(savedRows[0].payee_name).trim()
-          : payeeName;
         const confirmedUpi = (Array.isArray(savedRows) && savedRows[0] && savedRows[0].upi_id)
           ? String(savedRows[0].upi_id).trim()
           : upiId;
+        const confirmedPayee = resolvePayeeNameForUpi(
+          confirmedUpi,
+          (Array.isArray(savedRows) && savedRows[0] && savedRows[0].payee_name) ? String(savedRows[0].payee_name).trim() : payeeName
+        );
 
         setLocalMap(QR_UPI_STORAGE_KEY, { upiId: confirmedUpi, payeeName: confirmedPayee });
+        document.getElementById("qrPayeeNameInput").value = confirmedPayee;
         renderQrLabels({ upiId: confirmedUpi, payeeName: confirmedPayee });
         setOk("qrUpiMsg", `Updated Payee Name "${confirmedPayee}" and UPI ID "${confirmedUpi}" for all devices.`);
       } catch (e) {
@@ -1752,10 +1766,6 @@
       if (editBtn) editBtn.classList.toggle("hidden", !isLoggedIn);
       if (logoutBtn) logoutBtn.classList.toggle("hidden", !isLoggedIn);
       if (deleteBtn) deleteBtn.classList.toggle("hidden", !isLoggedIn);
-
-      if (!isLoggedIn) {
-        toggleEditAccountPanel(false);
-      }
     }
 
     function openDeleteConfirmModal() {
@@ -1789,16 +1799,16 @@
       logout();
     }
 
-    function toggleEditAccountPanel(forceState = null) {
-      const panel = document.getElementById("editAccountPanel");
-      if (!panel || !activeUser || !currentRole) return;
-      const nextOpen = forceState !== null ? forceState : panel.classList.contains("hidden");
-      panel.classList.toggle("hidden", !nextOpen);
+    function toggleEditAccountView() {
+      if (!activeUser || !currentRole) return;
+      renderEditAccountFields();
       const msgEl = document.getElementById("editAccountMsg");
       if (msgEl) msgEl.textContent = "";
-      if (nextOpen) {
-        renderEditAccountFields();
-      }
+      showInnerSection("editAccountView");
+    }
+
+    async function returnToDashboardFromEdit() {
+      await openLockedDashboardDirectly();
     }
 
     function renderEditAccountFields() {
@@ -1873,7 +1883,7 @@
           });
           saveLockedSession("student", activeUser);
           await renderStudent();
-          setOk(msgId, "Student account details updated.");
+          showInnerSection("studentDashboard");
         } else if (currentRole === "parent") {
           const updatedChildName = document.getElementById("editParentChildName").value.trim() || activeUser.full_name;
           const updatedParentName = document.getElementById("editParentName").value.trim();
@@ -1899,7 +1909,7 @@
           });
           saveLockedSession("parent", activeUser);
           await renderParent();
-          setOk(msgId, "Parent account details updated.");
+          showInnerSection("parentDashboard");
         } else if (currentRole === "ustad") {
           const updatedName = document.getElementById("editUstadName").value.trim() || activeUser.name;
           const updatedSub = document.getElementById("editUstadSubject").value.trim();
@@ -1926,7 +1936,7 @@
           });
           saveLockedSession("ustad", activeUser, activeAdminCreds);
           await renderUstad();
-          setOk(msgId, "Account details updated.");
+          showInnerSection("ustadDashboard");
         }
       } catch (e) {
         setErr(msgId, `Could not update account: ${e.message}`);
@@ -2315,6 +2325,7 @@
       innerEl.classList.remove("hidden");
 
       const ids = [
+        "editAccountView",
         "donationMoreDetailsSection",
         "publicGallerySection",
         "studentAuthSection",
@@ -3061,7 +3072,22 @@
       }
     }
 
+    async function pushBrowserNotification(title, body) {
+      if (!("Notification" in window)) return;
+      try {
+        if (Notification.permission === "granted") {
+          new Notification(title, { body });
+        } else if (Notification.permission !== "denied") {
+          const perm = await Notification.requestPermission();
+          if (perm === "granted") {
+            new Notification(title, { body });
+          }
+        }
+      } catch (e) {}
+    }
+
     async function sendInquiry() {
+      const senderName = (document.getElementById("gName").value || "").trim();
       const message = document.getElementById("gInquiry").value.trim();
       if (!message) {
         setErr("gMsg", "Please write an enquiry message before sending.");
@@ -3073,8 +3099,25 @@
           headers: apiHeaders(),
           body: JSON.stringify({ message })
         });
+
+        const notifTitle = senderName ? `Enquiry from ${senderName}` : "New Enquiry";
+        await fetch(`${SUPABASE_URL}/rest/v1/mds_notifications`, {
+          method: "POST",
+          headers: apiHeaders(),
+          body: JSON.stringify({ title: notifTitle, body: message })
+        });
+
+        await loadHomeNotifications();
+        await pushBrowserNotification(notifTitle, message);
+
+        const banner = document.getElementById("ustadLatestPaymentBanner");
+        if (banner) {
+          banner.classList.remove("hidden");
+          banner.innerHTML = `<strong>${notifTitle}:</strong> ${message}`;
+        }
+
         document.getElementById("gInquiry").value = "";
-        setOk("gMsg", "Enquiry sent successfully.");
+        setOk("gMsg", "Enquiry sent & notification delivered.");
       } catch (e) {
         setErr("gMsg", "Unable to send enquiry right now.");
       }

@@ -11,9 +11,9 @@
     :root {
       --bg-ivory: #f8f5ec;
       --bg-white: #fcfbf7;
-      --glass-box: rgba(252, 251, 247, 0.86);
-      --glass-card: rgba(255, 255, 255, 0.9);
-      --glass-tile: rgba(255, 255, 255, 0.86);
+      --glass-box: rgba(252, 251, 247, 0.88);
+      --glass-card: rgba(255, 255, 255, 0.92);
+      --glass-tile: rgba(255, 255, 255, 0.88);
       --gold-line: rgba(196, 150, 32, 0.34);
       --gold-border: #cfa028;
       --gold-ink: #8a6206;
@@ -330,7 +330,7 @@
     .container {
       max-width: 820px;
       margin: 24px auto;
-      padding: 0 16px 40px;
+      padding: 0 16px 96px;
     }
 
     .glass-card {
@@ -342,6 +342,57 @@
       padding: 24px;
       margin-bottom: 16px;
       box-shadow: 0 12px 32px rgba(31, 27, 19, 0.14);
+    }
+
+    /* BOTTOM APP NAVIGATION BAR (MA'DIN FAMILY STYLE) */
+    .bottom-app-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 65;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid var(--gold-line);
+      box-shadow: 0 -8px 24px rgba(31, 27, 19, 0.12);
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    }
+
+    .bottom-nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 4px;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+    }
+
+    .bottom-nav-btn svg {
+      width: 20px;
+      height: 20px;
+      display: block;
+    }
+
+    .bottom-nav-btn:hover,
+    .bottom-nav-btn.active {
+      color: var(--gold-ink);
+      background: var(--gold-hover);
+    }
+
+    .bottom-nav-btn.active {
+      font-weight: 700;
     }
 
     .admin-nav-grid {
@@ -411,15 +462,20 @@
 
     .phone-cc-row {
       display: grid;
-      grid-template-columns: 125px 1fr;
+      grid-template-columns: 96px 1fr;
       gap: 8px;
       align-items: center;
       margin: 6px 0;
     }
 
-    .phone-cc-row select,
     .phone-cc-row input {
       margin: 0;
+    }
+
+    .cc-code-input {
+      text-align: center;
+      font-weight: 700;
+      color: var(--gold-ink);
     }
 
     h2, h3, h4 {
@@ -642,6 +698,15 @@
       flex-shrink: 0;
     }
 
+    .profile-actions-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--gold-line);
+    }
+
     .subject-chip-list {
       display: flex;
       flex-wrap: wrap;
@@ -705,6 +770,14 @@
       flex-wrap: wrap;
     }
 
+    .program-card {
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid var(--gold-line);
+      margin-bottom: 10px;
+    }
+
     .top-actions {
       display: flex;
       gap: 8px;
@@ -746,8 +819,11 @@
         padding: 24px 18px 18px;
         border-radius: 20px;
       }
-      .portal-grid, .home-quick-actions, .admin-nav-grid, .inline-two-col, .phone-cc-row {
+      .portal-grid, .home-quick-actions, .admin-nav-grid, .inline-two-col {
         grid-template-columns: 1fr;
+      }
+      .phone-cc-row {
+        grid-template-columns: 88px 1fr;
       }
     }
   </style>
@@ -768,7 +844,7 @@
     </div>
   </div>
 
-  <!-- HOME PAGE -->
+  <!-- HOME PAGE (GUEST LANDING) -->
   <section id="frontPage" class="front-stage">
     <div class="portal-box">
       <div class="logo-wrap">
@@ -840,20 +916,13 @@
       <a class="brand" href="javascript:void(0)" onclick="goHome()" aria-label="Ma'din Daru Suffa Logo">
         <img class="header-logo-img" src="Madin_Daru_Suffa_Transparent_Logo.png" alt="Ma'din Daru Suffa Logo" />
       </a>
-      <div class="top-actions">
+      <div id="guestTopActions" class="top-actions">
         <button type="button" class="ghost" onclick="openDonationPage()">Donation</button>
         <button type="button" class="ghost" onclick="openPublicGallery()">Gallery</button>
-        <button id="homeBtn" type="button" class="ghost" onclick="goHome()">Home</button>
-        <button id="editAccountBtn" type="button" class="ghost hidden" onclick="toggleEditAccountView()">Edit Account</button>
-        <button id="logoutBtn" type="button" class="ghost hidden" onclick="logout()">Logout</button>
-        <button id="deleteAccountBtn" type="button" class="ghost icon-only-btn danger-ghost hidden" title="Delete Account" aria-label="Delete Account" onclick="openDeleteConfirmModal()">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polyline points="3 6 5 6 21 6"></polyline>
-            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
-            <line x1="10" y1="11" x2="10" y2="17"></line>
-            <line x1="14" y1="11" x2="14" y2="17"></line>
-          </svg>
-        </button>
+        <button type="button" class="ghost" onclick="goHome()">Home</button>
+      </div>
+      <div id="loggedInTopBadge" class="top-actions hidden">
+        <span id="loggedInRoleBadge" style="font-size:0.84rem;font-weight:700;color:var(--gold-ink);"></span>
       </div>
     </header>
 
@@ -864,12 +933,12 @@
         <div id="editAccountFields"></div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
           <button type="button" class="action-btn" onclick="saveAccountChanges()">Save Account Changes</button>
-          <button type="button" class="ghost" onclick="returnToDashboardFromEdit()">Back to Account</button>
+          <button type="button" class="ghost" onclick="returnToProfileTab()">Back to Profile</button>
         </div>
         <p id="editAccountMsg" class="ok"></p>
       </div>
 
-      <!-- DONATION MORE DETAILS PAGE -->
+      <!-- DONATION MORE DETAILS PAGE (GUEST) -->
       <div id="donationMoreDetailsSection" class="glass-card hidden">
         <h2>Donation — More Details</h2>
         <p><strong>Ma’din Daru Suffa</strong> (Corniche Campus, Kadalundi) supports Huffaz education, daily meals, boarding, and Islamic scholarship. Your contribution directly helps students on campus.</p>
@@ -898,7 +967,7 @@
         <p id="gMsg" class="ok"></p>
       </div>
 
-      <!-- PUBLIC GALLERY -->
+      <!-- PUBLIC GALLERY (GUEST) -->
       <div id="publicGallerySection" class="glass-card hidden">
         <h2>Gallery — Photos & Videos</h2>
         <p>Photos and videos from Ma’din Daru Suffa — Corniche Campus Kadalundi.</p>
@@ -934,16 +1003,16 @@
           <span class="field-label">Date of Birth</span>
           <input id="stuRegDob" type="date" />
 
-          <span class="field-label">Student Phone Number</span>
+          <span class="field-label">Student Phone Number (Type +91 or country code)</span>
           <div class="phone-cc-row">
-            <select id="stuRegCc"></select>
+            <input id="stuRegCc" class="cc-code-input" value="+91" placeholder="+91" />
             <input id="stuRegPhone" placeholder="Phone Number" />
           </div>
 
           <span class="field-label">Guardian Details</span>
           <input id="stuRegGuardianName" placeholder="Guardian Name & Relation (e.g. Father / Mother)" />
           <div class="phone-cc-row">
-            <select id="stuRegGuardianCc"></select>
+            <input id="stuRegGuardianCc" class="cc-code-input" value="+91" placeholder="+91" />
             <input id="stuRegGuardianPhone" placeholder="Guardian Phone Number" />
           </div>
           <input id="stuRegAddress" placeholder="Home Address" />
@@ -978,9 +1047,9 @@
           <span class="field-label">Date of Birth</span>
           <input id="parentChildDob" type="date" />
           <input id="parentRegName" placeholder="Parent Name (Optional)" />
-          <span class="field-label">Parent Phone Number (Optional)</span>
+          <span class="field-label">Parent Phone Number (Optional — Type +91)</span>
           <div class="phone-cc-row">
-            <select id="parentRegCc"></select>
+            <input id="parentRegCc" class="cc-code-input" value="+91" placeholder="+91" />
             <input id="parentRegPhone" placeholder="Parent Phone Number (Optional)" />
           </div>
           <button type="button" class="action-btn" onclick="createParentAccount()">Create Parent Account</button>
@@ -997,9 +1066,9 @@
         </div>
 
         <div id="ustadLoginForm">
-          <span class="field-label">Phone Number</span>
+          <span class="field-label">Phone Number (Country code +91 — works with or without 91)</span>
           <div class="phone-cc-row">
-            <select id="ustadLoginCc"></select>
+            <input id="ustadLoginCc" class="cc-code-input" value="+91" placeholder="+91" />
             <input id="ustadLoginPhone" placeholder="Phone Number" />
           </div>
           <div class="password-wrap">
@@ -1011,9 +1080,9 @@
 
         <div id="ustadSignupForm" class="hidden">
           <input id="ustadRegName" placeholder="Ustad Full Name" />
-          <span class="field-label">Phone Number</span>
+          <span class="field-label">Phone Number (Type +91 or country code)</span>
           <div class="phone-cc-row">
-            <select id="ustadRegCc"></select>
+            <input id="ustadRegCc" class="cc-code-input" value="+91" placeholder="+91" />
             <input id="ustadRegPhone" placeholder="Phone Number" />
           </div>
           <input id="ustadRegSubject" placeholder="Qualification / Teaching Subject" />
@@ -1033,158 +1102,190 @@
         <p id="ustadAuthMsg" class="err"></p>
       </div>
 
-      <!-- PARENT DASHBOARD -->
-      <div id="parentDashboard" class="glass-card hidden">
-        <div id="parentDetails"></div>
-        <hr style="border:0;border-top:1px solid var(--gold-line);margin:18px 0;" />
-        <h3>Fee / Donation (Direct UPI to QR Account)</h3>
-        <div id="parentQrAccountInfo" class="upi-launch-panel" style="padding:10px 12px;margin-bottom:8px;"></div>
-        <input id="pName" placeholder="Parent Name (Optional)" />
-        <input id="pPurpose" value="Monthly Fee" placeholder="Purpose" />
-        <input id="pAmount" placeholder="Amount (INR)" />
+      <!-- LOGGED-IN APP WORKSPACE (STUDENT / PARENT / USTAD) -->
+      <div id="loggedInAppSection" class="hidden">
+        <!-- TAB 1: HOME (NOTIFICATIONS & GALLERY) -->
+        <div id="appTabHome" class="glass-card">
+          <h2>Notifications</h2>
+          <div id="appNotificationsList"><p>Loading notifications...</p></div>
 
-        <div class="upi-launch-panel">
-          <p style="font-size:0.86rem;"><strong>Pay Directly via UPI Apps:</strong> Enter amount and tap your UPI app. Payment message will be sent automatically.</p>
-          <button type="button" class="action-btn" onclick="launchUpiApp('parent', '')">Pay via UPI App</button>
-          <div class="upi-apps-row">
-            <button type="button" class="ghost" onclick="launchUpiApp('parent', 'gpay')">GPay</button>
-            <button type="button" class="ghost" onclick="launchUpiApp('parent', 'phonepe')">PhonePe</button>
-            <button type="button" class="ghost" onclick="launchUpiApp('parent', 'paytm')">Paytm</button>
-            <button type="button" class="ghost" onclick="launchUpiApp('parent', 'bhim')">BHIM</button>
+          <hr style="border:0;border-top:1px solid var(--gold-line);margin:20px 0;" />
+
+          <h2>Gallery — Photos & Videos</h2>
+          <div class="sub-tabs">
+            <button id="appGalAll" type="button" class="ghost active" onclick="filterAppGallery('all')">All Media</button>
+            <button id="appGalPhotos" type="button" class="ghost" onclick="filterAppGallery('photo')">Photos</button>
+            <button id="appGalVideos" type="button" class="ghost" onclick="filterAppGallery('video')">Videos</button>
           </div>
-        </div>
-        <p id="pPayMsg" class="ok"></p>
-      </div>
-
-      <!-- STUDENT DASHBOARD -->
-      <div id="studentDashboard" class="glass-card hidden">
-        <div id="studentDetails"></div>
-
-        <div class="sub-tabs" style="margin-top:14px;">
-          <button id="tabExamMarks" type="button" class="ghost active" onclick="switchStudentTab('marks')">Exam Marks</button>
-          <button id="tabStudentNotifs" type="button" class="ghost" onclick="switchStudentTab('notifs')">Notifications</button>
-          <button id="tabStudentGal" type="button" class="ghost" onclick="switchStudentTab('gallery')">Gallery (Add & Edit)</button>
+          <div id="appGalleryEditorContainer"></div>
+          <div id="appGalleryContent"></div>
         </div>
 
-        <div id="studentMarksPanel">
-          <h4>Exam Marks</h4>
-          <div id="studentMarksList"></div>
+        <!-- TAB 2: PROGRAMS -->
+        <div id="appTabPrograms" class="glass-card hidden">
+          <h2>Programs — Ma’din Daru Suffa</h2>
+          <p>Corniche Campus, Kadalundi — Islamic Daawa & Hifz Programs</p>
+          <div id="programsListContainer"></div>
+        </div>
+
+        <!-- TAB 3A: STUDENT EXAM RESULTS -->
+        <div id="appTabResults" class="glass-card hidden">
+          <h2>Exam Results</h2>
+          <div id="studentResultsList"></div>
           <div id="studentTotalMarksDisplay" class="total-marks-box"></div>
         </div>
 
-        <div id="studentNotifsPanel" class="hidden">
-          <h4>Notifications</h4>
-          <div id="studentNotifs"></div>
-        </div>
+        <!-- TAB 3B: DONATIONS (PARENT & USTAD) -->
+        <div id="appTabDonations" class="glass-card hidden">
+          <h2>Donations & Payments</h2>
+          <div id="appQrAccountInfo" class="upi-launch-panel"></div>
 
-        <div id="studentGalPanel" class="hidden">
-          <h4>Gallery — Photos & Videos (Editable)</h4>
-          <div id="studentGalleryEditorContainer"></div>
-          <div id="studentGal"></div>
-        </div>
-      </div>
-
-      <!-- USTAD / ADMIN DASHBOARD -->
-      <div id="ustadDashboard" class="glass-card hidden">
-        <div id="ustadProfileHeader"></div>
-        <div id="ustadLatestPaymentBanner" class="payment-alert-banner hidden"></div>
-
-        <div class="admin-nav-grid">
-          <button id="btnAdminStudents" type="button" class="admin-nav-btn active" onclick="openAdminSection('students')">Total Students</button>
-          <button id="btnAdminExams" type="button" class="admin-nav-btn" onclick="openAdminSection('exams')">Exams & Marks</button>
-          <button id="btnAdminPayments" type="button" class="admin-nav-btn" onclick="openAdminSection('payments')">Payments & UPI</button>
-          <button id="btnAdminNotifications" type="button" class="admin-nav-btn" onclick="openAdminSection('notifications')">Notifications, About & Gallery</button>
-        </div>
-
-        <!-- SECTION 1: TOTAL STUDENTS -->
-        <div id="adminSectionStudents" class="admin-box">
-          <h3>Total Students List</h3>
-          <div id="totalStudentsList"></div>
-
-          <hr style="border:0;border-top:1px solid var(--gold-line);margin:16px 0;" />
-          <h4>Add Student</h4>
-          <input id="admStuName" placeholder="Student Full Name" />
-          <input id="admStuRoll" placeholder="Roll Number" />
-          <span class="field-label">Date of Birth</span>
-          <input id="admStuDob" type="date" />
-          <span class="field-label">Student Phone Number</span>
-          <div class="phone-cc-row">
-            <select id="admStuCc"></select>
-            <input id="admStuPhone" placeholder="Student Phone Number" />
+          <div id="appDonationPayForm">
+            <input id="pName" placeholder="Sender Name (Optional)" />
+            <input id="pPurpose" value="Monthly Fee / Campus Donation" placeholder="Purpose" />
+            <input id="pAmount" placeholder="Amount (INR)" />
+            <div class="upi-launch-panel">
+              <p style="font-size:0.86rem;"><strong>Pay Directly via UPI Apps:</strong> Tap any UPI app below to open payment directly.</p>
+              <button type="button" class="action-btn" onclick="launchUpiApp('parent', '')">Pay via UPI App</button>
+              <div class="upi-apps-row">
+                <button type="button" class="ghost" onclick="launchUpiApp('parent', 'gpay')">GPay</button>
+                <button type="button" class="ghost" onclick="launchUpiApp('parent', 'phonepe')">PhonePe</button>
+                <button type="button" class="ghost" onclick="launchUpiApp('parent', 'paytm')">Paytm</button>
+                <button type="button" class="ghost" onclick="launchUpiApp('parent', 'bhim')">BHIM</button>
+              </div>
+            </div>
+            <p id="pPayMsg" class="ok"></p>
           </div>
-          <input id="admStuGuardian" placeholder="Guardian Name & Phone" />
-          <input id="admStuAddress" placeholder="Home Address" />
-          <span class="field-label">Student Photo (Upload or URL)</span>
-          <input id="admStuPhotoFile" type="file" accept="image/*" onchange="handlePhotoUpload(event, 'adminStudent')" />
-          <input id="admStuPhotoUrl" placeholder="Or paste Student Photo URL (optional)" />
-          <button type="button" class="action-btn" onclick="adminAddStudent()">Add Student</button>
-          <p id="admStuMsg" class="ok"></p>
-        </div>
 
-        <!-- SECTION 2: EXAMS & EXAM MARKS -->
-        <div id="adminSectionExams" class="admin-box hidden">
-          <h3>Exams & Exam Marks</h3>
-          <input id="uRoll" placeholder="Roll Number" oninput="loadStudentSubjectsForUstad()" />
-          <select id="uSemester">
-            <option value="">Select Semester</option>
-            <option value="Semester 1">Semester 1</option>
-            <option value="Semester 2">Semester 2</option>
-            <option value="Semester 3">Semester 3</option>
-            <option value="Semester 4">Semester 4</option>
-            <option value="Semester 5">Semester 5</option>
-            <option value="Semester 6">Semester 6</option>
-            <option value="Semester 7">Semester 7</option>
-            <option value="Semester 8">Semester 8</option>
-          </select>
-          <input id="uExamName" placeholder="Exam Name (e.g. Midterm, Final Exam)" />
-          <div id="ustadExistingSubjects" class="subject-chip-list"></div>
+          <!-- USTAD ADMIN CONTROLS FOR PAYMENTS, UPI, STUDENTS, EXAMS, NOTIFICATIONS & ABOUT -->
+          <div id="ustadAdminControlsPanel" class="hidden">
+            <hr style="border:0;border-top:1px solid var(--gold-line);margin:18px 0;" />
+            <div id="ustadLatestPaymentBanner" class="payment-alert-banner hidden"></div>
 
-          <input id="uSubject" placeholder="Subject Name (Add new or edit existing)" />
-          <div class="inline-two-col">
-            <input id="uMark" placeholder="Obtained Mark (e.g. 45)" />
-            <input id="uSubjectTotalMark" value="100" placeholder="Subject Total Mark (e.g. 50 / 100)" />
+            <div class="admin-nav-grid">
+              <button id="btnAdminPayments" type="button" class="admin-nav-btn active" onclick="openAdminSection('payments')">Payments & UPI</button>
+              <button id="btnAdminStudents" type="button" class="admin-nav-btn" onclick="openAdminSection('students')">Total Students</button>
+              <button id="btnAdminExams" type="button" class="admin-nav-btn" onclick="openAdminSection('exams')">Exams & Marks</button>
+              <button id="btnAdminNotifications" type="button" class="admin-nav-btn" onclick="openAdminSection('notifications')">Notifications & About</button>
+            </div>
+
+            <!-- ADMIN SECTION: PAYMENTS & UPI -->
+            <div id="adminSectionPayments" class="admin-box">
+              <h3>Payments Control</h3>
+              <div id="ustadPayments"></div>
+
+              <hr style="border:0;border-top:1px solid var(--gold-line);margin:16px 0;" />
+              <h4>Update UPI details</h4>
+              <input id="qrDecodeFile" type="file" accept="image/*" onchange="handleQrImageForUpi(event)" />
+              <input id="qrUpiIdInput" placeholder="UPI ID (e.g. name@okaxis)" oninput="autoMatchPayeeForUpi(this.value)" />
+              <input id="qrPayeeNameInput" placeholder="Account / Payee Name" />
+              <button type="button" class="action-btn" onclick="saveQrUpiTarget()">Save or update UPI details</button>
+              <p id="qrUpiMsg" class="ok"></p>
+            </div>
+
+            <!-- ADMIN SECTION: TOTAL STUDENTS -->
+            <div id="adminSectionStudents" class="admin-box hidden">
+              <h3>Total Students List</h3>
+              <div id="totalStudentsList"></div>
+
+              <hr style="border:0;border-top:1px solid var(--gold-line);margin:16px 0;" />
+              <h4>Add Student</h4>
+              <input id="admStuName" placeholder="Student Full Name" />
+              <input id="admStuRoll" placeholder="Roll Number" />
+              <span class="field-label">Date of Birth</span>
+              <input id="admStuDob" type="date" />
+              <span class="field-label">Student Phone Number</span>
+              <div class="phone-cc-row">
+                <input id="admStuCc" class="cc-code-input" value="+91" placeholder="+91" />
+                <input id="admStuPhone" placeholder="Student Phone Number" />
+              </div>
+              <input id="admStuGuardian" placeholder="Guardian Name & Phone" />
+              <input id="admStuAddress" placeholder="Home Address" />
+              <span class="field-label">Student Photo (Upload or URL)</span>
+              <input id="admStuPhotoFile" type="file" accept="image/*" onchange="handlePhotoUpload(event, 'adminStudent')" />
+              <input id="admStuPhotoUrl" placeholder="Or paste Student Photo URL (optional)" />
+              <button type="button" class="action-btn" onclick="adminAddStudent()">Add Student</button>
+              <p id="admStuMsg" class="ok"></p>
+            </div>
+
+            <!-- ADMIN SECTION: EXAMS & MARKS -->
+            <div id="adminSectionExams" class="admin-box hidden">
+              <h3>Exams & Exam Marks</h3>
+              <input id="uRoll" placeholder="Roll Number" oninput="loadStudentSubjectsForUstad()" />
+              <select id="uSemester">
+                <option value="">Select Semester</option>
+                <option value="Semester 1">Semester 1</option>
+                <option value="Semester 2">Semester 2</option>
+                <option value="Semester 3">Semester 3</option>
+                <option value="Semester 4">Semester 4</option>
+                <option value="Semester 5">Semester 5</option>
+                <option value="Semester 6">Semester 6</option>
+                <option value="Semester 7">Semester 7</option>
+                <option value="Semester 8">Semester 8</option>
+              </select>
+              <input id="uExamName" placeholder="Exam Name (e.g. Midterm, Final Exam)" />
+              <div id="ustadExistingSubjects" class="subject-chip-list"></div>
+
+              <input id="uSubject" placeholder="Subject Name (Add new or edit existing)" />
+              <div class="inline-two-col">
+                <input id="uMark" placeholder="Obtained Mark (e.g. 45)" />
+                <input id="uSubjectTotalMark" value="100" placeholder="Subject Total Mark (e.g. 50 / 100)" />
+              </div>
+              <input id="uReply" placeholder="Reply to Parent / Student" />
+              <button type="button" class="action-btn" onclick="saveMarkReply()">Save / Update Subject Mark & Reply</button>
+              <p id="uMsg" class="ok"></p>
+            </div>
+
+            <!-- ADMIN SECTION: NOTIFICATIONS & ABOUT -->
+            <div id="adminSectionNotifications" class="admin-box hidden">
+              <h3>Notifications (Visible on Home Page)</h3>
+              <input id="notifTitle" placeholder="Notification Title" />
+              <input id="notifBody" placeholder="Notification Message / Details" />
+              <button type="button" class="action-btn" onclick="addNotification()">Add Notification</button>
+              <p id="notifMsg" class="ok"></p>
+              <div id="ustadNotifsList" style="margin-top:12px;"></div>
+
+              <hr style="border:0;border-top:1px solid var(--gold-line);margin:18px 0;" />
+              <h4>Edit About Section (Shown Below Login Options on Home Page)</h4>
+              <textarea id="adminAboutTextarea" placeholder="Write About description for Ma'din Daru Suffa..."></textarea>
+              <button type="button" class="action-btn" onclick="saveAboutText()">Save About Description</button>
+              <p id="aboutSaveMsg" class="ok"></p>
+            </div>
           </div>
-          <input id="uReply" placeholder="Reply to Parent / Student" />
-          <button type="button" class="action-btn" onclick="saveMarkReply()">Save / Update Subject Mark & Reply</button>
-          <p id="uMsg" class="ok"></p>
         </div>
 
-        <!-- SECTION 3: PAYMENTS CONTROL + UPI DETAILS -->
-        <div id="adminSectionPayments" class="admin-box hidden">
-          <h3>Payments Control</h3>
-          <div id="ustadPayments"></div>
-
-          <hr style="border:0;border-top:1px solid var(--gold-line);margin:16px 0;" />
-          <h4>Update UPI details</h4>
-          <input id="qrDecodeFile" type="file" accept="image/*" onchange="handleQrImageForUpi(event)" />
-          <input id="qrUpiIdInput" placeholder="UPI ID (e.g. name@okaxis)" oninput="autoMatchPayeeForUpi(this.value)" />
-          <input id="qrPayeeNameInput" placeholder="Account / Payee Name" />
-          <button type="button" class="action-btn" onclick="saveQrUpiTarget()">Save or update UPI details</button>
-          <p id="qrUpiMsg" class="ok"></p>
-        </div>
-
-        <!-- SECTION 4: NOTIFICATIONS, EDITABLE ABOUT & EDITABLE GALLERY -->
-        <div id="adminSectionNotifications" class="admin-box hidden">
-          <h3>Notifications (Visible on Home Page)</h3>
-          <input id="notifTitle" placeholder="Notification Title" />
-          <input id="notifBody" placeholder="Notification Message / Details" />
-          <button type="button" class="action-btn" onclick="addNotification()">Add Notification</button>
-          <p id="notifMsg" class="ok"></p>
-          <div id="ustadNotifsList" style="margin-top:12px;"></div>
-
-          <hr style="border:0;border-top:1px solid var(--gold-line);margin:18px 0;" />
-          <h4>Edit About Section (Shown Below Login Options on Home Page)</h4>
-          <textarea id="adminAboutTextarea" placeholder="Write About description for Ma'din Daru Suffa..."></textarea>
-          <button type="button" class="action-btn" onclick="saveAboutText()">Save About Description</button>
-          <p id="aboutSaveMsg" class="ok"></p>
-
-          <hr style="border:0;border-top:1px solid var(--gold-line);margin:18px 0;" />
-          <h4>Gallery Photos & Videos Manager (Add & Edit)</h4>
-          <div id="adminGalleryEditorContainer"></div>
-          <div id="adminGalleryList"></div>
+        <!-- TAB 4: PROFILE (INCLUDES EDIT ACCOUNT, LOGOUT & DELETE) -->
+        <div id="appTabProfile" class="glass-card hidden">
+          <h2>Profile</h2>
+          <div id="profileDetailsContainer"></div>
+          <div class="profile-actions-bar">
+            <button type="button" class="ghost" onclick="toggleEditAccountView()">Edit Account</button>
+            <button type="button" class="ghost" onclick="logout()">Logout</button>
+            <button type="button" class="ghost danger-ghost" onclick="openDeleteConfirmModal()">Delete Account</button>
+          </div>
         </div>
       </div>
     </div>
+
+    <!-- BOTTOM NAVIGATION BAR FOR LOGGED-IN USERS -->
+    <nav id="bottomAppNav" class="bottom-app-nav hidden" aria-label="Portal Navigation">
+      <button id="bnavHome" type="button" class="bottom-nav-btn active" onclick="switchAppTab('home')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>Home</span>
+      </button>
+      <button id="bnavPrograms" type="button" class="bottom-nav-btn" onclick="switchAppTab('programs')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span>Programs</span>
+      </button>
+      <button id="bnavThird" type="button" class="bottom-nav-btn" onclick="switchAppTab('third')">
+        <svg id="bnavThirdIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        <span id="bnavThirdLabel">Donations</span>
+      </button>
+      <button id="bnavProfile" type="button" class="bottom-nav-btn" onclick="switchAppTab('profile')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>Profile</span>
+      </button>
+    </nav>
   </div>
 
   <script>
@@ -1197,28 +1298,34 @@
     const GALLERY_OWNERS_KEY = "mds_gallery_owners_v1";
     const DEFAULT_ABOUT_TEXT = "Ma’din Daru Suffa (Corniche Campus, Kadalundi) is an Islamic Daawa Campus dedicated to nurturing Huffaz with sound Quranic memorization, Islamic scholarship, and modern moral values.";
 
+    const CAMPUS_PROGRAMS = [
+      {
+        title: "Hifz-ul-Quran Integrated Program",
+        schedule: "Daily Residential Sessions — Corniche Campus, Kadalundi",
+        desc: "Structured memorization of the Holy Quran with tajweed mastery, daily revision circles, and academic guidance."
+      },
+      {
+        title: "Islamic Daawa & Scholarship Track",
+        schedule: "Weekly & Semester Modules",
+        desc: "Foundational studies in Hadith, Fiqh, Aqeedah, Arabic language, and public daawa communication for Huffaz."
+      },
+      {
+        title: "Tarbiyah & Campus Mentorship",
+        schedule: "Ongoing Campus Activities",
+        desc: "Character building, discipline, morning adhkar, and periodic parent-ustad academic reviews."
+      }
+    ];
+
     const KNOWN_UPI_PAYEES = {
       "wasilmuhammed0@okhdfcbank": "Wasil Kuttaloor",
       "vasilmuhammed0@okhdfcbank": "Wasil Kuttaloor"
     };
 
-    const COUNTRY_CODES = [
-      { code: "+91", label: "🇮🇳 +91" },
-      { code: "+971", label: "🇦🇪 +971" },
-      { code: "+966", label: "🇸🇦 +966" },
-      { code: "+974", label: "🇶🇦 +974" },
-      { code: "+968", label: "🇴🇲 +968" },
-      { code: "+973", label: "🇧🇭 +973" },
-      { code: "+965", label: "🇰🇼 +965" },
-      { code: "+1", label: "🇺🇸 +1" },
-      { code: "+44", label: "🇬🇧 +44" },
-      { code: "+60", label: "🇲🇾 +60" }
-    ];
-
     let currentRole = null;
     let activeUser = null;
     let activeAdminCreds = null;
-    let activeAdminSection = "students";
+    let activeAppTab = "home";
+    let activeAdminSection = "payments";
     let navTimer = null;
     let uploadedStudentPhoto = null;
     let uploadedAdminStudentPhoto = null;
@@ -1228,6 +1335,7 @@
     let editingGalleryId = null;
     let cachedGalleryItems = [];
     let currentGalleryFilter = "all";
+    let currentAppGalleryFilter = "all";
     let cachedStudentsList = [];
 
     function isoToDobDmy(isoStr) {
@@ -1239,37 +1347,31 @@
       return isoStr.trim();
     }
 
-    function initAllCountryPickers() {
-      ["ustadLoginCc", "ustadRegCc", "stuRegCc", "stuRegGuardianCc", "parentRegCc", "admStuCc"].forEach(id => {
-        const sel = document.getElementById(id);
-        if (!sel) return;
-        const currentVal = sel.value || "+91";
-        if (!sel.options.length) {
-          sel.innerHTML = COUNTRY_CODES.map(c => `<option value="${c.code}">${c.label}</option>`).join("");
-        }
-        sel.value = currentVal;
-      });
+    function normalizeCodeInput(rawCode) {
+      const cleaned = (rawCode || "").trim().replace(/\s+/g, "");
+      if (!cleaned) return "+91";
+      return cleaned.startsWith("+") ? cleaned : `+${cleaned}`;
     }
 
-    function combinePhoneWithCode(selectId, phoneInputId) {
-      const selEl = document.getElementById(selectId);
+    function combinePhoneWithCode(ccInputId, phoneInputId) {
+      const ccEl = document.getElementById(ccInputId);
       const phoneEl = document.getElementById(phoneInputId);
-      const cc = (selEl ? selEl.value : "+91").trim();
-      const rawPhone = (phoneEl ? phoneEl.value : "").trim().replace(/[\s\-()]+/g, "");
+      const cc = normalizeCodeInput(ccEl ? ccEl.value : "+91");
+      const ccDigits = cc.replace(/^\+/, "");
+      let rawPhone = (phoneEl ? phoneEl.value : "").trim().replace(/[\s\-()]+/g, "");
       if (!rawPhone) return "";
       if (rawPhone.startsWith("+")) return rawPhone;
-      const ccDigits = cc.replace("+", "");
       if (rawPhone.startsWith(ccDigits) && rawPhone.length > 10) {
         return `+${rawPhone}`;
       }
       return `${cc}${rawPhone.replace(/^0+/, "")}`;
     }
 
-    function getPhoneLoginCandidates(selectId, phoneInputId) {
-      const selEl = document.getElementById(selectId);
+    function getPhoneLoginCandidates(ccInputId, phoneInputId) {
+      const ccEl = document.getElementById(ccInputId);
       const phoneEl = document.getElementById(phoneInputId);
-      const cc = (selEl ? selEl.value : "+91").trim();
-      const ccDigits = cc.replace("+", "");
+      const cc = normalizeCodeInput(ccEl ? ccEl.value : "+91");
+      const ccDigits = cc.replace(/^\+/, "");
       const raw = (phoneEl ? phoneEl.value : "").trim().replace(/[\s\-()]+/g, "");
       if (!raw) return [];
 
@@ -1472,15 +1574,15 @@
     }
 
     function renderQrLabels(target) {
-      const compactHtml = `<p style="font-size:0.84rem;margin:0;"><strong>QR Account UPI ID:</strong> ${target.upiId} (${target.payeeName})</p>`;
+      const compactHtml = `<p style="font-size:0.86rem;margin:0;"><strong>QR Account UPI ID:</strong> ${target.upiId} (${target.payeeName})</p>`;
       const detailedHtml = `
         <p style="font-size:0.9rem;margin:0 0 4px;"><strong>Payee Name:</strong> ${target.payeeName}</p>
         <p style="font-size:0.9rem;margin:0;"><strong>UPI ID:</strong> ${target.upiId}</p>
         <p style="font-size:0.82rem;margin:4px 0 0;">Campus: Corniche Campus, Kadalundi — Ma’din Daru Suffa</p>
       `;
-      const pInfo = document.getElementById("parentQrAccountInfo");
+      const appInfo = document.getElementById("appQrAccountInfo");
       const dInfo = document.getElementById("donationMoreDetailsInfo");
-      if (pInfo) pInfo.innerHTML = compactHtml;
+      if (appInfo) appInfo.innerHTML = compactHtml;
       if (dInfo) dInfo.innerHTML = detailedHtml;
     }
 
@@ -1631,7 +1733,7 @@
           adminCreds: activeAdminCreds
         }));
       } catch (e) {}
-      updateTopSessionButtons();
+      updateChromeForSession();
     }
 
     function restoreLockedSession() {
@@ -1649,17 +1751,170 @@
       }
     }
 
-    function updateTopSessionButtons() {
+    function updateChromeForSession() {
       const isLoggedIn = !!(activeUser && currentRole);
-      const homeBtn = document.getElementById("homeBtn");
-      const editBtn = document.getElementById("editAccountBtn");
-      const logoutBtn = document.getElementById("logoutBtn");
-      const deleteBtn = document.getElementById("deleteAccountBtn");
+      const guestTop = document.getElementById("guestTopActions");
+      const loggedBadge = document.getElementById("loggedInTopBadge");
+      const roleLabelEl = document.getElementById("loggedInRoleBadge");
+      const bottomNav = document.getElementById("bottomAppNav");
+      const thirdLabel = document.getElementById("bnavThirdLabel");
+      const thirdIcon = document.getElementById("bnavThirdIcon");
 
-      if (homeBtn) homeBtn.classList.toggle("hidden", isLoggedIn);
-      if (editBtn) editBtn.classList.toggle("hidden", !isLoggedIn);
-      if (logoutBtn) logoutBtn.classList.toggle("hidden", !isLoggedIn);
-      if (deleteBtn) deleteBtn.classList.toggle("hidden", !isLoggedIn);
+      if (guestTop) guestTop.classList.toggle("hidden", isLoggedIn);
+      if (loggedBadge) loggedBadge.classList.toggle("hidden", !isLoggedIn);
+      if (bottomNav) bottomNav.classList.toggle("hidden", !isLoggedIn);
+
+      if (isLoggedIn) {
+        if (roleLabelEl) {
+          roleLabelEl.textContent = currentRole === "student"
+            ? "Student Portal"
+            : currentRole === "parent"
+              ? "Parent Portal"
+              : "Ustad / Admin Portal";
+        }
+        if (currentRole === "student") {
+          if (thirdLabel) thirdLabel.textContent = "Results";
+          if (thirdIcon) {
+            thirdIcon.innerHTML = `<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>`;
+          }
+        } else {
+          if (thirdLabel) thirdLabel.textContent = "Donations";
+          if (thirdIcon) {
+            thirdIcon.innerHTML = `<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>`;
+          }
+        }
+      }
+    }
+
+    function switchAppTab(tabName) {
+      if (!activeUser || !currentRole) return;
+      activeAppTab = tabName;
+
+      document.getElementById("bnavHome").classList.toggle("active", tabName === "home");
+      document.getElementById("bnavPrograms").classList.toggle("active", tabName === "programs");
+      document.getElementById("bnavThird").classList.toggle("active", tabName === "third");
+      document.getElementById("bnavProfile").classList.toggle("active", tabName === "profile");
+
+      document.getElementById("appTabHome").classList.toggle("hidden", tabName !== "home");
+      document.getElementById("appTabPrograms").classList.toggle("hidden", tabName !== "programs");
+      document.getElementById("appTabResults").classList.toggle("hidden", !(tabName === "third" && currentRole === "student"));
+      document.getElementById("appTabDonations").classList.toggle("hidden", !(tabName === "third" && currentRole !== "student"));
+      document.getElementById("appTabProfile").classList.toggle("hidden", tabName !== "profile");
+
+      if (tabName === "home") {
+        loadAppNotifications();
+        fetchAndRenderAllGalleries();
+      } else if (tabName === "programs") {
+        renderProgramsList();
+      } else if (tabName === "third") {
+        if (currentRole === "student") {
+          renderStudentResultsTab();
+        } else {
+          renderDonationsTab();
+        }
+      } else if (tabName === "profile") {
+        renderProfileTab();
+      }
+    }
+
+    function renderProgramsList() {
+      const box = document.getElementById("programsListContainer");
+      if (!box) return;
+      box.innerHTML = CAMPUS_PROGRAMS.map(p => `
+        <div class="program-card">
+          <h4 style="margin-bottom:4px;">${p.title}</h4>
+          <p style="font-size:0.82rem;font-weight:600;color:var(--gold-ink);">${p.schedule}</p>
+          <p style="margin-top:4px;">${p.desc}</p>
+        </div>
+      `).join("");
+    }
+
+    function renderStudentResultsTab() {
+      const s = activeUser || {};
+      const entries = Object.entries(s.marks || {});
+      const totalMarks = getStudentTotalMarks(s.marks);
+      const listEl = document.getElementById("studentResultsList");
+      const totalEl = document.getElementById("studentTotalMarksDisplay");
+
+      if (listEl) {
+        listEl.innerHTML = entries.length
+          ? entries.map(([k, v]) => {
+              const subTotal = getSubjectTotalMark(s.roll_number, k);
+              return `<div class="row"><span><strong>${k}</strong></span><span>${v}/${subTotal}</span></div>`;
+            }).join("")
+          : `<p>No exam results published yet.</p>`;
+      }
+      if (totalEl) {
+        totalEl.innerHTML = `<strong>Total Marks: ${totalMarks}</strong><p style="font-size:0.86rem;margin-top:6px;">Ustad Reply: ${s.ustad_reply || "No reply yet."}</p>`;
+      }
+    }
+
+    async function renderDonationsTab() {
+      await syncQrUpiInputsAndLabels();
+      const payForm = document.getElementById("appDonationPayForm");
+      const adminPanel = document.getElementById("ustadAdminControlsPanel");
+
+      if (currentRole === "parent") {
+        if (payForm) payForm.classList.remove("hidden");
+        if (adminPanel) adminPanel.classList.add("hidden");
+        const pNameEl = document.getElementById("pName");
+        if (pNameEl && !pNameEl.value) {
+          pNameEl.value = activeUser.parent_name || activeUser.guardian_name || activeUser.full_name || "";
+        }
+      } else if (currentRole === "ustad") {
+        if (payForm) payForm.classList.add("hidden");
+        if (adminPanel) adminPanel.classList.remove("hidden");
+        await openAdminSection(activeAdminSection || "payments");
+      }
+    }
+
+    function renderProfileTab() {
+      const box = document.getElementById("profileDetailsContainer");
+      if (!box || !activeUser) return;
+
+      if (currentRole === "student") {
+        const s = activeUser;
+        const avatarHtml = s.photo ? `<img class="profile-avatar" src="${s.photo}" alt="${s.full_name}" />` : "";
+        box.innerHTML = `
+          <div class="profile-header-card">
+            ${avatarHtml}
+            <div>
+              <h3 style="margin-bottom:4px;">${s.full_name}</h3>
+              <p style="font-size:0.86rem;">Roll No: <strong>${s.roll_number}</strong> | DOB: ${s.dob || "-"}</p>
+              ${s.phone ? `<p style="font-size:0.86rem;">Phone: ${s.phone}</p>` : ""}
+              ${s.guardian_name ? `<p style="font-size:0.86rem;">Guardian: ${s.guardian_name}${s.guardian_phone ? ` (${s.guardian_phone})` : ""}</p>` : ""}
+              ${s.address ? `<p style="font-size:0.86rem;">Address: ${s.address}</p>` : ""}
+            </div>
+          </div>
+        `;
+      } else if (currentRole === "parent") {
+        const p = activeUser;
+        box.innerHTML = `
+          <div class="profile-header-card">
+            <div>
+              <h3 style="margin-bottom:4px;">Parent Account — ${p.parent_name || p.guardian_name || "Parent"}</h3>
+              <p style="font-size:0.86rem;">Student: <strong>${p.full_name}</strong> (Roll No: <strong>${p.roll_number}</strong>)</p>
+              ${(p.parent_phone || p.guardian_phone) ? `<p style="font-size:0.86rem;">Phone: ${p.parent_phone || p.guardian_phone}</p>` : ""}
+              <p style="font-size:0.86rem;">Ustad Reply: ${p.ustad_reply || "No reply yet."}</p>
+            </div>
+          </div>
+        `;
+      } else if (currentRole === "ustad") {
+        const u = activeUser;
+        const avatarHtml = u.photo ? `<img class="profile-avatar" src="${u.photo}" alt="${u.name || "Ustad"}" />` : "";
+        box.innerHTML = `
+          <div class="profile-header-card">
+            ${avatarHtml}
+            <div>
+              <h3 style="margin-bottom:4px;">${u.name || "Ustad / Admin"}</h3>
+              ${u.phone_number ? `<p style="font-size:0.86rem;">Phone: ${u.phone_number}</p>` : ""}
+              ${u.subject ? `<p style="font-size:0.86rem;">Subject / Qualification: ${u.subject}</p>` : ""}
+              ${u.guardian_contact ? `<p style="font-size:0.86rem;">Emergency Contact: ${u.guardian_contact}</p>` : ""}
+              ${u.address ? `<p style="font-size:0.86rem;">Address: ${u.address}</p>` : ""}
+            </div>
+          </div>
+        `;
+      }
     }
 
     function openDeleteConfirmModal() {
@@ -1702,9 +1957,10 @@
       showInnerSection("editAccountView");
     }
 
-    async function returnToDashboardFromEdit() {
+    async function returnToProfileTab() {
       uploadedEditPhoto = null;
-      await openLockedDashboardDirectly();
+      showInnerSection("loggedInAppSection");
+      switchAppTab("profile");
     }
 
     function handleEditPhotoUpload(event) {
@@ -1813,8 +2069,8 @@
           });
           uploadedEditPhoto = null;
           saveLockedSession("student", activeUser);
-          await renderStudent();
-          showInnerSection("studentDashboard");
+          showInnerSection("loggedInAppSection");
+          switchAppTab("profile");
         } else if (currentRole === "parent") {
           const updatedChildName = document.getElementById("editParentChildName").value.trim() || activeUser.full_name;
           const updatedParentName = document.getElementById("editParentName").value.trim();
@@ -1841,8 +2097,8 @@
           });
           uploadedEditPhoto = null;
           saveLockedSession("parent", activeUser);
-          await renderParent();
-          showInnerSection("parentDashboard");
+          showInnerSection("loggedInAppSection");
+          switchAppTab("profile");
         } else if (currentRole === "ustad") {
           const updatedName = document.getElementById("editUstadName").value.trim() || activeUser.name;
           const updatedSub = document.getElementById("editUstadSubject").value.trim();
@@ -1870,28 +2126,51 @@
           });
           uploadedEditPhoto = null;
           saveLockedSession("ustad", activeUser, activeAdminCreds);
-          await renderUstad();
-          showInnerSection("ustadDashboard");
+          showInnerSection("loggedInAppSection");
+          switchAppTab("profile");
         }
       } catch (e) {
         setErr(msgId, `Could not update account: ${e.message}`);
       }
     }
 
+    async function fetchNotificationsList() {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/mds_notifications?select=*&order=id.desc&_t=${Date.now()}`, {
+        cache: "no-store",
+        headers: apiHeaders()
+      });
+      const list = await res.json();
+      return Array.isArray(list)
+        ? list.filter(n => !String(n.title || "").startsWith("[ADMIN_ENQUIRY]"))
+        : [];
+    }
+
     async function loadHomeNotifications() {
       const box = document.getElementById("homeNotificationsList");
       if (!box) return;
       try {
-        const res = await fetch(`${SUPABASE_URL}/rest/v1/mds_notifications?select=*&order=id.desc&limit=5&_t=${Date.now()}`, {
-          cache: "no-store",
-          headers: apiHeaders()
-        });
-        const list = await res.json();
-        const visibleList = Array.isArray(list)
-          ? list.filter(n => !String(n.title || "").startsWith("[ADMIN_ENQUIRY]"))
-          : [];
+        const visibleList = await fetchNotificationsList();
         if (!visibleList.length) {
           box.innerHTML = `<p style="font-size:0.86rem;">No notifications added yet.</p>`;
+          return;
+        }
+        box.innerHTML = visibleList.slice(0, 5).map(n => `
+          <div class="home-notif-item">
+            <strong>${n.title || "Notice"}</strong>: ${n.body || ""}
+          </div>
+        `).join("");
+      } catch (e) {
+        box.innerHTML = `<p style="font-size:0.86rem;">Unable to load notifications.</p>`;
+      }
+    }
+
+    async function loadAppNotifications() {
+      const box = document.getElementById("appNotificationsList");
+      if (!box) return;
+      try {
+        const visibleList = await fetchNotificationsList();
+        if (!visibleList.length) {
+          box.innerHTML = `<p>No notifications added yet.</p>`;
           return;
         }
         box.innerHTML = visibleList.map(n => `
@@ -1900,7 +2179,7 @@
           </div>
         `).join("");
       } catch (e) {
-        box.innerHTML = `<p style="font-size:0.86rem;">Unable to load notifications.</p>`;
+        box.innerHTML = `<p>Unable to load notifications.</p>`;
       }
     }
 
@@ -1931,7 +2210,7 @@
       const purposeVal = document.getElementById(isGuest ? "gPurpose" : "pPurpose").value.trim() || "Donation";
       const senderName = isGuest
         ? `${(document.getElementById("gName").value.trim() || "Donor")} (Donation)`
-        : `${(document.getElementById("pName").value.trim() || activeUser.full_name)} (${activeUser.roll_number})`;
+        : `${(document.getElementById("pName").value.trim() || activeUser.parent_name || activeUser.full_name)} (${activeUser.roll_number})`;
       const msgId = isGuest ? "gMsg" : "pPayMsg";
       const target = await syncQrUpiInputsAndLabels();
 
@@ -2147,11 +2426,9 @@
 
     function refreshGalleryEditors() {
       const pubEd = document.getElementById("publicGalleryEditorContainer");
-      const stuEd = document.getElementById("studentGalleryEditorContainer");
-      const admEd = document.getElementById("adminGalleryEditorContainer");
+      const appEd = document.getElementById("appGalleryEditorContainer");
       if (pubEd) pubEd.innerHTML = renderGalleryEditorForm("pub");
-      if (stuEd) stuEd.innerHTML = renderGalleryEditorForm("stu");
-      if (admEd) admEd.innerHTML = renderGalleryEditorForm("adm");
+      if (appEd) appEd.innerHTML = renderGalleryEditorForm("app");
     }
 
     async function fetchAndRenderAllGalleries() {
@@ -2170,23 +2447,20 @@
       const pubBox = document.getElementById("publicGalleryContent");
       if (pubBox) pubBox.innerHTML = buildGalleryCardsHtml(cachedGalleryItems, currentGalleryFilter || "all", "pub");
 
-      const stuBox = document.getElementById("studentGal");
-      if (stuBox) stuBox.innerHTML = buildGalleryCardsHtml(cachedGalleryItems, "all", "stu");
-
-      const admBox = document.getElementById("adminGalleryList");
-      if (admBox) admBox.innerHTML = buildGalleryCardsHtml(cachedGalleryItems, "all", "adm");
+      const appBox = document.getElementById("appGalleryContent");
+      if (appBox) appBox.innerHTML = buildGalleryCardsHtml(cachedGalleryItems, currentAppGalleryFilter || "all", "app");
     }
 
     async function openAdminSection(sectionName) {
       activeAdminSection = sectionName;
+      document.getElementById("btnAdminPayments").classList.toggle("active", sectionName === "payments");
       document.getElementById("btnAdminStudents").classList.toggle("active", sectionName === "students");
       document.getElementById("btnAdminExams").classList.toggle("active", sectionName === "exams");
-      document.getElementById("btnAdminPayments").classList.toggle("active", sectionName === "payments");
       document.getElementById("btnAdminNotifications").classList.toggle("active", sectionName === "notifications");
 
+      document.getElementById("adminSectionPayments").classList.toggle("hidden", sectionName !== "payments");
       document.getElementById("adminSectionStudents").classList.toggle("hidden", sectionName !== "students");
       document.getElementById("adminSectionExams").classList.toggle("hidden", sectionName !== "exams");
-      document.getElementById("adminSectionPayments").classList.toggle("hidden", sectionName !== "payments");
       document.getElementById("adminSectionNotifications").classList.toggle("hidden", sectionName !== "notifications");
 
       if (sectionName === "payments") {
@@ -2195,7 +2469,6 @@
       } else if (sectionName === "notifications") {
         await loadAboutConfig();
         await renderUstadNotifications();
-        await fetchAndRenderAllGalleries();
       } else if (sectionName === "students") {
         await renderTotalStudentsList();
       } else if (sectionName === "exams") {
@@ -2205,18 +2478,12 @@
 
     async function openLockedDashboardDirectly() {
       if (!activeUser || !currentRole) return;
-      if (currentRole === "student") {
+      if (currentRole === "student" || currentRole === "parent") {
         await refreshActiveStudentRecord();
-        await renderStudent();
-        showInnerSection("studentDashboard");
-      } else if (currentRole === "parent") {
-        await refreshActiveStudentRecord();
-        await renderParent();
-        showInnerSection("parentDashboard");
-      } else if (currentRole === "ustad") {
-        await renderUstad();
-        showInnerSection("ustadDashboard");
       }
+      updateChromeForSession();
+      showInnerSection("loggedInAppSection");
+      switchAppTab(activeAppTab || "home");
     }
 
     async function refreshActiveStudentRecord() {
@@ -2243,11 +2510,10 @@
       const innerEl = document.getElementById("innerWorkspace");
       const bgEl = document.getElementById("sharedBg");
 
-      initAllCountryPickers();
       bgEl.classList.remove("inner-mode");
       innerEl.classList.add("hidden", "entering");
       frontEl.classList.remove("hidden", "leaving");
-      updateTopSessionButtons();
+      updateChromeForSession();
       loadHomeNotifications();
       loadAboutConfig();
       syncQrUpiInputsAndLabels();
@@ -2258,7 +2524,6 @@
       const innerEl = document.getElementById("innerWorkspace");
       const bgEl = document.getElementById("sharedBg");
 
-      initAllCountryPickers();
       frontEl.classList.add("hidden");
       frontEl.classList.remove("leaving");
       bgEl.classList.add("inner-mode");
@@ -2271,16 +2536,15 @@
         "studentAuthSection",
         "parentAuthSection",
         "ustadAuthSection",
-        "parentDashboard",
-        "studentDashboard",
-        "ustadDashboard"
+        "loggedInAppSection"
       ];
       ids.forEach(id => {
-        document.getElementById(id).classList.toggle("hidden", id !== sectionId);
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle("hidden", id !== sectionId);
       });
 
       syncQrUpiInputsAndLabels();
-      updateTopSessionButtons();
+      updateChromeForSession();
 
       requestAnimationFrame(() => {
         innerEl.classList.remove("entering");
@@ -2314,6 +2578,7 @@
       activeUser = null;
       currentRole = null;
       activeAdminCreds = null;
+      activeAppTab = "home";
       editingGalleryId = null;
       uploadedStudentPhoto = null;
       uploadedAdminStudentPhoto = null;
@@ -2325,7 +2590,7 @@
     }
 
     function clearMessages() {
-      ["studentAuthMsg", "parentAuthMsg", "ustadAuthMsg", "pPayMsg", "uMsg", "gMsg", "admStuMsg", "notifMsg", "qrUpiMsg", "aboutSaveMsg", "pubGalMsg", "stuGalMsg", "admGalMsg", "editAccountMsg"].forEach(id => {
+      ["studentAuthMsg", "parentAuthMsg", "ustadAuthMsg", "pPayMsg", "uMsg", "gMsg", "admStuMsg", "notifMsg", "qrUpiMsg", "aboutSaveMsg", "pubGalMsg", "appGalMsg", "editAccountMsg"].forEach(id => {
         const el = document.getElementById(id);
         if (el) {
           el.textContent = "";
@@ -2391,6 +2656,14 @@
       document.getElementById("publicGalleryContent").innerHTML = buildGalleryCardsHtml(cachedGalleryItems, mode, "pub");
     }
 
+    function filterAppGallery(mode) {
+      currentAppGalleryFilter = mode;
+      document.getElementById("appGalAll").classList.toggle("active", mode === "all");
+      document.getElementById("appGalPhotos").classList.toggle("active", mode === "photo");
+      document.getElementById("appGalVideos").classList.toggle("active", mode === "video");
+      document.getElementById("appGalleryContent").innerHTML = buildGalleryCardsHtml(cachedGalleryItems, mode, "app");
+    }
+
     async function openDonationPage() {
       clearMessages();
       await syncQrUpiInputsAndLabels();
@@ -2444,17 +2717,6 @@
         document.getElementById("ustadLoginForm").classList.toggle("hidden", mode !== "login");
         document.getElementById("ustadSignupForm").classList.toggle("hidden", mode !== "signup");
       }
-      initAllCountryPickers();
-    }
-
-    function switchStudentTab(tab) {
-      document.getElementById("tabExamMarks").classList.toggle("active", tab === "marks");
-      document.getElementById("tabStudentNotifs").classList.toggle("active", tab === "notifs");
-      document.getElementById("tabStudentGal").classList.toggle("active", tab === "gallery");
-
-      document.getElementById("studentMarksPanel").classList.toggle("hidden", tab !== "marks");
-      document.getElementById("studentNotifsPanel").classList.toggle("hidden", tab !== "notifs");
-      document.getElementById("studentGalPanel").classList.toggle("hidden", tab !== "gallery");
     }
 
     function setErr(elId, text) {
@@ -2488,9 +2750,10 @@
           setErr("studentAuthMsg", "Incorrect Roll Number or Date of Birth.");
           return;
         }
+        activeAppTab = "home";
         saveLockedSession("student", studentObj);
-        await renderStudent();
-        showInnerSection("studentDashboard");
+        showInnerSection("loggedInAppSection");
+        switchAppTab("home");
       } catch (e) {
         setErr("studentAuthMsg", `Login error: ${e.message}`);
       }
@@ -2528,9 +2791,10 @@
           p_photo: photo
         });
         uploadedStudentPhoto = null;
+        activeAppTab = "home";
         saveLockedSession("student", studentObj);
-        await renderStudent();
-        showInnerSection("studentDashboard");
+        showInnerSection("loggedInAppSection");
+        switchAppTab("home");
       } catch (e) {
         setErr("studentAuthMsg", `Could not create account: ${e.message}`);
       }
@@ -2562,12 +2826,13 @@
             p_photo: ""
           });
         }
+        activeAppTab = "home";
         saveLockedSession("parent", Object.assign({}, studentObj, {
           parent_name: parent_name || studentObj.guardian_name || "",
           parent_phone: parent_phone || studentObj.guardian_phone || ""
         }));
-        await renderParent();
-        showInnerSection("parentDashboard");
+        showInnerSection("loggedInAppSection");
+        switchAppTab("home");
       } catch (e) {
         setErr("parentAuthMsg", `Error: ${e.message}`);
       }
@@ -2592,12 +2857,13 @@
           setErr("parentAuthMsg", "Incorrect Roll Number or Date of Birth.");
           return;
         }
+        activeAppTab = "home";
         saveLockedSession("parent", Object.assign({}, studentObj, {
           parent_name: studentObj.guardian_name || "",
           parent_phone: studentObj.guardian_phone || ""
         }));
-        await renderParent();
-        showInnerSection("parentDashboard");
+        showInnerSection("loggedInAppSection");
+        switchAppTab("home");
       } catch (e) {
         setErr("parentAuthMsg", `Login error: ${e.message}`);
       }
@@ -2619,9 +2885,10 @@
             p_password: pass
           });
           if (ustadObj) {
+            activeAppTab = "home";
             saveLockedSession("ustad", ustadObj, { phone: candidatePhone, password: pass });
-            await renderUstad();
-            showInnerSection("ustadDashboard");
+            showInnerSection("loggedInAppSection");
+            switchAppTab("home");
             return;
           }
         }
@@ -2658,83 +2925,13 @@
           p_photo: photo
         });
         uploadedUstadPhoto = null;
+        activeAppTab = "home";
         saveLockedSession("ustad", ustadObj, { phone: phone_number, password });
-        await renderUstad();
-        showInnerSection("ustadDashboard");
+        showInnerSection("loggedInAppSection");
+        switchAppTab("home");
       } catch (e) {
         setErr("ustadAuthMsg", `Could not create Ustad account: ${e.message}`);
       }
-    }
-
-    async function renderParent() {
-      const s = activeUser;
-      const entries = Object.entries(s.marks || {});
-      const totalMarks = getStudentTotalMarks(s.marks);
-      const marksHtml = entries.length
-        ? entries.map(([k, v]) => {
-            const subTotal = getSubjectTotalMark(s.roll_number, k);
-            return `<div class="row"><span>${k}</span><span>${v}/${subTotal}</span></div>`;
-          }).join("")
-        : `<p>No marks recorded yet.</p>`;
-
-      document.getElementById("parentDetails").innerHTML = `
-        <h2>Student: ${s.full_name} (Roll No: ${s.roll_number})</h2>
-        ${s.parent_name ? `<p>Parent: ${s.parent_name}</p>` : ""}
-        ${s.parent_phone ? `<p>Parent Phone: ${s.parent_phone}</p>` : ""}
-        <p>Ustad Reply: ${s.ustad_reply || "No reply yet."}</p>
-        <h4 style="margin-top:14px;">Published Exam Marks</h4>
-        ${marksHtml}
-        <div class="total-marks-box"><strong>Total Marks: ${totalMarks}</strong></div>
-      `;
-      await syncQrUpiInputsAndLabels();
-    }
-
-    async function renderStudent() {
-      const s = activeUser;
-      const entries = Object.entries(s.marks || {});
-      const totalMarks = getStudentTotalMarks(s.marks);
-      const marksHtml = entries.length
-        ? entries.map(([k, v]) => {
-            const subTotal = getSubjectTotalMark(s.roll_number, k);
-            return `<div class="row"><span><strong>${k}</strong></span><span>${v}/${subTotal}</span></div>`;
-          }).join("")
-        : `<p>No exam marks recorded yet.</p>`;
-
-      const avatarHtml = s.photo
-        ? `<img class="profile-avatar" src="${s.photo}" alt="${s.full_name}" />`
-        : "";
-
-      document.getElementById("studentDetails").innerHTML = `
-        <div class="profile-header-card">
-          ${avatarHtml}
-          <div>
-            <h2 style="margin-bottom:4px;">${s.full_name} (Roll No: ${s.roll_number})</h2>
-            ${s.phone ? `<p style="font-size:0.86rem;">Phone: ${s.phone}</p>` : ""}
-            ${s.guardian_name ? `<p style="font-size:0.86rem;">Guardian: ${s.guardian_name}${s.guardian_phone ? ` (${s.guardian_phone})` : ""}</p>` : ""}
-            ${s.address ? `<p style="font-size:0.86rem;">Address: ${s.address}</p>` : ""}
-          </div>
-        </div>
-        <p>Ustad Reply: ${s.ustad_reply || "No reply yet."}</p>
-      `;
-
-      document.getElementById("studentMarksList").innerHTML = marksHtml;
-      document.getElementById("studentTotalMarksDisplay").innerHTML =
-        `<strong>Total Marks: ${totalMarks}</strong>`;
-      switchStudentTab("marks");
-
-      try {
-        const nRes = await fetch(`${SUPABASE_URL}/rest/v1/mds_notifications?select=*&order=id.desc&_t=${Date.now()}`, { cache: "no-store", headers: apiHeaders() });
-        const nList = await nRes.json();
-        const visibleList = Array.isArray(nList)
-          ? nList.filter(n => !String(n.title || "").startsWith("[ADMIN_ENQUIRY]"))
-          : [];
-        document.getElementById("studentNotifs").innerHTML =
-          visibleList.length
-            ? visibleList.map(n => `<p><strong>${n.title}</strong>: ${n.body}</p>`).join("")
-            : `<p>No notifications available.</p>`;
-      } catch (e) {}
-
-      await fetchAndRenderAllGalleries();
     }
 
     async function renderTotalStudentsList() {
@@ -2870,8 +3067,9 @@
         });
         document.getElementById("notifTitle").value = "";
         document.getElementById("notifBody").value = "";
-        setOk("notifMsg", "Notification published to Home Page.");
+        setOk("notifMsg", "Notification published.");
         await loadHomeNotifications();
+        await loadAppNotifications();
         await renderUstadNotifications();
       } catch (e) {
         setErr("notifMsg", `Failed to add notification: ${e.message}`);
@@ -2881,42 +3079,13 @@
     async function renderUstadNotifications() {
       const box = document.getElementById("ustadNotifsList");
       try {
-        const res = await fetch(`${SUPABASE_URL}/rest/v1/mds_notifications?select=*&order=id.desc&_t=${Date.now()}`, {
-          cache: "no-store",
-          headers: apiHeaders()
-        });
-        const list = await res.json();
-        const visibleList = Array.isArray(list)
-          ? list.filter(n => !String(n.title || "").startsWith("[ADMIN_ENQUIRY]"))
-          : [];
+        const visibleList = await fetchNotificationsList();
         box.innerHTML = visibleList.length
           ? visibleList.map(n => `<div class="row"><span><strong>${n.title}</strong>: ${n.body}</span></div>`).join("")
           : `<p>No notifications yet.</p>`;
       } catch (e) {
         box.innerHTML = "";
       }
-    }
-
-    async function renderUstad() {
-      const u = activeUser || {};
-      const avatarHtml = u.photo
-        ? `<img class="profile-avatar" src="${u.photo}" alt="${u.name || "Ustad"}" />`
-        : "";
-      document.getElementById("ustadProfileHeader").innerHTML = `
-        <div class="profile-header-card">
-          ${avatarHtml}
-          <div>
-            <h2 style="margin-bottom:4px;">${u.name || "Ustad / Admin"}</h2>
-            ${u.phone_number ? `<p style="font-size:0.86rem;">Phone / ID: ${u.phone_number}</p>` : ""}
-            ${u.subject ? `<p style="font-size:0.86rem;">Subject / Qualification: ${u.subject}</p>` : ""}
-            ${u.guardian_contact ? `<p style="font-size:0.86rem;">Guardian / Emergency Contact: ${u.guardian_contact}</p>` : ""}
-            ${u.address ? `<p style="font-size:0.86rem;">Address: ${u.address}</p>` : ""}
-          </div>
-        </div>
-      `;
-
-      await syncQrUpiInputsAndLabels();
-      await openAdminSection(activeAdminSection || "students");
     }
 
     async function loadStudentSubjectsForUstad() {
@@ -3063,7 +3232,6 @@
       }
     }
 
-    initAllCountryPickers();
     loadHomeNotifications();
     loadAboutConfig();
     syncQrUpiInputsAndLabels();

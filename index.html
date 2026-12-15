@@ -1245,18 +1245,17 @@
           <p id="uMsg" class="ok"></p>
         </div>
 
-        <!-- SECTION 3: PAYMENTS CONTROL + UPDATABLE UPI DETAILS -->
+        <!-- SECTION 3: PAYMENTS CONTROL + UPI DETAILS -->
         <div id="adminSectionPayments" class="admin-box hidden">
           <h3>Payments Control</h3>
           <div id="ustadPayments"></div>
 
           <hr style="border:0;border-top:1px solid var(--gold-line);margin:16px 0;" />
-          <h4>Update UPI Details Anytime (Syncs to All Devices)</h4>
-          <p style="font-size:0.84rem;">Upload QR Code image or edit UPI ID & Payee Name anytime. Once saved, all devices automatically show the updated UPI details.</p>
+          <h4>Update UPI details</h4>
           <input id="qrDecodeFile" type="file" accept="image/*" onchange="handleQrImageForUpi(event)" />
           <input id="qrUpiIdInput" placeholder="UPI ID (e.g. name@okaxis)" oninput="autoMatchPayeeForUpi(this.value)" />
           <input id="qrPayeeNameInput" placeholder="Account / Payee Name" />
-          <button type="button" class="action-btn" onclick="saveQrUpiTarget()">Save / Update UPI Details for All Devices</button>
+          <button type="button" class="action-btn" onclick="saveQrUpiTarget()">Save or update UPI details</button>
           <p id="qrUpiMsg" class="ok"></p>
         </div>
 
@@ -1287,9 +1286,9 @@
   <script>
     const SUPABASE_URL = "https://yvnmfbmadykxfcnubhyn.supabase.co";
     const ANON_KEY = "sb_publishable_bCdLYPNE0fp9CSq_XxOA2A_tRWf9xyr";
-    const QR_UPI_STORAGE_KEY = "mds_qr_upi_target_v9";
-    const ACTIVE_SESSION_KEY = "mds_locked_session_v9";
-    const SUBJECT_TOTALS_KEY = "mds_subject_total_marks_v9";
+    const QR_UPI_STORAGE_KEY = "mds_qr_upi_target_v10";
+    const ACTIVE_SESSION_KEY = "mds_locked_session_v10";
+    const SUBJECT_TOTALS_KEY = "mds_subject_total_marks_v10";
     const ABOUT_STORAGE_KEY = "mds_about_text_v1";
     const GALLERY_OWNERS_KEY = "mds_gallery_owners_v1";
     const DEFAULT_ABOUT_TEXT = "Ma’din Daru Suffa (Corniche Campus, Kadalundi) is an Islamic Daawa Campus dedicated to nurturing Huffaz with sound Quranic memorization, Islamic scholarship, and modern moral values.";
@@ -1721,13 +1720,13 @@
               if (extracted && extracted.upiId) {
                 document.getElementById("qrUpiIdInput").value = extracted.upiId;
                 document.getElementById("qrPayeeNameInput").value = resolvePayeeNameForUpi(extracted.upiId, extracted.payeeName);
-                setOk("qrUpiMsg", `Detected UPI ID from QR: ${extracted.upiId}. Click Save / Update UPI Details.`);
+                setOk("qrUpiMsg", `Detected UPI ID from QR: ${extracted.upiId}.`);
                 return;
               }
             }
           } catch (err) {}
         }
-        setOk("qrUpiMsg", "QR image selected. Enter or confirm the UPI ID and save.");
+        setOk("qrUpiMsg", "QR image selected.");
       };
       reader.readAsDataURL(file);
     }
@@ -1780,7 +1779,7 @@
         setLocalMap(QR_UPI_STORAGE_KEY, { upiId: confirmedUpi, payeeName: confirmedPayee });
         document.getElementById("qrPayeeNameInput").value = confirmedPayee;
         renderQrLabels({ upiId: confirmedUpi, payeeName: confirmedPayee });
-        setOk("qrUpiMsg", `Updated Payee Name "${confirmedPayee}" and UPI ID "${confirmedUpi}" for all devices.`);
+        setOk("qrUpiMsg", `Saved UPI details: ${confirmedUpi} (${confirmedPayee}).`);
       } catch (e) {
         setErr("qrUpiMsg", `Update failed: ${e.message}`);
       }

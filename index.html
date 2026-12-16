@@ -359,7 +359,6 @@
       }
     }
 
-    /* Strictly single-line bottom navigation bar across all portals including Ustad */
     .bottom-app-nav {
       position: fixed;
       bottom: 14px;
@@ -600,6 +599,14 @@
       border: 1px solid var(--gold-line);
       margin-bottom: 14px;
       animation: tabFadeSlideIn 0.28s ease both;
+    }
+
+    .forgot-pass-box {
+      margin-top: 14px;
+      padding: 15px;
+      border-radius: 14px;
+      background: rgba(248, 245, 236, 0.95);
+      border: 1px solid var(--gold-border);
     }
 
     .payment-alert-banner {
@@ -1187,7 +1194,7 @@
         <div id="publicGalleryContent"></div>
       </div>
 
-      <!-- STUDENT AUTH -->
+      <!-- STUDENT AUTH (NO PASSWORD NEEDED) -->
       <div id="studentAuthSection" class="glass-card tab-animated hidden">
         <h2>Student Portal</h2>
         <div class="sub-tabs">
@@ -1262,7 +1269,7 @@
         <p id="parentAuthMsg" class="err"></p>
       </div>
 
-      <!-- USTAD / ADMIN AUTH -->
+      <!-- USTAD / ADMIN AUTH (WITH FORGOT PASSWORD VIA PHONE NUMBER) -->
       <div id="ustadAuthSection" class="glass-card tab-animated hidden">
         <h2>Ustad / Admin Portal</h2>
         <div class="sub-tabs">
@@ -1281,6 +1288,37 @@
             <button type="button" class="eye-toggle-btn" title="Show / Hide Password" onclick="togglePasswordVisibility('ustadLoginPass', this)">👁</button>
           </div>
           <button type="button" class="action-btn" onclick="loginUstad()">Login</button>
+
+          <div style="margin-top:6px;text-align:right;">
+            <button type="button" class="ghost" onclick="toggleUstadForgotPassword()">Forgot Password?</button>
+          </div>
+
+          <div id="ustadForgotPasswordBox" class="forgot-pass-box hidden">
+            <h4>Reset Ustad Password (Using Phone Number)</h4>
+            <span class="field-label">Registered Phone Number</span>
+            <div class="phone-cc-row">
+              <input id="fpUstadCc" class="cc-code-input" value="+91" placeholder="+91" />
+              <input id="fpUstadPhone" placeholder="Phone Number" />
+            </div>
+
+            <span class="field-label">New Password (min 4 chars)</span>
+            <div class="password-wrap">
+              <input id="fpUstadNewPass" type="password" placeholder="Enter New Password" />
+              <button type="button" class="eye-toggle-btn" title="Show / Hide Password" onclick="togglePasswordVisibility('fpUstadNewPass', this)">👁</button>
+            </div>
+
+            <span class="field-label">Confirm New Password</span>
+            <div class="password-wrap">
+              <input id="fpUstadConfirmPass" type="password" placeholder="Confirm New Password" />
+              <button type="button" class="eye-toggle-btn" title="Show / Hide Password" onclick="togglePasswordVisibility('fpUstadConfirmPass', this)">👁</button>
+            </div>
+
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+              <button type="button" class="action-btn" onclick="resetUstadPasswordByPhone()">Update Password</button>
+              <button type="button" class="ghost" onclick="toggleUstadForgotPassword(false)">Cancel</button>
+            </div>
+            <p id="fpUstadMsg" class="ok"></p>
+          </div>
         </div>
 
         <div id="ustadSignupForm" class="hidden">
@@ -1738,50 +1776,52 @@
       return dd >= 1 && dd <= 31 && mm >= 1 && mm <= 12 && yyyy >= 1900 && yyyy <= 2100;
     }
 
+    function parseDateParts(rawStr) {
+      const clean = String(rawStr || "").trim();
+      if (!clean) return null;
+
+      // DD/MM/YYYY or DD-MM-YYYY
+      let m = clean.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2}|\d{4})$/);
+      if (m) {
+        let yyyy = Number(m[3]);
+        if (String(m[3]).length === 2) yyyy = yyyy > 50 ? 1900 + yyyy : 2000 + yyyy;
+        return { day: Number(m[1]), month: Number(m[2]), year: yyyy };
+      }
+
+      // YYYY-MM-DD or YYYY/MM/DD
+      m = clean.match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})$/);
+      if (m) {
+        return { day: Number(m[3]), month: Number(m[2]), year: Number(m[1]) };
+      }
+
+      return null;
+    }
+
+    function doDobsMatch(inputDob, storedDob) {
+      const a = String(inputDob || "").trim();
+      const b = String(storedDob || "").trim();
+      if (!b || !a) return true;
+      if (a.toLowerCase() === b.toLowerCase()) return true;
+
+      const pa = parseDateParts(a);
+      const pb = parseDateParts(b);
+      if (pa && pb) {
+        return pa.day === pb.day && pa.month === pb.month && pa.year === pb.year;
+      }
+
+      const normA = normalizeDobDdMmYyyy(a);
+      const normB = normalizeDobDdMmYyyy(b);
+      return normA === normB;
+    }
+
     function normalizeDobDdMmYyyy(rawStr) {
       const clean = (rawStr || "").trim();
       if (!clean) return "";
-      const slashMatch = clean.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2}|\d{4})$/);
-      if (slashMatch) {
-        const dd = slashMatch[1].padStart(2, "0");
-        const mm = slashMatch[2].padStart(2, "0");
-        let yyyy = slashMatch[3];
-        if (yyyy.length === 2) {
-          yyyy = Number(yyyy) > 50 ? `19${yyyy}` : `20${yyyy}`;
-        }
-        return `${dd}/${mm}/${yyyy}`;
-      }
-      const dashMatch = clean.match(/^(\d{1,2})-(\d{1,2})-(\d{2}|\d{4})$/);
-      if (dashMatch) {
-        if (dashMatch[1].length === 4) {
-          return `${dashMatch[3].padStart(2, "0")}/${dashMatch[2].padStart(2, "0")}/${dashMatch[1]}`;
-        }
-        const dd = dashMatch[1].padStart(2, "0");
-        const mm = dashMatch[2].padStart(2, "0");
-        let yyyy = dashMatch[3];
-        if (yyyy.length === 2) {
-          yyyy = Number(yyyy) > 50 ? `19${yyyy}` : `20${yyyy}`;
-        }
-        return `${dd}/${mm}/${yyyy}`;
+      const parts = parseDateParts(clean);
+      if (parts) {
+        return `${String(parts.day).padStart(2, "0")}/${String(parts.month).padStart(2, "0")}/${String(parts.year).padStart(4, "0")}`;
       }
       return clean;
-    }
-
-    function getDobLookupCandidates(rawStr) {
-      const ddMmYyyy = normalizeDobDdMmYyyy(rawStr);
-      const set = new Set([ddMmYyyy, (rawStr || "").trim()]);
-      const m = ddMmYyyy.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
-      if (m) {
-        const dd = m[1];
-        const mm = m[2];
-        const yyyy = m[3];
-        const yy = yyyy.slice(-2);
-        set.add(`${dd}/${mm}/${yy}`);
-        set.add(`${dd}-${mm}-${yyyy}`);
-        set.add(`${yyyy}-${mm}-${dd}`);
-        set.add(`${dd}-${mm}-${yy}`);
-      }
-      return Array.from(set).filter(Boolean);
     }
 
     function getRollLookupCandidates(rawRoll) {
@@ -2064,6 +2104,107 @@
       } else {
         input.type = "password";
         if (btnEl) btnEl.textContent = "👁";
+      }
+    }
+
+    function toggleUstadForgotPassword(forceState) {
+      const box = document.getElementById("ustadForgotPasswordBox");
+      if (!box) return;
+      const shouldShow = typeof forceState === "boolean" ? forceState : box.classList.contains("hidden");
+      box.classList.toggle("hidden", !shouldShow);
+      const msgEl = document.getElementById("fpUstadMsg");
+      if (msgEl) msgEl.textContent = "";
+
+      if (shouldShow) {
+        const loginPhoneVal = (document.getElementById("ustadLoginPhone").value || "").trim();
+        const loginCcVal = (document.getElementById("ustadLoginCc").value || "+91").trim();
+        const fpPhoneEl = document.getElementById("fpUstadPhone");
+        const fpCcEl = document.getElementById("fpUstadCc");
+        if (fpPhoneEl && loginPhoneVal) fpPhoneEl.value = loginPhoneVal;
+        if (fpCcEl && loginCcVal) fpCcEl.value = loginCcVal;
+      }
+    }
+
+    async function resetUstadPasswordByPhone() {
+      const phoneRaw = (document.getElementById("fpUstadPhone").value || "").trim();
+      const newPass = document.getElementById("fpUstadNewPass").value;
+      const confirmPass = document.getElementById("fpUstadConfirmPass").value;
+      const candidates = getPhoneLoginCandidates("fpUstadCc", "fpUstadPhone");
+
+      if (!phoneRaw || !newPass || newPass.length < 4) {
+        setErr("fpUstadMsg", "Please enter Phone Number and New Password (min 4 chars).");
+        return;
+      }
+      if (newPass !== confirmPass) {
+        setErr("fpUstadMsg", "New Password and Confirm Password do not match.");
+        return;
+      }
+
+      try {
+        let updated = false;
+
+        // 1. Try RPC first
+        for (const cand of candidates) {
+          try {
+            const rpcRes = await callRpc("reset_ustad_password", {
+              p_phone: cand,
+              p_new_password: newPass
+            });
+            if (rpcRes === true) {
+              updated = true;
+              break;
+            }
+          } catch (rpcErr) {}
+        }
+
+        // 2. Direct REST lookup & patch fallback
+        if (!updated) {
+          const res = await fetch(`${SUPABASE_URL}/rest/v1/mds_ustads?select=*&_t=${Date.now()}`, {
+            cache: "no-store",
+            headers: apiHeaders()
+          });
+          if (res.ok) {
+            const rows = await res.json();
+            const candDigitsSet = new Set(
+              candidates.map(c => String(c || "").replace(/\D/g, "")).filter(Boolean)
+            );
+            const candLast10Set = new Set(
+              Array.from(candDigitsSet).map(d => d.slice(-10)).filter(Boolean)
+            );
+
+            const matched = (Array.isArray(rows) ? rows : []).find(u => {
+              const uDigits = String(u.phone_number || "").replace(/\D/g, "");
+              const uLast10 = uDigits.slice(-10);
+              return candDigitsSet.has(uDigits) || (uLast10 && candLast10Set.has(uLast10));
+            });
+
+            if (matched && matched.id !== undefined && matched.id !== null) {
+              const patchRes = await fetch(
+                `${SUPABASE_URL}/rest/v1/mds_ustads?id=eq.${encodeURIComponent(matched.id)}`,
+                {
+                  method: "PATCH",
+                  cache: "no-store",
+                  headers: apiHeaders(),
+                  body: JSON.stringify({ password: newPass })
+                }
+              );
+              if (patchRes.ok) updated = true;
+            }
+          }
+        }
+
+        if (!updated) {
+          setErr("fpUstadMsg", "No Ustad account found with this Phone Number.");
+          return;
+        }
+
+        document.getElementById("ustadLoginPhone").value = phoneRaw;
+        document.getElementById("ustadLoginPass").value = newPass;
+        document.getElementById("fpUstadNewPass").value = "";
+        document.getElementById("fpUstadConfirmPass").value = "";
+        setOk("fpUstadMsg", "Password updated successfully! You can now log in with your new password.");
+      } catch (e) {
+        setErr("fpUstadMsg", e.message || "Could not update password.");
       }
     }
 
@@ -2704,10 +2845,19 @@
     async function ensureStudentsLoadedForUstad() {
       if (!activeAdminCreds) return [];
       try {
-        const list = await callRpc("admin_get_students", {
-          p_phone: activeAdminCreds.phone,
-          p_password: activeAdminCreds.password
-        });
+        let list = [];
+        try {
+          list = await callRpc("admin_get_students", {
+            p_phone: activeAdminCreds.phone,
+            p_password: activeAdminCreds.password
+          });
+        } catch (rpcErr) {
+          const res = await fetch(`${SUPABASE_URL}/rest/v1/mds_students?select=*&_t=${Date.now()}`, {
+            cache: "no-store",
+            headers: apiHeaders()
+          });
+          if (res.ok) list = await res.json();
+        }
         const removedSet = await fetchRemoteRemovedRollsSet();
         cachedStudentsList = (Array.isArray(list) ? list : [])
           .filter(st => !removedSet.has(normalizeRoll(st.roll_number)))
@@ -3186,56 +3336,21 @@
                 body: JSON.stringify(updatedPayload)
               }
             );
-            if (patchRes.ok) {
-              savedOk = true;
-            } else {
-              const errText = await patchRes.text();
-              if (errText.includes("mds_students_roll_number_key") || errText.includes("duplicate key")) {
-                setErr("editAccountMsg", `Roll Number "${newRollNorm}" already exists in database.`);
-                return;
-              }
-            }
+            if (patchRes.ok) savedOk = true;
           }
 
           if (!savedOk) {
-            try {
-              const rpcRes = await callRpc("student_update_profile", {
-                p_old_roll: oldRoll,
-                p_roll: newRollNorm,
-                p_full_name: newName,
-                p_dob: newDob,
-                p_phone: newPhone,
-                p_guardian_name: newGName,
-                p_guardian_relation: newGRel,
-                p_guardian_phone: newGPhone,
-                p_address: newAddr,
-                p_photo: resolvedPhoto
-              });
-              if (rpcRes) savedOk = true;
-            } catch (rpcErr) {
-              if (!existingRow) {
-                const insRes = await fetch(`${SUPABASE_URL}/rest/v1/mds_students`, {
-                  method: "POST",
-                  cache: "no-store",
-                  headers: apiHeaders(),
-                  body: JSON.stringify(Object.assign({
-                    marks: activeUser.marks || {},
-                    ustad_reply: activeUser.ustad_reply || ""
-                  }, updatedPayload))
-                });
-                if (!insRes.ok) {
-                  const insErr = await insRes.text();
-                  if (insErr.includes("mds_students_roll_number_key") || insErr.includes("duplicate key")) {
-                    setErr("editAccountMsg", `Roll Number "${newRollNorm}" already exists.`);
-                    return;
-                  }
-                  throw new Error(insErr || "Could not update student profile.");
-                }
-                savedOk = true;
-              } else {
-                throw rpcErr;
-              }
-            }
+            const insRes = await fetch(`${SUPABASE_URL}/rest/v1/mds_students`, {
+              method: "POST",
+              cache: "no-store",
+              headers: apiHeaders(),
+              body: JSON.stringify(Object.assign({
+                marks: activeUser.marks || {},
+                ustad_reply: activeUser.ustad_reply || ""
+              }, updatedPayload))
+            });
+            if (!insRes.ok) throw new Error(await insRes.text());
+            savedOk = true;
           }
 
           activeUser = Object.assign({}, activeUser, updatedPayload);
@@ -3268,10 +3383,7 @@
               headers: apiHeaders(),
               body: JSON.stringify(parentPatch)
             });
-            if (!res.ok) {
-              const errT = await res.text();
-              throw new Error(errT || "Could not update parent profile.");
-            }
+            if (!res.ok) throw new Error(await res.text());
           }
 
           activeUser = Object.assign({}, activeUser, parentPatch);
@@ -3311,12 +3423,7 @@
           renderProfileTab();
         }
       } catch (e) {
-        const rawMsg = e && e.message ? e.message : "Could not update account.";
-        if (rawMsg.includes("mds_students_roll_number_key") || rawMsg.includes("duplicate key")) {
-          setErr("editAccountMsg", "Could not update account: duplicate roll number already exists.");
-        } else {
-          setErr("editAccountMsg", `Could not update account: ${rawMsg}`);
-        }
+        setErr("editAccountMsg", `Could not update account: ${e.message || "Error"}`);
       }
     }
 
@@ -3456,6 +3563,7 @@
         } else if (role === "ustad") {
           showInnerSection("ustadAuthSection");
           switchAuthMode("ustad", "login");
+          toggleUstadForgotPassword(false);
           document.getElementById("ustadAuthMsg").textContent = "";
         }
       });
@@ -3573,24 +3681,27 @@
 
       try {
         let studentData = null;
-        try {
-          studentData = await callRpc("student_signup", {
-            p_full_name: fullName,
-            p_roll_number: roll,
-            p_dob: dobFormatted,
-            p_phone: phone,
-            p_guardian_name: guardianName,
-            p_guardian_relation: guardianRelation,
-            p_guardian_phone: guardianPhone,
-            p_address: address,
-            p_photo: photo
+        const existing = await findStudentRowByRoll(roll);
+        if (existing && existing.id !== undefined && existing.id !== null) {
+          const patchRes = await fetch(`${SUPABASE_URL}/rest/v1/mds_students?id=eq.${encodeURIComponent(existing.id)}`, {
+            method: "PATCH",
+            cache: "no-store",
+            headers: apiHeaders(),
+            body: JSON.stringify({
+              full_name: fullName,
+              roll_number: roll,
+              dob: dobFormatted,
+              phone,
+              guardian_name: guardianName,
+              guardian_relation: guardianRelation,
+              guardian_phone: guardianPhone,
+              address,
+              photo
+            })
           });
-        } catch (rpcErr) {
-          const existing = await findStudentRowByRoll(roll);
-          if (existing) {
-            setErr("studentAuthMsg", "An account with this Roll Number already exists.");
-            return;
-          }
+          const pRows = patchRes.ok ? await patchRes.json() : [];
+          studentData = Array.isArray(pRows) && pRows[0] ? pRows[0] : existing;
+        } else {
           const insRes = await fetch(`${SUPABASE_URL}/rest/v1/mds_students`, {
             method: "POST",
             cache: "no-store",
@@ -3616,33 +3727,19 @@
           studentData = Array.isArray(rows) ? rows[0] : rows;
         }
 
-        const resolvedStudent = studentData && typeof studentData === "object"
-          ? Object.assign({
-              full_name: fullName,
-              roll_number: roll,
-              dob: dobFormatted,
-              phone,
-              guardian_name: guardianName,
-              guardian_relation: guardianRelation,
-              guardian_phone: guardianPhone,
-              address,
-              photo,
-              marks: {},
-              ustad_reply: ""
-            }, studentData)
-          : {
-              full_name: fullName,
-              roll_number: roll,
-              dob: dobFormatted,
-              phone,
-              guardian_name: guardianName,
-              guardian_relation: guardianRelation,
-              guardian_phone: guardianPhone,
-              address,
-              photo,
-              marks: {},
-              ustad_reply: ""
-            };
+        const resolvedStudent = Object.assign({
+          full_name: fullName,
+          roll_number: roll,
+          dob: dobFormatted,
+          phone,
+          guardian_name: guardianName,
+          guardian_relation: guardianRelation,
+          guardian_phone: guardianPhone,
+          address,
+          photo,
+          marks: {},
+          ustad_reply: ""
+        }, studentData || {});
 
         uploadedStudentPhoto = null;
         const tok = generateSessionToken();
@@ -3656,8 +3753,6 @@
     async function loginStudent() {
       const rollInput = document.getElementById("studentLoginRoll").value.trim();
       const dobRaw = document.getElementById("studentLoginDob").value.trim();
-      const dobCandidates = getDobLookupCandidates(dobRaw);
-      const dobFormatted = normalizeDobDdMmYyyy(dobRaw);
 
       if (!rollInput || !dobRaw) {
         setErr("studentAuthMsg", "Please enter Roll Number and Date of Birth (DD/MM/YYYY).");
@@ -3672,18 +3767,7 @@
       }
 
       try {
-        let studentRow = await findStudentRowByRoll(rollInput);
-        if (!studentRow) {
-          try {
-            const rpcData = await callRpc("student_login", {
-              p_roll_number: normRoll,
-              p_dob: dobFormatted
-            });
-            if (rpcData && typeof rpcData === "object") {
-              studentRow = rpcData;
-            }
-          } catch (rpcErr) {}
-        }
+        const studentRow = await findStudentRowByRoll(rollInput);
 
         if (!studentRow) {
           setErr("studentAuthMsg", "Invalid Roll Number or Date of Birth.");
@@ -3695,15 +3779,7 @@
           return;
         }
 
-        const storedDob = String(studentRow.dob || "").trim();
-        const storedNormDob = normalizeDobDdMmYyyy(storedDob);
-        const matchesDob =
-          !storedDob ||
-          dobCandidates.includes(storedDob) ||
-          dobCandidates.includes(storedNormDob) ||
-          storedNormDob === dobFormatted;
-
-        if (!matchesDob) {
+        if (!doDobsMatch(dobRaw, studentRow.dob)) {
           setErr("studentAuthMsg", "Invalid Roll Number or Date of Birth.");
           return;
         }
@@ -3813,16 +3889,7 @@
       }
 
       try {
-        let studentRow = await findStudentRowByRoll(rollInput);
-
-        if (!studentRow) {
-          try {
-            const rpcData = await callRpc("parent_login", { p_roll_number: normRoll });
-            if (rpcData && typeof rpcData === "object" && rpcData.roll_number) {
-              studentRow = rpcData;
-            }
-          } catch (rpcErr) {}
-        }
+        const studentRow = await findStudentRowByRoll(rollInput);
 
         if (!studentRow) {
           setErr("parentAuthMsg", "Roll Number not found.");
@@ -3858,38 +3925,25 @@
       }
 
       try {
-        let ustadData = null;
-        try {
-          ustadData = await callRpc("ustad_signup", {
-            p_name: name,
-            p_phone: phone,
-            p_subject: subject,
-            p_guardian: guardian,
-            p_address: address,
-            p_photo: photo,
-            p_password: password
-          });
-        } catch (rpcErr) {
-          const insRes = await fetch(`${SUPABASE_URL}/rest/v1/mds_ustads`, {
-            method: "POST",
-            cache: "no-store",
-            headers: apiHeaders(),
-            body: JSON.stringify({
-              name,
-              phone_number: phone,
-              subject,
-              guardian_contact: guardian,
-              address,
-              photo,
-              password
-            })
-          });
-          if (!insRes.ok) {
-            throw new Error(await insRes.text());
-          }
-          const rows = await insRes.json();
-          ustadData = Array.isArray(rows) ? rows[0] : rows;
+        const insRes = await fetch(`${SUPABASE_URL}/rest/v1/mds_ustads`, {
+          method: "POST",
+          cache: "no-store",
+          headers: apiHeaders(),
+          body: JSON.stringify({
+            name,
+            phone_number: phone,
+            subject,
+            guardian_contact: guardian,
+            address,
+            photo,
+            password
+          })
+        });
+        if (!insRes.ok) {
+          throw new Error(await insRes.text());
         }
+        const rows = await insRes.json();
+        const ustadData = Array.isArray(rows) ? rows[0] : rows;
 
         uploadedUstadPhoto = null;
         const resolvedUstad = Object.assign({
@@ -3902,7 +3956,7 @@
         }, ustadData || {});
         const tok = generateSessionToken();
         await claimSingleDeviceSession("ustad", resolvedUstad.phone_number || phone, tok);
-        openLoggedInPortal("ustad", resolvedUstad, { phone, password }, tok);
+        openLoggedInPortal("ustad", resolvedUstad, { phone: resolvedUstad.phone_number || phone, password }, tok);
       } catch (e) {
         setErr("ustadAuthMsg", e.message || "Could not create Ustad account.");
       }
@@ -3916,20 +3970,6 @@
       if (!phoneRaw || !password) {
         setErr("ustadAuthMsg", "Please enter Phone Number and Password.");
         return;
-      }
-
-      for (const cand of candidates) {
-        try {
-          const ustadData = await callRpc("ustad_login", {
-            p_phone: cand,
-            p_password: password
-          });
-          const resolvedPhone = (ustadData && ustadData.phone_number) ? ustadData.phone_number : cand;
-          const tok = generateSessionToken();
-          await claimSingleDeviceSession("ustad", resolvedPhone, tok);
-          openLoggedInPortal("ustad", ustadData, { phone: resolvedPhone, password }, tok);
-          return;
-        } catch (e) {}
       }
 
       try {
@@ -3962,6 +4002,23 @@
           }
         }
       } catch (e) {}
+
+      // RPC fallback if REST table is restricted
+      for (const cand of candidates) {
+        try {
+          const ustadData = await callRpc("ustad_login", {
+            p_phone: cand,
+            p_password: password
+          });
+          if (ustadData && typeof ustadData === "object") {
+            const resolvedPhone = ustadData.phone_number || cand;
+            const tok = generateSessionToken();
+            await claimSingleDeviceSession("ustad", resolvedPhone, tok);
+            openLoggedInPortal("ustad", ustadData, { phone: resolvedPhone, password }, tok);
+            return;
+          }
+        } catch (e) {}
+      }
 
       setErr("ustadAuthMsg", "Invalid Phone Number or Password.");
     }
@@ -4117,30 +4174,20 @@
       const subjectKey = keyParts.join(" — ");
 
       try {
-        try {
-          await callRpc("admin_update_student_mark", {
-            p_phone: activeAdminCreds.phone,
-            p_password: activeAdminCreds.password,
-            p_roll_number: roll,
-            p_subject: subjectKey || null,
-            p_mark: subjectKey ? mark : null,
-            p_reply: reply || null
-          });
-        } catch (rpcErr) {
-          const existing = await findStudentRowByRoll(roll);
-          if (!existing) throw rpcErr;
-          const nextMarks = Object.assign({}, existing.marks || {});
-          if (subjectKey && mark !== "") nextMarks[subjectKey] = mark;
-          const patchBody = { marks: nextMarks };
-          if (reply) patchBody.ustad_reply = reply;
-          const res = await fetch(`${SUPABASE_URL}/rest/v1/mds_students?id=eq.${encodeURIComponent(existing.id)}`, {
-            method: "PATCH",
-            cache: "no-store",
-            headers: apiHeaders(),
-            body: JSON.stringify(patchBody)
-          });
-          if (!res.ok) throw new Error(await res.text());
-        }
+        const existing = await findStudentRowByRoll(roll);
+        if (!existing) throw new Error("Student not found.");
+        const nextMarks = Object.assign({}, existing.marks || {});
+        if (subjectKey && mark !== "") nextMarks[subjectKey] = mark;
+        const patchBody = { marks: nextMarks };
+        if (reply) patchBody.ustad_reply = reply;
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/mds_students?id=eq.${encodeURIComponent(existing.id)}`, {
+          method: "PATCH",
+          cache: "no-store",
+          headers: apiHeaders(),
+          body: JSON.stringify(patchBody)
+        });
+        if (!res.ok) throw new Error(await res.text());
+
         if (subjectKey && mark !== "") {
           setSubjectTotalMark(roll, subjectKey, subjectTotalMark);
         }
@@ -4180,41 +4227,25 @@
       await clearRemovedRollEverywhere(roll);
 
       try {
-        try {
-          await callRpc("admin_add_student", {
-            p_phone: activeAdminCreds.phone,
-            p_password: activeAdminCreds.password,
-            p_full_name: fullName,
-            p_roll_number: roll,
-            p_dob: dob,
-            p_phone_stu: phone,
-            p_guardian_name: guardianName,
-            p_guardian_relation: guardianRelation,
-            p_guardian_phone: guardianPhone,
-            p_address: address,
-            p_photo: photo
-          });
-        } catch (rpcErr) {
-          const insRes = await fetch(`${SUPABASE_URL}/rest/v1/mds_students`, {
-            method: "POST",
-            cache: "no-store",
-            headers: apiHeaders(),
-            body: JSON.stringify({
-              full_name: fullName,
-              roll_number: roll,
-              dob,
-              phone,
-              guardian_name: guardianName,
-              guardian_relation: guardianRelation,
-              guardian_phone: guardianPhone,
-              address,
-              photo,
-              marks: {},
-              ustad_reply: ""
-            })
-          });
-          if (!insRes.ok) throw new Error(await insRes.text());
-        }
+        const insRes = await fetch(`${SUPABASE_URL}/rest/v1/mds_students`, {
+          method: "POST",
+          cache: "no-store",
+          headers: apiHeaders(),
+          body: JSON.stringify({
+            full_name: fullName,
+            roll_number: roll,
+            dob,
+            phone,
+            guardian_name: guardianName,
+            guardian_relation: guardianRelation,
+            guardian_phone: guardianPhone,
+            address,
+            photo,
+            marks: {},
+            ustad_reply: ""
+          })
+        });
+        if (!insRes.ok) throw new Error(await insRes.text());
 
         uploadedAdminStudentPhoto = null;
         document.getElementById("admStuName").value = "";
@@ -4313,22 +4344,14 @@
       }
 
       try {
-        try {
-          await callRpc("admin_add_notification", {
-            p_phone: activeAdminCreds.phone,
-            p_password: activeAdminCreds.password,
-            p_title: title,
-            p_body: body
-          });
-        } catch (rpcErr) {
-          const res = await fetch(`${SUPABASE_URL}/rest/v1/mds_notifications`, {
-            method: "POST",
-            cache: "no-store",
-            headers: apiHeaders(),
-            body: JSON.stringify({ title, body })
-          });
-          if (!res.ok) throw new Error(await res.text());
-        }
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/mds_notifications`, {
+          method: "POST",
+          cache: "no-store",
+          headers: apiHeaders(),
+          body: JSON.stringify({ title, body })
+        });
+        if (!res.ok) throw new Error(await res.text());
+
         if (uploadedNotifMediaDataUrl) {
           saveNotifMediaForTitle(title, uploadedNotifMediaDataUrl);
           uploadedNotifMediaDataUrl = null;
@@ -4372,18 +4395,10 @@
     async function deleteNotification(notifId) {
       if (!activeAdminCreds) return;
       try {
-        try {
-          await callRpc("admin_delete_notification", {
-            p_phone: activeAdminCreds.phone,
-            p_password: activeAdminCreds.password,
-            p_id: notifId
-          });
-        } catch (rpcErr) {
-          await fetch(`${SUPABASE_URL}/rest/v1/mds_notifications?id=eq.${encodeURIComponent(notifId)}`, {
-            method: "DELETE",
-            headers: apiHeaders()
-          });
-        }
+        await fetch(`${SUPABASE_URL}/rest/v1/mds_notifications?id=eq.${encodeURIComponent(notifId)}`, {
+          method: "DELETE",
+          headers: apiHeaders()
+        });
         renderUstadNotifications();
         loadHomeNotifications();
         loadAppNotifications();

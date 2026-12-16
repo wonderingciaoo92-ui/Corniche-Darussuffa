@@ -1115,7 +1115,7 @@
         </div>
 
         <div id="studentLoginForm">
-          <input id="studentLoginRoll" placeholder="Roll Number (e.g. MDS 1)" onkeydown="if(event.key==='Enter'){event.preventDefault();loginStudent();}" />
+          <input id="studentLoginRoll" placeholder="Roll Number (e.g. MDS 1 or MDS20)" onkeydown="if(event.key==='Enter'){event.preventDefault();loginStudent();}" />
           <span class="field-label">Date of Birth (DD/MM/YYYY)</span>
           <input id="studentLoginDob" type="text" inputmode="numeric" maxlength="10" placeholder="DD/MM/YYYY (e.g. 01/05/2012)" oninput="formatDobDdMmYyyyInput(this)" onkeydown="if(event.key==='Enter'){event.preventDefault();loginStudent();}" />
           <button type="button" class="action-btn" onclick="loginStudent()">Login</button>
@@ -1123,7 +1123,7 @@
 
         <div id="studentSignupForm" class="hidden">
           <input id="stuRegName" placeholder="Student Full Name" />
-          <input id="stuRegRoll" placeholder="Roll Number (e.g. MDS 1)" />
+          <input id="stuRegRoll" placeholder="Roll Number (e.g. MDS 1 or MDS20)" />
           <span class="field-label">Date of Birth (DD/MM/YYYY)</span>
           <input id="stuRegDob" type="text" inputmode="numeric" maxlength="10" placeholder="DD/MM/YYYY (e.g. 01/05/2012)" oninput="formatDobDdMmYyyyInput(this)" />
 
@@ -1160,13 +1160,13 @@
         </div>
 
         <div id="parentLoginForm">
-          <input id="parentLoginRoll" placeholder="Student Roll Number (e.g. MDS 1)" onkeydown="if(event.key==='Enter'){event.preventDefault();loginParent();}" />
+          <input id="parentLoginRoll" placeholder="Student Roll Number (e.g. MDS 1 or MDS20)" onkeydown="if(event.key==='Enter'){event.preventDefault();loginParent();}" />
           <button type="button" class="action-btn" onclick="loginParent()">Login</button>
         </div>
 
         <div id="parentSignupForm" class="hidden">
           <input id="parentChildName" placeholder="Child's Full Name" />
-          <input id="parentChildRoll" placeholder="Roll Number (e.g. MDS 1)" />
+          <input id="parentChildRoll" placeholder="Roll Number (e.g. MDS 1 or MDS20)" />
           <span class="field-label">Date of Birth (DD/MM/YYYY)</span>
           <input id="parentChildDob" type="text" inputmode="numeric" maxlength="10" placeholder="DD/MM/YYYY (e.g. 01/05/2012)" oninput="formatDobDdMmYyyyInput(this)" />
           <input id="parentRegName" placeholder="Parent Name (Optional)" />
@@ -1325,7 +1325,7 @@
 
           <div id="ustadStudentSubMarks" class="hidden">
             <h4>Exams & Exam Marks</h4>
-            <input id="uRoll" placeholder="Roll Number (e.g. MDS 1)" oninput="loadStudentSubjectsForUstad()" />
+            <input id="uRoll" placeholder="Roll Number (e.g. MDS 1 or MDS20)" oninput="loadStudentSubjectsForUstad()" />
             <select id="uSemester">
               <option value="">Select Semester</option>
               <option value="Semester 1">Semester 1</option>
@@ -1356,7 +1356,7 @@
           <div id="ustadStudentSubAdd" class="hidden">
             <h4>Add Student</h4>
             <input id="admStuName" placeholder="Student Full Name" />
-            <input id="admStuRoll" placeholder="Roll Number (e.g. MDS 1)" />
+            <input id="admStuRoll" placeholder="Roll Number (e.g. MDS 1 or MDS20)" />
             <span class="field-label">Date of Birth (DD/MM/YYYY)</span>
             <input id="admStuDob" type="text" inputmode="numeric" maxlength="10" placeholder="DD/MM/YYYY (e.g. 01/05/2012)" oninput="formatDobDdMmYyyyInput(this)" />
             <span class="field-label">Student Phone Number</span>
@@ -1564,10 +1564,10 @@
   <script>
     const SUPABASE_URL = "https://yvnmfbmadykxfcnubhyn.supabase.co";
     const ANON_KEY = "sb_publishable_bCdLYPNE0fp9CSq_XxOA2A_tRWf9xyr";
-    const QR_UPI_STORAGE_KEY = "mds_qr_upi_target_v14";
+    const QR_UPI_STORAGE_KEY = "mds_qr_upi_target_v15";
     const QR_RECEIPT_IMAGE_KEY = "mds_qr_receipt_img_v1";
-    const ACTIVE_SESSION_KEY = "mds_locked_session_v14";
-    const SUBJECT_TOTALS_KEY = "mds_subject_total_marks_v14";
+    const ACTIVE_SESSION_KEY = "mds_locked_session_v15";
+    const SUBJECT_TOTALS_KEY = "mds_subject_total_marks_v15";
     const ABOUT_STORAGE_KEY = "mds_about_text_v1";
     const DUA_ALERTS_KEY = "mds_dua_wasiyyath_alerts_v1";
     const REMOVED_ROLLS_KEY = "mds_removed_student_rolls_v1";
@@ -1596,6 +1596,7 @@
     let uploadedQrReceiptDataUrl = null;
     let uploadedNotifMediaDataUrl = null;
     let uploadedOthersGalMediaDataUrl = null;
+    let uploadedUstadGalMediaDataUrl = null;
     let cachedGalleryItems = [];
     let currentGalleryFilter = "all";
     let currentAppGalleryFilter = "all";
@@ -1670,6 +1671,20 @@
         set.add(`${dd}-${mm}-${yy}`);
       }
       return Array.from(set).filter(Boolean);
+    }
+
+    function getRollLookupCandidates(rawRoll) {
+      const clean = String(rawRoll || "").trim().replace(/\s+/g, " ");
+      const compact = clean.replace(/\s+/g, "");
+      const withSpace = clean.replace(/^([A-Za-z]+)(\d+)$/, "$1 $2");
+      return Array.from(new Set([
+        clean,
+        clean.toUpperCase(),
+        compact,
+        compact.toUpperCase(),
+        withSpace,
+        withSpace.toUpperCase()
+      ])).filter(Boolean);
     }
 
     function getRemovedRollsSet() {
@@ -3304,7 +3319,6 @@
       `;
     }
 
-    let uploadedUstadGalMediaDataUrl = null;
     function handleUstadGalFile(event) {
       const file = event.target.files && event.target.files[0];
       if (!file) return;
@@ -3380,16 +3394,10 @@
     async function refreshActiveStudentRecord() {
       if (!activeUser || !activeUser.roll_number) return;
       try {
-        const res = await fetch(
-          `${SUPABASE_URL}/rest/v1/mds_students?select=*&roll_number=ilike.${encodeURIComponent(activeUser.roll_number)}&_t=${Date.now()}`,
-          { cache: "no-store", headers: apiHeaders() }
-        );
-        if (res.ok) {
-          const rows = await res.json();
-          if (Array.isArray(rows) && rows.length > 0) {
-            activeUser = Object.assign({}, activeUser, rows[0]);
-            saveLockedSession(currentRole, activeUser, activeAdminCreds);
-          }
+        const found = await findStudentByRoll(activeUser.roll_number);
+        if (found) {
+          activeUser = Object.assign({}, activeUser, found);
+          saveLockedSession(currentRole, activeUser, activeAdminCreds);
         }
       } catch (e) {}
     }
@@ -3482,6 +3490,7 @@
       uploadedQrReceiptDataUrl = null;
       uploadedNotifMediaDataUrl = null;
       uploadedOthersGalMediaDataUrl = null;
+      uploadedUstadGalMediaDataUrl = null;
       clearMessages();
       showFrontPage();
     }
@@ -3616,32 +3625,64 @@
     }
 
     async function findStudentByRoll(rawRoll) {
-      const normRoll = normalizeRoll(rawRoll);
-      if (!normRoll) return null;
+      const candidates = getRollLookupCandidates(rawRoll);
+      for (const cand of candidates) {
+        try {
+          const res = await fetch(
+            `${SUPABASE_URL}/rest/v1/mds_students?select=*&roll_number=ilike.${encodeURIComponent(cand)}&_t=${Date.now()}`,
+            { cache: "no-store", headers: apiHeaders() }
+          );
+          if (res.ok) {
+            const rows = await res.json();
+            if (Array.isArray(rows) && rows.length > 0) {
+              return rows[0];
+            }
+          }
+        } catch (e) {}
+      }
+
       try {
-        const res = await fetch(
-          `${SUPABASE_URL}/rest/v1/mds_students?select=*&roll_number=ilike.${encodeURIComponent(normRoll)}&_t=${Date.now()}`,
+        const allRes = await fetch(
+          `${SUPABASE_URL}/rest/v1/mds_students?select=*&_t=${Date.now()}`,
           { cache: "no-store", headers: apiHeaders() }
         );
-        if (res.ok) {
-          const rows = await res.json();
-          if (Array.isArray(rows) && rows.length > 0) {
-            return rows[0];
+        if (allRes.ok) {
+          const allRows = await allRes.json();
+          if (Array.isArray(allRows)) {
+            const targetCompact = String(rawRoll || "").replace(/[^a-zA-Z0-9]/g, "").toUpperCase();
+            const matched = allRows.find(r =>
+              String(r.roll_number || "").replace(/[^a-zA-Z0-9]/g, "").toUpperCase() === targetCompact
+            );
+            if (matched) return matched;
           }
         }
       } catch (e) {}
+
       return null;
     }
 
     async function findStudentByRollAndDob(rawRoll, rawDob) {
-      const normRoll = normalizeRoll(rawRoll);
       const dobFormatted = normalizeDobDdMmYyyy(rawDob);
-      const student = await findStudentByRoll(normRoll);
-      if (!student) return null;
-      const storedDob = normalizeDobDdMmYyyy(student.dob);
-      if (!storedDob || storedDob === dobFormatted) {
-        return student;
+      const dobCandidates = getDobLookupCandidates(dobFormatted);
+      const rollCandidates = getRollLookupCandidates(rawRoll);
+
+      for (const rCand of rollCandidates) {
+        for (const dCand of dobCandidates) {
+          try {
+            const obj = await callRpc("student_login", { p_roll: rCand, p_dob: dCand });
+            if (obj) return obj;
+          } catch (e) {}
+        }
       }
+
+      const student = await findStudentByRoll(rawRoll);
+      if (student) {
+        const storedDobNorm = normalizeDobDdMmYyyy(student.dob);
+        if (!storedDobNorm || storedDobNorm === dobFormatted || dobCandidates.includes(String(student.dob || "").trim())) {
+          return student;
+        }
+      }
+
       return null;
     }
 

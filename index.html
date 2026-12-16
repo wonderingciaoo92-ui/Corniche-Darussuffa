@@ -1780,7 +1780,6 @@
       const clean = String(rawStr || "").trim();
       if (!clean) return null;
 
-      // DD/MM/YYYY or DD-MM-YYYY
       let m = clean.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2}|\d{4})$/);
       if (m) {
         let yyyy = Number(m[3]);
@@ -1788,7 +1787,6 @@
         return { day: Number(m[1]), month: Number(m[2]), year: yyyy };
       }
 
-      // YYYY-MM-DD or YYYY/MM/DD
       m = clean.match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})$/);
       if (m) {
         return { day: Number(m[3]), month: Number(m[2]), year: Number(m[1]) };
@@ -1800,7 +1798,8 @@
     function doDobsMatch(inputDob, storedDob) {
       const a = String(inputDob || "").trim();
       const b = String(storedDob || "").trim();
-      if (!b || !a) return true;
+      if (!b) return true;
+      if (!a) return false;
       if (a.toLowerCase() === b.toLowerCase()) return true;
 
       const pa = parseDateParts(a);
@@ -1809,9 +1808,7 @@
         return pa.day === pb.day && pa.month === pb.month && pa.year === pb.year;
       }
 
-      const normA = normalizeDobDdMmYyyy(a);
-      const normB = normalizeDobDdMmYyyy(b);
-      return normA === normB;
+      return normalizeDobDdMmYyyy(a) === normalizeDobDdMmYyyy(b);
     }
 
     function normalizeDobDdMmYyyy(rawStr) {
@@ -2127,8 +2124,8 @@
 
     async function resetUstadPasswordByPhone() {
       const phoneRaw = (document.getElementById("fpUstadPhone").value || "").trim();
-      const newPass = document.getElementById("fpUstadNewPass").value;
-      const confirmPass = document.getElementById("fpUstadConfirmPass").value;
+      const newPass = document.getElementById("fpUstadNewPass").value.trim();
+      const confirmPass = document.getElementById("fpUstadConfirmPass").value.trim();
       const candidates = getPhoneLoginCandidates("fpUstadCc", "fpUstadPhone");
 
       if (!phoneRaw || !newPass || newPass.length < 4) {
@@ -2143,7 +2140,6 @@
       try {
         let updated = false;
 
-        // 1. Try RPC first
         for (const cand of candidates) {
           try {
             const rpcRes = await callRpc("reset_ustad_password", {
@@ -2157,7 +2153,6 @@
           } catch (rpcErr) {}
         }
 
-        // 2. Direct REST lookup & patch fallback
         if (!updated) {
           const res = await fetch(`${SUPABASE_URL}/rest/v1/mds_ustads?select=*&_t=${Date.now()}`, {
             cache: "no-store",
@@ -2179,13 +2174,18 @@
             });
 
             if (matched && matched.id !== undefined && matched.id !== null) {
+              const patchBody = {};
+              if ("password_hash" in matched) patchBody.password_hash = newPass;
+              if ("password" in matched) patchBody.password = newPass;
+              if (!Object.keys(patchBody).length) patchBody.password_hash = newPass;
+
               const patchRes = await fetch(
                 `${SUPABASE_URL}/rest/v1/mds_ustads?id=eq.${encodeURIComponent(matched.id)}`,
                 {
                   method: "PATCH",
                   cache: "no-store",
                   headers: apiHeaders(),
-                  body: JSON.stringify({ password: newPass })
+                  body: JSON.stringify(patchBody)
                 }
               );
               if (patchRes.ok) updated = true;
@@ -2446,17 +2446,6 @@
       }
 
       try {
-        if (activeAdminCreds) {
-          try {
-            await callRpc("admin_update_upi", {
-              p_phone: activeAdminCreds.phone,
-              p_password: activeAdminCreds.password,
-              p_upi_id: upiId,
-              p_payee_name: payeeName
-            });
-          } catch (rpcErr) {}
-        }
-
         const upsertRes = await fetch(`${SUPABASE_URL}/rest/v1/mds_upi_config?on_conflict=id`, {
           method: "POST",
           cache: "no-store",
@@ -3231,7 +3220,17 @@
     }
 
     async function findStudentRowByRoll(rawRoll) {
-      const candidates = getRollLookupCandidates(rawRoll);
+      const cleanRoll = String(rawRoll || "").trim();
+      if (!cleanRoll) return null;
+
+      try {
+        const rpcRows = await callRpc("portal_find_student", { p_roll: cleanRoll });
+        if (Array.isArray(rpcRows) && rpcRows.length > 0) {
+          return rpcRows[0];
+        }
+      } catch (rpcErr) {}
+
+      const candidates = getRollLookupCandidates(cleanRoll);
       for (const cand of candidates) {
         try {
           const res = await fetch(
@@ -3247,22 +3246,22 @@
         } catch (e) {}
       }
 
-      try {
-        const allRes = await fetch(
-          `${SUPABASE_URL}/rest/v1/mds_students?select=*&_t=${Date.now()}`,
-          { cache: "no-store", headers: apiHeaders() }
+      const allRes = await fetch(
+        `${SUPABASE_URL}/rest/v1/mds_students?select=*&_t=${Date.now()}`,
+        { cache: "no-store", headers: apiHeaders() }
+      );
+      if (!allRes.ok) {
+        const errTxt = await allRes.text();
+        throw new Error(`Database read error (${allRes.status}): ${errTxt}`);
+      }
+      const allRows = await allRes.json();
+      if (Array.isArray(allRows)) {
+        const targetCompact = cleanRoll.replace(/[^A-Za-z0-9]/g, "").toLowerCase();
+        const matched = allRows.find(r =>
+          String(r.roll_number || "").replace(/[^A-Za-z0-9]/g, "").toLowerCase() === targetCompact
         );
-        if (allRes.ok) {
-          const allRows = await allRes.json();
-          if (Array.isArray(allRows)) {
-            const targetCompact = String(rawRoll || "").replace(/[^A-Za-z0-9]/g, "").toLowerCase();
-            const matched = allRows.find(r =>
-              String(r.roll_number || "").replace(/[^A-Za-z0-9]/g, "").toLowerCase() === targetCompact
-            );
-            if (matched) return matched;
-          }
-        }
-      } catch (e) {}
+        if (matched) return matched;
+      }
 
       return null;
     }
@@ -3759,28 +3758,18 @@
         return;
       }
 
-      const normRoll = normalizeRoll(rollInput);
-      const removedSet = await fetchRemoteRemovedRollsSet();
-      if (removedSet.has(normRoll)) {
-        setErr("studentAuthMsg", "This account has been removed and cannot sign in.");
-        return;
-      }
+      setOk("studentAuthMsg", "Checking student details...");
 
       try {
         const studentRow = await findStudentRowByRoll(rollInput);
 
         if (!studentRow) {
-          setErr("studentAuthMsg", "Invalid Roll Number or Date of Birth.");
-          return;
-        }
-
-        if (removedSet.has(normalizeRoll(studentRow.roll_number))) {
-          setErr("studentAuthMsg", "This account has been removed and cannot sign in.");
+          setErr("studentAuthMsg", `No student found for Roll Number "${rollInput}".`);
           return;
         }
 
         if (!doDobsMatch(dobRaw, studentRow.dob)) {
-          setErr("studentAuthMsg", "Invalid Roll Number or Date of Birth.");
+          setErr("studentAuthMsg", `DOB mismatch for ${studentRow.roll_number}.`);
           return;
         }
 
@@ -3788,7 +3777,7 @@
         await claimSingleDeviceSession("student", studentRow.roll_number, tok);
         openLoggedInPortal("student", studentRow, null, tok);
       } catch (e) {
-        setErr("studentAuthMsg", e.message || "Login failed.");
+        setErr("studentAuthMsg", e.message || "Student login failed.");
       }
     }
 
@@ -3881,23 +3870,13 @@
         return;
       }
 
-      const normRoll = normalizeRoll(rollInput);
-      const removedSet = await fetchRemoteRemovedRollsSet();
-      if (removedSet.has(normRoll)) {
-        setErr("parentAuthMsg", "This student account has been removed.");
-        return;
-      }
+      setOk("parentAuthMsg", "Checking roll number...");
 
       try {
         const studentRow = await findStudentRowByRoll(rollInput);
 
         if (!studentRow) {
           setErr("parentAuthMsg", "Roll Number not found.");
-          return;
-        }
-
-        if (removedSet.has(normalizeRoll(studentRow.roll_number))) {
-          setErr("parentAuthMsg", "This student account has been removed.");
           return;
         }
 
@@ -3917,7 +3896,7 @@
       const address = document.getElementById("ustadRegAddress").value.trim();
       const urlVal = document.getElementById("ustadRegPhotoUrl").value.trim();
       const photo = uploadedUstadPhoto || (urlVal && urlVal !== "(Uploaded Photo Selected)" ? urlVal : null);
-      const password = document.getElementById("ustadRegPass").value;
+      const password = document.getElementById("ustadRegPass").value.trim();
 
       if (!name || !phone || !password || password.length < 4) {
         setErr("ustadAuthMsg", "Please enter Name, Phone Number, and Password (min 4 chars).");
@@ -3936,6 +3915,7 @@
             guardian_contact: guardian,
             address,
             photo,
+            password_hash: password,
             password
           })
         });
@@ -3964,7 +3944,7 @@
 
     async function loginUstad() {
       const phoneRaw = document.getElementById("ustadLoginPhone").value.trim();
-      const password = document.getElementById("ustadLoginPass").value;
+      const password = document.getElementById("ustadLoginPass").value.trim();
       const candidates = getPhoneLoginCandidates("ustadLoginCc", "ustadLoginPhone");
 
       if (!phoneRaw || !password) {
@@ -3972,38 +3952,8 @@
         return;
       }
 
-      try {
-        const res = await fetch(`${SUPABASE_URL}/rest/v1/mds_ustads?select=*&_t=${Date.now()}`, {
-          cache: "no-store",
-          headers: apiHeaders()
-        });
-        if (res.ok) {
-          const rows = await res.json();
-          const candDigitsSet = new Set(
-            candidates.map(c => String(c || "").replace(/\D/g, "")).filter(Boolean)
-          );
-          const candLast10Set = new Set(
-            Array.from(candDigitsSet).map(d => d.slice(-10)).filter(Boolean)
-          );
+      setOk("ustadAuthMsg", "Signing in...");
 
-          const matched = (Array.isArray(rows) ? rows : []).find(u => {
-            if (String(u.password || "") !== String(password)) return false;
-            const uDigits = String(u.phone_number || "").replace(/\D/g, "");
-            const uLast10 = uDigits.slice(-10);
-            return candDigitsSet.has(uDigits) || (uLast10 && candLast10Set.has(uLast10));
-          });
-
-          if (matched) {
-            const resolvedPhone = matched.phone_number || candidates[0] || phoneRaw;
-            const tok = generateSessionToken();
-            await claimSingleDeviceSession("ustad", resolvedPhone, tok);
-            openLoggedInPortal("ustad", matched, { phone: resolvedPhone, password }, tok);
-            return;
-          }
-        }
-      } catch (e) {}
-
-      // RPC fallback if REST table is restricted
       for (const cand of candidates) {
         try {
           const ustadData = await callRpc("ustad_login", {
@@ -4017,10 +3967,47 @@
             openLoggedInPortal("ustad", ustadData, { phone: resolvedPhone, password }, tok);
             return;
           }
-        } catch (e) {}
+        } catch (rpcErr) {}
       }
 
-      setErr("ustadAuthMsg", "Invalid Phone Number or Password.");
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/mds_ustads?select=*&_t=${Date.now()}`, {
+          cache: "no-store",
+          headers: apiHeaders()
+        });
+        if (!res.ok) {
+          const errTxt = await res.text();
+          setErr("ustadAuthMsg", `Database error (${res.status}): ${errTxt}`);
+          return;
+        }
+        const rows = await res.json();
+        const candDigitsSet = new Set(
+          candidates.map(c => String(c || "").replace(/\D/g, "")).filter(Boolean)
+        );
+        const candLast10Set = new Set(
+          Array.from(candDigitsSet).map(d => d.slice(-10)).filter(Boolean)
+        );
+
+        const matched = (Array.isArray(rows) ? rows : []).find(u => {
+          const storedPass = String(u.password_hash ?? u.password ?? "").trim();
+          if (storedPass !== password) return false;
+          const uDigits = String(u.phone_number || "").replace(/\D/g, "");
+          const uLast10 = uDigits.slice(-10);
+          return candDigitsSet.has(uDigits) || (uLast10 && candLast10Set.has(uLast10));
+        });
+
+        if (matched) {
+          const resolvedPhone = matched.phone_number || candidates[0] || phoneRaw;
+          const tok = generateSessionToken();
+          await claimSingleDeviceSession("ustad", resolvedPhone, tok);
+          openLoggedInPortal("ustad", matched, { phone: resolvedPhone, password }, tok);
+          return;
+        }
+
+        setErr("ustadAuthMsg", "Invalid Phone Number or Password.");
+      } catch (e) {
+        setErr("ustadAuthMsg", e.message || "Ustad login failed.");
+      }
     }
 
     function openLoggedInPortal(role, userObj, adminCreds = null, token = null) {

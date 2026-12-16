@@ -3266,6 +3266,53 @@
       return null;
     }
 
+    async function safePatchStudentRow(rowId, payload) {
+      let currentPayload = Object.assign({}, payload);
+      for (let attempt = 0; attempt < 8; attempt++) {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/mds_students?id=eq.${encodeURIComponent(rowId)}`, {
+          method: "PATCH",
+          cache: "no-store",
+          headers: apiHeaders(),
+          body: JSON.stringify(currentPayload)
+        });
+        if (res.ok) return true;
+
+        const errText = await res.text();
+        const matchCol = errText.match(/Could not find the '([^']+)' column/);
+        if (matchCol && matchCol[1] && Object.prototype.hasOwnProperty.call(currentPayload, matchCol[1])) {
+          delete currentPayload[matchCol[1]];
+          continue;
+        }
+        throw new Error(errText);
+      }
+      return false;
+    }
+
+    async function safeInsertStudentRow(payload) {
+      let currentPayload = Object.assign({}, payload);
+      for (let attempt = 0; attempt < 8; attempt++) {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/mds_students`, {
+          method: "POST",
+          cache: "no-store",
+          headers: apiHeaders(),
+          body: JSON.stringify(currentPayload)
+        });
+        if (res.ok) {
+          const rows = await res.json();
+          return Array.isArray(rows) ? rows[0] : rows;
+        }
+
+        const errText = await res.text();
+        const matchCol = errText.match(/Could not find the '([^']+)' column/);
+        if (matchCol && matchCol[1] && Object.prototype.hasOwnProperty.call(currentPayload, matchCol[1])) {
+          delete currentPayload[matchCol[1]];
+          continue;
+        }
+        throw new Error(errText);
+      }
+      return null;
+    }
+
     async function saveAccountChanges() {
       if (!activeUser || !currentRole) return;
       const msgEl = document.getElementById("editAccountMsg");
@@ -3326,29 +3373,14 @@
           let savedOk = false;
 
           if (existingRow && existingRow.id !== undefined && existingRow.id !== null) {
-            const patchRes = await fetch(
-              `${SUPABASE_URL}/rest/v1/mds_students?id=eq.${encodeURIComponent(existingRow.id)}`,
-              {
-                method: "PATCH",
-                cache: "no-store",
-                headers: apiHeaders(),
-                body: JSON.stringify(updatedPayload)
-              }
-            );
-            if (patchRes.ok) savedOk = true;
+            savedOk = await safePatchStudentRow(existingRow.id, updatedPayload);
           }
 
           if (!savedOk) {
-            const insRes = await fetch(`${SUPABASE_URL}/rest/v1/mds_students`, {
-              method: "POST",
-              cache: "no-store",
-              headers: apiHeaders(),
-              body: JSON.stringify(Object.assign({
-                marks: activeUser.marks || {},
-                ustad_reply: activeUser.ustad_reply || ""
-              }, updatedPayload))
-            });
-            if (!insRes.ok) throw new Error(await insRes.text());
+            await safeInsertStudentRow(Object.assign({
+              marks: activeUser.marks || {},
+              ustad_reply: activeUser.ustad_reply || ""
+            }, updatedPayload));
             savedOk = true;
           }
 
@@ -3376,13 +3408,7 @@
           };
 
           if (existingRow && existingRow.id !== undefined && existingRow.id !== null) {
-            const res = await fetch(`${SUPABASE_URL}/rest/v1/mds_students?id=eq.${encodeURIComponent(existingRow.id)}`, {
-              method: "PATCH",
-              cache: "no-store",
-              headers: apiHeaders(),
-              body: JSON.stringify(parentPatch)
-            });
-            if (!res.ok) throw new Error(await res.text());
+            await safePatchStudentRow(existingRow.id, parentPatch);
           }
 
           activeUser = Object.assign({}, activeUser, parentPatch);
@@ -3681,52 +3707,7 @@
       try {
         let studentData = null;
         const existing = await findStudentRowByRoll(roll);
-        if (existing && existing.id !== undefined && existing.id !== null) {
-          const patchRes = await fetch(`${SUPABASE_URL}/rest/v1/mds_students?id=eq.${encodeURIComponent(existing.id)}`, {
-            method: "PATCH",
-            cache: "no-store",
-            headers: apiHeaders(),
-            body: JSON.stringify({
-              full_name: fullName,
-              roll_number: roll,
-              dob: dobFormatted,
-              phone,
-              guardian_name: guardianName,
-              guardian_relation: guardianRelation,
-              guardian_phone: guardianPhone,
-              address,
-              photo
-            })
-          });
-          const pRows = patchRes.ok ? await patchRes.json() : [];
-          studentData = Array.isArray(pRows) && pRows[0] ? pRows[0] : existing;
-        } else {
-          const insRes = await fetch(`${SUPABASE_URL}/rest/v1/mds_students`, {
-            method: "POST",
-            cache: "no-store",
-            headers: apiHeaders(),
-            body: JSON.stringify({
-              full_name: fullName,
-              roll_number: roll,
-              dob: dobFormatted,
-              phone,
-              guardian_name: guardianName,
-              guardian_relation: guardianRelation,
-              guardian_phone: guardianPhone,
-              address,
-              photo,
-              marks: {},
-              ustad_reply: ""
-            })
-          });
-          if (!insRes.ok) {
-            throw new Error(await insRes.text());
-          }
-          const rows = await insRes.json();
-          studentData = Array.isArray(rows) ? rows[0] : rows;
-        }
-
-        const resolvedStudent = Object.assign({
+        const studentPayload = {
           full_name: fullName,
           roll_number: roll,
           dob: dobFormatted,
@@ -3735,10 +3716,23 @@
           guardian_relation: guardianRelation,
           guardian_phone: guardianPhone,
           address,
-          photo,
+          photo
+        };
+
+        if (existing && existing.id !== undefined && existing.id !== null) {
+          await safePatchStudentRow(existing.id, studentPayload);
+          studentData = Object.assign({}, existing, studentPayload);
+        } else {
+          studentData = await safeInsertStudentRow(Object.assign({
+            marks: {},
+            ustad_reply: ""
+          }, studentPayload));
+        }
+
+        const resolvedStudent = Object.assign({
           marks: {},
           ustad_reply: ""
-        }, studentData || {});
+        }, studentPayload, studentData || {});
 
         uploadedStudentPhoto = null;
         const tok = generateSessionToken();
@@ -3822,37 +3816,22 @@
             patchData.guardian_phone = parentPhone;
           }
           if (studentRow.id !== undefined && studentRow.id !== null) {
-            await fetch(`${SUPABASE_URL}/rest/v1/mds_students?id=eq.${encodeURIComponent(studentRow.id)}`, {
-              method: "PATCH",
-              cache: "no-store",
-              headers: apiHeaders(),
-              body: JSON.stringify(patchData)
-            });
+            await safePatchStudentRow(studentRow.id, patchData);
           }
           studentRow = Object.assign({}, studentRow, patchData);
         } else {
-          const insRes = await fetch(`${SUPABASE_URL}/rest/v1/mds_students`, {
-            method: "POST",
-            cache: "no-store",
-            headers: apiHeaders(),
-            body: JSON.stringify({
-              full_name: childName,
-              roll_number: roll,
-              dob: dobFormatted,
-              guardian_name: parentName,
-              parent_name: parentName,
-              guardian_relation: relation,
-              guardian_phone: parentPhone,
-              parent_phone: parentPhone,
-              marks: {},
-              ustad_reply: ""
-            })
+          studentRow = await safeInsertStudentRow({
+            full_name: childName,
+            roll_number: roll,
+            dob: dobFormatted,
+            guardian_name: parentName,
+            parent_name: parentName,
+            guardian_relation: relation,
+            guardian_phone: parentPhone,
+            parent_phone: parentPhone,
+            marks: {},
+            ustad_reply: ""
           });
-          if (!insRes.ok) {
-            throw new Error(await insRes.text());
-          }
-          const rows = await insRes.json();
-          studentRow = Array.isArray(rows) ? rows[0] : rows;
         }
 
         const tok = generateSessionToken();
@@ -4167,13 +4146,7 @@
         if (subjectKey && mark !== "") nextMarks[subjectKey] = mark;
         const patchBody = { marks: nextMarks };
         if (reply) patchBody.ustad_reply = reply;
-        const res = await fetch(`${SUPABASE_URL}/rest/v1/mds_students?id=eq.${encodeURIComponent(existing.id)}`, {
-          method: "PATCH",
-          cache: "no-store",
-          headers: apiHeaders(),
-          body: JSON.stringify(patchBody)
-        });
-        if (!res.ok) throw new Error(await res.text());
+        await safePatchStudentRow(existing.id, patchBody);
 
         if (subjectKey && mark !== "") {
           setSubjectTotalMark(roll, subjectKey, subjectTotalMark);
@@ -4214,25 +4187,19 @@
       await clearRemovedRollEverywhere(roll);
 
       try {
-        const insRes = await fetch(`${SUPABASE_URL}/rest/v1/mds_students`, {
-          method: "POST",
-          cache: "no-store",
-          headers: apiHeaders(),
-          body: JSON.stringify({
-            full_name: fullName,
-            roll_number: roll,
-            dob,
-            phone,
-            guardian_name: guardianName,
-            guardian_relation: guardianRelation,
-            guardian_phone: guardianPhone,
-            address,
-            photo,
-            marks: {},
-            ustad_reply: ""
-          })
+        await safeInsertStudentRow({
+          full_name: fullName,
+          roll_number: roll,
+          dob,
+          phone,
+          guardian_name: guardianName,
+          guardian_relation: guardianRelation,
+          guardian_phone: guardianPhone,
+          address,
+          photo,
+          marks: {},
+          ustad_reply: ""
         });
-        if (!insRes.ok) throw new Error(await insRes.text());
 
         uploadedAdminStudentPhoto = null;
         document.getElementById("admStuName").value = "";

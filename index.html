@@ -1858,7 +1858,7 @@
     async function fetchRemoteRemovedRollsSet() {
       const set = getRemovedRollsSet();
       try {
-        const res = await fetch(`${SUPABASE_URL}/rest/v1/mds_deleted_rolls?select=roll_number&_t=${Date.now()}`, {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/mds_deleted_rolls?select=roll_number`, {
           cache: "no-store",
           headers: apiHeaders()
         });
@@ -1923,7 +1923,7 @@
       const key = `${currentRole}:${String(idVal).toLowerCase()}`;
       try {
         const res = await fetch(
-          `${SUPABASE_URL}/rest/v1/mds_active_sessions?select=token&session_key=eq.${encodeURIComponent(key)}&_t=${Date.now()}`,
+          `${SUPABASE_URL}/rest/v1/mds_active_sessions?select=token&session_key=eq.${encodeURIComponent(key)}`,
           { cache: "no-store", headers: apiHeaders() }
         );
         if (res.ok) {
@@ -2154,7 +2154,7 @@
         }
 
         if (!updated) {
-          const res = await fetch(`${SUPABASE_URL}/rest/v1/mds_ustads?select=*&_t=${Date.now()}`, {
+          const res = await fetch(`${SUPABASE_URL}/rest/v1/mds_ustads?select=*`, {
             cache: "no-store",
             headers: apiHeaders()
           });
@@ -2168,7 +2168,7 @@
             );
 
             const matched = (Array.isArray(rows) ? rows : []).find(u => {
-              const uDigits = String(u.phone_number || "").replace(/\D/g, "");
+              const uDigits = String(u.phone_number || u.phone || u.mobile || "").replace(/\D/g, "");
               const uLast10 = uDigits.slice(-10);
               return candDigitsSet.has(uDigits) || (uLast10 && candLast10Set.has(uLast10));
             });
@@ -2228,7 +2228,7 @@
       renderAboutText(getLocalAboutText());
       try {
         const res = await fetch(
-          `${SUPABASE_URL}/rest/v1/mds_about_config?select=about_text&id=eq.1&_t=${Date.now()}`,
+          `${SUPABASE_URL}/rest/v1/mds_about_config?select=about_text&id=eq.1`,
           { method: "GET", cache: "no-store", headers: apiHeaders() }
         );
         if (res.ok) {
@@ -2348,7 +2348,7 @@
     async function fetchRemoteQrUpiTarget() {
       try {
         const res = await fetch(
-          `${SUPABASE_URL}/rest/v1/mds_upi_config?select=upi_id,payee_name,updated_at&id=eq.1&_t=${Date.now()}`,
+          `${SUPABASE_URL}/rest/v1/mds_upi_config?select=upi_id,payee_name,updated_at&id=eq.1`,
           { method: "GET", cache: "no-store", headers: apiHeaders() }
         );
         if (!res.ok) return null;
@@ -2534,7 +2534,7 @@
       let remoteItems = [];
 
       try {
-        const res = await fetch(`${SUPABASE_URL}/rest/v1/mds_inquiries?select=*&order=id.desc&_t=${Date.now()}`, {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/mds_inquiries?select=*&order=id.desc`, {
           cache: "no-store",
           headers: apiHeaders()
         });
@@ -2841,7 +2841,7 @@
             p_password: activeAdminCreds.password
           });
         } catch (rpcErr) {
-          const res = await fetch(`${SUPABASE_URL}/rest/v1/mds_students?select=*&_t=${Date.now()}`, {
+          const res = await fetch(`${SUPABASE_URL}/rest/v1/mds_students?select=*`, {
             cache: "no-store",
             headers: apiHeaders()
           });
@@ -3234,7 +3234,7 @@
       for (const cand of candidates) {
         try {
           const res = await fetch(
-            `${SUPABASE_URL}/rest/v1/mds_students?select=*&roll_number=ilike.${encodeURIComponent(cand)}&_t=${Date.now()}`,
+            `${SUPABASE_URL}/rest/v1/mds_students?select=*&roll_number=ilike.${encodeURIComponent(cand)}`,
             { cache: "no-store", headers: apiHeaders() }
           );
           if (res.ok) {
@@ -3247,7 +3247,7 @@
       }
 
       const allRes = await fetch(
-        `${SUPABASE_URL}/rest/v1/mds_students?select=*&_t=${Date.now()}`,
+        `${SUPABASE_URL}/rest/v1/mds_students?select=*`,
         { cache: "no-store", headers: apiHeaders() }
       );
       if (!allRes.ok) {
@@ -3950,7 +3950,7 @@
       }
 
       try {
-        const res = await fetch(`${SUPABASE_URL}/rest/v1/mds_ustads?select=*&_t=${Date.now()}`, {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/mds_ustads?select=*`, {
           method: "GET",
           cache: "no-store",
           headers: {
@@ -4025,7 +4025,7 @@
             p_password: activeAdminCreds.password
           });
         } catch (rpcErr) {
-          const res = await fetch(`${SUPABASE_URL}/rest/v1/mds_students?select=*&_t=${Date.now()}`, {
+          const res = await fetch(`${SUPABASE_URL}/rest/v1/mds_students?select=*`, {
             cache: "no-store",
             headers: apiHeaders()
           });
@@ -4252,7 +4252,7 @@
     }
 
     async function fetchNotificationsList() {
-      const res = await fetch(`${SUPABASE_URL}/rest/v1/mds_notifications?select=*&order=id.desc&_t=${Date.now()}`, {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/mds_notifications?select=*&order=id.desc`, {
         cache: "no-store",
         headers: apiHeaders()
       });
@@ -4386,7 +4386,7 @@
 
     async function fetchAndRenderAllGalleries() {
       try {
-        const res = await fetch(`${SUPABASE_URL}/rest/v1/mds_gallery?select=*&order=id.desc&_t=${Date.now()}`, {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/mds_gallery?select=*&order=id.desc`, {
           cache: "no-store",
           headers: apiHeaders()
         });
@@ -4788,7 +4788,7 @@
       const box = document.getElementById("ustadPayments");
       if (!box) return;
       try {
-        const res = await fetch(`${SUPABASE_URL}/rest/v1/mds_payments?select=*&order=id.desc&_t=${Date.now()}`, {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/mds_payments?select=*&order=id.desc`, {
           cache: "no-store",
           headers: apiHeaders()
         });

@@ -3961,7 +3961,7 @@
         }
         const rows = await res.json();
         const candDigitsSet = new Set(
-          candidates.map(c => String(c || "").replace(/\D/g, "")).filter(Boolean)
+          candidates.map(c => String(c || "").replace(/[^0-9]/g, "")).filter(Boolean)
         );
         const candLast10Set = new Set(
           Array.from(candDigitsSet).map(d => d.slice(-10)).filter(Boolean)
@@ -3970,7 +3970,7 @@
         const matched = (Array.isArray(rows) ? rows : []).find(u => {
           const storedPass = String(u.password_hash ?? u.password ?? "").trim();
           if (storedPass !== password) return false;
-          const uDigits = String(u.phone_number || "").replace(/\D/g, "");
+          const uDigits = String(u.phone_number || "").replace(/[^0-9]/g, "");
           const uLast10 = uDigits.slice(-10);
           return candDigitsSet.has(uDigits) || (uLast10 && candLast10Set.has(uLast10));
         });

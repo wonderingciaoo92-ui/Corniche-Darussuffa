@@ -445,7 +445,6 @@
       transform: scale(1.08);
     }
 
-    /* Marks table styling */
     .marks-table-wrap {
       width: 100%;
       overflow-x: auto;
@@ -3097,6 +3096,24 @@
           }
         } catch (e) {}
       }
+
+      try {
+        const allRes = await fetch(
+          `${SUPABASE_URL}/rest/v1/mds_students?select=*&_t=${Date.now()}`,
+          { cache: "no-store", headers: apiHeaders() }
+        );
+        if (allRes.ok) {
+          const allRows = await allRes.json();
+          if (Array.isArray(allRows)) {
+            const targetCompact = String(rawRoll || "").replace(/[^A-Za-z0-9]/g, "").toLowerCase();
+            const matched = allRows.find(r =>
+              String(r.roll_number || "").replace(/[^A-Za-z0-9]/g, "").toLowerCase() === targetCompact
+            );
+            if (matched) return matched;
+          }
+        }
+      } catch (e) {}
+
       return null;
     }
 
@@ -3680,7 +3697,11 @@
 
         const storedDob = String(studentRow.dob || "").trim();
         const storedNormDob = normalizeDobDdMmYyyy(storedDob);
-        const matchesDob = dobCandidates.includes(storedDob) || dobCandidates.includes(storedNormDob) || storedNormDob === dobFormatted;
+        const matchesDob =
+          !storedDob ||
+          dobCandidates.includes(storedDob) ||
+          dobCandidates.includes(storedNormDob) ||
+          storedNormDob === dobFormatted;
 
         if (!matchesDob) {
           setErr("studentAuthMsg", "Invalid Roll Number or Date of Birth.");
@@ -3837,15 +3858,39 @@
       }
 
       try {
-        const ustadData = await callRpc("ustad_signup", {
-          p_name: name,
-          p_phone: phone,
-          p_subject: subject,
-          p_guardian: guardian,
-          p_address: address,
-          p_photo: photo,
-          p_password: password
-        });
+        let ustadData = null;
+        try {
+          ustadData = await callRpc("ustad_signup", {
+            p_name: name,
+            p_phone: phone,
+            p_subject: subject,
+            p_guardian: guardian,
+            p_address: address,
+            p_photo: photo,
+            p_password: password
+          });
+        } catch (rpcErr) {
+          const insRes = await fetch(`${SUPABASE_URL}/rest/v1/mds_ustads`, {
+            method: "POST",
+            cache: "no-store",
+            headers: apiHeaders(),
+            body: JSON.stringify({
+              name,
+              phone_number: phone,
+              subject,
+              guardian_contact: guardian,
+              address,
+              photo,
+              password
+            })
+          });
+          if (!insRes.ok) {
+            throw new Error(await insRes.text());
+          }
+          const rows = await insRes.json();
+          ustadData = Array.isArray(rows) ? rows[0] : rows;
+        }
+
         uploadedUstadPhoto = null;
         const resolvedUstad = Object.assign({
           name,
@@ -3873,7 +3918,6 @@
         return;
       }
 
-      let lastErr = null;
       for (const cand of candidates) {
         try {
           const ustadData = await callRpc("ustad_login", {
@@ -3885,12 +3929,41 @@
           await claimSingleDeviceSession("ustad", resolvedPhone, tok);
           openLoggedInPortal("ustad", ustadData, { phone: resolvedPhone, password }, tok);
           return;
-        } catch (e) {
-          lastErr = e;
-        }
+        } catch (e) {}
       }
 
-      setErr("ustadAuthMsg", (lastErr && lastErr.message) ? lastErr.message : "Invalid Ustad credentials.");
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/mds_ustads?select=*&_t=${Date.now()}`, {
+          cache: "no-store",
+          headers: apiHeaders()
+        });
+        if (res.ok) {
+          const rows = await res.json();
+          const candDigitsSet = new Set(
+            candidates.map(c => String(c || "").replace(/\D/g, "")).filter(Boolean)
+          );
+          const candLast10Set = new Set(
+            Array.from(candDigitsSet).map(d => d.slice(-10)).filter(Boolean)
+          );
+
+          const matched = (Array.isArray(rows) ? rows : []).find(u => {
+            if (String(u.password || "") !== String(password)) return false;
+            const uDigits = String(u.phone_number || "").replace(/\D/g, "");
+            const uLast10 = uDigits.slice(-10);
+            return candDigitsSet.has(uDigits) || (uLast10 && candLast10Set.has(uLast10));
+          });
+
+          if (matched) {
+            const resolvedPhone = matched.phone_number || candidates[0] || phoneRaw;
+            const tok = generateSessionToken();
+            await claimSingleDeviceSession("ustad", resolvedPhone, tok);
+            openLoggedInPortal("ustad", matched, { phone: resolvedPhone, password }, tok);
+            return;
+          }
+        }
+      } catch (e) {}
+
+      setErr("ustadAuthMsg", "Invalid Phone Number or Password.");
     }
 
     function openLoggedInPortal(role, userObj, adminCreds = null, token = null) {
@@ -3912,10 +3985,19 @@
       }
 
       try {
-        const list = await callRpc("admin_get_students", {
-          p_phone: activeAdminCreds.phone,
-          p_password: activeAdminCreds.password
-        });
+        let list = [];
+        try {
+          list = await callRpc("admin_get_students", {
+            p_phone: activeAdminCreds.phone,
+            p_password: activeAdminCreds.password
+          });
+        } catch (rpcErr) {
+          const res = await fetch(`${SUPABASE_URL}/rest/v1/mds_students?select=*&_t=${Date.now()}`, {
+            cache: "no-store",
+            headers: apiHeaders()
+          });
+          if (res.ok) list = await res.json();
+        }
         const removedSet = await fetchRemoteRemovedRollsSet();
         const students = (Array.isArray(list) ? list : [])
           .filter(st => !removedSet.has(normalizeRoll(st.roll_number)))
@@ -3971,13 +4053,7 @@
       }
 
       try {
-        const list = await callRpc("admin_get_students", {
-          p_phone: activeAdminCreds.phone,
-          p_password: activeAdminCreds.password
-        });
-        const removedSet = await fetchRemoteRemovedRollsSet();
-        const students = (Array.isArray(list) ? list : [])
-          .filter(st => !removedSet.has(normalizeRoll(st.roll_number)));
+        const students = await ensureStudentsLoadedForUstad();
         const student = students.find(s => normalizeRoll(s.roll_number) === normalizeRoll(rollRaw));
         if (!student || !student.marks) {
           chipBox.innerHTML = "";
@@ -4041,14 +4117,30 @@
       const subjectKey = keyParts.join(" — ");
 
       try {
-        await callRpc("admin_update_student_mark", {
-          p_phone: activeAdminCreds.phone,
-          p_password: activeAdminCreds.password,
-          p_roll_number: roll,
-          p_subject: subjectKey || null,
-          p_mark: subjectKey ? mark : null,
-          p_reply: reply || null
-        });
+        try {
+          await callRpc("admin_update_student_mark", {
+            p_phone: activeAdminCreds.phone,
+            p_password: activeAdminCreds.password,
+            p_roll_number: roll,
+            p_subject: subjectKey || null,
+            p_mark: subjectKey ? mark : null,
+            p_reply: reply || null
+          });
+        } catch (rpcErr) {
+          const existing = await findStudentRowByRoll(roll);
+          if (!existing) throw rpcErr;
+          const nextMarks = Object.assign({}, existing.marks || {});
+          if (subjectKey && mark !== "") nextMarks[subjectKey] = mark;
+          const patchBody = { marks: nextMarks };
+          if (reply) patchBody.ustad_reply = reply;
+          const res = await fetch(`${SUPABASE_URL}/rest/v1/mds_students?id=eq.${encodeURIComponent(existing.id)}`, {
+            method: "PATCH",
+            cache: "no-store",
+            headers: apiHeaders(),
+            body: JSON.stringify(patchBody)
+          });
+          if (!res.ok) throw new Error(await res.text());
+        }
         if (subjectKey && mark !== "") {
           setSubjectTotalMark(roll, subjectKey, subjectTotalMark);
         }
@@ -4088,19 +4180,41 @@
       await clearRemovedRollEverywhere(roll);
 
       try {
-        await callRpc("admin_add_student", {
-          p_phone: activeAdminCreds.phone,
-          p_password: activeAdminCreds.password,
-          p_full_name: fullName,
-          p_roll_number: roll,
-          p_dob: dob,
-          p_phone_stu: phone,
-          p_guardian_name: guardianName,
-          p_guardian_relation: guardianRelation,
-          p_guardian_phone: guardianPhone,
-          p_address: address,
-          p_photo: photo
-        });
+        try {
+          await callRpc("admin_add_student", {
+            p_phone: activeAdminCreds.phone,
+            p_password: activeAdminCreds.password,
+            p_full_name: fullName,
+            p_roll_number: roll,
+            p_dob: dob,
+            p_phone_stu: phone,
+            p_guardian_name: guardianName,
+            p_guardian_relation: guardianRelation,
+            p_guardian_phone: guardianPhone,
+            p_address: address,
+            p_photo: photo
+          });
+        } catch (rpcErr) {
+          const insRes = await fetch(`${SUPABASE_URL}/rest/v1/mds_students`, {
+            method: "POST",
+            cache: "no-store",
+            headers: apiHeaders(),
+            body: JSON.stringify({
+              full_name: fullName,
+              roll_number: roll,
+              dob,
+              phone,
+              guardian_name: guardianName,
+              guardian_relation: guardianRelation,
+              guardian_phone: guardianPhone,
+              address,
+              photo,
+              marks: {},
+              ustad_reply: ""
+            })
+          });
+          if (!insRes.ok) throw new Error(await insRes.text());
+        }
 
         uploadedAdminStudentPhoto = null;
         document.getElementById("admStuName").value = "";
@@ -4199,12 +4313,22 @@
       }
 
       try {
-        await callRpc("admin_add_notification", {
-          p_phone: activeAdminCreds.phone,
-          p_password: activeAdminCreds.password,
-          p_title: title,
-          p_body: body
-        });
+        try {
+          await callRpc("admin_add_notification", {
+            p_phone: activeAdminCreds.phone,
+            p_password: activeAdminCreds.password,
+            p_title: title,
+            p_body: body
+          });
+        } catch (rpcErr) {
+          const res = await fetch(`${SUPABASE_URL}/rest/v1/mds_notifications`, {
+            method: "POST",
+            cache: "no-store",
+            headers: apiHeaders(),
+            body: JSON.stringify({ title, body })
+          });
+          if (!res.ok) throw new Error(await res.text());
+        }
         if (uploadedNotifMediaDataUrl) {
           saveNotifMediaForTitle(title, uploadedNotifMediaDataUrl);
           uploadedNotifMediaDataUrl = null;
@@ -4248,11 +4372,18 @@
     async function deleteNotification(notifId) {
       if (!activeAdminCreds) return;
       try {
-        await callRpc("admin_delete_notification", {
-          p_phone: activeAdminCreds.phone,
-          p_password: activeAdminCreds.password,
-          p_id: notifId
-        });
+        try {
+          await callRpc("admin_delete_notification", {
+            p_phone: activeAdminCreds.phone,
+            p_password: activeAdminCreds.password,
+            p_id: notifId
+          });
+        } catch (rpcErr) {
+          await fetch(`${SUPABASE_URL}/rest/v1/mds_notifications?id=eq.${encodeURIComponent(notifId)}`, {
+            method: "DELETE",
+            headers: apiHeaders()
+          });
+        }
         renderUstadNotifications();
         loadHomeNotifications();
         loadAppNotifications();

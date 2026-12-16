@@ -3922,8 +3922,8 @@
     }
 
     async function loginUstad() {
-      const phoneRaw = document.getElementById("ustadLoginPhone").value.trim();
-      const password = document.getElementById("ustadLoginPass").value.trim();
+      const phoneRaw = (document.getElementById("ustadLoginPhone").value || "").trim();
+      const password = (document.getElementById("ustadLoginPass").value || "").trim();
       const candidates = getPhoneLoginCandidates("ustadLoginCc", "ustadLoginPhone");
 
       if (!phoneRaw || !password) {
@@ -3940,7 +3940,7 @@
             p_password: password
           });
           if (ustadData && typeof ustadData === "object") {
-            const resolvedPhone = ustadData.phone_number || cand;
+            const resolvedPhone = ustadData.phone_number || ustadData.phone || cand;
             const tok = generateSessionToken();
             await claimSingleDeviceSession("ustad", resolvedPhone, tok);
             openLoggedInPortal("ustad", ustadData, { phone: resolvedPhone, password }, tok);
@@ -3951,14 +3951,20 @@
 
       try {
         const res = await fetch(`${SUPABASE_URL}/rest/v1/mds_ustads?select=*&_t=${Date.now()}`, {
+          method: "GET",
           cache: "no-store",
-          headers: apiHeaders()
+          headers: {
+            "apikey": ANON_KEY,
+            "Authorization": `Bearer ${ANON_KEY}`
+          }
         });
+
         if (!res.ok) {
           const errTxt = await res.text();
           setErr("ustadAuthMsg", `Database error (${res.status}): ${errTxt}`);
           return;
         }
+
         const rows = await res.json();
         const candDigitsSet = new Set(
           candidates.map(c => String(c || "").replace(/[^0-9]/g, "")).filter(Boolean)
@@ -3968,15 +3974,19 @@
         );
 
         const matched = (Array.isArray(rows) ? rows : []).find(u => {
-          const storedPass = String(u.password_hash ?? u.password ?? "").trim();
+          const storedPass = String(
+            u.password_hash ?? u.password ?? u.pass ?? ""
+          ).trim();
           if (storedPass !== password) return false;
-          const uDigits = String(u.phone_number || "").replace(/[^0-9]/g, "");
+
+          const rawPhone = u.phone_number ?? u.phone ?? u.mobile ?? "";
+          const uDigits = String(rawPhone).replace(/[^0-9]/g, "");
           const uLast10 = uDigits.slice(-10);
           return candDigitsSet.has(uDigits) || (uLast10 && candLast10Set.has(uLast10));
         });
 
         if (matched) {
-          const resolvedPhone = matched.phone_number || candidates[0] || phoneRaw;
+          const resolvedPhone = matched.phone_number || matched.phone || matched.mobile || candidates[0] || phoneRaw;
           const tok = generateSessionToken();
           await claimSingleDeviceSession("ustad", resolvedPhone, tok);
           openLoggedInPortal("ustad", matched, { phone: resolvedPhone, password }, tok);

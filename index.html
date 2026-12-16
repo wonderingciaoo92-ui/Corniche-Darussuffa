@@ -328,7 +328,7 @@
     }
 
     .container {
-      max-width: 820px;
+      max-width: 860px;
       margin: 24px auto;
       padding: 0 16px 115px;
     }
@@ -359,51 +359,70 @@
       }
     }
 
+    /* Strictly single-line bottom navigation bar across all portals including Ustad */
     .bottom-app-nav {
       position: fixed;
       bottom: 14px;
       left: 50%;
       transform: translateX(-50%);
-      width: calc(100% - 28px);
-      max-width: 580px;
-      border-radius: 24px;
+      width: calc(100% - 20px);
+      max-width: 560px;
+      height: 58px;
+      border-radius: 22px;
       z-index: 65;
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(255, 255, 255, 0.97);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       border: 1px solid var(--gold-border);
       box-shadow: 0 12px 32px rgba(31, 27, 19, 0.18);
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 4px;
-      padding: 7px 8px;
-    }
-
-    .bottom-app-nav.three-cols {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2px;
+      padding: 5px 6px;
+      overflow: hidden;
     }
 
     .bottom-nav-btn {
+      flex: 1 1 0;
+      min-width: 0;
+      height: 100%;
       border: none;
       background: transparent;
       color: var(--text-secondary);
       font-family: inherit;
-      font-size: 0.74rem;
+      font-size: clamp(0.64rem, 1.85vw, 0.76rem);
       font-weight: 600;
-      padding: 8px 3px;
-      border-radius: 17px;
-      display: flex;
+      padding: 4px 2px;
+      border-radius: 16px;
+      display: inline-flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 3px;
+      gap: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
       cursor: pointer;
       transition: background 0.22s ease, color 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
+    .bottom-nav-btn span {
+      display: block;
+      width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      line-height: 1.1;
+      text-align: center;
+    }
+
     .bottom-nav-btn svg {
-      width: 18px;
-      height: 18px;
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
       display: block;
       transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -424,6 +443,57 @@
 
     .bottom-nav-btn.active svg {
       transform: scale(1.08);
+    }
+
+    /* Marks table styling */
+    .marks-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin-top: 12px;
+      border-radius: 14px;
+      border: 1px solid var(--gold-line);
+      background: rgba(255, 255, 255, 0.95);
+    }
+
+    table.marks-data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      text-align: left;
+    }
+
+    table.marks-data-table th {
+      background: linear-gradient(135deg, rgba(226, 184, 66, 0.25), rgba(207, 160, 40, 0.14));
+      color: var(--gold-ink);
+      font-weight: 700;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--gold-border);
+      white-space: nowrap;
+    }
+
+    table.marks-data-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(196, 150, 32, 0.18);
+      color: var(--text-primary);
+      vertical-align: top;
+    }
+
+    table.marks-data-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.marks-data-table tr:hover td {
+      background: rgba(212, 168, 46, 0.06);
+    }
+
+    .mark-pill {
+      display: inline-block;
+      padding: 3px 8px;
+      margin: 2px 4px 2px 0;
+      border-radius: 8px;
+      background: rgba(248, 245, 236, 0.95);
+      border: 1px solid rgba(196, 150, 32, 0.28);
+      font-size: 0.82rem;
     }
 
     .tap-icon-btn {
@@ -605,14 +675,14 @@
 
     .sub-tabs button {
       flex: 1;
-      min-width: 110px;
+      min-width: 115px;
       padding: 9px 12px;
       border-radius: 10px;
       background: rgba(255, 255, 255, 0.84);
       border: 1px solid var(--gold-line);
       color: var(--text-secondary);
       font-family: inherit;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       cursor: pointer;
     }
 
@@ -934,9 +1004,21 @@
         grid-template-columns: 88px 1fr;
       }
       .bottom-app-nav {
-        width: calc(100% - 20px);
+        width: calc(100% - 14px);
+        height: 54px;
         bottom: 10px;
-        border-radius: 22px;
+        border-radius: 18px;
+        padding: 4px 4px;
+        gap: 1px;
+      }
+      .bottom-nav-btn {
+        font-size: 0.62rem;
+        padding: 3px 1px;
+        border-radius: 13px;
+      }
+      .bottom-nav-btn svg {
+        width: 15px;
+        height: 15px;
       }
     }
   </style>
@@ -1106,7 +1188,7 @@
         <div id="publicGalleryContent"></div>
       </div>
 
-      <!-- STUDENT AUTH (ROLL NUMBER + DOB DD/MM/YYYY ON LOGIN + ENTER KEY) -->
+      <!-- STUDENT AUTH -->
       <div id="studentAuthSection" class="glass-card tab-animated hidden">
         <h2>Student Portal</h2>
         <div class="sub-tabs">
@@ -1115,17 +1197,17 @@
         </div>
 
         <div id="studentLoginForm">
-          <input id="studentLoginRoll" placeholder="Roll Number (e.g. MDS 1 or MDS20)" onkeydown="if(event.key==='Enter'){event.preventDefault();loginStudent();}" />
+          <input id="studentLoginRoll" placeholder="Roll Number" onkeydown="if(event.key==='Enter'){event.preventDefault();loginStudent();}" />
           <span class="field-label">Date of Birth (DD/MM/YYYY)</span>
-          <input id="studentLoginDob" type="text" inputmode="numeric" maxlength="10" placeholder="DD/MM/YYYY (e.g. 01/05/2012)" oninput="formatDobDdMmYyyyInput(this)" onkeydown="if(event.key==='Enter'){event.preventDefault();loginStudent();}" />
+          <input id="studentLoginDob" type="text" inputmode="numeric" maxlength="10" placeholder="DD/MM/YYYY" oninput="formatDobDdMmYyyyInput(this)" onkeydown="if(event.key==='Enter'){event.preventDefault();loginStudent();}" />
           <button type="button" class="action-btn" onclick="loginStudent()">Login</button>
         </div>
 
         <div id="studentSignupForm" class="hidden">
           <input id="stuRegName" placeholder="Student Full Name" />
-          <input id="stuRegRoll" placeholder="Roll Number (e.g. MDS 1 or MDS20)" />
+          <input id="stuRegRoll" placeholder="Roll Number" />
           <span class="field-label">Date of Birth (DD/MM/YYYY)</span>
-          <input id="stuRegDob" type="text" inputmode="numeric" maxlength="10" placeholder="DD/MM/YYYY (e.g. 01/05/2012)" oninput="formatDobDdMmYyyyInput(this)" />
+          <input id="stuRegDob" type="text" inputmode="numeric" maxlength="10" placeholder="DD/MM/YYYY" oninput="formatDobDdMmYyyyInput(this)" />
 
           <span class="field-label">Student Phone Number (Type +91 or country code)</span>
           <div class="phone-cc-row">
@@ -1151,7 +1233,7 @@
         <p id="studentAuthMsg" class="err"></p>
       </div>
 
-      <!-- PARENT AUTH (ROLL NUMBER ONLY ON LOGIN — NO DOB NEEDED + ENTER KEY) -->
+      <!-- PARENT AUTH -->
       <div id="parentAuthSection" class="glass-card tab-animated hidden">
         <h2>Parent Portal</h2>
         <div class="sub-tabs">
@@ -1160,15 +1242,15 @@
         </div>
 
         <div id="parentLoginForm">
-          <input id="parentLoginRoll" placeholder="Student Roll Number (e.g. MDS 1 or MDS20)" onkeydown="if(event.key==='Enter'){event.preventDefault();loginParent();}" />
+          <input id="parentLoginRoll" placeholder="Student Roll Number" onkeydown="if(event.key==='Enter'){event.preventDefault();loginParent();}" />
           <button type="button" class="action-btn" onclick="loginParent()">Login</button>
         </div>
 
         <div id="parentSignupForm" class="hidden">
           <input id="parentChildName" placeholder="Child's Full Name" />
-          <input id="parentChildRoll" placeholder="Roll Number (e.g. MDS 1 or MDS20)" />
+          <input id="parentChildRoll" placeholder="Roll Number" />
           <span class="field-label">Date of Birth (DD/MM/YYYY)</span>
-          <input id="parentChildDob" type="text" inputmode="numeric" maxlength="10" placeholder="DD/MM/YYYY (e.g. 01/05/2012)" oninput="formatDobDdMmYyyyInput(this)" />
+          <input id="parentChildDob" type="text" inputmode="numeric" maxlength="10" placeholder="DD/MM/YYYY" oninput="formatDobDdMmYyyyInput(this)" />
           <input id="parentRegName" placeholder="Parent Name (Optional)" />
           <input id="parentRegRelation" placeholder="Relation to Student (e.g. Father / Mother)" />
           <span class="field-label">Parent Phone Number (Optional — Type +91)</span>
@@ -1181,7 +1263,7 @@
         <p id="parentAuthMsg" class="err"></p>
       </div>
 
-      <!-- USTAD / ADMIN AUTH (+ ENTER KEY) -->
+      <!-- USTAD / ADMIN AUTH -->
       <div id="ustadAuthSection" class="glass-card tab-animated hidden">
         <h2>Ustad / Admin Portal</h2>
         <div class="sub-tabs">
@@ -1228,7 +1310,7 @@
 
       <!-- LOGGED-IN APP WORKSPACE (STUDENT / PARENT / USTAD) -->
       <div id="loggedInAppSection" class="hidden">
-        <!-- TAB 1: HOME (NOTIFICATIONS -> ABOUT & SOCIAL LINKS -> GALLERY PHOTOS & VIDEOS) -->
+        <!-- TAB 1: HOME -->
         <div id="appTabHome" class="glass-card tab-animated">
           <h2>Notifications</h2>
           <div id="appNotificationsList"><p>Loading notifications...</p></div>
@@ -1315,6 +1397,7 @@
           <h2>Students</h2>
           <div class="sub-tabs">
             <button id="subStuTotalBtn" type="button" class="ghost active" onclick="switchUstadStudentSub('total')">Total Students</button>
+            <button id="subStuTableBtn" type="button" class="ghost" onclick="switchUstadStudentSub('table')">Marks Table</button>
             <button id="subStuMarksBtn" type="button" class="ghost" onclick="switchUstadStudentSub('marks')">Exams & Marks</button>
             <button id="subStuAddBtn" type="button" class="ghost" onclick="switchUstadStudentSub('add')">Add Student</button>
           </div>
@@ -1323,9 +1406,38 @@
             <div id="totalStudentsList"></div>
           </div>
 
+          <div id="ustadStudentSubTable" class="hidden">
+            <h4>Total Students & Marks Table</h4>
+            <div class="inline-two-col">
+              <div>
+                <span class="field-label">Filter Semester</span>
+                <select id="tblSemesterFilter" onchange="renderStudentsMarksTable()">
+                  <option value="All">All Semesters</option>
+                  <option value="Semester 1">Semester 1</option>
+                  <option value="Semester 2">Semester 2</option>
+                  <option value="Semester 3">Semester 3</option>
+                  <option value="Semester 4">Semester 4</option>
+                  <option value="Semester 5">Semester 5</option>
+                  <option value="Semester 6">Semester 6</option>
+                  <option value="Semester 7">Semester 7</option>
+                  <option value="Semester 8">Semester 8</option>
+                </select>
+              </div>
+              <div>
+                <span class="field-label">Filter Exam Type</span>
+                <select id="tblExamFilter" onchange="renderStudentsMarksTable()">
+                  <option value="All">All Exams</option>
+                  <option value="Midterm Exam">Midterm Exam</option>
+                  <option value="Final Term Exam">Final Term Exam</option>
+                </select>
+              </div>
+            </div>
+            <div id="studentsMarksTableContainer"></div>
+          </div>
+
           <div id="ustadStudentSubMarks" class="hidden">
             <h4>Exams & Exam Marks</h4>
-            <input id="uRoll" placeholder="Roll Number (e.g. MDS 1 or MDS20)" oninput="loadStudentSubjectsForUstad()" />
+            <input id="uRoll" placeholder="Roll Number" oninput="loadStudentSubjectsForUstad()" />
             <select id="uSemester">
               <option value="">Select Semester</option>
               <option value="Semester 1">Semester 1</option>
@@ -1356,9 +1468,9 @@
           <div id="ustadStudentSubAdd" class="hidden">
             <h4>Add Student</h4>
             <input id="admStuName" placeholder="Student Full Name" />
-            <input id="admStuRoll" placeholder="Roll Number (e.g. MDS 1 or MDS20)" />
+            <input id="admStuRoll" placeholder="Roll Number" />
             <span class="field-label">Date of Birth (DD/MM/YYYY)</span>
-            <input id="admStuDob" type="text" inputmode="numeric" maxlength="10" placeholder="DD/MM/YYYY (e.g. 01/05/2012)" oninput="formatDobDdMmYyyyInput(this)" />
+            <input id="admStuDob" type="text" inputmode="numeric" maxlength="10" placeholder="DD/MM/YYYY" oninput="formatDobDdMmYyyyInput(this)" />
             <span class="field-label">Student Phone Number</span>
             <div class="phone-cc-row">
               <input id="admStuCc" class="cc-code-input" value="+91" placeholder="+91" />
@@ -1527,7 +1639,7 @@
       </div>
     </div>
 
-    <!-- BOTTOM NAVIGATION BAR FOR LOGGED-IN USERS -->
+    <!-- SINGLE-LINE BOTTOM NAVIGATION BAR FOR LOGGED-IN USERS -->
     <nav id="bottomAppNav" class="bottom-app-nav hidden" aria-label="Portal Navigation">
       <button id="bnavHome" type="button" class="bottom-nav-btn active" onclick="switchAppTab('home')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
@@ -2408,7 +2520,6 @@
         const isParent = currentRole === "parent";
         const isStudent = currentRole === "student";
 
-        if (bottomNav) bottomNav.classList.toggle("three-cols", isUstad);
         if (studentsBtn) studentsBtn.classList.toggle("hidden", !isUstad);
         if (secondBtn) secondBtn.classList.toggle("hidden", false);
         if (parentDonBtn) parentDonBtn.classList.toggle("hidden", !isParent);
@@ -2591,18 +2702,116 @@
       }
     }
 
+    async function ensureStudentsLoadedForUstad() {
+      if (!activeAdminCreds) return [];
+      try {
+        const list = await callRpc("admin_get_students", {
+          p_phone: activeAdminCreds.phone,
+          p_password: activeAdminCreds.password
+        });
+        const removedSet = await fetchRemoteRemovedRollsSet();
+        cachedStudentsList = (Array.isArray(list) ? list : [])
+          .filter(st => !removedSet.has(normalizeRoll(st.roll_number)))
+          .sort(compareRollNumberOrder);
+      } catch (e) {}
+      return cachedStudentsList;
+    }
+
+    function renderStudentsMarksTable() {
+      const box = document.getElementById("studentsMarksTableContainer");
+      if (!box) return;
+
+      const selSem = (document.getElementById("tblSemesterFilter") || {}).value || "All";
+      const selExam = (document.getElementById("tblExamFilter") || {}).value || "All";
+
+      if (!cachedStudentsList.length) {
+        box.innerHTML = `<p style="margin-top:10px;">No students found in the list.</p>`;
+        return;
+      }
+
+      const rowsHtml = cachedStudentsList.map(st => {
+        const entries = Object.entries(st.marks || {});
+        const filteredMarks = entries
+          .map(([k, v]) => {
+            const parsed = parseExamSubjectKey(k);
+            const subTotal = getSubjectTotalMark(st.roll_number, k);
+            return {
+              rawKey: k,
+              mark: Number(v),
+              subTotal,
+              semester: parsed.semester,
+              examType: parsed.examType,
+              subject: parsed.subject
+            };
+          })
+          .filter(item => {
+            const semOk = selSem === "All" || !item.semester || item.semester.toLowerCase() === selSem.toLowerCase();
+            const examOk = selExam === "All" || !item.examType || item.examType.toLowerCase() === selExam.toLowerCase();
+            return semOk && examOk;
+          });
+
+        const totalObtained = filteredMarks
+          .map(m => m.mark)
+          .filter(n => !Number.isNaN(n))
+          .reduce((a, b) => a + b, 0);
+
+        const totalMax = filteredMarks
+          .map(m => m.subTotal)
+          .filter(n => !Number.isNaN(n))
+          .reduce((a, b) => a + b, 0);
+
+        const marksBadges = filteredMarks.length
+          ? filteredMarks.map(m => {
+              const tag = [m.semester, m.examType].filter(Boolean).join(" · ");
+              return `<span class="mark-pill"><strong>${m.subject}</strong>: ${m.mark}/${m.subTotal}${tag ? ` <span style="color:var(--text-secondary);">(${tag})</span>` : ""}</span>`;
+            }).join("")
+          : `<span style="color:var(--text-secondary);font-size:0.84rem;">No marks recorded</span>`;
+
+        return `
+          <tr>
+            <td><strong>${st.roll_number || "-"}</strong></td>
+            <td><strong>${st.full_name || "-"}</strong></td>
+            <td>${marksBadges}</td>
+            <td><strong>${filteredMarks.length ? `${totalObtained}/${totalMax}` : "-"}</strong></td>
+          </tr>
+        `;
+      }).join("");
+
+      box.innerHTML = `
+        <p style="font-size:0.86rem;margin:8px 0 4px;"><strong>Total Students: ${cachedStudentsList.length}</strong></p>
+        <div class="marks-table-wrap">
+          <table class="marks-data-table">
+            <thead>
+              <tr>
+                <th>Roll No</th>
+                <th>Student Name</th>
+                <th>Exam & Subject Marks</th>
+                <th>Total Marks</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
     async function switchUstadStudentSub(subName) {
       activeUstadStudentSub = subName;
       document.getElementById("subStuTotalBtn").classList.toggle("active", subName === "total");
+      document.getElementById("subStuTableBtn").classList.toggle("active", subName === "table");
       document.getElementById("subStuMarksBtn").classList.toggle("active", subName === "marks");
       document.getElementById("subStuAddBtn").classList.toggle("active", subName === "add");
 
       document.getElementById("ustadStudentSubTotal").classList.toggle("hidden", subName !== "total");
+      document.getElementById("ustadStudentSubTable").classList.toggle("hidden", subName !== "table");
       document.getElementById("ustadStudentSubMarks").classList.toggle("hidden", subName !== "marks");
       document.getElementById("ustadStudentSubAdd").classList.toggle("hidden", subName !== "add");
 
       if (subName === "total") {
         await renderTotalStudentsList();
+      } else if (subName === "table") {
+        await ensureStudentsLoadedForUstad();
+        renderStudentsMarksTable();
       } else if (subName === "marks") {
         await loadStudentSubjectsForUstad();
       }
@@ -2796,835 +3005,83 @@
 
     function renderEditAccountFields() {
       const box = document.getElementById("editAccountFields");
-      if (!box || !activeUser) return;
-
-      const currentPhoto = activeUser.photo || "";
-      const photoPickerHtml = `
-        <span class="field-label">Change Photo (Upload File or Paste Photo URL)</span>
-        ${currentPhoto ? `<div style="margin:6px 0;"><img class="profile-avatar" src="${currentPhoto}" alt="Current Photo" /></div>` : ""}
-        <input id="editPhotoFile" type="file" accept="image/*" onchange="handleEditPhotoUpload(event)" />
-        <input id="editPhotoUrl" value="${currentPhoto && !currentPhoto.startsWith("data:") ? currentPhoto : ""}" placeholder="Or paste Photo URL (optional)" />
-      `;
+      if (!box || !activeUser || !currentRole) return;
 
       if (currentRole === "student") {
+        const s = activeUser;
         box.innerHTML = `
-          <span class="field-label">Student Full Name</span>
-          <input id="editStuName" value="${activeUser.full_name || ""}" placeholder="Full Name" />
-          <span class="field-label">Phone Number</span>
-          <input id="editStuPhone" value="${activeUser.phone || ""}" placeholder="Phone Number" />
+          <span class="field-label">Full Name</span>
+          <input id="editStuName" value="${s.full_name || ""}" placeholder="Full Name" />
+
+          <span class="field-label">Roll Number</span>
+          <input id="editStuRoll" value="${s.roll_number || ""}" placeholder="Roll Number" />
+
+          <span class="field-label">Date of Birth (DD/MM/YYYY)</span>
+          <input id="editStuDob" type="text" inputmode="numeric" maxlength="10" value="${normalizeDobDdMmYyyy(s.dob)}" placeholder="DD/MM/YYYY" oninput="formatDobDdMmYyyyInput(this)" />
+
+          <span class="field-label">Student Phone Number</span>
+          <input id="editStuPhone" value="${s.phone || ""}" placeholder="Student Phone Number" />
+
           <span class="field-label">Guardian Name</span>
-          <input id="editStuGuardianName" value="${activeUser.guardian_name || ""}" placeholder="Guardian Name" />
+          <input id="editStuGuardianName" value="${s.guardian_name || ""}" placeholder="Guardian Name" />
+
           <span class="field-label">Guardian Relation</span>
-          <input id="editStuGuardianRelation" value="${activeUser.guardian_relation || ""}" placeholder="Guardian Relation" />
-          <span class="field-label">Guardian Phone</span>
-          <input id="editStuGuardianPhone" value="${activeUser.guardian_phone || ""}" placeholder="Guardian Phone" />
+          <input id="editStuGuardianRelation" value="${s.guardian_relation || ""}" placeholder="Guardian Relation" />
+
+          <span class="field-label">Guardian Phone Number</span>
+          <input id="editStuGuardianPhone" value="${s.guardian_phone || ""}" placeholder="Guardian Phone Number" />
+
           <span class="field-label">Address</span>
-          <input id="editStuAddress" value="${activeUser.address || ""}" placeholder="Home Address" />
-          ${photoPickerHtml}
+          <input id="editStuAddress" value="${s.address || ""}" placeholder="Address" />
+
+          <span class="field-label">Change Photo (Upload File or Paste Photo URL)</span>
+          <input id="editPhotoFile" type="file" accept="image/*" onchange="handleEditPhotoUpload(event)" />
+          <input id="editPhotoUrl" value="${(s.photo && !s.photo.startsWith("data:")) ? s.photo : ""}" placeholder="Or paste Photo URL (optional)" />
         `;
       } else if (currentRole === "parent") {
+        const p = activeUser;
         box.innerHTML = `
-          <span class="field-label">Child's Name</span>
-          <input id="editParentChildName" value="${activeUser.full_name || ""}" placeholder="Child Name" />
           <span class="field-label">Parent Name</span>
-          <input id="editParentName" value="${activeUser.parent_name || activeUser.guardian_name || ""}" placeholder="Parent Name" />
-          <span class="field-label">Relation</span>
-          <input id="editParentRelation" value="${activeUser.guardian_relation || activeUser.parent_relation || ""}" placeholder="Relation" />
-          <span class="field-label">Parent Phone</span>
-          <input id="editParentPhone" value="${activeUser.parent_phone || activeUser.guardian_phone || ""}" placeholder="Parent Phone" />
-          ${photoPickerHtml}
+          <input id="editParentName" value="${p.parent_name || p.guardian_name || ""}" placeholder="Parent Name" />
+
+          <span class="field-label">Guardian / Parent Relation</span>
+          <input id="editParentRelation" value="${p.guardian_relation || p.parent_relation || ""}" placeholder="Relation to Student" />
+
+          <span class="field-label">Parent Phone Number</span>
+          <input id="editParentPhone" value="${p.parent_phone || p.guardian_phone || ""}" placeholder="Parent Phone Number" />
+
+          <span class="field-label">Student Full Name</span>
+          <input id="editParentChildName" value="${p.full_name || ""}" placeholder="Student Full Name" />
+
+          <span class="field-label">Student Roll Number</span>
+          <input id="editParentChildRoll" value="${p.roll_number || ""}" placeholder="Student Roll Number" />
         `;
       } else if (currentRole === "ustad") {
+        const u = activeUser;
         box.innerHTML = `
-          <span class="field-label">Ustad Name</span>
-          <input id="editUstadName" value="${activeUser.name || ""}" placeholder="Full Name" />
-          <span class="field-label">Subject / Qualification</span>
-          <input id="editUstadSubject" value="${activeUser.subject || ""}" placeholder="Subject / Qualification" />
-          <span class="field-label">Guardian / Emergency Contact</span>
-          <input id="editUstadGuardian" value="${activeUser.guardian_contact || ""}" placeholder="Guardian Contact" />
+          <span class="field-label">Ustad Full Name</span>
+          <input id="editUstadName" value="${u.name || ""}" placeholder="Ustad Full Name" />
+
+          <span class="field-label">Phone Number</span>
+          <input id="editUstadPhone" value="${u.phone_number || (activeAdminCreds && activeAdminCreds.phone) || ""}" placeholder="Phone Number" />
+
+          <span class="field-label">Qualification / Teaching Subject</span>
+          <input id="editUstadSubject" value="${u.subject || ""}" placeholder="Qualification / Teaching Subject" />
+
+          <span class="field-label">Emergency / Guardian Contact</span>
+          <input id="editUstadGuardian" value="${u.guardian_contact || ""}" placeholder="Emergency / Guardian Contact" />
+
           <span class="field-label">Address</span>
-          <input id="editUstadAddress" value="${activeUser.address || ""}" placeholder="Address" />
-          ${photoPickerHtml}
+          <input id="editUstadAddress" value="${u.address || ""}" placeholder="Address" />
+
+          <span class="field-label">Change Photo (Upload File or Paste Photo URL)</span>
+          <input id="editPhotoFile" type="file" accept="image/*" onchange="handleEditPhotoUpload(event)" />
+          <input id="editPhotoUrl" value="${(u.photo && !u.photo.startsWith("data:")) ? u.photo : ""}" placeholder="Or paste Photo URL (optional)" />
         `;
       }
     }
 
-    function resolveUpdatedPhoto() {
-      const urlEl = document.getElementById("editPhotoUrl");
-      const urlVal = (urlEl ? urlEl.value : "").trim();
-      if (uploadedEditPhoto) return uploadedEditPhoto;
-      if (urlVal && urlVal !== "(Uploaded Photo Selected)") return urlVal;
-      if (!urlVal) return "";
-      return activeUser.photo || "";
-    }
-
-    async function saveAccountChanges() {
-      const msgId = "editAccountMsg";
-      if (!activeUser || !currentRole) return;
-      const finalPhoto = resolveUpdatedPhoto();
-
-      try {
-        if (currentRole === "student") {
-          const updatedName = document.getElementById("editStuName").value.trim() || activeUser.full_name;
-          const updatedPhone = document.getElementById("editStuPhone").value.trim();
-          const updatedGName = document.getElementById("editStuGuardianName").value.trim();
-          const updatedGRel = document.getElementById("editStuGuardianRelation").value.trim();
-          const updatedGPhone = document.getElementById("editStuGuardianPhone").value.trim();
-          const updatedAddr = document.getElementById("editStuAddress").value.trim();
-
-          await callRpc("student_register", {
-            p_roll: activeUser.roll_number,
-            p_name: updatedName,
-            p_dob: activeUser.dob || "01/01/2012",
-            p_phone: updatedPhone,
-            p_guardian_name: updatedGName,
-            p_guardian_phone: updatedGPhone,
-            p_address: updatedAddr,
-            p_photo: finalPhoto
-          });
-
-          activeUser = Object.assign({}, activeUser, {
-            full_name: updatedName,
-            phone: updatedPhone,
-            guardian_name: updatedGName,
-            guardian_relation: updatedGRel,
-            guardian_phone: updatedGPhone,
-            address: updatedAddr,
-            photo: finalPhoto
-          });
-          uploadedEditPhoto = null;
-          saveLockedSession("student", activeUser);
-          showInnerSection("loggedInAppSection");
-          switchAppTab("profile");
-        } else if (currentRole === "parent") {
-          const updatedChildName = document.getElementById("editParentChildName").value.trim() || activeUser.full_name;
-          const updatedParentName = document.getElementById("editParentName").value.trim();
-          const updatedRel = document.getElementById("editParentRelation").value.trim();
-          const updatedParentPhone = document.getElementById("editParentPhone").value.trim();
-
-          await callRpc("student_register", {
-            p_roll: activeUser.roll_number,
-            p_name: updatedChildName,
-            p_dob: activeUser.dob || "01/01/2012",
-            p_phone: activeUser.phone || "",
-            p_guardian_name: updatedParentName,
-            p_guardian_phone: updatedParentPhone,
-            p_address: activeUser.address || "",
-            p_photo: finalPhoto
-          });
-
-          activeUser = Object.assign({}, activeUser, {
-            full_name: updatedChildName,
-            parent_name: updatedParentName,
-            guardian_relation: updatedRel,
-            parent_relation: updatedRel,
-            parent_phone: updatedParentPhone,
-            guardian_name: updatedParentName,
-            guardian_phone: updatedParentPhone,
-            photo: finalPhoto
-          });
-          uploadedEditPhoto = null;
-          saveLockedSession("parent", activeUser);
-          showInnerSection("loggedInAppSection");
-          switchAppTab("profile");
-        } else if (currentRole === "ustad") {
-          const updatedName = document.getElementById("editUstadName").value.trim() || activeUser.name;
-          const updatedSub = document.getElementById("editUstadSubject").value.trim();
-          const updatedGuard = document.getElementById("editUstadGuardian").value.trim();
-          const updatedAddr = document.getElementById("editUstadAddress").value.trim();
-
-          if (activeAdminCreds) {
-            await callRpc("register_ustad", {
-              p_phone: activeAdminCreds.phone,
-              p_name: updatedName,
-              p_password: activeAdminCreds.password,
-              p_subject: updatedSub,
-              p_guardian: updatedGuard,
-              p_address: updatedAddr,
-              p_photo: finalPhoto
-            });
-          }
-
-          activeUser = Object.assign({}, activeUser, {
-            name: updatedName,
-            subject: updatedSub,
-            guardian_contact: updatedGuard,
-            address: updatedAddr,
-            photo: finalPhoto
-          });
-          uploadedEditPhoto = null;
-          saveLockedSession("ustad", activeUser, activeAdminCreds);
-          showInnerSection("loggedInAppSection");
-          switchAppTab("profile");
-        }
-      } catch (e) {
-        setErr(msgId, `Could not update account: ${e.message}`);
-      }
-    }
-
-    async function fetchNotificationsList() {
-      const res = await fetch(`${SUPABASE_URL}/rest/v1/mds_notifications?select=*&order=id.desc&_t=${Date.now()}`, {
-        cache: "no-store",
-        headers: apiHeaders()
-      });
-      const list = await res.json();
-      const mediaMap = getLocalMap(NOTIF_MEDIA_MAP_KEY);
-      return Array.isArray(list)
-        ? list
-            .filter(n => !String(n.title || "").startsWith("[ADMIN_ENQUIRY]") && !String(n.title || "").startsWith("[DUA_WASIYYATH]"))
-            .map(n => Object.assign({}, n, { mediaData: n.media_url || mediaMap[String(n.id)] || "" }))
-        : [];
-    }
-
-    function renderNotifMediaBlock(mediaSrc) {
-      if (!mediaSrc) return "";
-      const isVid = String(mediaSrc).startsWith("data:video/") || /\.(mp4|webm|mov)$/i.test(String(mediaSrc));
-      if (isVid) {
-        return `<video controls preload="metadata" src="${mediaSrc}" style="max-width:260px;width:100%;height:140px;object-fit:cover;border-radius:10px;display:block;margin-top:8px;"></video>`;
-      }
-      return `<img src="${mediaSrc}" alt="Notification Media" style="max-width:260px;width:100%;height:140px;object-fit:cover;border-radius:10px;display:block;margin-top:8px;" />`;
-    }
-
-    async function loadHomeNotifications() {
-      const box = document.getElementById("homeNotificationsList");
-      if (!box) return;
-      try {
-        const visibleList = await fetchNotificationsList();
-        if (!visibleList.length) {
-          box.innerHTML = `<p style="font-size:0.86rem;">No notifications added yet.</p>`;
-          return;
-        }
-        box.innerHTML = visibleList.slice(0, 5).map(n => `
-          <div class="home-notif-item">
-            <strong>${n.title || "Notice"}</strong>: ${n.body || ""}
-            ${renderNotifMediaBlock(n.mediaData)}
-          </div>
-        `).join("");
-      } catch (e) {
-        box.innerHTML = `<p style="font-size:0.86rem;">Unable to load notifications.</p>`;
-      }
-    }
-
-    async function loadAppNotifications() {
-      const box = document.getElementById("appNotificationsList");
-      if (!box) return;
-      try {
-        const visibleList = await fetchNotificationsList();
-        if (!visibleList.length) {
-          box.innerHTML = `<p>No notifications added yet.</p>`;
-          return;
-        }
-        box.innerHTML = visibleList.map(n => `
-          <div class="home-notif-item">
-            <strong>${n.title || "Notice"}</strong>: ${n.body || ""}
-            ${renderNotifMediaBlock(n.mediaData)}
-          </div>
-        `).join("");
-      } catch (e) {
-        box.innerHTML = `<p>Unable to load notifications.</p>`;
-      }
-    }
-
-    function handleNotifMediaUpload(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function (e) {
-        uploadedNotifMediaDataUrl = e.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    async function recordPaymentMessageAutomatic(senderName, roleLabel, purpose, amountVal) {
-      const refCode = `UPI-${Date.now().toString().slice(-6)}`;
-      const cleanAmount = !Number.isNaN(amountVal) && amountVal > 0 ? amountVal : 0;
-      const cleanPurpose = purpose || "Donation";
-
-      try {
-        await fetch(`${SUPABASE_URL}/rest/v1/mds_payments`, {
-          method: "POST",
-          headers: apiHeaders(),
-          body: JSON.stringify({
-            sender_name: senderName,
-            role_label: roleLabel,
-            amount: cleanAmount,
-            purpose: cleanPurpose,
-            utr_or_ref: refCode,
-            status: "Initiated via UPI App"
-          })
-        });
-      } catch (e) {}
-    }
-
-    async function launchUpiApp(source, appScheme) {
-      const amountVal = Number(document.getElementById("gAmount").value);
-      const purposeVal = document.getElementById("gPurpose").value.trim() || "Donation";
-      const senderName = `${(document.getElementById("gName").value.trim() || "Donor")} (Donation)`;
-      const msgId = "gMsg";
-      const target = await syncQrUpiInputsAndLabels();
-
-      await recordPaymentMessageAutomatic(senderName, "Donor", purposeVal, amountVal);
-
-      const params = new URLSearchParams({
-        pa: target.upiId,
-        pn: target.payeeName,
-        tn: purposeVal,
-        cu: "INR"
-      });
-      if (!Number.isNaN(amountVal) && amountVal > 0) {
-        params.set("am", amountVal.toFixed(2));
-      }
-
-      const queryStr = params.toString();
-      let targetUrl = `upi://pay?${queryStr}`;
-      if (appScheme === "gpay") targetUrl = `tez://upi/pay?${queryStr}`;
-      else if (appScheme === "phonepe") targetUrl = `phonepe://pay?${queryStr}`;
-      else if (appScheme === "paytm") targetUrl = `paytmmp://pay?${queryStr}`;
-      else if (appScheme === "bhim") targetUrl = `bhim://pay?${queryStr}`;
-
-      setOk(msgId, `Opening UPI app to ${target.upiId} (${target.payeeName}). Payment recorded.`);
-      window.location.href = targetUrl;
-    }
-
-    async function launchParentUpiApp(appScheme) {
-      const amountVal = Number(document.getElementById("pDonAmount").value);
-      const purposeVal = document.getElementById("pDonPurpose").value.trim() || "Parent Donation";
-      const senderName = `${(document.getElementById("pDonName").value.trim() || (activeUser && activeUser.parent_name) || "Parent")} (Parent Donation)`;
-      const target = await syncQrUpiInputsAndLabels();
-
-      await recordPaymentMessageAutomatic(senderName, "Parent", purposeVal, amountVal);
-
-      const params = new URLSearchParams({
-        pa: target.upiId,
-        pn: target.payeeName,
-        tn: purposeVal,
-        cu: "INR"
-      });
-      if (!Number.isNaN(amountVal) && amountVal > 0) {
-        params.set("am", amountVal.toFixed(2));
-      }
-
-      const queryStr = params.toString();
-      let targetUrl = `upi://pay?${queryStr}`;
-      if (appScheme === "gpay") targetUrl = `tez://upi/pay?${queryStr}`;
-      else if (appScheme === "phonepe") targetUrl = `phonepe://pay?${queryStr}`;
-      else if (appScheme === "paytm") targetUrl = `paytmmp://pay?${queryStr}`;
-      else if (appScheme === "bhim") targetUrl = `bhim://pay?${queryStr}`;
-
-      setOk("pDonMsg", `Opening UPI app to ${target.upiId} (${target.payeeName}).`);
-      window.location.href = targetUrl;
-    }
-
-    async function sendParentDuaWasiyyath() {
-      const senderName = (document.getElementById("pDonName").value || (activeUser && activeUser.parent_name) || "Parent").trim();
-      const duaText = document.getElementById("pDuaText").value.trim();
-      if (!duaText) {
-        setErr("pDonMsg", "Please write your Dua / Wasiyyath message.");
-        return;
-      }
-
-      const formattedMsg = `Dua / Wasiyyath from ${senderName}: ${duaText}`;
-      pushLocalAlert(DUA_ALERTS_KEY, {
-        sender: senderName,
-        text: duaText,
-        time: new Date().toISOString()
-      });
-
-      try {
-        await fetch(`${SUPABASE_URL}/rest/v1/mds_inquiries`, {
-          method: "POST",
-          headers: apiHeaders(),
-          body: JSON.stringify({ message: formattedMsg })
-        });
-      } catch (e) {}
-
-      renderUstadAdminAlertsBanner();
-      renderDuaWasiyyathInDonations();
-      document.getElementById("pDuaText").value = "";
-      setOk("pDonMsg", "Dua / Wasiyyath sent to Admins/Ustads.");
-    }
-
-    function handlePhotoUpload(event, target) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function (e) {
-        if (target === "student") uploadedStudentPhoto = e.target.result;
-        else if (target === "adminStudent") uploadedAdminStudentPhoto = e.target.result;
-        else if (target === "ustad") uploadedUstadPhoto = e.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    async function fetchAndRenderAllGalleries() {
-      try {
-        const gRes = await fetch(`${SUPABASE_URL}/rest/v1/mds_gallery?select=*&order=id.desc&_t=${Date.now()}`, {
-          cache: "no-store",
-          headers: apiHeaders()
-        });
-        const gList = await gRes.json();
-        cachedGalleryItems = Array.isArray(gList) ? gList : [];
-      } catch (e) {
-        cachedGalleryItems = [];
-      }
-
-      const pubBox = document.getElementById("publicGalleryContent");
-      if (pubBox) pubBox.innerHTML = buildGalleryCardsHtml(cachedGalleryItems, currentGalleryFilter || "all");
-
-      const appBox = document.getElementById("appGalleryContent");
-      if (appBox) appBox.innerHTML = buildGalleryCardsHtml(cachedGalleryItems, currentAppGalleryFilter || "all");
-    }
-
-    function buildManageableGalleryHtml(prefix) {
-      if (!cachedGalleryItems.length) {
-        return `<p>No photos or videos in the gallery yet.</p>`;
-      }
-      return `<div class="gallery-grid">` + cachedGalleryItems.map(g => {
-        const mediaSrc = g.media_url || g.video_url || g.image_url || g.url || "";
-        const vid = isVideoMedia(g);
-        const mediaEl = vid
-          ? `<video controls preload="metadata" src="${mediaSrc}"></video>`
-          : `<img src="${mediaSrc}" alt="${g.title || "Gallery"}" />`;
-        const safeTitle = String(g.title || "").replace(/'/g, "\\'");
-        const safeCaption = String(g.caption || "").replace(/'/g, "\\'");
-        const safeSrc = String(mediaSrc || "").replace(/'/g, "\\'");
-
-        return `
-          <div class="gallery-item">
-            ${mediaEl}
-            <div><strong>${g.title || (vid ? "Campus Video" : "Campus Photo")}</strong></div>
-            <p style="font-size:0.84rem;">${g.caption || ""}</p>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
-              <button type="button" class="ghost" onclick="startEditGalleryItem('${prefix}', ${g.id}, '${safeTitle}', '${safeCaption}', '${safeSrc}')">Edit</button>
-              <button type="button" class="ghost danger-ghost" onclick="deleteGalleryItem(${g.id})">Delete</button>
-            </div>
-          </div>
-        `;
-      }).join("") + `</div>`;
-    }
-
-    function startEditGalleryItem(prefix, id, title, caption, mediaUrl) {
-      if (prefix === "others") {
-        document.getElementById("othersEditGalleryId").value = id;
-        document.getElementById("othersGalTitle").value = title;
-        document.getElementById("othersGalCaption").value = caption;
-        document.getElementById("othersGalUrl").value = mediaUrl && !mediaUrl.startsWith("data:") ? mediaUrl : "";
-        document.getElementById("othersGalSaveBtn").textContent = "Update Gallery Item";
-      } else {
-        document.getElementById("ustadEditGalleryId").value = id;
-        document.getElementById("ustadGalTitle").value = title;
-        document.getElementById("ustadGalCaption").value = caption;
-        document.getElementById("ustadGalUrl").value = mediaUrl && !mediaUrl.startsWith("data:") ? mediaUrl : "";
-        document.getElementById("ustadGalSaveBtn").textContent = "Update Gallery Item";
-      }
-    }
-
-    function clearOthersGalleryForm() {
-      document.getElementById("othersEditGalleryId").value = "";
-      document.getElementById("othersGalTitle").value = "";
-      document.getElementById("othersGalCaption").value = "";
-      document.getElementById("othersGalFile").value = "";
-      document.getElementById("othersGalUrl").value = "";
-      uploadedOthersGalMediaDataUrl = null;
-      document.getElementById("othersGalSaveBtn").textContent = "Add to Gallery";
-    }
-
-    function handleOthersGalleryFile(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function (e) {
-        uploadedOthersGalMediaDataUrl = e.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    async function saveGalleryItemFromOthers() {
-      const editId = document.getElementById("othersEditGalleryId").value.trim();
-      const title = document.getElementById("othersGalTitle").value.trim();
-      const caption = document.getElementById("othersGalCaption").value.trim();
-      const urlVal = document.getElementById("othersGalUrl").value.trim();
-      const mediaUrl = uploadedOthersGalMediaDataUrl || urlVal;
-
-      if (!mediaUrl) {
-        setErr("othersGalMsg", "Please upload a photo/video or paste a media URL.");
-        return;
-      }
-
-      const payload = {
-        title: title || "Campus Media",
-        caption,
-        media_url: mediaUrl
-      };
-
-      try {
-        if (editId) {
-          await fetch(`${SUPABASE_URL}/rest/v1/mds_gallery?id=eq.${encodeURIComponent(editId)}`, {
-            method: "PATCH",
-            headers: apiHeaders(),
-            body: JSON.stringify(payload)
-          });
-          setOk("othersGalMsg", "Gallery item updated.");
-        } else {
-          await fetch(`${SUPABASE_URL}/rest/v1/mds_gallery`, {
-            method: "POST",
-            headers: apiHeaders(),
-            body: JSON.stringify(payload)
-          });
-          setOk("othersGalMsg", "Added to gallery.");
-        }
-        clearOthersGalleryForm();
-        await fetchAndRenderAllGalleries();
-        renderOthersGalleryManager();
-      } catch (e) {
-        setErr("othersGalMsg", `Could not save gallery item: ${e.message}`);
-      }
-    }
-
-    async function deleteGalleryItem(id) {
-      try {
-        await fetch(`${SUPABASE_URL}/rest/v1/mds_gallery?id=eq.${encodeURIComponent(id)}`, {
-          method: "DELETE",
-          headers: apiHeaders()
-        });
-        await fetchAndRenderAllGalleries();
-        renderOthersGalleryManager();
-        renderUstadGalleryManager();
-      } catch (e) {}
-    }
-
-    function renderOthersGalleryManager() {
-      const box = document.getElementById("othersGalleryList");
-      if (box) {
-        box.innerHTML = buildManageableGalleryHtml("others");
-      }
-    }
-
-    function renderUstadGalleryManager() {
-      const box = document.getElementById("ustadGalleryManagerContent");
-      if (!box) return;
-      box.innerHTML = `
-        <input type="hidden" id="ustadEditGalleryId" value="" />
-        <input id="ustadGalTitle" placeholder="Photo / Video Title" />
-        <input id="ustadGalCaption" placeholder="Short Caption (Optional)" />
-        <span class="field-label">Upload Photo or Video File</span>
-        <input id="ustadGalFile" type="file" accept="image/*,video/*" onchange="handleUstadGalFile(event)" />
-        <input id="ustadGalUrl" placeholder="Or paste Photo / Video URL" />
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
-          <button type="button" class="action-btn" id="ustadGalSaveBtn" onclick="saveGalleryItemFromUstad()">Save Gallery Media</button>
-          <button type="button" class="ghost" onclick="clearUstadGalleryForm()">Clear</button>
-        </div>
-        <p id="ustadGalMsg" class="ok"></p>
-        <div id="ustadGalleryListItems" style="margin-top:12px;">${buildManageableGalleryHtml("ustad")}</div>
-      `;
-    }
-
-    function handleUstadGalFile(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function (e) {
-        uploadedUstadGalMediaDataUrl = e.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function clearUstadGalleryForm() {
-      document.getElementById("ustadEditGalleryId").value = "";
-      document.getElementById("ustadGalTitle").value = "";
-      document.getElementById("ustadGalCaption").value = "";
-      document.getElementById("ustadGalFile").value = "";
-      document.getElementById("ustadGalUrl").value = "";
-      uploadedUstadGalMediaDataUrl = null;
-      document.getElementById("ustadGalSaveBtn").textContent = "Save Gallery Media";
-    }
-
-    async function saveGalleryItemFromUstad() {
-      const editId = document.getElementById("ustadEditGalleryId").value.trim();
-      const title = document.getElementById("ustadGalTitle").value.trim();
-      const caption = document.getElementById("ustadGalCaption").value.trim();
-      const urlVal = document.getElementById("ustadGalUrl").value.trim();
-      const mediaUrl = uploadedUstadGalMediaDataUrl || urlVal;
-
-      if (!mediaUrl) {
-        setErr("ustadGalMsg", "Please upload a photo/video or paste a media URL.");
-        return;
-      }
-
-      const payload = {
-        title: title || "Campus Media",
-        caption,
-        media_url: mediaUrl
-      };
-
-      try {
-        if (editId) {
-          await fetch(`${SUPABASE_URL}/rest/v1/mds_gallery?id=eq.${encodeURIComponent(editId)}`, {
-            method: "PATCH",
-            headers: apiHeaders(),
-            body: JSON.stringify(payload)
-          });
-          setOk("ustadGalMsg", "Gallery item updated.");
-        } else {
-          await fetch(`${SUPABASE_URL}/rest/v1/mds_gallery`, {
-            method: "POST",
-            headers: apiHeaders(),
-            body: JSON.stringify(payload)
-          });
-          setOk("ustadGalMsg", "Gallery item added.");
-        }
-        clearUstadGalleryForm();
-        await fetchAndRenderAllGalleries();
-        renderUstadGalleryManager();
-      } catch (e) {
-        setErr("ustadGalMsg", `Failed to save gallery item: ${e.message}`);
-      }
-    }
-
-    async function openLockedDashboardDirectly() {
-      if (!activeUser || !currentRole) return;
-      if (currentRole === "student" || currentRole === "parent") {
-        await refreshActiveStudentRecord();
-      }
-      updateChromeForSession();
-      showInnerSection("loggedInAppSection");
-      switchAppTab(activeAppTab || "home");
-    }
-
-    async function refreshActiveStudentRecord() {
-      if (!activeUser || !activeUser.roll_number) return;
-      try {
-        const found = await findStudentByRoll(activeUser.roll_number);
-        if (found) {
-          activeUser = Object.assign({}, activeUser, found);
-          saveLockedSession(currentRole, activeUser, activeAdminCreds);
-        }
-      } catch (e) {}
-    }
-
-    function showFrontPage() {
-      clearTimeout(navTimer);
-      if (activeUser && currentRole) {
-        openLockedDashboardDirectly();
-        return;
-      }
-      const frontEl = document.getElementById("frontPage");
-      const innerEl = document.getElementById("innerWorkspace");
-      const bgEl = document.getElementById("sharedBg");
-
-      bgEl.classList.remove("inner-mode");
-      innerEl.classList.add("hidden", "entering");
-      frontEl.classList.remove("hidden", "leaving");
-      updateChromeForSession();
-      loadHomeNotifications();
-      loadAboutConfig();
-      syncQrUpiInputsAndLabels();
-    }
-
-    function showInnerSection(sectionId) {
-      const frontEl = document.getElementById("frontPage");
-      const innerEl = document.getElementById("innerWorkspace");
-      const bgEl = document.getElementById("sharedBg");
-
-      frontEl.classList.add("hidden");
-      frontEl.classList.remove("leaving");
-      bgEl.classList.add("inner-mode");
-      innerEl.classList.remove("hidden");
-
-      const ids = [
-        "editAccountView",
-        "donationMoreDetailsSection",
-        "publicGallerySection",
-        "studentAuthSection",
-        "parentAuthSection",
-        "ustadAuthSection",
-        "loggedInAppSection"
-      ];
-      ids.forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.classList.toggle("hidden", id !== sectionId);
-      });
-
-      syncQrUpiInputsAndLabels();
-      updateChromeForSession();
-
-      requestAnimationFrame(() => {
-        innerEl.classList.remove("entering");
-      });
-    }
-
-    function navigateSmoothly(targetSectionId) {
-      clearTimeout(navTimer);
-      const frontEl = document.getElementById("frontPage");
-      const bgEl = document.getElementById("sharedBg");
-
-      frontEl.classList.add("leaving");
-      bgEl.classList.add("inner-mode");
-
-      navTimer = setTimeout(() => {
-        showInnerSection(targetSectionId);
-      }, 280);
-    }
-
-    function goHome() {
-      clearMessages();
-      if (activeUser && currentRole) {
-        openLockedDashboardDirectly();
-        return;
-      }
-      showFrontPage();
-    }
-
-    function logout() {
-      stopSessionWatcher();
-      localStorage.removeItem(ACTIVE_SESSION_KEY);
-      activeUser = null;
-      currentRole = null;
-      activeAdminCreds = null;
-      activeSessionToken = null;
-      activeAppTab = "home";
-      uploadedStudentPhoto = null;
-      uploadedAdminStudentPhoto = null;
-      uploadedUstadPhoto = null;
-      uploadedEditPhoto = null;
-      uploadedQrReceiptDataUrl = null;
-      uploadedNotifMediaDataUrl = null;
-      uploadedOthersGalMediaDataUrl = null;
-      uploadedUstadGalMediaDataUrl = null;
-      clearMessages();
-      showFrontPage();
-    }
-
-    function clearMessages() {
-      ["studentAuthMsg", "parentAuthMsg", "ustadAuthMsg", "uMsg", "gMsg", "admStuMsg", "notifMsg", "qrUpiMsg", "aboutSaveMsg", "editAccountMsg", "pDonMsg", "othersGalMsg"].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) {
-          el.textContent = "";
-          el.className = id.endsWith("AuthMsg") ? "err" : "ok";
-        }
-      });
-    }
-
-    function isVideoMedia(item) {
-      const url = String(item.media_url || item.video_url || item.image_url || item.url || "").toLowerCase();
-      const mediaType = String(item.media_type || item.type || "").toLowerCase();
-      return mediaType.includes("video") || url.startsWith("data:video/") || url.endsWith(".mp4") || url.endsWith(".webm") || url.endsWith(".mov");
-    }
-
-    function buildGalleryCardsHtml(gList, filterMode = "all") {
-      const sourceList = Array.isArray(gList) ? gList : [];
-      const filtered = sourceList.filter(item => {
-        const vid = isVideoMedia(item);
-        if (filterMode === "video") return vid;
-        if (filterMode === "photo") return !vid;
-        return true;
-      });
-
-      if (!filtered.length) {
-        return `<p>No ${filterMode === "video" ? "videos" : "photos"} added yet.</p>`;
-      }
-
-      return `<div class="gallery-grid">` + filtered.map(g => {
-        const mediaSrc = g.media_url || g.video_url || g.image_url || g.url || "";
-        const vid = isVideoMedia(g);
-        const mediaEl = vid
-          ? `<video controls preload="metadata" src="${mediaSrc}"></video>`
-          : `<img src="${mediaSrc}" alt="${g.title || "Gallery"}" />`;
-
-        return `
-          <div class="gallery-item">
-            ${mediaEl}
-            <div><strong>${g.title || (vid ? "Campus Video" : "Campus Photo")}</strong></div>
-            <p style="font-size:0.84rem;">${g.caption || ""}</p>
-          </div>
-        `;
-      }).join("") + `</div>`;
-    }
-
-    function filterGalleryMedia(mode) {
-      currentGalleryFilter = mode;
-      document.getElementById("tabGalAll").classList.toggle("active", mode === "all");
-      document.getElementById("tabGalPhotos").classList.toggle("active", mode === "photo");
-      document.getElementById("tabGalVideos").classList.toggle("active", mode === "video");
-      document.getElementById("publicGalleryContent").innerHTML = buildGalleryCardsHtml(cachedGalleryItems, mode);
-    }
-
-    function filterAppGallery(mode) {
-      currentAppGalleryFilter = mode;
-      document.getElementById("appGalAll").classList.toggle("active", mode === "all");
-      document.getElementById("appGalPhotos").classList.toggle("active", mode === "photo");
-      document.getElementById("appGalVideos").classList.toggle("active", mode === "video");
-      document.getElementById("appGalleryContent").innerHTML = buildGalleryCardsHtml(cachedGalleryItems, mode);
-    }
-
-    async function openDonationPage() {
-      clearMessages();
-      await syncQrUpiInputsAndLabels();
-      navigateSmoothly("donationMoreDetailsSection");
-    }
-
-    async function openPublicGallery() {
-      clearMessages();
-      navigateSmoothly("publicGallerySection");
-      const box = document.getElementById("publicGalleryContent");
-      box.innerHTML = `<p>Loading photos and videos...</p>`;
-      await fetchAndRenderAllGalleries();
-      filterGalleryMedia(currentGalleryFilter || "all");
-    }
-
-    function openRole(role) {
-      clearMessages();
-      syncQrUpiInputsAndLabels();
-      if (activeUser && currentRole) {
-        openLockedDashboardDirectly();
-        return;
-      }
-      currentRole = role;
-      if (role === "student") {
-        switchAuthMode("student", "login");
-        navigateSmoothly("studentAuthSection");
-      } else if (role === "parent") {
-        switchAuthMode("parent", "login");
-        navigateSmoothly("parentAuthSection");
-      } else if (role === "ustad") {
-        switchAuthMode("ustad", "login");
-        navigateSmoothly("ustadAuthSection");
-      }
-    }
-
-    function switchAuthMode(group, mode) {
-      clearMessages();
-      if (group === "student") {
-        document.getElementById("tabStudentLogin").classList.toggle("active", mode === "login");
-        document.getElementById("tabStudentSignup").classList.toggle("active", mode === "signup");
-        document.getElementById("studentLoginForm").classList.toggle("hidden", mode !== "login");
-        document.getElementById("studentSignupForm").classList.toggle("hidden", mode !== "signup");
-      } else if (group === "parent") {
-        document.getElementById("tabParentLogin").classList.toggle("active", mode === "login");
-        document.getElementById("tabParentSignup").classList.toggle("active", mode === "signup");
-        document.getElementById("parentLoginForm").classList.toggle("hidden", mode !== "login");
-        document.getElementById("parentSignupForm").classList.toggle("hidden", mode !== "signup");
-      } else {
-        document.getElementById("tabUstadLogin").classList.toggle("active", mode === "login");
-        document.getElementById("tabUstadSignup").classList.toggle("active", mode === "signup");
-        document.getElementById("ustadLoginForm").classList.toggle("hidden", mode !== "login");
-        document.getElementById("ustadSignupForm").classList.toggle("hidden", mode !== "signup");
-      }
-    }
-
-    function setErr(elId, text) {
-      const el = document.getElementById(elId);
-      el.className = "err";
-      el.textContent = text;
-    }
-
-    function setOk(elId, text) {
-      const el = document.getElementById(elId);
-      el.className = "ok";
-      el.textContent = text;
-    }
-
-    async function findStudentByRoll(rawRoll) {
+    async function findStudentRowByRoll(rawRoll) {
       const candidates = getRollLookupCandidates(rawRoll);
       for (const cand of candidates) {
         try {
@@ -3640,356 +3097,1011 @@
           }
         } catch (e) {}
       }
+      return null;
+    }
+
+    async function saveAccountChanges() {
+      if (!activeUser || !currentRole) return;
+      const msgEl = document.getElementById("editAccountMsg");
+      if (msgEl) {
+        msgEl.className = "ok";
+        msgEl.textContent = "Saving changes...";
+      }
+
+      const photoUrlEl = document.getElementById("editPhotoUrl");
+      const typedPhotoUrl = (photoUrlEl ? photoUrlEl.value : "").trim();
+      const resolvedPhoto = uploadedEditPhoto
+        ? uploadedEditPhoto
+        : (typedPhotoUrl && typedPhotoUrl !== "(Uploaded Photo Selected)")
+          ? typedPhotoUrl
+          : (activeUser.photo || null);
 
       try {
-        const allRes = await fetch(
-          `${SUPABASE_URL}/rest/v1/mds_students?select=*&_t=${Date.now()}`,
-          { cache: "no-store", headers: apiHeaders() }
-        );
-        if (allRes.ok) {
-          const allRows = await allRes.json();
-          if (Array.isArray(allRows)) {
-            const targetCompact = String(rawRoll || "").replace(/[^a-zA-Z0-9]/g, "").toUpperCase();
-            const matched = allRows.find(r =>
-              String(r.roll_number || "").replace(/[^a-zA-Z0-9]/g, "").toUpperCase() === targetCompact
-            );
-            if (matched) return matched;
+        if (currentRole === "student") {
+          const oldRoll = activeUser.roll_number;
+          const oldNorm = normalizeRoll(oldRoll);
+          const newName = (document.getElementById("editStuName").value || "").trim() || activeUser.full_name;
+          const newRollRaw = (document.getElementById("editStuRoll").value || "").trim() || activeUser.roll_number;
+          const newRollNorm = normalizeRoll(newRollRaw);
+          const newDobRaw = (document.getElementById("editStuDob").value || "").trim();
+          const newDob = newDobRaw ? normalizeDobDdMmYyyy(newDobRaw) : normalizeDobDdMmYyyy(activeUser.dob);
+          const newPhone = (document.getElementById("editStuPhone").value || "").trim();
+          const newGName = (document.getElementById("editStuGuardianName").value || "").trim();
+          const newGRel = (document.getElementById("editStuGuardianRelation").value || "").trim();
+          const newGPhone = (document.getElementById("editStuGuardianPhone").value || "").trim();
+          const newAddr = (document.getElementById("editStuAddress").value || "").trim();
+
+          if (!newName || !newRollNorm) {
+            setErr("editAccountMsg", "Name and Roll Number are required.");
+            return;
           }
+
+          if (newRollNorm !== oldNorm) {
+            const existingOther = await findStudentRowByRoll(newRollNorm);
+            if (existingOther && normalizeRoll(existingOther.roll_number) !== oldNorm) {
+              setErr("editAccountMsg", `Roll Number "${newRollNorm}" already belongs to another student.`);
+              return;
+            }
+          }
+
+          const updatedPayload = {
+            full_name: newName,
+            roll_number: newRollNorm,
+            dob: newDob,
+            phone: newPhone,
+            guardian_name: newGName,
+            guardian_relation: newGRel,
+            guardian_phone: newGPhone,
+            address: newAddr,
+            photo: resolvedPhoto
+          };
+
+          const existingRow = await findStudentRowByRoll(oldRoll);
+          let savedOk = false;
+
+          if (existingRow && existingRow.id !== undefined && existingRow.id !== null) {
+            const patchRes = await fetch(
+              `${SUPABASE_URL}/rest/v1/mds_students?id=eq.${encodeURIComponent(existingRow.id)}`,
+              {
+                method: "PATCH",
+                cache: "no-store",
+                headers: apiHeaders(),
+                body: JSON.stringify(updatedPayload)
+              }
+            );
+            if (patchRes.ok) {
+              savedOk = true;
+            } else {
+              const errText = await patchRes.text();
+              if (errText.includes("mds_students_roll_number_key") || errText.includes("duplicate key")) {
+                setErr("editAccountMsg", `Roll Number "${newRollNorm}" already exists in database.`);
+                return;
+              }
+            }
+          }
+
+          if (!savedOk) {
+            try {
+              const rpcRes = await callRpc("student_update_profile", {
+                p_old_roll: oldRoll,
+                p_roll: newRollNorm,
+                p_full_name: newName,
+                p_dob: newDob,
+                p_phone: newPhone,
+                p_guardian_name: newGName,
+                p_guardian_relation: newGRel,
+                p_guardian_phone: newGPhone,
+                p_address: newAddr,
+                p_photo: resolvedPhoto
+              });
+              if (rpcRes) savedOk = true;
+            } catch (rpcErr) {
+              if (!existingRow) {
+                const insRes = await fetch(`${SUPABASE_URL}/rest/v1/mds_students`, {
+                  method: "POST",
+                  cache: "no-store",
+                  headers: apiHeaders(),
+                  body: JSON.stringify(Object.assign({
+                    marks: activeUser.marks || {},
+                    ustad_reply: activeUser.ustad_reply || ""
+                  }, updatedPayload))
+                });
+                if (!insRes.ok) {
+                  const insErr = await insRes.text();
+                  if (insErr.includes("mds_students_roll_number_key") || insErr.includes("duplicate key")) {
+                    setErr("editAccountMsg", `Roll Number "${newRollNorm}" already exists.`);
+                    return;
+                  }
+                  throw new Error(insErr || "Could not update student profile.");
+                }
+                savedOk = true;
+              } else {
+                throw rpcErr;
+              }
+            }
+          }
+
+          activeUser = Object.assign({}, activeUser, updatedPayload);
+          saveLockedSession(currentRole, activeUser, activeAdminCreds, activeSessionToken);
+          uploadedEditPhoto = null;
+          setOk("editAccountMsg", "Student account updated successfully.");
+          renderProfileTab();
+        } else if (currentRole === "parent") {
+          const pName = (document.getElementById("editParentName").value || "").trim();
+          const pRel = (document.getElementById("editParentRelation").value || "").trim();
+          const pPhone = (document.getElementById("editParentPhone").value || "").trim();
+          const cName = (document.getElementById("editParentChildName").value || "").trim() || activeUser.full_name;
+          const cRoll = normalizeRoll((document.getElementById("editParentChildRoll").value || "").trim() || activeUser.roll_number);
+
+          const existingRow = await findStudentRowByRoll(activeUser.roll_number);
+          const parentPatch = {
+            full_name: cName,
+            roll_number: cRoll,
+            parent_name: pName,
+            guardian_name: pName || activeUser.guardian_name || "",
+            guardian_relation: pRel,
+            parent_phone: pPhone,
+            guardian_phone: pPhone || activeUser.guardian_phone || ""
+          };
+
+          if (existingRow && existingRow.id !== undefined && existingRow.id !== null) {
+            const res = await fetch(`${SUPABASE_URL}/rest/v1/mds_students?id=eq.${encodeURIComponent(existingRow.id)}`, {
+              method: "PATCH",
+              cache: "no-store",
+              headers: apiHeaders(),
+              body: JSON.stringify(parentPatch)
+            });
+            if (!res.ok) {
+              const errT = await res.text();
+              throw new Error(errT || "Could not update parent profile.");
+            }
+          }
+
+          activeUser = Object.assign({}, activeUser, parentPatch);
+          saveLockedSession(currentRole, activeUser, activeAdminCreds, activeSessionToken);
+          setOk("editAccountMsg", "Parent account updated successfully.");
+          renderProfileTab();
+        } else if (currentRole === "ustad") {
+          const uName = (document.getElementById("editUstadName").value || "").trim() || activeUser.name;
+          const uPhone = (document.getElementById("editUstadPhone").value || "").trim() || activeUser.phone_number;
+          const uSub = (document.getElementById("editUstadSubject").value || "").trim();
+          const uGuard = (document.getElementById("editUstadGuardian").value || "").trim();
+          const uAddr = (document.getElementById("editUstadAddress").value || "").trim();
+
+          const ustadPatch = {
+            name: uName,
+            phone_number: uPhone,
+            subject: uSub,
+            guardian_contact: uGuard,
+            address: uAddr,
+            photo: resolvedPhoto
+          };
+
+          if (activeAdminCreds && activeAdminCreds.phone) {
+            await fetch(`${SUPABASE_URL}/rest/v1/mds_ustads?phone_number=eq.${encodeURIComponent(activeAdminCreds.phone)}`, {
+              method: "PATCH",
+              cache: "no-store",
+              headers: apiHeaders(),
+              body: JSON.stringify(ustadPatch)
+            });
+            activeAdminCreds.phone = uPhone;
+          }
+
+          activeUser = Object.assign({}, activeUser, ustadPatch);
+          saveLockedSession(currentRole, activeUser, activeAdminCreds, activeSessionToken);
+          uploadedEditPhoto = null;
+          setOk("editAccountMsg", "Ustad account updated successfully.");
+          renderProfileTab();
         }
+      } catch (e) {
+        const rawMsg = e && e.message ? e.message : "Could not update account.";
+        if (rawMsg.includes("mds_students_roll_number_key") || rawMsg.includes("duplicate key")) {
+          setErr("editAccountMsg", "Could not update account: duplicate roll number already exists.");
+        } else {
+          setErr("editAccountMsg", `Could not update account: ${rawMsg}`);
+        }
+      }
+    }
+
+    function openDonationPage() {
+      currentRole = "guest";
+      activeUser = null;
+      activeAdminCreds = null;
+      stopSessionWatcher();
+      updateChromeForSession();
+      enterInnerWorkspace(() => {
+        showInnerSection("donationMoreDetailsSection");
+        const gMsg = document.getElementById("gMsg");
+        if (gMsg) gMsg.textContent = "";
+        syncQrUpiInputsAndLabels();
+      });
+    }
+
+    function openPublicGallery() {
+      currentRole = "guest";
+      activeUser = null;
+      activeAdminCreds = null;
+      stopSessionWatcher();
+      updateChromeForSession();
+      enterInnerWorkspace(() => {
+        showInnerSection("publicGallerySection");
+        filterGalleryMedia(currentGalleryFilter || "all");
+        fetchAndRenderAllGalleries();
+      });
+    }
+
+    function setSharedBgInner(isInner) {
+      const bg = document.getElementById("sharedBg");
+      if (!bg) return;
+      if (isInner) bg.classList.add("inner-mode");
+      else bg.classList.remove("inner-mode");
+    }
+
+    function enterInnerWorkspace(onReadyCallback) {
+      if (navTimer) clearTimeout(navTimer);
+      setSharedBgInner(true);
+
+      const front = document.getElementById("frontPage");
+      const inner = document.getElementById("innerWorkspace");
+      const isFrontVisible = front && !front.classList.contains("leaving") && !front.classList.contains("hidden");
+
+      if (onReadyCallback) onReadyCallback();
+
+      if (isFrontVisible) {
+        front.classList.add("leaving");
+        inner.classList.remove("hidden");
+        inner.classList.add("entering");
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            inner.classList.remove("entering");
+          });
+        });
+        navTimer = setTimeout(() => {
+          front.classList.add("hidden");
+        }, 320);
+      } else {
+        if (front) front.classList.add("hidden");
+        inner.classList.remove("hidden");
+        inner.classList.remove("entering");
+      }
+    }
+
+    function goHome() {
+      if (navTimer) clearTimeout(navTimer);
+      setSharedBgInner(false);
+
+      const front = document.getElementById("frontPage");
+      const inner = document.getElementById("innerWorkspace");
+
+      if (front) {
+        front.classList.remove("hidden");
+        requestAnimationFrame(() => {
+          front.classList.remove("leaving");
+        });
+      }
+      if (inner) {
+        inner.classList.add("entering");
+        navTimer = setTimeout(() => {
+          inner.classList.add("hidden");
+          inner.classList.remove("entering");
+        }, 300);
+      }
+
+      loadAboutConfig();
+      loadHomeNotifications();
+    }
+
+    function logout() {
+      stopSessionWatcher();
+      currentRole = null;
+      activeUser = null;
+      activeAdminCreds = null;
+      activeSessionToken = null;
+      activeAppTab = "home";
+      try {
+        localStorage.removeItem(ACTIVE_SESSION_KEY);
       } catch (e) {}
-
-      return null;
+      updateChromeForSession();
+      goHome();
     }
 
-    async function findStudentByRollAndDob(rawRoll, rawDob) {
-      const dobFormatted = normalizeDobDdMmYyyy(rawDob);
-      const dobCandidates = getDobLookupCandidates(dobFormatted);
-      const rollCandidates = getRollLookupCandidates(rawRoll);
-
-      for (const rCand of rollCandidates) {
-        for (const dCand of dobCandidates) {
-          try {
-            const obj = await callRpc("student_login", { p_roll: rCand, p_dob: dCand });
-            if (obj) return obj;
-          } catch (e) {}
-        }
-      }
-
-      const student = await findStudentByRoll(rawRoll);
-      if (student) {
-        const storedDobNorm = normalizeDobDdMmYyyy(student.dob);
-        if (!storedDobNorm || storedDobNorm === dobFormatted || dobCandidates.includes(String(student.dob || "").trim())) {
-          return student;
-        }
-      }
-
-      return null;
+    function showInnerSection(sectionId) {
+      const ids = [
+        "editAccountView",
+        "donationMoreDetailsSection",
+        "publicGallerySection",
+        "studentAuthSection",
+        "parentAuthSection",
+        "ustadAuthSection",
+        "loggedInAppSection"
+      ];
+      ids.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle("hidden", id !== sectionId);
+      });
     }
 
-    async function loginStudent() {
-      const rawRoll = document.getElementById("studentLoginRoll").value.trim();
-      const rawDob = document.getElementById("studentLoginDob").value.trim();
-      const dobFormatted = normalizeDobDdMmYyyy(rawDob);
+    function openRole(role) {
+      currentRole = role;
+      activeUser = null;
+      activeAdminCreds = null;
+      updateChromeForSession();
 
-      if (!rawRoll || !isValidDobDdMmYyyy(dobFormatted)) {
-        setErr("studentAuthMsg", "Please enter Roll Number and Date of Birth in DD/MM/YYYY format.");
+      enterInnerWorkspace(() => {
+        if (role === "student") {
+          showInnerSection("studentAuthSection");
+          switchAuthMode("student", "login");
+          document.getElementById("studentAuthMsg").textContent = "";
+        } else if (role === "parent") {
+          showInnerSection("parentAuthSection");
+          switchAuthMode("parent", "login");
+          document.getElementById("parentAuthMsg").textContent = "";
+        } else if (role === "ustad") {
+          showInnerSection("ustadAuthSection");
+          switchAuthMode("ustad", "login");
+          document.getElementById("ustadAuthMsg").textContent = "";
+        }
+      });
+    }
+
+    function switchAuthMode(role, mode) {
+      if (role === "student") {
+        document.getElementById("tabStudentLogin").classList.toggle("active", mode === "login");
+        document.getElementById("tabStudentSignup").classList.toggle("active", mode === "signup");
+        document.getElementById("studentLoginForm").classList.toggle("hidden", mode !== "login");
+        document.getElementById("studentSignupForm").classList.toggle("hidden", mode !== "signup");
+        document.getElementById("studentAuthMsg").textContent = "";
+      } else if (role === "parent") {
+        document.getElementById("tabParentLogin").classList.toggle("active", mode === "login");
+        document.getElementById("tabParentSignup").classList.toggle("active", mode === "signup");
+        document.getElementById("parentLoginForm").classList.toggle("hidden", mode !== "login");
+        document.getElementById("parentSignupForm").classList.toggle("hidden", mode !== "signup");
+        document.getElementById("parentAuthMsg").textContent = "";
+      } else if (role === "ustad") {
+        document.getElementById("tabUstadLogin").classList.toggle("active", mode === "login");
+        document.getElementById("tabUstadSignup").classList.toggle("active", mode === "signup");
+        document.getElementById("ustadLoginForm").classList.toggle("hidden", mode !== "login");
+        document.getElementById("ustadSignupForm").classList.toggle("hidden", mode !== "signup");
+        document.getElementById("ustadAuthMsg").textContent = "";
+      }
+    }
+
+    function handlePhotoUpload(event, target) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        if (target === "student") {
+          uploadedStudentPhoto = e.target.result;
+          document.getElementById("stuRegPhotoUrl").value = "(Uploaded Photo Selected)";
+        } else if (target === "adminStudent") {
+          uploadedAdminStudentPhoto = e.target.result;
+          document.getElementById("admStuPhotoUrl").value = "(Uploaded Photo Selected)";
+        } else if (target === "ustad") {
+          uploadedUstadPhoto = e.target.result;
+          document.getElementById("ustadRegPhotoUrl").value = "(Uploaded Photo Selected)";
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleNotifMediaUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) {
+        uploadedNotifMediaDataUrl = null;
         return;
       }
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        uploadedNotifMediaDataUrl = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
 
-      try {
-        const studentObj = await findStudentByRollAndDob(rawRoll, dobFormatted);
-        if (!studentObj) {
-          setErr("studentAuthMsg", "Incorrect Roll Number or Date of Birth.");
-          return;
-        }
-        await clearRemovedRollEverywhere(studentObj.roll_number);
-        const token = generateSessionToken();
-        await claimSingleDeviceSession("student", studentObj.roll_number, token);
-        activeAppTab = "home";
-        saveLockedSession("student", studentObj, null, token);
-        showInnerSection("loggedInAppSection");
-        switchAppTab("home");
-      } catch (e) {
-        setErr("studentAuthMsg", `Login error: ${e.message}`);
+    function handleOthersGalleryFile(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) {
+        uploadedOthersGalMediaDataUrl = null;
+        return;
       }
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        uploadedOthersGalMediaDataUrl = e.target.result;
+        document.getElementById("othersGalUrl").value = `(Selected File: ${file.name})`;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleUstadGalleryFile(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) {
+        uploadedUstadGalMediaDataUrl = null;
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        uploadedUstadGalMediaDataUrl = e.target.result;
+        document.getElementById("ustadGalUrl").value = `(Selected File: ${file.name})`;
+      };
+      reader.readAsDataURL(file);
     }
 
     async function createStudentAccount() {
-      const full_name = document.getElementById("stuRegName").value.trim();
-      const roll_number = normalizeRoll(document.getElementById("stuRegRoll").value);
-      const dob = normalizeDobDdMmYyyy(document.getElementById("stuRegDob").value);
+      const fullName = document.getElementById("stuRegName").value.trim();
+      const rollRaw = document.getElementById("stuRegRoll").value.trim();
+      const roll = normalizeRoll(rollRaw);
+      const dobRaw = document.getElementById("stuRegDob").value.trim();
+      const dobFormatted = normalizeDobDdMmYyyy(dobRaw);
       const phone = combinePhoneWithCode("stuRegCc", "stuRegPhone");
-      const guardian_name = document.getElementById("stuRegGuardianName").value.trim();
-      const guardian_relation = document.getElementById("stuRegGuardianRelation").value.trim();
-      const guardian_phone = combinePhoneWithCode("stuRegGuardianCc", "stuRegGuardianPhone");
+      const guardianName = document.getElementById("stuRegGuardianName").value.trim();
+      const guardianRelation = document.getElementById("stuRegGuardianRelation").value.trim();
+      const guardianPhone = combinePhoneWithCode("stuRegGuardianCc", "stuRegGuardianPhone");
       const address = document.getElementById("stuRegAddress").value.trim();
-      const photoUrl = document.getElementById("stuRegPhotoUrl").value.trim();
-      const photo = uploadedStudentPhoto || photoUrl || "";
+      const urlVal = document.getElementById("stuRegPhotoUrl").value.trim();
+      const photo = uploadedStudentPhoto || (urlVal && urlVal !== "(Uploaded Photo Selected)" ? urlVal : null);
 
-      if (!full_name || !roll_number) {
-        setErr("studentAuthMsg", "Please enter student full name and Roll Number.");
+      if (!fullName || !roll || !dobRaw) {
+        setErr("studentAuthMsg", "Please enter Full Name, Roll Number, and Date of Birth (DD/MM/YYYY).");
         return;
       }
-      if (!isValidDobDdMmYyyy(dob)) {
-        setErr("studentAuthMsg", "Please enter Date of Birth in DD/MM/YYYY format (e.g. 01/05/2012).");
+      if (!isValidDobDdMmYyyy(dobFormatted)) {
+        setErr("studentAuthMsg", "Please enter valid Date of Birth in DD/MM/YYYY format.");
+        return;
+      }
+
+      const removedSet = await fetchRemoteRemovedRollsSet();
+      if (removedSet.has(roll)) {
+        await clearRemovedRollEverywhere(roll);
+      }
+
+      try {
+        let studentData = null;
+        try {
+          studentData = await callRpc("student_signup", {
+            p_full_name: fullName,
+            p_roll_number: roll,
+            p_dob: dobFormatted,
+            p_phone: phone,
+            p_guardian_name: guardianName,
+            p_guardian_relation: guardianRelation,
+            p_guardian_phone: guardianPhone,
+            p_address: address,
+            p_photo: photo
+          });
+        } catch (rpcErr) {
+          const existing = await findStudentRowByRoll(roll);
+          if (existing) {
+            setErr("studentAuthMsg", "An account with this Roll Number already exists.");
+            return;
+          }
+          const insRes = await fetch(`${SUPABASE_URL}/rest/v1/mds_students`, {
+            method: "POST",
+            cache: "no-store",
+            headers: apiHeaders(),
+            body: JSON.stringify({
+              full_name: fullName,
+              roll_number: roll,
+              dob: dobFormatted,
+              phone,
+              guardian_name: guardianName,
+              guardian_relation: guardianRelation,
+              guardian_phone: guardianPhone,
+              address,
+              photo,
+              marks: {},
+              ustad_reply: ""
+            })
+          });
+          if (!insRes.ok) {
+            throw new Error(await insRes.text());
+          }
+          const rows = await insRes.json();
+          studentData = Array.isArray(rows) ? rows[0] : rows;
+        }
+
+        const resolvedStudent = studentData && typeof studentData === "object"
+          ? Object.assign({
+              full_name: fullName,
+              roll_number: roll,
+              dob: dobFormatted,
+              phone,
+              guardian_name: guardianName,
+              guardian_relation: guardianRelation,
+              guardian_phone: guardianPhone,
+              address,
+              photo,
+              marks: {},
+              ustad_reply: ""
+            }, studentData)
+          : {
+              full_name: fullName,
+              roll_number: roll,
+              dob: dobFormatted,
+              phone,
+              guardian_name: guardianName,
+              guardian_relation: guardianRelation,
+              guardian_phone: guardianPhone,
+              address,
+              photo,
+              marks: {},
+              ustad_reply: ""
+            };
+
+        uploadedStudentPhoto = null;
+        const tok = generateSessionToken();
+        await claimSingleDeviceSession("student", resolvedStudent.roll_number, tok);
+        openLoggedInPortal("student", resolvedStudent, null, tok);
+      } catch (e) {
+        setErr("studentAuthMsg", e.message || "Could not create student account.");
+      }
+    }
+
+    async function loginStudent() {
+      const rollInput = document.getElementById("studentLoginRoll").value.trim();
+      const dobRaw = document.getElementById("studentLoginDob").value.trim();
+      const dobCandidates = getDobLookupCandidates(dobRaw);
+      const dobFormatted = normalizeDobDdMmYyyy(dobRaw);
+
+      if (!rollInput || !dobRaw) {
+        setErr("studentAuthMsg", "Please enter Roll Number and Date of Birth (DD/MM/YYYY).");
+        return;
+      }
+
+      const normRoll = normalizeRoll(rollInput);
+      const removedSet = await fetchRemoteRemovedRollsSet();
+      if (removedSet.has(normRoll)) {
+        setErr("studentAuthMsg", "This account has been removed and cannot sign in.");
         return;
       }
 
       try {
-        const studentObj = await callRpc("student_register", {
-          p_roll: roll_number,
-          p_name: full_name,
-          p_dob: dob,
-          p_phone: phone,
-          p_guardian_name: guardian_name,
-          p_guardian_phone: guardian_phone,
-          p_address: address,
-          p_photo: photo
-        });
-        await clearRemovedRollEverywhere(roll_number);
-        uploadedStudentPhoto = null;
-        const mergedStudent = Object.assign({}, studentObj || {}, {
-          full_name,
-          roll_number,
-          dob,
-          phone,
-          guardian_name,
-          guardian_relation,
-          guardian_phone,
-          address,
-          photo
-        });
-        const token = generateSessionToken();
-        await claimSingleDeviceSession("student", roll_number, token);
-        activeAppTab = "home";
-        saveLockedSession("student", mergedStudent, null, token);
-        showInnerSection("loggedInAppSection");
-        switchAppTab("home");
+        let studentRow = await findStudentRowByRoll(rollInput);
+        if (!studentRow) {
+          try {
+            const rpcData = await callRpc("student_login", {
+              p_roll_number: normRoll,
+              p_dob: dobFormatted
+            });
+            if (rpcData && typeof rpcData === "object") {
+              studentRow = rpcData;
+            }
+          } catch (rpcErr) {}
+        }
+
+        if (!studentRow) {
+          setErr("studentAuthMsg", "Invalid Roll Number or Date of Birth.");
+          return;
+        }
+
+        if (removedSet.has(normalizeRoll(studentRow.roll_number))) {
+          setErr("studentAuthMsg", "This account has been removed and cannot sign in.");
+          return;
+        }
+
+        const storedDob = String(studentRow.dob || "").trim();
+        const storedNormDob = normalizeDobDdMmYyyy(storedDob);
+        const matchesDob = dobCandidates.includes(storedDob) || dobCandidates.includes(storedNormDob) || storedNormDob === dobFormatted;
+
+        if (!matchesDob) {
+          setErr("studentAuthMsg", "Invalid Roll Number or Date of Birth.");
+          return;
+        }
+
+        const tok = generateSessionToken();
+        await claimSingleDeviceSession("student", studentRow.roll_number, tok);
+        openLoggedInPortal("student", studentRow, null, tok);
       } catch (e) {
-        setErr("studentAuthMsg", `Could not create account: ${e.message}`);
+        setErr("studentAuthMsg", e.message || "Login failed.");
       }
     }
 
     async function createParentAccount() {
-      const child_name = document.getElementById("parentChildName").value.trim();
-      const child_roll = normalizeRoll(document.getElementById("parentChildRoll").value);
-      const rawDob = document.getElementById("parentChildDob").value.trim();
-      const child_dob = normalizeDobDdMmYyyy(rawDob) || "01/01/2012";
-      const parent_name = document.getElementById("parentRegName").value.trim();
-      const parent_relation = document.getElementById("parentRegRelation").value.trim();
-      const parent_phone = combinePhoneWithCode("parentRegCc", "parentRegPhone");
+      const childName = document.getElementById("parentChildName").value.trim();
+      const rollRaw = document.getElementById("parentChildRoll").value.trim();
+      const roll = normalizeRoll(rollRaw);
+      const dobRaw = document.getElementById("parentChildDob").value.trim();
+      const dobFormatted = normalizeDobDdMmYyyy(dobRaw);
+      const parentName = document.getElementById("parentRegName").value.trim();
+      const relation = document.getElementById("parentRegRelation").value.trim();
+      const parentPhone = combinePhoneWithCode("parentRegCc", "parentRegPhone");
 
-      if (!child_roll) {
-        setErr("parentAuthMsg", "Please enter Student Roll Number.");
+      if (!childName || !roll || !dobRaw) {
+        setErr("parentAuthMsg", "Please enter Child Name, Roll Number, and Date of Birth (DD/MM/YYYY).");
         return;
       }
-      if (rawDob && !isValidDobDdMmYyyy(child_dob)) {
-        setErr("parentAuthMsg", "Please enter Date of Birth in DD/MM/YYYY format (e.g. 01/05/2012).");
+      if (!isValidDobDdMmYyyy(dobFormatted)) {
+        setErr("parentAuthMsg", "Please enter valid Date of Birth in DD/MM/YYYY format.");
         return;
+      }
+
+      const removedSet = await fetchRemoteRemovedRollsSet();
+      if (removedSet.has(roll)) {
+        await clearRemovedRollEverywhere(roll);
       }
 
       try {
-        let studentObj = await findStudentByRoll(child_roll);
-        if (!studentObj) {
-          studentObj = await callRpc("student_register", {
-            p_roll: child_roll,
-            p_name: child_name || `Student (${child_roll})`,
-            p_dob: child_dob,
-            p_phone: "",
-            p_guardian_name: parent_name,
-            p_guardian_phone: parent_phone,
-            p_address: "",
-            p_photo: ""
+        let studentRow = await findStudentRowByRoll(roll);
+        if (studentRow) {
+          const patchData = {
+            full_name: childName,
+            dob: dobFormatted
+          };
+          if (parentName) {
+            patchData.parent_name = parentName;
+            patchData.guardian_name = parentName;
+          }
+          if (relation) patchData.guardian_relation = relation;
+          if (parentPhone) {
+            patchData.parent_phone = parentPhone;
+            patchData.guardian_phone = parentPhone;
+          }
+          if (studentRow.id !== undefined && studentRow.id !== null) {
+            await fetch(`${SUPABASE_URL}/rest/v1/mds_students?id=eq.${encodeURIComponent(studentRow.id)}`, {
+              method: "PATCH",
+              cache: "no-store",
+              headers: apiHeaders(),
+              body: JSON.stringify(patchData)
+            });
+          }
+          studentRow = Object.assign({}, studentRow, patchData);
+        } else {
+          const insRes = await fetch(`${SUPABASE_URL}/rest/v1/mds_students`, {
+            method: "POST",
+            cache: "no-store",
+            headers: apiHeaders(),
+            body: JSON.stringify({
+              full_name: childName,
+              roll_number: roll,
+              dob: dobFormatted,
+              guardian_name: parentName,
+              parent_name: parentName,
+              guardian_relation: relation,
+              guardian_phone: parentPhone,
+              parent_phone: parentPhone,
+              marks: {},
+              ustad_reply: ""
+            })
           });
+          if (!insRes.ok) {
+            throw new Error(await insRes.text());
+          }
+          const rows = await insRes.json();
+          studentRow = Array.isArray(rows) ? rows[0] : rows;
         }
-        await clearRemovedRollEverywhere(child_roll);
-        const token = generateSessionToken();
-        await claimSingleDeviceSession("parent", child_roll, token);
-        activeAppTab = "home";
-        saveLockedSession("parent", Object.assign({}, studentObj, {
-          parent_name: parent_name || studentObj.guardian_name || "",
-          guardian_relation: parent_relation || studentObj.guardian_relation || "",
-          parent_relation: parent_relation || studentObj.guardian_relation || "",
-          parent_phone: parent_phone || studentObj.guardian_phone || ""
-        }), null, token);
-        showInnerSection("loggedInAppSection");
-        switchAppTab("home");
+
+        const tok = generateSessionToken();
+        await claimSingleDeviceSession("parent", studentRow.roll_number, tok);
+        openLoggedInPortal("parent", studentRow, null, tok);
       } catch (e) {
-        setErr("parentAuthMsg", `Error: ${e.message}`);
+        setErr("parentAuthMsg", e.message || "Could not create parent account.");
       }
     }
 
     async function loginParent() {
-      const rawRoll = document.getElementById("parentLoginRoll").value.trim();
-      if (!rawRoll) {
+      const rollInput = document.getElementById("parentLoginRoll").value.trim();
+      if (!rollInput) {
         setErr("parentAuthMsg", "Please enter Student Roll Number.");
         return;
       }
 
-      try {
-        const studentObj = await findStudentByRoll(rawRoll);
-        if (!studentObj) {
-          setErr("parentAuthMsg", "Roll Number not found.");
-          return;
-        }
-        await clearRemovedRollEverywhere(studentObj.roll_number);
-        const token = generateSessionToken();
-        await claimSingleDeviceSession("parent", studentObj.roll_number, token);
-        activeAppTab = "home";
-        saveLockedSession("parent", Object.assign({}, studentObj, {
-          parent_name: studentObj.guardian_name || "",
-          parent_phone: studentObj.guardian_phone || ""
-        }), null, token);
-        showInnerSection("loggedInAppSection");
-        switchAppTab("home");
-      } catch (e) {
-        setErr("parentAuthMsg", `Login error: ${e.message}`);
-      }
-    }
-
-    async function loginUstad() {
-      const candidates = getPhoneLoginCandidates("ustadLoginCc", "ustadLoginPhone");
-      const pass = document.getElementById("ustadLoginPass").value.trim();
-
-      if (!candidates.length || !pass) {
-        setErr("ustadAuthMsg", "Please enter phone number and password.");
+      const normRoll = normalizeRoll(rollInput);
+      const removedSet = await fetchRemoteRemovedRollsSet();
+      if (removedSet.has(normRoll)) {
+        setErr("parentAuthMsg", "This student account has been removed.");
         return;
       }
 
       try {
-        for (const candidatePhone of candidates) {
-          const ustadObj = await callRpc("login_ustad", {
-            p_phone: candidatePhone,
-            p_password: pass
-          });
-          if (ustadObj) {
-            const token = generateSessionToken();
-            await claimSingleDeviceSession("ustad", candidatePhone, token);
-            activeAppTab = "home";
-            saveLockedSession("ustad", ustadObj, { phone: candidatePhone, password: pass }, token);
-            showInnerSection("loggedInAppSection");
-            switchAppTab("home");
-            return;
-          }
+        let studentRow = await findStudentRowByRoll(rollInput);
+
+        if (!studentRow) {
+          try {
+            const rpcData = await callRpc("parent_login", { p_roll_number: normRoll });
+            if (rpcData && typeof rpcData === "object" && rpcData.roll_number) {
+              studentRow = rpcData;
+            }
+          } catch (rpcErr) {}
         }
-        setErr("ustadAuthMsg", "Incorrect phone number or password.");
+
+        if (!studentRow) {
+          setErr("parentAuthMsg", "Roll Number not found.");
+          return;
+        }
+
+        if (removedSet.has(normalizeRoll(studentRow.roll_number))) {
+          setErr("parentAuthMsg", "This student account has been removed.");
+          return;
+        }
+
+        const tok = generateSessionToken();
+        await claimSingleDeviceSession("parent", studentRow.roll_number, tok);
+        openLoggedInPortal("parent", studentRow, null, tok);
       } catch (e) {
-        setErr("ustadAuthMsg", `Login error: ${e.message}`);
+        setErr("parentAuthMsg", e.message || "Parent login failed.");
       }
     }
 
     async function createUstadAccount() {
       const name = document.getElementById("ustadRegName").value.trim();
-      const rawPhone = document.getElementById("ustadRegPhone").value.trim();
-      const phone_number = combinePhoneWithCode("ustadRegCc", "ustadRegPhone");
+      const phone = combinePhoneWithCode("ustadRegCc", "ustadRegPhone");
       const subject = document.getElementById("ustadRegSubject").value.trim();
-      const guardian_contact = document.getElementById("ustadRegGuardian").value.trim();
+      const guardian = document.getElementById("ustadRegGuardian").value.trim();
       const address = document.getElementById("ustadRegAddress").value.trim();
-      const photoUrl = document.getElementById("ustadRegPhotoUrl").value.trim();
-      const photo = uploadedUstadPhoto || photoUrl || "";
+      const urlVal = document.getElementById("ustadRegPhotoUrl").value.trim();
+      const photo = uploadedUstadPhoto || (urlVal && urlVal !== "(Uploaded Photo Selected)" ? urlVal : null);
       const password = document.getElementById("ustadRegPass").value;
 
-      if (!name || rawPhone.length < 6 || password.length < 4) {
-        setErr("ustadAuthMsg", "Enter valid name, phone number, and password (min 4 chars).");
+      if (!name || !phone || !password || password.length < 4) {
+        setErr("ustadAuthMsg", "Please enter Name, Phone Number, and Password (min 4 chars).");
         return;
       }
 
       try {
-        const ustadObj = await callRpc("register_ustad", {
-          p_phone: phone_number,
+        const ustadData = await callRpc("ustad_signup", {
           p_name: name,
-          p_password: password,
+          p_phone: phone,
           p_subject: subject,
-          p_guardian: guardian_contact,
+          p_guardian: guardian,
           p_address: address,
-          p_photo: photo
+          p_photo: photo,
+          p_password: password
         });
         uploadedUstadPhoto = null;
-        const token = generateSessionToken();
-        await claimSingleDeviceSession("ustad", phone_number, token);
-        activeAppTab = "home";
-        saveLockedSession("ustad", ustadObj, { phone: phone_number, password }, token);
+        const resolvedUstad = Object.assign({
+          name,
+          phone_number: phone,
+          subject,
+          guardian_contact: guardian,
+          address,
+          photo
+        }, ustadData || {});
+        const tok = generateSessionToken();
+        await claimSingleDeviceSession("ustad", resolvedUstad.phone_number || phone, tok);
+        openLoggedInPortal("ustad", resolvedUstad, { phone, password }, tok);
+      } catch (e) {
+        setErr("ustadAuthMsg", e.message || "Could not create Ustad account.");
+      }
+    }
+
+    async function loginUstad() {
+      const phoneRaw = document.getElementById("ustadLoginPhone").value.trim();
+      const password = document.getElementById("ustadLoginPass").value;
+      const candidates = getPhoneLoginCandidates("ustadLoginCc", "ustadLoginPhone");
+
+      if (!phoneRaw || !password) {
+        setErr("ustadAuthMsg", "Please enter Phone Number and Password.");
+        return;
+      }
+
+      let lastErr = null;
+      for (const cand of candidates) {
+        try {
+          const ustadData = await callRpc("ustad_login", {
+            p_phone: cand,
+            p_password: password
+          });
+          const resolvedPhone = (ustadData && ustadData.phone_number) ? ustadData.phone_number : cand;
+          const tok = generateSessionToken();
+          await claimSingleDeviceSession("ustad", resolvedPhone, tok);
+          openLoggedInPortal("ustad", ustadData, { phone: resolvedPhone, password }, tok);
+          return;
+        } catch (e) {
+          lastErr = e;
+        }
+      }
+
+      setErr("ustadAuthMsg", (lastErr && lastErr.message) ? lastErr.message : "Invalid Ustad credentials.");
+    }
+
+    function openLoggedInPortal(role, userObj, adminCreds = null, token = null) {
+      saveLockedSession(role, userObj, adminCreds, token);
+      enterInnerWorkspace(() => {
         showInnerSection("loggedInAppSection");
         switchAppTab("home");
-      } catch (e) {
-        setErr("ustadAuthMsg", `Could not create Ustad account: ${e.message}`);
-      }
+      });
     }
 
     async function renderTotalStudentsList() {
       const box = document.getElementById("totalStudentsList");
+      if (!box) return;
+      box.innerHTML = "<p>Loading students...</p>";
+
       if (!activeAdminCreds) {
-        box.innerHTML = `<p>Admin session required.</p>`;
+        box.innerHTML = "<p>Please login as Ustad to view students.</p>";
         return;
       }
+
       try {
         const list = await callRpc("admin_get_students", {
           p_phone: activeAdminCreds.phone,
           p_password: activeAdminCreds.password
         });
         const removedSet = await fetchRemoteRemovedRollsSet();
-        cachedStudentsList = (Array.isArray(list) ? list : [])
+        const students = (Array.isArray(list) ? list : [])
           .filter(st => !removedSet.has(normalizeRoll(st.roll_number)))
           .sort(compareRollNumberOrder);
 
-        if (!cachedStudentsList.length) {
-          box.innerHTML = `<p>No students in the list yet.</p>`;
+        cachedStudentsList = students;
+
+        if (!students.length) {
+          box.innerHTML = "<p>No students registered yet.</p>";
           return;
         }
-        box.innerHTML =
-          `<p><strong>Total Students: ${cachedStudentsList.length}</strong> (Sorted by Roll Number: MDS 1, MDS 2...)</p>` +
-          cachedStudentsList.map(st => {
+
+        box.innerHTML = `
+          <p style="font-size:0.86rem;margin-bottom:8px;"><strong>Total Students: ${students.length}</strong></p>
+          ${students.map(st => {
             const safeRoll = String(st.roll_number || "").replace(/'/g, "\\'");
             const safeName = String(st.full_name || "").replace(/'/g, "\\'");
+            const dobDisplay = normalizeDobDdMmYyyy(st.dob);
             return `
               <div class="row">
                 <div>
-                  <strong>${st.roll_number}</strong> — ${st.full_name}
-                  <p style="font-size:0.82rem;margin:2px 0 0;">DOB: ${normalizeDobDdMmYyyy(st.dob) || "-"}${st.phone ? ` | Phone: ${st.phone}` : ""}${st.guardian_name ? ` | Guardian: ${st.guardian_name}` : ""}</p>
+                  <strong>${st.full_name}</strong> — Roll: <strong>${st.roll_number}</strong>
+                  ${dobDisplay ? `<div style="font-size:0.8rem;">DOB: ${dobDisplay}</div>` : ""}
+                  ${st.guardian_phone ? `<div style="font-size:0.8rem;">Guardian: ${st.guardian_name || ""} (${st.guardian_phone})</div>` : ""}
                 </div>
-                <button type="button" class="minus-remove-box" title="Remove Student" aria-label="Remove Student" onclick="promptRemoveStudent('${safeRoll}', '${safeName}')">−</button>
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <button type="button" class="ghost" onclick="selectStudentForMarks('${safeRoll}')">Marks</button>
+                  <button type="button" class="minus-remove-box" title="Remove Student" aria-label="Remove Student" onclick="promptRemoveStudent('${safeRoll}', '${safeName}')">−</button>
+                </div>
               </div>
             `;
-          }).join("");
+          }).join("")}
+        `;
       } catch (e) {
-        box.innerHTML = `<p>Unable to load students: ${e.message}</p>`;
+        box.innerHTML = `<p class="err">${e.message || "Could not load students."}</p>`;
       }
     }
 
-    async function adminAddStudent() {
-      const full_name = document.getElementById("admStuName").value.trim();
-      const roll_number = normalizeRoll(document.getElementById("admStuRoll").value);
-      const rawDob = document.getElementById("admStuDob").value.trim();
-      const dob = normalizeDobDdMmYyyy(rawDob) || "01/01/2012";
-      const phone = combinePhoneWithCode("admStuCc", "admStuPhone");
-      const guardian_name = document.getElementById("admStuGuardianName").value.trim();
-      const guardian_relation = document.getElementById("admStuGuardianRelation").value.trim();
-      const guardian_phone = combinePhoneWithCode("admStuGuardianCc", "admStuGuardianPhone");
-      const address = document.getElementById("admStuAddress").value.trim();
-      const photoUrl = document.getElementById("admStuPhotoUrl").value.trim();
-      const photo = uploadedAdminStudentPhoto || photoUrl || "";
+    function selectStudentForMarks(roll) {
+      document.getElementById("uRoll").value = roll;
+      switchUstadStudentSub("marks");
+      loadStudentSubjectsForUstad();
+    }
 
-      if (!full_name || !roll_number) {
-        setErr("admStuMsg", "Please enter student full name and Roll Number.");
-        return;
-      }
-      if (rawDob && !isValidDobDdMmYyyy(dob)) {
-        setErr("admStuMsg", "Please enter DOB in DD/MM/YYYY format (e.g. 01/05/2012).");
+    async function loadStudentSubjectsForUstad() {
+      const rollRaw = document.getElementById("uRoll").value.trim();
+      const chipBox = document.getElementById("ustadExistingSubjects");
+      if (!chipBox) return;
+
+      if (!rollRaw || !activeAdminCreds) {
+        chipBox.innerHTML = "";
         return;
       }
 
       try {
-        await callRpc("student_register", {
-          p_roll: roll_number,
-          p_name: full_name,
+        const list = await callRpc("admin_get_students", {
+          p_phone: activeAdminCreds.phone,
+          p_password: activeAdminCreds.password
+        });
+        const removedSet = await fetchRemoteRemovedRollsSet();
+        const students = (Array.isArray(list) ? list : [])
+          .filter(st => !removedSet.has(normalizeRoll(st.roll_number)));
+        const student = students.find(s => normalizeRoll(s.roll_number) === normalizeRoll(rollRaw));
+        if (!student || !student.marks) {
+          chipBox.innerHTML = "";
+          return;
+        }
+
+        const keys = Object.keys(student.marks);
+        if (!keys.length) {
+          chipBox.innerHTML = "";
+          return;
+        }
+
+        chipBox.innerHTML = keys.map(k => {
+          const safeKey = k.replace(/'/g, "\\'");
+          const safeVal = String(student.marks[k]).replace(/'/g, "\\'");
+          const parsed = parseExamSubjectKey(k);
+          const subTot = getSubjectTotalMark(student.roll_number, k);
+          return `<button type="button" class="subject-chip" onclick="fillSubjectMark('${safeKey}', '${safeVal}', ${subTot})">${parsed.subject} (${safeVal}/${subTot})</button>`;
+        }).join("");
+      } catch (e) {}
+    }
+
+    function fillSubjectMark(subjectKey, markVal, subTot = 100) {
+      const parsed = parseExamSubjectKey(subjectKey);
+      if (parsed.semester) {
+        const semEl = document.getElementById("uSemester");
+        if (semEl) semEl.value = parsed.semester;
+      }
+      if (parsed.examType) {
+        const examEl = document.getElementById("uExamName");
+        if (examEl) examEl.value = parsed.examType;
+      }
+      document.getElementById("uSubject").value = parsed.subject || subjectKey;
+      document.getElementById("uMark").value = markVal;
+      const totEl = document.getElementById("uSubjectTotalMark");
+      if (totEl) totEl.value = subTot;
+    }
+
+    async function saveMarkReply() {
+      const roll = normalizeRoll(document.getElementById("uRoll").value.trim());
+      const semester = (document.getElementById("uSemester").value || "").trim();
+      const examName = (document.getElementById("uExamName").value || "Midterm Exam").trim();
+      const subjectName = document.getElementById("uSubject").value.trim();
+      const mark = document.getElementById("uMark").value.trim();
+      const subjectTotalMark = Number((document.getElementById("uSubjectTotalMark").value || "100").trim()) || 100;
+      const reply = document.getElementById("uReply").value.trim();
+
+      if (!roll) {
+        setErr("uMsg", "Please enter Roll Number.");
+        return;
+      }
+      if (!activeAdminCreds) {
+        setErr("uMsg", "Ustad session missing. Please login again.");
+        return;
+      }
+
+      const keyParts = [];
+      if (semester) keyParts.push(semester);
+      if (examName) keyParts.push(examName);
+      if (subjectName) keyParts.push(subjectName);
+      const subjectKey = keyParts.join(" — ");
+
+      try {
+        await callRpc("admin_update_student_mark", {
+          p_phone: activeAdminCreds.phone,
+          p_password: activeAdminCreds.password,
+          p_roll_number: roll,
+          p_subject: subjectKey || null,
+          p_mark: subjectKey ? mark : null,
+          p_reply: reply || null
+        });
+        if (subjectKey && mark !== "") {
+          setSubjectTotalMark(roll, subjectKey, subjectTotalMark);
+        }
+        setOk("uMsg", "Mark / reply saved.");
+        loadStudentSubjectsForUstad();
+      } catch (e) {
+        setErr("uMsg", e.message || "Could not save mark.");
+      }
+    }
+
+    async function adminAddStudent() {
+      const fullName = document.getElementById("admStuName").value.trim();
+      const roll = normalizeRoll(document.getElementById("admStuRoll").value.trim());
+      const dobRaw = document.getElementById("admStuDob").value.trim();
+      const dob = normalizeDobDdMmYyyy(dobRaw);
+      const phone = combinePhoneWithCode("admStuCc", "admStuPhone");
+      const guardianName = document.getElementById("admStuGuardianName").value.trim();
+      const guardianRelation = document.getElementById("admStuGuardianRelation").value.trim();
+      const guardianPhone = combinePhoneWithCode("admStuGuardianCc", "admStuGuardianPhone");
+      const address = document.getElementById("admStuAddress").value.trim();
+      const urlVal = document.getElementById("admStuPhotoUrl").value.trim();
+      const photo = uploadedAdminStudentPhoto || (urlVal && urlVal !== "(Uploaded Photo Selected)" ? urlVal : null);
+
+      if (!fullName || !roll || !dobRaw) {
+        setErr("admStuMsg", "Please enter Full Name, Roll Number, and Date of Birth (DD/MM/YYYY).");
+        return;
+      }
+      if (!isValidDobDdMmYyyy(dob)) {
+        setErr("admStuMsg", "Please enter valid Date of Birth in DD/MM/YYYY format.");
+        return;
+      }
+      if (!activeAdminCreds) {
+        setErr("admStuMsg", "Ustad session missing. Please login again.");
+        return;
+      }
+
+      await clearRemovedRollEverywhere(roll);
+
+      try {
+        await callRpc("admin_add_student", {
+          p_phone: activeAdminCreds.phone,
+          p_password: activeAdminCreds.password,
+          p_full_name: fullName,
+          p_roll_number: roll,
           p_dob: dob,
-          p_phone: phone,
-          p_guardian_name: guardian_name,
-          p_guardian_phone: guardian_phone,
+          p_phone_stu: phone,
+          p_guardian_name: guardianName,
+          p_guardian_relation: guardianRelation,
+          p_guardian_phone: guardianPhone,
           p_address: address,
           p_photo: photo
         });
-        await clearRemovedRollEverywhere(roll_number);
+
         uploadedAdminStudentPhoto = null;
         document.getElementById("admStuName").value = "";
         document.getElementById("admStuRoll").value = "";
@@ -4000,39 +4112,77 @@
         document.getElementById("admStuGuardianPhone").value = "";
         document.getElementById("admStuAddress").value = "";
         document.getElementById("admStuPhotoUrl").value = "";
+        document.getElementById("admStuPhotoFile").value = "";
 
-        setOk("admStuMsg", `Saved student ${full_name} under Roll No ${roll_number} (DOB: ${dob}).`);
+        setOk("admStuMsg", `Student "${fullName}" (${roll}) added.`);
         await renderTotalStudentsList();
       } catch (e) {
-        setErr("admStuMsg", `Could not add student: ${e.message}`);
+        setErr("admStuMsg", e.message || "Could not add student.");
       }
     }
 
-    async function renderUstadPayments() {
-      const box = document.getElementById("ustadPayments");
-      if (!activeAdminCreds || !box) return;
+    function getNotifMediaMap() {
+      return getLocalMap(NOTIF_MEDIA_MAP_KEY);
+    }
 
+    function saveNotifMediaForTitle(title, mediaDataUrl) {
+      if (!title || !mediaDataUrl) return;
+      const map = getNotifMediaMap();
+      map[title.trim()] = mediaDataUrl;
+      setLocalMap(NOTIF_MEDIA_MAP_KEY, map);
+    }
+
+    function renderNotificationMediaHtml(title) {
+      const map = getNotifMediaMap();
+      const mediaSrc = map[(title || "").trim()];
+      if (!mediaSrc) return "";
+      if (mediaSrc.startsWith("data:video")) {
+        return `<video src="${mediaSrc}" controls style="width:100%;max-height:220px;border-radius:10px;margin-top:8px;background:#14120e;"></video>`;
+      }
+      return `<img src="${mediaSrc}" alt="${title}" style="width:100%;max-height:220px;object-fit:cover;border-radius:10px;margin-top:8px;" />`;
+    }
+
+    async function fetchNotificationsList() {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/mds_notifications?select=*&order=id.desc&_t=${Date.now()}`, {
+        cache: "no-store",
+        headers: apiHeaders()
+      });
+      if (!res.ok) throw new Error("Could not load notifications.");
+      return await res.json();
+    }
+
+    function formatNotificationsHtml(rows) {
+      if (!Array.isArray(rows) || !rows.length) {
+        return "<p>No notifications posted yet.</p>";
+      }
+      return rows.map(n => `
+        <div class="home-notif-item">
+          <strong>${n.title}</strong>
+          <p style="margin:3px 0 0;">${n.body}</p>
+          ${renderNotificationMediaHtml(n.title)}
+        </div>
+      `).join("");
+    }
+
+    async function loadHomeNotifications() {
+      const homeBox = document.getElementById("homeNotificationsList");
+      if (!homeBox) return;
       try {
-        const list = await callRpc("admin_get_payments", {
-          p_phone: activeAdminCreds.phone,
-          p_password: activeAdminCreds.password
-        });
-        const items = Array.isArray(list) ? list : [];
-        if (!items.length) {
-          box.innerHTML = `<p>No donation payment messages found.</p>`;
-          return;
-        }
-
-        box.innerHTML = items.map(p => `
-          <div class="row">
-            <div>
-              <div><strong>${p.sender_name}</strong> — INR ${p.amount}</div>
-              <p style="font-size:0.84rem;">${p.purpose} | Ref: ${p.utr_or_ref || "-"} | Status: <strong>${p.status}</strong></p>
-            </div>
-          </div>
-        `).join("");
+        const rows = await fetchNotificationsList();
+        homeBox.innerHTML = formatNotificationsHtml(rows);
       } catch (e) {
-        box.innerHTML = `<p>Unable to load donation messages: ${e.message}</p>`;
+        homeBox.innerHTML = "<p>No notifications posted yet.</p>";
+      }
+    }
+
+    async function loadAppNotifications() {
+      const appBox = document.getElementById("appNotificationsList");
+      if (!appBox) return;
+      try {
+        const rows = await fetchNotificationsList();
+        appBox.innerHTML = formatNotificationsHtml(rows);
+      } catch (e) {
+        appBox.innerHTML = "<p>No notifications posted yet.</p>";
       }
     }
 
@@ -4044,215 +4194,432 @@
         return;
       }
       if (!activeAdminCreds) {
-        setErr("notifMsg", "Admin session expired. Please log in again.");
+        setErr("notifMsg", "Ustad session missing. Please login again.");
         return;
       }
 
       try {
-        const created = await callRpc("admin_add_notification", {
+        await callRpc("admin_add_notification", {
           p_phone: activeAdminCreds.phone,
           p_password: activeAdminCreds.password,
           p_title: title,
           p_body: body
         });
-        const createdId = Array.isArray(created) && created[0] && created[0].id
-          ? created[0].id
-          : (created && created.id ? created.id : null);
-
         if (uploadedNotifMediaDataUrl) {
-          const mediaMap = getLocalMap(NOTIF_MEDIA_MAP_KEY);
-          if (createdId) {
-            mediaMap[String(createdId)] = uploadedNotifMediaDataUrl;
-          }
-          mediaMap[`latest_${Date.now()}`] = uploadedNotifMediaDataUrl;
-          setLocalMap(NOTIF_MEDIA_MAP_KEY, mediaMap);
+          saveNotifMediaForTitle(title, uploadedNotifMediaDataUrl);
           uploadedNotifMediaDataUrl = null;
           document.getElementById("notifMediaFile").value = "";
         }
-
         document.getElementById("notifTitle").value = "";
         document.getElementById("notifBody").value = "";
         setOk("notifMsg", "Notification published.");
-        await loadHomeNotifications();
-        await loadAppNotifications();
-        await renderUstadNotifications();
+        renderUstadNotifications();
+        loadHomeNotifications();
+        loadAppNotifications();
       } catch (e) {
-        setErr("notifMsg", `Failed to add notification: ${e.message}`);
+        setErr("notifMsg", e.message || "Could not publish notification.");
       }
-    }
-
-    async function deleteNotificationItem(id) {
-      try {
-        await fetch(`${SUPABASE_URL}/rest/v1/mds_notifications?id=eq.${encodeURIComponent(id)}`, {
-          method: "DELETE",
-          headers: apiHeaders()
-        });
-        const mediaMap = getLocalMap(NOTIF_MEDIA_MAP_KEY);
-        delete mediaMap[String(id)];
-        setLocalMap(NOTIF_MEDIA_MAP_KEY, mediaMap);
-        await loadHomeNotifications();
-        await loadAppNotifications();
-        await renderUstadNotifications();
-      } catch (e) {}
     }
 
     async function renderUstadNotifications() {
       const box = document.getElementById("ustadNotifsList");
+      if (!box) return;
       try {
-        const visibleList = await fetchNotificationsList();
-        box.innerHTML = visibleList.length
-          ? visibleList.map(n => `
-              <div class="row">
-                <div>
-                  <strong>${n.title}</strong>: ${n.body}
-                  ${renderNotifMediaBlock(n.mediaData)}
-                </div>
-                <button type="button" class="ghost danger-ghost" onclick="deleteNotificationItem(${n.id})">Delete</button>
-              </div>
-            `).join("")
-          : `<p>No notifications yet.</p>`;
-      } catch (e) {
-        box.innerHTML = "";
-      }
-    }
-
-    async function loadStudentSubjectsForUstad() {
-      const roll = normalizeRoll(document.getElementById("uRoll").value);
-      const chipsBox = document.getElementById("ustadExistingSubjects");
-      if (!roll) {
-        chipsBox.innerHTML = "";
-        return;
-      }
-
-      if (!cachedStudentsList.length && activeAdminCreds) {
-        try {
-          cachedStudentsList = await callRpc("admin_get_students", {
-            p_phone: activeAdminCreds.phone,
-            p_password: activeAdminCreds.password
-          }) || [];
-        } catch (e) {}
-      }
-
-      const student = cachedStudentsList.find(s => normalizeRoll(s.roll_number) === roll);
-      if (!student) {
-        chipsBox.innerHTML = `<span style="font-size:0.82rem;color:var(--text-secondary);">Student not found in list yet.</span>`;
-        return;
-      }
-
-      const marks = student.marks || {};
-      const keys = Object.keys(marks);
-      if (!keys.length) {
-        chipsBox.innerHTML = `<span style="font-size:0.82rem;color:var(--text-secondary);">No marks added yet for ${roll}.</span>`;
-        return;
-      }
-
-      chipsBox.innerHTML = keys.map(sub => {
-        const subTotal = getSubjectTotalMark(roll, sub);
-        return `
-          <button type="button" class="subject-chip" onclick="selectSubjectToEdit('${String(sub).replace(/'/g, "\\'")}', ${marks[sub]}, ${subTotal}, this)">
-            ${sub}: ${marks[sub]}/${subTotal} (Edit)
-          </button>
-        `;
-      }).join("");
-    }
-
-    function selectSubjectToEdit(subjectName, currentMark, subjectTotal, btnEl) {
-      const parsed = parseExamSubjectKey(subjectName);
-      if (parsed.semester) {
-        const semEl = document.getElementById("uSemester");
-        if (semEl) semEl.value = parsed.semester;
-      }
-      if (parsed.examType) {
-        const exEl = document.getElementById("uExamName");
-        if (exEl) exEl.value = parsed.examType;
-      }
-      document.getElementById("uSubject").value = parsed.subject;
-      document.getElementById("uMark").value = currentMark;
-      document.getElementById("uSubjectTotalMark").value = subjectTotal || 100;
-      document.querySelectorAll(".subject-chip").forEach(el => el.classList.remove("selected"));
-      if (btnEl) btnEl.classList.add("selected");
-    }
-
-    async function saveMarkReply() {
-      const roll = normalizeRoll(document.getElementById("uRoll").value);
-      const semester = document.getElementById("uSemester").value.trim();
-      const examName = document.getElementById("uExamName").value.trim();
-      const sub = document.getElementById("uSubject").value.trim();
-      const mark = Number(document.getElementById("uMark").value);
-      const subjectTotal = Number(document.getElementById("uSubjectTotalMark").value);
-      const reply = document.getElementById("uReply").value.trim();
-
-      if (!roll || !sub || Number.isNaN(mark) || mark < 0 || Number.isNaN(subjectTotal) || subjectTotal <= 0) {
-        setErr("uMsg", "Please enter valid Roll Number, subject name, and marks.");
-        return;
-      }
-      if (!activeAdminCreds) {
-        setErr("uMsg", "Admin session expired. Please log in again.");
-        return;
-      }
-
-      const labelParts = [];
-      if (semester) labelParts.push(semester);
-      if (examName) labelParts.push(examName);
-      labelParts.push(sub);
-      const fullKey = labelParts.join(" — ");
-
-      const student = cachedStudentsList.find(s => normalizeRoll(s.roll_number) === roll);
-      const targetRoll = student ? student.roll_number : roll;
-      const existingMarks = student ? (student.marks || {}) : {};
-      const updatedMarks = Object.assign({}, existingMarks, { [fullKey]: mark });
-      const finalReply = reply ? reply : (student ? (student.ustad_reply || "") : "");
-
-      try {
-        const ok = await callRpc("admin_upsert_student_marks", {
-          p_phone: activeAdminCreds.phone,
-          p_password: activeAdminCreds.password,
-          p_roll: targetRoll,
-          p_marks: updatedMarks,
-          p_reply: finalReply
-        });
-        if (!ok) {
-          setErr("uMsg", "No student record found for this Roll Number.");
+        const rows = await fetchNotificationsList();
+        if (!Array.isArray(rows) || !rows.length) {
+          box.innerHTML = "<p>No notifications yet.</p>";
           return;
         }
-        setSubjectTotalMark(targetRoll, fullKey, subjectTotal);
-        document.getElementById("uReply").value = "";
-        setOk("uMsg", `Published "${fullKey}" (${mark}/${subjectTotal}) for Roll No ${targetRoll}.`);
-        await renderTotalStudentsList();
-        await loadStudentSubjectsForUstad();
+        box.innerHTML = rows.map(n => `
+          <div class="row">
+            <div>
+              <strong>${n.title}</strong>
+              <div style="font-size:0.84rem;">${n.body}</div>
+              ${renderNotificationMediaHtml(n.title)}
+            </div>
+            <button type="button" class="ghost danger-ghost" onclick="deleteNotification(${n.id})">Delete</button>
+          </div>
+        `).join("");
       } catch (e) {
-        setErr("uMsg", `Error updating marks: ${e.message}`);
+        box.innerHTML = "<p>Could not load notifications.</p>";
       }
     }
 
-    async function triggerAdminMobileNotification(title, body) {
-      if (!("Notification" in window)) return;
+    async function deleteNotification(notifId) {
+      if (!activeAdminCreds) return;
       try {
-        if (Notification.permission === "granted") {
-          new Notification(title, { body });
-        } else if (Notification.permission !== "denied") {
-          const perm = await Notification.requestPermission();
-          if (perm === "granted") {
-            new Notification(title, { body });
-          }
-        }
+        await callRpc("admin_delete_notification", {
+          p_phone: activeAdminCreds.phone,
+          p_password: activeAdminCreds.password,
+          p_id: notifId
+        });
+        renderUstadNotifications();
+        loadHomeNotifications();
+        loadAppNotifications();
       } catch (e) {}
     }
 
-    async function sendDuaWasiyyath() {
-      const senderName = (document.getElementById("gDuaName").value || document.getElementById("gName").value || "").trim();
-      const duaText = document.getElementById("gDuaWasiyyath").value.trim();
-      if (!duaText) {
-        setErr("gMsg", "Please enter your Dua / Wasiyyath message before submitting.");
+    function isVideoMedia(urlOrData) {
+      if (!urlOrData) return false;
+      const lower = String(urlOrData).toLowerCase();
+      return lower.startsWith("data:video") || /\.(mp4|webm|ogg|mov)(\?|$)/i.test(lower);
+    }
+
+    function renderMediaElement(item) {
+      const src = item.image_url || "";
+      if (!src) return "";
+      if (isVideoMedia(src)) {
+        return `<video src="${src}" controls preload="metadata"></video>`;
+      }
+      return `<img src="${src}" alt="${item.title || "Gallery Media"}" />`;
+    }
+
+    async function fetchAndRenderAllGalleries() {
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/mds_gallery?select=*&order=id.desc&_t=${Date.now()}`, {
+          cache: "no-store",
+          headers: apiHeaders()
+        });
+        if (!res.ok) return;
+        cachedGalleryItems = await res.json();
+        filterGalleryMedia(currentGalleryFilter);
+        filterAppGallery(currentAppGalleryFilter);
+      } catch (e) {}
+    }
+
+    function filterGalleryMedia(typeFilter) {
+      currentGalleryFilter = typeFilter || "all";
+      document.getElementById("tabGalAll").classList.toggle("active", currentGalleryFilter === "all");
+      document.getElementById("tabGalPhotos").classList.toggle("active", currentGalleryFilter === "photo");
+      document.getElementById("tabGalVideos").classList.toggle("active", currentGalleryFilter === "video");
+
+      const box = document.getElementById("publicGalleryContent");
+      if (!box) return;
+
+      const items = (cachedGalleryItems || []).filter(item => {
+        if (currentGalleryFilter === "photo") return !isVideoMedia(item.image_url);
+        if (currentGalleryFilter === "video") return isVideoMedia(item.image_url);
+        return true;
+      });
+
+      if (!items.length) {
+        box.innerHTML = "<p>No media items available in this view yet.</p>";
         return;
       }
 
-      const formattedMsg = senderName
-        ? `Dua / Wasiyyath from ${senderName}: ${duaText}`
-        : `Dua / Wasiyyath: ${duaText}`;
+      box.innerHTML = `<div class="gallery-grid">${items.map(item => `
+        <div class="gallery-item">
+          ${renderMediaElement(item)}
+          <strong>${item.title || "Untitled"}</strong>
+          ${item.caption ? `<p style="font-size:0.84rem;margin-top:4px;">${item.caption}</p>` : ""}
+        </div>
+      `).join("")}</div>`;
+    }
+
+    function filterAppGallery(typeFilter) {
+      currentAppGalleryFilter = typeFilter || "all";
+      document.getElementById("appGalAll").classList.toggle("active", currentAppGalleryFilter === "all");
+      document.getElementById("appGalPhotos").classList.toggle("active", currentAppGalleryFilter === "photo");
+      document.getElementById("appGalVideos").classList.toggle("active", currentAppGalleryFilter === "video");
+
+      const box = document.getElementById("appGalleryContent");
+      if (!box) return;
+
+      const items = (cachedGalleryItems || []).filter(item => {
+        if (currentAppGalleryFilter === "photo") return !isVideoMedia(item.image_url);
+        if (currentAppGalleryFilter === "video") return isVideoMedia(item.image_url);
+        return true;
+      });
+
+      if (!items.length) {
+        box.innerHTML = "<p>No gallery items available yet.</p>";
+        return;
+      }
+
+      box.innerHTML = `<div class="gallery-grid">${items.map(item => `
+        <div class="gallery-item">
+          ${renderMediaElement(item)}
+          <strong>${item.title || "Untitled"}</strong>
+          ${item.caption ? `<p style="font-size:0.84rem;margin-top:4px;">${item.caption}</p>` : ""}
+        </div>
+      `).join("")}</div>`;
+    }
+
+    function renderOthersGalleryManager() {
+      const box = document.getElementById("othersGalleryList");
+      if (!box) return;
+      const items = cachedGalleryItems || [];
+      if (!items.length) {
+        box.innerHTML = "<p>No gallery items yet.</p>";
+        return;
+      }
+      box.innerHTML = `<div class="gallery-grid">${items.map(item => {
+        const safeTitle = (item.title || "").replace(/'/g, "\\'");
+        const safeCaption = (item.caption || "").replace(/'/g, "\\'");
+        const safeUrl = (item.image_url && !item.image_url.startsWith("data:")) ? item.image_url.replace(/'/g, "\\'") : "";
+        return `
+          <div class="gallery-item">
+            ${renderMediaElement(item)}
+            <strong>${item.title || "Untitled"}</strong>
+            ${item.caption ? `<p style="font-size:0.84rem;margin-top:4px;">${item.caption}</p>` : ""}
+            <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;">
+              <button type="button" class="ghost" onclick="startEditOthersGallery(${item.id}, '${safeTitle}', '${safeCaption}', '${safeUrl}')">Edit</button>
+              <button type="button" class="ghost danger-ghost" onclick="deleteGalleryItem(${item.id}, 'others')">Delete</button>
+            </div>
+          </div>
+        `;
+      }).join("")}</div>`;
+    }
+
+    function startEditOthersGallery(id, title, caption, url) {
+      document.getElementById("othersEditGalleryId").value = id;
+      document.getElementById("othersGalTitle").value = title;
+      document.getElementById("othersGalCaption").value = caption;
+      document.getElementById("othersGalUrl").value = url;
+      uploadedOthersGalMediaDataUrl = null;
+      document.getElementById("othersGalSaveBtn").textContent = "Update Gallery Item";
+    }
+
+    function clearOthersGalleryForm() {
+      document.getElementById("othersEditGalleryId").value = "";
+      document.getElementById("othersGalTitle").value = "";
+      document.getElementById("othersGalCaption").value = "";
+      document.getElementById("othersGalUrl").value = "";
+      document.getElementById("othersGalFile").value = "";
+      uploadedOthersGalMediaDataUrl = null;
+      document.getElementById("othersGalSaveBtn").textContent = "Add to Gallery";
+    }
+
+    async function saveGalleryItemFromOthers() {
+      const editId = document.getElementById("othersEditGalleryId").value.trim();
+      const title = document.getElementById("othersGalTitle").value.trim();
+      const caption = document.getElementById("othersGalCaption").value.trim();
+      const rawUrl = document.getElementById("othersGalUrl").value.trim();
+      const mediaUrl = uploadedOthersGalMediaDataUrl || (rawUrl && !rawUrl.startsWith("(Selected File:") ? rawUrl : "");
+
+      if (!title || !mediaUrl) {
+        setErr("othersGalMsg", "Please enter a title and select or paste a photo/video.");
+        return;
+      }
+
+      try {
+        if (editId) {
+          const res = await fetch(`${SUPABASE_URL}/rest/v1/mds_gallery?id=eq.${encodeURIComponent(editId)}`, {
+            method: "PATCH",
+            cache: "no-store",
+            headers: apiHeaders(),
+            body: JSON.stringify({ title, caption, image_url: mediaUrl })
+          });
+          if (!res.ok) throw new Error(await res.text());
+          setOk("othersGalMsg", "Gallery item updated.");
+        } else {
+          const res = await fetch(`${SUPABASE_URL}/rest/v1/mds_gallery`, {
+            method: "POST",
+            cache: "no-store",
+            headers: apiHeaders(),
+            body: JSON.stringify({ title, caption, image_url: mediaUrl })
+          });
+          if (!res.ok) throw new Error(await res.text());
+          setOk("othersGalMsg", "Added to gallery.");
+        }
+        clearOthersGalleryForm();
+        await fetchAndRenderAllGalleries();
+        renderOthersGalleryManager();
+      } catch (e) {
+        setErr("othersGalMsg", e.message || "Could not save gallery item.");
+      }
+    }
+
+    function renderUstadGalleryManager() {
+      const box = document.getElementById("ustadGalleryManagerContent");
+      if (!box) return;
+      const items = cachedGalleryItems || [];
+      box.innerHTML = `
+        <input type="hidden" id="ustadEditGalleryId" value="" />
+        <input id="ustadGalTitle" placeholder="Photo / Video Title" />
+        <input id="ustadGalCaption" placeholder="Short Caption (Optional)" />
+        <span class="field-label">Upload Photo or Video File</span>
+        <input id="ustadGalFile" type="file" accept="image/*,video/*" onchange="handleUstadGalleryFile(event)" />
+        <input id="ustadGalUrl" placeholder="Or paste Photo / Video URL" />
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+          <button type="button" class="action-btn" id="ustadGalSaveBtn" onclick="saveGalleryItemFromUstad()">Save Gallery Item</button>
+          <button type="button" class="ghost" onclick="clearUstadGalleryForm()">Clear</button>
+        </div>
+        <p id="ustadGalMsg" class="ok"></p>
+        <div class="gallery-grid">${items.map(item => {
+          const safeTitle = (item.title || "").replace(/'/g, "\\'");
+          const safeCaption = (item.caption || "").replace(/'/g, "\\'");
+          const safeUrl = (item.image_url && !item.image_url.startsWith("data:")) ? item.image_url.replace(/'/g, "\\'") : "";
+          return `
+            <div class="gallery-item">
+              ${renderMediaElement(item)}
+              <strong>${item.title || "Untitled"}</strong>
+              ${item.caption ? `<p style="font-size:0.84rem;margin-top:4px;">${item.caption}</p>` : ""}
+              <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;">
+                <button type="button" class="ghost" onclick="startEditUstadGallery(${item.id}, '${safeTitle}', '${safeCaption}', '${safeUrl}')">Edit</button>
+                <button type="button" class="ghost danger-ghost" onclick="deleteGalleryItem(${item.id}, 'ustad')">Delete</button>
+              </div>
+            </div>
+          `;
+        }).join("")}</div>
+      `;
+    }
+
+    function startEditUstadGallery(id, title, caption, url) {
+      document.getElementById("ustadEditGalleryId").value = id;
+      document.getElementById("ustadGalTitle").value = title;
+      document.getElementById("ustadGalCaption").value = caption;
+      document.getElementById("ustadGalUrl").value = url;
+      uploadedUstadGalMediaDataUrl = null;
+      document.getElementById("ustadGalSaveBtn").textContent = "Update Gallery Item";
+    }
+
+    function clearUstadGalleryForm() {
+      document.getElementById("ustadEditGalleryId").value = "";
+      document.getElementById("ustadGalTitle").value = "";
+      document.getElementById("ustadGalCaption").value = "";
+      document.getElementById("ustadGalUrl").value = "";
+      const fEl = document.getElementById("ustadGalFile");
+      if (fEl) fEl.value = "";
+      uploadedUstadGalMediaDataUrl = null;
+      document.getElementById("ustadGalSaveBtn").textContent = "Save Gallery Item";
+    }
+
+    async function saveGalleryItemFromUstad() {
+      const editId = document.getElementById("ustadEditGalleryId").value.trim();
+      const title = document.getElementById("ustadGalTitle").value.trim();
+      const caption = document.getElementById("ustadGalCaption").value.trim();
+      const rawUrl = document.getElementById("ustadGalUrl").value.trim();
+      const mediaUrl = uploadedUstadGalMediaDataUrl || (rawUrl && !rawUrl.startsWith("(Selected File:") ? rawUrl : "");
+
+      if (!title || !mediaUrl) {
+        setErr("ustadGalMsg", "Please enter title and select or paste media.");
+        return;
+      }
+
+      try {
+        if (editId) {
+          const res = await fetch(`${SUPABASE_URL}/rest/v1/mds_gallery?id=eq.${encodeURIComponent(editId)}`, {
+            method: "PATCH",
+            cache: "no-store",
+            headers: apiHeaders(),
+            body: JSON.stringify({ title, caption, image_url: mediaUrl })
+          });
+          if (!res.ok) throw new Error(await res.text());
+          setOk("ustadGalMsg", "Gallery item updated.");
+        } else {
+          const res = await fetch(`${SUPABASE_URL}/rest/v1/mds_gallery`, {
+            method: "POST",
+            cache: "no-store",
+            headers: apiHeaders(),
+            body: JSON.stringify({ title, caption, image_url: mediaUrl })
+          });
+          if (!res.ok) throw new Error(await res.text());
+          setOk("ustadGalMsg", "Gallery item added.");
+        }
+        clearUstadGalleryForm();
+        await fetchAndRenderAllGalleries();
+        renderUstadGalleryManager();
+      } catch (e) {
+        setErr("ustadGalMsg", e.message || "Could not save gallery item.");
+      }
+    }
+
+    async function deleteGalleryItem(id, source) {
+      try {
+        await fetch(`${SUPABASE_URL}/rest/v1/mds_gallery?id=eq.${encodeURIComponent(id)}`, {
+          method: "DELETE",
+          cache: "no-store",
+          headers: apiHeaders()
+        });
+        await fetchAndRenderAllGalleries();
+        if (source === "others") renderOthersGalleryManager();
+        if (source === "ustad") renderUstadGalleryManager();
+      } catch (e) {}
+    }
+
+    function buildUpiUri(upiId, payeeName, amountVal, noteText, appScheme) {
+      const params = new URLSearchParams();
+      params.set("pa", upiId);
+      params.set("pn", payeeName);
+      if (amountVal && !Number.isNaN(Number(amountVal)) && Number(amountVal) > 0) {
+        params.set("am", String(Number(amountVal)));
+      }
+      params.set("cu", "INR");
+      if (noteText) params.set("tn", noteText);
+
+      const queryStr = params.toString();
+      if (appScheme === "gpay") return `tez://upi/pay?${queryStr}`;
+      if (appScheme === "phonepe") return `phonepe://pay?${queryStr}`;
+      if (appScheme === "paytm") return `paytmmp://pay?${queryStr}`;
+      if (appScheme === "bhim") return `bhim://pay?${queryStr}`;
+      return `upi://pay?${queryStr}`;
+    }
+
+    async function launchUpiApp(contextType, appScheme) {
+      const target = await syncQrUpiInputsAndLabels();
+      const donorName = (document.getElementById("gName").value || "").trim() || "Campus Supporter";
+      const purpose = (document.getElementById("gPurpose").value || "Free Campus Donation").trim();
+      const amount = (document.getElementById("gAmount").value || "").trim();
+      const note = `${purpose} — ${donorName}`;
+      const uri = buildUpiUri(target.upiId, target.payeeName, amount, note, appScheme);
+
+      try {
+        await fetch(`${SUPABASE_URL}/rest/v1/mds_payments`, {
+          method: "POST",
+          cache: "no-store",
+          headers: apiHeaders(),
+          body: JSON.stringify({
+            donor_name: donorName,
+            purpose,
+            amount: amount || "UPI",
+            status: `UPI Launched (${appScheme || "Default"}) -> ${target.upiId}`
+          })
+        });
+      } catch (e) {}
+
+      window.location.href = uri;
+      setOk("gMsg", `Opening UPI payment to ${target.payeeName} (${target.upiId})...`);
+    }
+
+    async function launchParentUpiApp(appScheme) {
+      const target = await syncQrUpiInputsAndLabels();
+      const donorName = (document.getElementById("pDonName").value || "").trim()
+        || (activeUser && (activeUser.parent_name || activeUser.guardian_name || activeUser.full_name))
+        || "Parent";
+      const purpose = (document.getElementById("pDonPurpose").value || "Parent Campus Donation").trim();
+      const amount = (document.getElementById("pDonAmount").value || "").trim();
+      const note = `${purpose} — ${donorName}`;
+      const uri = buildUpiUri(target.upiId, target.payeeName, amount, note, appScheme);
+
+      try {
+        await fetch(`${SUPABASE_URL}/rest/v1/mds_payments`, {
+          method: "POST",
+          cache: "no-store",
+          headers: apiHeaders(),
+          body: JSON.stringify({
+            donor_name: donorName,
+            purpose,
+            amount: amount || "UPI",
+            status: `Parent UPI (${appScheme || "Default"}) -> ${target.upiId}`
+          })
+        });
+      } catch (e) {}
+
+      window.location.href = uri;
+      setOk("pDonMsg", `Opening UPI payment to ${target.payeeName} (${target.upiId})...`);
+    }
+
+    async function sendDuaWasiyyath() {
+      const sender = (document.getElementById("gDuaName").value || document.getElementById("gName").value || "").trim();
+      const duaText = document.getElementById("gDuaWasiyyath").value.trim();
+      if (!duaText) {
+        setErr("gMsg", "Please enter your Dua / Wasiyyath message.");
+        return;
+      }
 
       pushLocalAlert(DUA_ALERTS_KEY, {
-        sender: senderName,
+        sender,
         text: duaText,
         time: new Date().toISOString()
       });
@@ -4260,29 +4627,115 @@
       try {
         await fetch(`${SUPABASE_URL}/rest/v1/mds_inquiries`, {
           method: "POST",
+          cache: "no-store",
           headers: apiHeaders(),
-          body: JSON.stringify({ message: formattedMsg })
+          body: JSON.stringify({
+            message: `Dua / Wasiyyath${sender ? ` from ${sender}` : ""}: ${duaText}`
+          })
         });
       } catch (e) {}
 
-      const adminAlertTitle = senderName ? `Dua / Wasiyyath from ${senderName}` : "New Dua / Wasiyyath";
-      await triggerAdminMobileNotification(adminAlertTitle, duaText);
+      document.getElementById("gDuaWasiyyath").value = "";
+      setOk("gMsg", "Dua / Wasiyyath sent to Admins/Ustads.");
       renderUstadAdminAlertsBanner();
       renderDuaWasiyyathInDonations();
-
-      document.getElementById("gDuaWasiyyath").value = "";
-      setOk("gMsg", "Dua / Wasiyyath submitted and notification sent to Admins.");
     }
 
-    loadHomeNotifications();
-    loadAboutConfig();
-    syncQrUpiInputsAndLabels();
-    renderUstadAdminAlertsBanner();
-    renderDuaWasiyyathInDonations();
+    async function sendParentDuaWasiyyath() {
+      const sender = (document.getElementById("pDonName").value || "").trim()
+        || (activeUser && (activeUser.parent_name || activeUser.guardian_name))
+        || "";
+      const duaText = document.getElementById("pDuaText").value.trim();
+      if (!duaText) {
+        setErr("pDonMsg", "Please write your Dua / Wasiyyath message.");
+        return;
+      }
 
-    if (restoreLockedSession()) {
-      openLockedDashboardDirectly();
+      pushLocalAlert(DUA_ALERTS_KEY, {
+        sender,
+        text: duaText,
+        time: new Date().toISOString()
+      });
+
+      try {
+        await fetch(`${SUPABASE_URL}/rest/v1/mds_inquiries`, {
+          method: "POST",
+          cache: "no-store",
+          headers: apiHeaders(),
+          body: JSON.stringify({
+            message: `Parent Dua / Wasiyyath${sender ? ` (${sender})` : ""}: ${duaText}`
+          })
+        });
+      } catch (e) {}
+
+      document.getElementById("pDuaText").value = "";
+      setOk("pDonMsg", "Dua / Wasiyyath sent to Admins/Ustads.");
+      renderUstadAdminAlertsBanner();
+      renderDuaWasiyyathInDonations();
     }
+
+    async function renderUstadPayments() {
+      const box = document.getElementById("ustadPayments");
+      if (!box) return;
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/mds_payments?select=*&order=id.desc&_t=${Date.now()}`, {
+          cache: "no-store",
+          headers: apiHeaders()
+        });
+        if (!res.ok) {
+          box.innerHTML = "<p>No donation records found.</p>";
+          return;
+        }
+        const rows = await res.json();
+        if (!Array.isArray(rows) || !rows.length) {
+          box.innerHTML = "<p>No donation records found.</p>";
+          return;
+        }
+        box.innerHTML = rows.map(r => `
+          <div class="row">
+            <div>
+              <strong>${r.donor_name || "Supporter"}</strong> — ${r.purpose || "Donation"}
+              <div style="font-size:0.82rem;">${r.status || ""}</div>
+            </div>
+            <strong>${r.amount || ""}</strong>
+          </div>
+        `).join("");
+      } catch (e) {
+        box.innerHTML = "<p>Could not load donation records.</p>";
+      }
+    }
+
+    function setErr(id, msg) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.className = "err";
+      el.textContent = msg;
+    }
+
+    function setOk(id, msg) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.className = "ok";
+      el.textContent = msg;
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      syncQrUpiInputsAndLabels();
+      loadAboutConfig();
+      loadHomeNotifications();
+      fetchAndRenderAllGalleries();
+
+      const restored = restoreLockedSession();
+      if (restored && activeUser && currentRole) {
+        updateChromeForSession();
+        enterInnerWorkspace(() => {
+          showInnerSection("loggedInAppSection");
+          switchAppTab("home");
+        });
+      } else {
+        updateChromeForSession();
+      }
+    });
   </script>
 </body>
 </html>

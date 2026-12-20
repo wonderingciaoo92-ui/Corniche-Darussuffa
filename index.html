@@ -206,7 +206,7 @@
 
     .portal-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
       max-width: 560px;
       margin: 0 auto;
@@ -1057,7 +1057,7 @@
     </div>
   </div>
 
-  <!-- HOME PAGE (GUEST LANDING) -->
+  <!-- HOME PAGE (LANDING) -->
   <section id="frontPage" class="front-stage">
     <div class="portal-box">
       <div class="logo-wrap">
@@ -1069,8 +1069,8 @@
       <p class="campus-tagline">An Islamic Daawa Campus for Huffaz</p>
 
       <div class="home-quick-actions">
-        <button type="button" class="home-action-btn" onclick="openDonationPage()">Free Donation & Dua</button>
-        <button type="button" class="home-action-btn" onclick="openPublicGallery()">Gallery (Photos & Videos)</button>
+        <button type="button" class="home-action-btn" onclick="requireGuestSignIn('guest_donation')">Free Donation & Dua</button>
+        <button type="button" class="home-action-btn" onclick="requireGuestSignIn('home')">Gallery (Photos & Videos)</button>
       </div>
 
       <div class="home-notifs-box">
@@ -1084,6 +1084,7 @@
         <button type="button" class="portal-card" onclick="openRole('student')">Student Login</button>
         <button type="button" class="portal-card" onclick="openRole('ustad')">Ustad Login</button>
         <button type="button" class="portal-card" onclick="openRole('parent')">Parent Login</button>
+        <button type="button" class="portal-card" onclick="openRole('guest')">Guest Login (OTP)</button>
       </div>
 
       <div class="home-about-box">
@@ -1129,8 +1130,7 @@
         <img class="header-logo-img" src="Madin_Daru_Suffa_Transparent_Logo.png" alt="Ma'din Daru Suffa Logo" />
       </a>
       <div id="guestTopActions" class="top-actions">
-        <button type="button" class="ghost" onclick="openDonationPage()">Free Donation & Dua</button>
-        <button type="button" class="ghost" onclick="openPublicGallery()">Gallery</button>
+        <button type="button" class="ghost" onclick="openRole('guest')">Guest Login (OTP)</button>
         <button type="button" class="ghost" onclick="goHome()">Home</button>
       </div>
       <div id="loggedInTopBadge" class="top-actions hidden">
@@ -1150,48 +1150,27 @@
         <p id="editAccountMsg" class="ok"></p>
       </div>
 
-      <!-- FREE DONATION & DUA / WASIYYATH PAGE (GUEST) -->
-      <div id="donationMoreDetailsSection" class="glass-card tab-animated hidden">
-        <h2>Free Donation & Dua / Wasiyyath</h2>
-        <p><strong>Ma’din Daru Suffa</strong> (Corniche Campus, Kadalundi) supports Huffaz education, daily meals, boarding, and Islamic scholarship. Submit your Dua / Wasiyyath request directly to the Admins/Ustads.</p>
+      <!-- GUEST AUTH (SIGN-IN REQUIRED — PHONE NUMBER + OTP) -->
+      <div id="guestAuthSection" class="glass-card tab-animated hidden">
+        <h2>Guest Portal (Sign-In Required)</h2>
+        <p>Sign in with your Phone Number and 6-digit OTP to access Notifications, Gallery, and Donations.</p>
 
-        <div id="donationMoreDetailsInfo" class="upi-launch-panel"></div>
-
-        <input id="gName" placeholder="Your Name (Optional)" />
-        <input id="gPurpose" value="Free Campus Donation" placeholder="Donation Purpose (e.g. Free Donation, Huffaz Support, Meal Fund)" />
-        <input id="gAmount" placeholder="Amount (INR — optional for Dua / Wasiyyath)" />
-
-        <div class="upi-launch-panel">
-          <p style="font-size:0.86rem;"><strong>Pay Directly via UPI Apps:</strong> Tap any UPI app below to open payment directly.</p>
-          <button type="button" class="action-btn" onclick="launchUpiApp('guest', '')">Pay via UPI App</button>
-          <div class="upi-apps-row">
-            <button type="button" class="ghost" onclick="launchUpiApp('guest', 'gpay')">GPay</button>
-            <button type="button" class="ghost" onclick="launchUpiApp('guest', 'phonepe')">PhonePe</button>
-            <button type="button" class="ghost" onclick="launchUpiApp('guest', 'paytm')">Paytm</button>
-            <button type="button" class="ghost" onclick="launchUpiApp('guest', 'bhim')">BHIM</button>
-          </div>
+        <span class="field-label">Phone Number (Country code +91)</span>
+        <div class="phone-cc-row">
+          <input id="guestLoginCc" class="cc-code-input" value="+91" placeholder="+91" />
+          <input id="guestLoginPhone" type="tel" inputmode="numeric" placeholder="Phone Number" onkeydown="if(event.key==='Enter'){event.preventDefault();sendGuestOtp();}" />
         </div>
 
-        <hr style="border:0;border-top:1px solid var(--gold-line);margin:18px 0;" />
-        <h3>Dua / Wasiyyath (Notifies Admins)</h3>
-        <input id="gDuaName" placeholder="Name for Dua / Wasiyyath (Optional)" />
-        <textarea id="gDuaWasiyyath" placeholder="Write your Dua / Wasiyyath message here (will notify Admins/Ustads)"></textarea>
-        <button type="button" class="action-btn" onclick="sendDuaWasiyyath()">Submit Dua / Wasiyyath to Admins</button>
-        <p id="gMsg" class="ok"></p>
-      </div>
+        <button type="button" class="action-btn" id="guestSendOtpBtn" onclick="sendGuestOtp()">Send OTP</button>
 
-      <!-- PUBLIC GALLERY (GUEST) -->
-      <div id="publicGallerySection" class="glass-card tab-animated hidden">
-        <h2>Gallery — Photos & Videos</h2>
-        <p>Photos and videos from Ma’din Daru Suffa — Corniche Campus Kadalundi.</p>
-
-        <div class="sub-tabs">
-          <button id="tabGalAll" type="button" class="ghost active" onclick="filterGalleryMedia('all')">All Media</button>
-          <button id="tabGalPhotos" type="button" class="ghost" onclick="filterGalleryMedia('photo')">Photos</button>
-          <button id="tabGalVideos" type="button" class="ghost" onclick="filterGalleryMedia('video')">Videos</button>
+        <div id="guestOtpVerifyBox" class="hidden" style="margin-top:10px;">
+          <span class="field-label">Enter 6-Digit OTP</span>
+          <input id="guestOtpInput" type="text" inputmode="numeric" maxlength="6" placeholder="6-digit OTP" onkeydown="if(event.key==='Enter'){event.preventDefault();verifyGuestOtp();}" />
+          <button type="button" class="action-btn" onclick="verifyGuestOtp()">Verify & Sign In</button>
+          <button type="button" class="ghost" style="margin-top:4px;" onclick="sendGuestOtp()">Resend OTP</button>
         </div>
 
-        <div id="publicGalleryContent"></div>
+        <p id="guestAuthMsg" class="err"></p>
       </div>
 
       <!-- STUDENT AUTH (NO PASSWORD NEEDED) -->
@@ -1269,7 +1248,7 @@
         <p id="parentAuthMsg" class="err"></p>
       </div>
 
-      <!-- USTAD / ADMIN AUTH (WITH FORGOT PASSWORD VIA PHONE NUMBER) -->
+      <!-- USTAD / ADMIN AUTH -->
       <div id="ustadAuthSection" class="glass-card tab-animated hidden">
         <h2>Ustad / Admin Portal</h2>
         <div class="sub-tabs">
@@ -1345,7 +1324,7 @@
         <p id="ustadAuthMsg" class="err"></p>
       </div>
 
-      <!-- LOGGED-IN APP WORKSPACE (STUDENT / PARENT / USTAD) -->
+      <!-- LOGGED-IN APP WORKSPACE (STUDENT / PARENT / USTAD / GUEST) -->
       <div id="loggedInAppSection" class="hidden">
         <!-- TAB 1: HOME -->
         <div id="appTabHome" class="glass-card tab-animated">
@@ -1640,6 +1619,36 @@
           <p id="pDonMsg" class="ok"></p>
         </div>
 
+        <!-- TAB 2F: GUEST DONATION VIEW (SIGN-IN REQUIRED) -->
+        <div id="appTabGuestDonation" class="glass-card tab-animated hidden">
+          <h2>Free Donation & Dua / Wasiyyath</h2>
+          <p><strong>Ma’din Daru Suffa</strong> (Corniche Campus, Kadalundi) supports Huffaz education, daily meals, boarding, and Islamic scholarship. Submit your Dua / Wasiyyath request directly to the Admins/Ustads.</p>
+
+          <div id="donationMoreDetailsInfo" class="upi-launch-panel"></div>
+
+          <input id="gName" placeholder="Your Name (Optional)" />
+          <input id="gPurpose" value="Free Campus Donation" placeholder="Donation Purpose (e.g. Free Donation, Huffaz Support, Meal Fund)" />
+          <input id="gAmount" placeholder="Amount (INR — optional for Dua / Wasiyyath)" />
+
+          <div class="upi-launch-panel">
+            <p style="font-size:0.86rem;"><strong>Pay Directly via UPI Apps:</strong> Tap any UPI app below to open payment directly.</p>
+            <button type="button" class="action-btn" onclick="launchUpiApp('guest', '')">Pay via UPI App</button>
+            <div class="upi-apps-row">
+              <button type="button" class="ghost" onclick="launchUpiApp('guest', 'gpay')">GPay</button>
+              <button type="button" class="ghost" onclick="launchUpiApp('guest', 'phonepe')">PhonePe</button>
+              <button type="button" class="ghost" onclick="launchUpiApp('guest', 'paytm')">Paytm</button>
+              <button type="button" class="ghost" onclick="launchUpiApp('guest', 'bhim')">BHIM</button>
+            </div>
+          </div>
+
+          <hr style="border:0;border-top:1px solid var(--gold-line);margin:18px 0;" />
+          <h3>Dua / Wasiyyath (Notifies Admins)</h3>
+          <input id="gDuaName" placeholder="Name for Dua / Wasiyyath (Optional)" />
+          <textarea id="gDuaWasiyyath" placeholder="Write your Dua / Wasiyyath message here (will notify Admins/Ustads)"></textarea>
+          <button type="button" class="action-btn" onclick="sendDuaWasiyyath()">Submit Dua / Wasiyyath to Admins</button>
+          <p id="gMsg" class="ok"></p>
+        </div>
+
         <!-- TAB 2E: OTHERS TAB (GALLERY ADD / EDIT / DELETE — STUDENT PORTAL ONLY) -->
         <div id="appTabOthers" class="glass-card tab-animated hidden">
           <h2>Others — Gallery Manager</h2>
@@ -1668,9 +1677,9 @@
           <h2>Profile Details</h2>
           <div id="profileDetailsContainer"></div>
           <div class="profile-actions-bar">
-            <button type="button" class="ghost" onclick="toggleEditAccountView()">Edit Account</button>
+            <button id="btnEditAccount" type="button" class="ghost" onclick="toggleEditAccountView()">Edit Account</button>
             <button type="button" class="ghost" onclick="logout()">Logout</button>
-            <button type="button" class="ghost danger-ghost" onclick="openDeleteConfirmModal()">Delete Account</button>
+            <button id="btnDeleteAccount" type="button" class="ghost danger-ghost" onclick="openDeleteConfirmModal()">Delete Account</button>
           </div>
         </div>
       </div>
@@ -1696,6 +1705,11 @@
       <button id="bnavParentDonation" type="button" class="bottom-nav-btn hidden" onclick="switchAppTab('parent_donation')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
         <span>Donation</span>
+      </button>
+
+      <button id="bnavGuestDonation" type="button" class="bottom-nav-btn hidden" onclick="switchAppTab('guest_donation')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        <span>Donations</span>
       </button>
 
       <button id="bnavOthers" type="button" class="bottom-nav-btn hidden" onclick="switchAppTab('others')">
@@ -1734,6 +1748,8 @@
     let activeSessionToken = null;
     let sessionWatchTimer = null;
     let activeAppTab = "home";
+    let pendingGuestPhone = "";
+    let pendingGuestRedirectTab = "home";
     let activeUstadStudentSub = "total";
     let activeNotifAboutSub = "about";
     let pendingStudentToRemove = null;
@@ -1747,7 +1763,6 @@
     let uploadedOthersGalMediaDataUrl = null;
     let uploadedUstadGalMediaDataUrl = null;
     let cachedGalleryItems = [];
-    let currentGalleryFilter = "all";
     let currentAppGalleryFilter = "all";
     let cachedStudentsList = [];
 
@@ -1915,7 +1930,7 @@
 
     async function checkIfLoggedInElsewhere() {
       if (!activeUser || !currentRole || !activeSessionToken) return;
-      const idVal = currentRole === "ustad"
+      const idVal = (currentRole === "ustad" || currentRole === "guest")
         ? (activeUser.phone_number || (activeAdminCreds && activeAdminCreds.phone) || "")
         : (activeUser.roll_number || "");
       if (!idVal) return;
@@ -2630,29 +2645,38 @@
       const secondLabel = document.getElementById("bnavSecondLabel");
       const secondIcon = document.getElementById("bnavSecondIcon");
       const parentDonBtn = document.getElementById("bnavParentDonation");
+      const guestDonBtn = document.getElementById("bnavGuestDonation");
       const othersBtn = document.getElementById("bnavOthers");
+      const editAccBtn = document.getElementById("btnEditAccount");
+      const delAccBtn = document.getElementById("btnDeleteAccount");
 
       if (guestTop) guestTop.classList.toggle("hidden", isLoggedIn);
       if (loggedBadge) loggedBadge.classList.toggle("hidden", !isLoggedIn);
       if (bottomNav) bottomNav.classList.toggle("hidden", !isLoggedIn);
 
       if (isLoggedIn) {
-        if (roleLabelEl) {
-          roleLabelEl.textContent = currentRole === "student"
-            ? "Student Portal"
-            : currentRole === "parent"
-              ? "Parent Portal"
-              : "Ustad / Admin Portal";
-        }
-
         const isUstad = currentRole === "ustad";
         const isParent = currentRole === "parent";
         const isStudent = currentRole === "student";
+        const isGuest = currentRole === "guest";
+
+        if (roleLabelEl) {
+          roleLabelEl.textContent = isStudent
+            ? "Student Portal"
+            : isParent
+              ? "Parent Portal"
+              : isGuest
+                ? "Guest Portal"
+                : "Ustad / Admin Portal";
+        }
 
         if (studentsBtn) studentsBtn.classList.toggle("hidden", !isUstad);
-        if (secondBtn) secondBtn.classList.toggle("hidden", false);
+        if (secondBtn) secondBtn.classList.toggle("hidden", isGuest);
         if (parentDonBtn) parentDonBtn.classList.toggle("hidden", !isParent);
+        if (guestDonBtn) guestDonBtn.classList.toggle("hidden", !isGuest);
         if (othersBtn) othersBtn.classList.toggle("hidden", !isStudent);
+        if (editAccBtn) editAccBtn.classList.toggle("hidden", isGuest);
+        if (delAccBtn) delAccBtn.classList.toggle("hidden", isGuest);
 
         if (isUstad) {
           if (secondLabel) secondLabel.textContent = "Donations";
@@ -2668,17 +2692,37 @@
       }
     }
 
+    function requireGuestSignIn(targetTab) {
+      if (activeUser && currentRole) {
+        enterInnerWorkspace(() => {
+          showInnerSection("loggedInAppSection");
+          if (currentRole === "guest") {
+            switchAppTab(targetTab === "guest_donation" ? "guest_donation" : "home");
+          } else if (currentRole === "parent" && targetTab === "guest_donation") {
+            switchAppTab("parent_donation");
+          } else if (currentRole === "ustad" && targetTab === "guest_donation") {
+            switchAppTab("second");
+          } else {
+            switchAppTab("home");
+          }
+        });
+        return;
+      }
+      pendingGuestRedirectTab = targetTab || "home";
+      openRole("guest");
+    }
+
     function switchAppTab(tabName) {
       if (!activeUser || !currentRole) return;
-      if (tabName === "others" && currentRole !== "student") {
-        tabName = "home";
-      }
+      if (tabName === "others" && currentRole !== "student") tabName = "home";
+      if (tabName === "guest_donation" && currentRole !== "guest") tabName = "home";
       activeAppTab = tabName;
 
       document.getElementById("bnavHome").classList.toggle("active", tabName === "home");
       document.getElementById("bnavStudents").classList.toggle("active", tabName === "students");
       document.getElementById("bnavSecond").classList.toggle("active", tabName === "second");
       document.getElementById("bnavParentDonation").classList.toggle("active", tabName === "parent_donation");
+      document.getElementById("bnavGuestDonation").classList.toggle("active", tabName === "guest_donation");
       document.getElementById("bnavOthers").classList.toggle("active", tabName === "others");
       document.getElementById("bnavProfile").classList.toggle("active", tabName === "profile");
 
@@ -2687,14 +2731,16 @@
       const resultsCard = document.getElementById("appTabResults");
       const donationsCard = document.getElementById("appTabDonations");
       const parentDonCard = document.getElementById("appTabParentDonation");
+      const guestDonCard = document.getElementById("appTabGuestDonation");
       const othersCard = document.getElementById("appTabOthers");
       const profileCard = document.getElementById("appTabProfile");
 
       homeCard.classList.toggle("hidden", tabName !== "home");
       studentsCard.classList.toggle("hidden", !(tabName === "students" && currentRole === "ustad"));
-      resultsCard.classList.toggle("hidden", !(tabName === "second" && currentRole !== "ustad"));
+      resultsCard.classList.toggle("hidden", !(tabName === "second" && currentRole !== "ustad" && currentRole !== "guest"));
       donationsCard.classList.toggle("hidden", !(tabName === "second" && currentRole === "ustad"));
       parentDonCard.classList.toggle("hidden", !(tabName === "parent_donation" && currentRole === "parent"));
+      guestDonCard.classList.toggle("hidden", !(tabName === "guest_donation" && currentRole === "guest"));
       othersCard.classList.toggle("hidden", !(tabName === "others" && currentRole === "student"));
       profileCard.classList.toggle("hidden", tabName !== "profile");
 
@@ -2716,6 +2762,9 @@
         }
       } else if (tabName === "parent_donation" && currentRole === "parent") {
         replayTabAnimation(parentDonCard);
+        syncQrUpiInputsAndLabels();
+      } else if (tabName === "guest_donation" && currentRole === "guest") {
+        replayTabAnimation(guestDonCard);
         syncQrUpiInputsAndLabels();
       } else if (tabName === "others" && currentRole === "student") {
         replayTabAnimation(othersCard);
@@ -3036,6 +3085,20 @@
             ${buildDetailRow("Residential Address", u.address)}
           </div>
         `;
+      } else if (currentRole === "guest") {
+        const g = activeUser;
+        box.innerHTML = `
+          <div class="profile-hero-banner">
+            <div>
+              <h3 style="margin-bottom:4px;">${g.name || "Guest User"}</h3>
+              <p style="font-size:0.86rem;margin:0;">Guest Portal (Verified via Phone OTP) • Ma’din Daru Suffa</p>
+            </div>
+          </div>
+          <div class="profile-detail-stack">
+            ${buildDetailRow("Account Type", "Guest (OTP Verified)")}
+            ${buildDetailRow("Phone Number", g.phone_number)}
+          </div>
+        `;
       }
     }
 
@@ -3115,7 +3178,7 @@
     }
 
     function toggleEditAccountView() {
-      if (!activeUser || !currentRole) return;
+      if (!activeUser || !currentRole || currentRole === "guest") return;
       uploadedEditPhoto = null;
       renderEditAccountFields();
       const msgEl = document.getElementById("editAccountMsg");
@@ -3452,33 +3515,6 @@
       }
     }
 
-    function openDonationPage() {
-      currentRole = "guest";
-      activeUser = null;
-      activeAdminCreds = null;
-      stopSessionWatcher();
-      updateChromeForSession();
-      enterInnerWorkspace(() => {
-        showInnerSection("donationMoreDetailsSection");
-        const gMsg = document.getElementById("gMsg");
-        if (gMsg) gMsg.textContent = "";
-        syncQrUpiInputsAndLabels();
-      });
-    }
-
-    function openPublicGallery() {
-      currentRole = "guest";
-      activeUser = null;
-      activeAdminCreds = null;
-      stopSessionWatcher();
-      updateChromeForSession();
-      enterInnerWorkspace(() => {
-        showInnerSection("publicGallerySection");
-        filterGalleryMedia(currentGalleryFilter || "all");
-        fetchAndRenderAllGalleries();
-      });
-    }
-
     function setSharedBgInner(isInner) {
       const bg = document.getElementById("sharedBg");
       if (!bg) return;
@@ -3547,6 +3583,7 @@
       activeAdminCreds = null;
       activeSessionToken = null;
       activeAppTab = "home";
+      pendingGuestPhone = "";
       try {
         localStorage.removeItem(ACTIVE_SESSION_KEY);
       } catch (e) {}
@@ -3557,8 +3594,7 @@
     function showInnerSection(sectionId) {
       const ids = [
         "editAccountView",
-        "donationMoreDetailsSection",
-        "publicGallerySection",
+        "guestAuthSection",
         "studentAuthSection",
         "parentAuthSection",
         "ustadAuthSection",
@@ -3590,6 +3626,10 @@
           switchAuthMode("ustad", "login");
           toggleUstadForgotPassword(false);
           document.getElementById("ustadAuthMsg").textContent = "";
+        } else if (role === "guest") {
+          showInnerSection("guestAuthSection");
+          document.getElementById("guestOtpVerifyBox").classList.add("hidden");
+          document.getElementById("guestAuthMsg").textContent = "";
         }
       });
     }
@@ -3613,6 +3653,91 @@
         document.getElementById("ustadLoginForm").classList.toggle("hidden", mode !== "login");
         document.getElementById("ustadSignupForm").classList.toggle("hidden", mode !== "signup");
         document.getElementById("ustadAuthMsg").textContent = "";
+      }
+    }
+
+    async function sendGuestOtp() {
+      const phone = combinePhoneWithCode("guestLoginCc", "guestLoginPhone");
+      const digits = phone.replace(/\D/g, "");
+      if (digits.length < 10) {
+        setErr("guestAuthMsg", "Valid phone number നൽകുക.");
+        return;
+      }
+
+      pendingGuestPhone = phone;
+      setOk("guestAuthMsg", "OTP അയക്കുന്നു...");
+
+      try {
+        const res = await fetch(`${SUPABASE_URL}/auth/v1/otp`, {
+          method: "POST",
+          cache: "no-store",
+          headers: {
+            "apikey": ANON_KEY,
+            "Authorization": `Bearer ${ANON_KEY}`,
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            phone: phone,
+            create_user: true
+          })
+        });
+
+        if (!res.ok) {
+          const errTxt = await res.text();
+          setErr("guestAuthMsg", `OTP അയക്കാൻ കഴിഞ്ഞില്ല (${res.status}): ${errTxt}`);
+          return;
+        }
+
+        document.getElementById("guestOtpVerifyBox").classList.remove("hidden");
+        setOk("guestAuthMsg", `${phone} എന്ന നമ്പറിലേക്ക് OTP അയച്ചിട്ടുണ്ട്.`);
+      } catch (e) {
+        setErr("guestAuthMsg", e.message || "Network error while sending OTP.");
+      }
+    }
+
+    async function verifyGuestOtp() {
+      const token = (document.getElementById("guestOtpInput").value || "").trim();
+      if (!pendingGuestPhone || token.length < 4) {
+        setErr("guestAuthMsg", "ശരിയായ OTP നൽകുക.");
+        return;
+      }
+
+      setOk("guestAuthMsg", "OTP verify ചെയ്യുന്നു...");
+
+      try {
+        const res = await fetch(`${SUPABASE_URL}/auth/v1/verify`, {
+          method: "POST",
+          cache: "no-store",
+          headers: {
+            "apikey": ANON_KEY,
+            "Authorization": `Bearer ${ANON_KEY}`,
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            type: "sms",
+            phone: pendingGuestPhone,
+            token: token
+          })
+        });
+
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.access_token) {
+          setErr("guestAuthMsg", data.msg || data.error_description || "Invalid or expired OTP.");
+          return;
+        }
+
+        const guestUser = {
+          name: "Guest User",
+          phone_number: pendingGuestPhone,
+          role: "guest"
+        };
+        const tok = generateSessionToken();
+        await claimSingleDeviceSession("guest", pendingGuestPhone, tok);
+        const startTab = pendingGuestRedirectTab || "home";
+        pendingGuestRedirectTab = "home";
+        openLoggedInPortal("guest", guestUser, null, tok, startTab);
+      } catch (e) {
+        setErr("guestAuthMsg", e.message || "OTP verification failed.");
       }
     }
 
@@ -3999,11 +4124,11 @@
       }
     }
 
-    function openLoggedInPortal(role, userObj, adminCreds = null, token = null) {
+    function openLoggedInPortal(role, userObj, adminCreds = null, token = null, initialTab = "home") {
       saveLockedSession(role, userObj, adminCreds, token);
       enterInnerWorkspace(() => {
         showInnerSection("loggedInAppSection");
-        switchAppTab("home");
+        switchAppTab(initialTab || "home");
       });
     }
 
@@ -4392,45 +4517,18 @@
         });
         if (!res.ok) return;
         cachedGalleryItems = await res.json();
-        filterGalleryMedia(currentGalleryFilter);
         filterAppGallery(currentAppGalleryFilter);
       } catch (e) {}
     }
 
-    function filterGalleryMedia(typeFilter) {
-      currentGalleryFilter = typeFilter || "all";
-      document.getElementById("tabGalAll").classList.toggle("active", currentGalleryFilter === "all");
-      document.getElementById("tabGalPhotos").classList.toggle("active", currentGalleryFilter === "photo");
-      document.getElementById("tabGalVideos").classList.toggle("active", currentGalleryFilter === "video");
-
-      const box = document.getElementById("publicGalleryContent");
-      if (!box) return;
-
-      const items = (cachedGalleryItems || []).filter(item => {
-        if (currentGalleryFilter === "photo") return !isVideoMedia(item.image_url);
-        if (currentGalleryFilter === "video") return isVideoMedia(item.image_url);
-        return true;
-      });
-
-      if (!items.length) {
-        box.innerHTML = "<p>No media items available in this view yet.</p>";
-        return;
-      }
-
-      box.innerHTML = `<div class="gallery-grid">${items.map(item => `
-        <div class="gallery-item">
-          ${renderMediaElement(item)}
-          <strong>${item.title || "Untitled"}</strong>
-          ${item.caption ? `<p style="font-size:0.84rem;margin-top:4px;">${item.caption}</p>` : ""}
-        </div>
-      `).join("")}</div>`;
-    }
-
     function filterAppGallery(typeFilter) {
       currentAppGalleryFilter = typeFilter || "all";
-      document.getElementById("appGalAll").classList.toggle("active", currentAppGalleryFilter === "all");
-      document.getElementById("appGalPhotos").classList.toggle("active", currentAppGalleryFilter === "photo");
-      document.getElementById("appGalVideos").classList.toggle("active", currentAppGalleryFilter === "video");
+      const allBtn = document.getElementById("appGalAll");
+      const phBtn = document.getElementById("appGalPhotos");
+      const vidBtn = document.getElementById("appGalVideos");
+      if (allBtn) allBtn.classList.toggle("active", currentAppGalleryFilter === "all");
+      if (phBtn) phBtn.classList.toggle("active", currentAppGalleryFilter === "photo");
+      if (vidBtn) vidBtn.classList.toggle("active", currentAppGalleryFilter === "video");
 
       const box = document.getElementById("appGalleryContent");
       if (!box) return;
@@ -4668,7 +4766,9 @@
 
     async function launchUpiApp(contextType, appScheme) {
       const target = await syncQrUpiInputsAndLabels();
-      const donorName = (document.getElementById("gName").value || "").trim() || "Campus Supporter";
+      const donorName = (document.getElementById("gName").value || "").trim()
+        || (activeUser && activeUser.phone_number)
+        || "Guest Supporter";
       const purpose = (document.getElementById("gPurpose").value || "Free Campus Donation").trim();
       const amount = (document.getElementById("gAmount").value || "").trim();
       const note = `${purpose} — ${donorName}`;
@@ -4721,7 +4821,7 @@
     }
 
     async function sendDuaWasiyyath() {
-      const sender = (document.getElementById("gDuaName").value || document.getElementById("gName").value || "").trim();
+      const sender = (document.getElementById("gDuaName").value || document.getElementById("gName").value || (activeUser && activeUser.phone_number) || "").trim();
       const duaText = document.getElementById("gDuaWasiyyath").value.trim();
       if (!duaText) {
         setErr("gMsg", "Please enter your Dua / Wasiyyath message.");
